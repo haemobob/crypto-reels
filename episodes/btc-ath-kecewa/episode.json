@@ -1,9 +1,9 @@
 {
   "id": "btc-ath-kecewa",
-  "title": "btc-ath-kecewa",
-  "minSeconds": 35,
-  "maxSeconds": 60,
-  "captions": "micro",
-  "tailSeconds": 0.6,
+  "title": "ATH Bitcoin berikutnya bikin kecewa?",
+  "minSeconds": 45,
+  "maxSeconds": 85,
+  "captions": "none",
+  "tailSeconds": 0.8,
   "outro": true
 }
