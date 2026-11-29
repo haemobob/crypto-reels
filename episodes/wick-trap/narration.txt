@@ -1,0 +1,7 @@
+[[hook]] Lihat wick panjang di atas, banyak yang langsung jual. Padahal sering itu cuma *pancingan*.
+[[bait]] Contoh nyata: Bitcoin, dua puluh sembilan Juni. Lihat swing high ini. Di atasnya numpuk stop loss orang yang short. Itu umpannya.
+[[sweep]] Harga naik, nyapu semua stop itu, terus *dibanting* balik. Itulah wick panjangnya.
+[[rule]] Jadi jangan jual wick pertama. Tunggu dua hal: stop di atas swing high kesapu, lalu ada candle yang *tutup di bawah* swing low terakhir.
+[[setup]] Baru tandai setengah wick. Itu zonanya. Masuk kalau harga balik ke situ, stop loss di atas wick, target di swing low. Di contoh ini, harga balik ke zona, lalu turun kena target.
+[[check]] Tapi cek jujur dulu. Bitcoin, grafik satu jam, Juni sampai November: pola ini muncul sepuluh kali. *Enam* kali, harga nggak pernah balik ke zona.
+[[payoff]] Jadi kuncinya bukan nyari wick. Tunggu sapuannya, tunggu strukturnya patah. Dan kalau harga nggak balik, *nggak usah dikejar*.

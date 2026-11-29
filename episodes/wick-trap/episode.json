@@ -1,0 +1,9 @@
+{
+  "id": "wick-trap",
+  "title": "Jebakan Wick",
+  "minSeconds": 45,
+  "maxSeconds": 65,
+  "captions": "none",
+  "tailSeconds": 0.6,
+  "outro": true
+}
