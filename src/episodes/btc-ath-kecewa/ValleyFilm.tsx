@@ -56,12 +56,19 @@ const KEYS: CamKey[] = [
   {...HOOK_A, f: T.polanya0 - 1, fov: 42},
   view(T.polanya0, [X(2019.5), 6.6, 0], 50, 31, 0.12),
   view(T.hitung0 - 4, [X(2019.0), 6.4, 0], 48, 31, 0.12),
-  view(T.siklus1 - 6, [X(2013.0), mid(0), 0], 32, 30),
-  view(T.dua1 - 6, [X(2016.9), mid(1), 0], 30, 30),
-  view(T.dua2 - 6, [X(2020.7), mid(2), 0], 28, 30),
-  view(T.dua3 - 6, [X(2024.6), mid(3), 0], 27, 30),
-  view(T.rule + 4, [X(2020.6), 7.2, 0], 48, 31, 0.12),
-  view(T.sisa - 4, [X(2021.0), 7.2, 0], 46, 31, 0.12),
+  // Cycles: a quick move onto each bounce on its year word (sharp onset), then a slow linear drift while it plays.
+  {...view(T.siklus1 - 18, [X(2018.5), 6.3, 0], 45, 31, 0.12), ease: 'linear'},
+  {...view(T.siklus1 - 4, [X(2013.0), mid(0), 0], 32, 30), ease: 'out'},
+  {...view(T.dua1 - 12, [X(2013.6), mid(0), 0], 30.5, 30), ease: 'linear'},
+  {...view(T.dua1 + 2, [X(2016.9), mid(1), 0], 30, 30), ease: 'out'},
+  {...view(T.dua2 - 12, [X(2017.4), mid(1), 0], 28.8, 30), ease: 'linear'},
+  {...view(T.dua2 + 2, [X(2020.7), mid(2), 0], 28, 30), ease: 'out'},
+  {...view(T.dua3 - 12, [X(2021.2), mid(2), 0], 27, 30), ease: 'linear'},
+  {...view(T.dua3 + 2, [X(2024.6), mid(3), 0], 27, 30), ease: 'out'},
+  {...view(T.rule - 6, [X(2025.0), mid(3), 0], 25.5, 30), ease: 'linear'},
+  // Rule: pull back to compare all four, then push in slowly while the ×0,7 tags land.
+  {...view(T.rule + 8, [X(2020.6), 7.2, 0], 48, 31, 0.12), ease: 'out'},
+  {...view(T.sisa - 4, [X(2021.2), 7.2, 0], 44, 31, 0.12), ease: 'linear'},
   view(T.sisa + 14, [X(2027.6), 9.0, 0], 26, 30),
   view(T.math - 1, [X(2027.6), 9.0, 0], 25, 30),
   view(T.math + 12, [X(2027.6), Y(90000), 0], 18, 30),
@@ -218,6 +225,8 @@ const World = ({a}: {a: A}) => {
   // Trails: each bounce draws as the ball travels it, then stays.
   const upto = (i: number) => (ball.bounce > i ? 1 : ball.bounce === i ? ball.p : 0);
   const ghost = f >= T.sisa && f < T.math ? 1 : 0;
+  // Cycle labels grow while all four bounces are compared (the overview), then shrink back for the close-ups.
+  const big = ramp(f, T.rule + 2, T.rule + 12) - ramp(f, T.math - 10, T.math);
   const slump = ramp(f, T.ekspektasi - 10, T.ekspektasi + 10);
   return (
     <>
@@ -235,14 +244,14 @@ const World = ({a}: {a: A}) => {
       {[0, 1, 2, 3].map((i) => (
         <group key={i}>
           <Trail curve={curves[i]} upto={upto(i)} color={CYCLE[i]} />
-          <Pop tex={a.t[`d${i}`]} at={WINDOWS[i][0] + Math.round((WINDOWS[i][1] - WINDOWS[i][0]) * 0.5)} height={0.62} position={[X(TOPS[i][0]), Y(TOPS[i][1]) + 0.75, 0]} />
+          <Pop tex={a.t[`d${i}`]} at={WINDOWS[i][0] + Math.round((WINDOWS[i][1] - WINDOWS[i][0]) * 0.5)} height={0.62 + 0.4 * big} position={[X(TOPS[i][0]), Y(TOPS[i][1]) + 0.75 + 0.2 * big, 0]} />
           <Pop tex={a.t[`p${i}`]} at={WINDOWS[i][0] + Math.round((WINDOWS[i][1] - WINDOWS[i][0]) * 0.5) + 6} out={T.rule} height={0.2} position={[X(TOPS[i][0]), Y(TOPS[i][1]) + 0.35, 0]} />
           <Pop tex={a.t[`y${i}`]} at={WINDOWS[i][0]} height={0.34} position={[X(LOWS[i][0]), Y(LOWS[i][1]) - 0.8, 0.8]} />
         </group>
       ))}
       {/* rule: ×0,7 between the apexes, then the fifth bounce previewed */}
       {[0, 1, 2].map((i) => (
-        <Pop key={i} tex={a.t.x07} at={T.tujuh1 + i * 8} out={T.math} height={0.6} position={[(X(TOPS[i][0]) + X(TOPS[i + 1][0])) / 2, (Y(TOPS[i][1]) + Y(TOPS[i + 1][1])) / 2 + 1.3, 0]} />
+        <Pop key={i} tex={a.t.x07} at={T.tujuh1 + i * 8} out={T.math} height={0.9} position={[(X(TOPS[i][0]) + X(TOPS[i + 1][0])) / 2, (Y(TOPS[i][1]) + Y(TOPS[i + 1][1])) / 2 + 1.6, 0]} />
       ))}
       <Pop tex={a.t.y4} at={T.sisa - 6} height={0.26} position={[X(LOWS[4][0]), Y(LOWS[4][1]) - 0.75, 0.8]} />
       <Pop tex={a.t.two} at={T.sisa} out={T.math + 10} height={0.4} position={[X(2028.4), Y(LOWS[4][1]) + 1.4, 0]} />
