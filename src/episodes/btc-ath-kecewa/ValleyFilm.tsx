@@ -16,7 +16,7 @@ import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
 import {Ball, bounceCurve, HALVINGS, LOWS, ONE_M, TOPS, Trail, X, Y} from './Bounce';
 import data from './data.json';
-import {Cliff, CYCLE, Folk, Grove, Meadow, Peak, Pennant, Ridge, SKY} from './Valley';
+import {Cliff, Clouds, CYCLE, Folk, Grove, Meadow, Peak, Pennant, Ridge, SKY} from './Valley';
 
 const cap = captionsJson as Captions;
 const FPS = 30;
@@ -222,6 +222,7 @@ const World = ({a}: {a: A}) => {
       <fog attach="fog" args={['#CFEAF5', 90, 220]} />
       <hemisphereLight args={['#FFFFFF', '#6FA85A', 1.05]} />
       <directionalLight position={[X(2018), 22, 14]} intensity={2.4} color="#FFF0D2" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-bias={-0.0006} shadow-normalBias={0.03} />
+      <Clouds f={f} />
       <Ridge pts={data.btc} />
       <Peak x={X(2033.5)} z={-3.5} top={Y(ONE_M) + 0.2} />
       <Pennant position={[X(2033.5), Y(ONE_M) + 0.15, -3.5]} color="#FFD166" label={a.t.juta} h={1.2} />
@@ -279,7 +280,7 @@ const World = ({a}: {a: A}) => {
         <Folk key={i} position={[X(2029.6) + (i % 3) * 0.6 + (i > 2 ? 0.3 : 0), 0, 5.6 + (i > 2 ? 0.8 : 0)]} shirt={c} sign={i % 2 === 0 ? a.t.sign : undefined} rot={-0.5} look={0.5 * (1 - slump)} slump={0.6 * slump} />
       ))}
       {/* the ball, with its doubling counter while it rises */}
-      <Ball position={ball.pos} tex={a.ball} />
+      <Ball position={ball.pos} tex={a.ball} spin={ball.pos[0] * 1.4} />
       {rising && <Label3D tex={a.t[`c${count}`]} height={0.3} position={[ball.pos[0] - 1.0, ball.pos[1] + 0.1, 0.3]} />}
       <Grove area={[-6, -12, 42, 9]} count={190} seed={3} clear={[[-1, -1.6, 36, 9.5], [X(2027), 1.6, X(2035), 12], [X(2032), -6, X(2035), -1]]} />
       <Meadow />

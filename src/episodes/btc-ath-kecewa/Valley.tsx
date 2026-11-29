@@ -171,3 +171,35 @@ export const Peak = ({x, z, top}: {x: number; z: number; top: number}) => (
     </mesh>
   </group>
 );
+
+/** Low-poly clouds drifting across the sky: the world keeps moving even when the camera holds. */
+export const Clouds = ({f}: {f: number}) => {
+  const items = useMemo(
+    () =>
+      Array.from({length: 14}, (_, i) => ({
+        x0: -20 + rnd(i * 3 + 1) * 70,
+        y: 10.5 + rnd(i * 3 + 2) * 6,
+        z: -14 + rnd(i * 3 + 3) * 10,
+        s: 0.8 + rnd(i * 5) * 1.2,
+        v: 0.012 + rnd(i * 7) * 0.012,
+      })),
+    [],
+  );
+  return (
+    <>
+      {items.map((c, i) => {
+        const x = ((((c.x0 + f * c.v + 20) % 80) + 80) % 80) - 20;
+        return (
+          <group key={i} position={[x, c.y, c.z]} scale={c.s}>
+            {[[0, 0, 0, 0.9], [0.8, -0.1, 0.1, 0.7], [-0.8, -0.15, 0, 0.65], [0.3, 0.35, 0, 0.6]].map(([dx, dy, dz, r], k) => (
+              <mesh key={k} position={[dx, dy, dz]}>
+                <icosahedronGeometry args={[r, 0]} />
+                <meshStandardMaterial color="#FFFFFF" roughness={1} flatShading emissive="#FFFFFF" emissiveIntensity={0.25} />
+              </mesh>
+            ))}
+          </group>
+        );
+      })}
+    </>
+  );
+};

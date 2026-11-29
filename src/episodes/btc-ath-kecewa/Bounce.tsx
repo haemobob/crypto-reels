@@ -102,8 +102,8 @@ export const Pedestal = ({year, price, label}: {year: number; price: number; lab
 };
 
 /** The Bitcoin ball: orange, with the ₿ glyph painted on (canvas texture). */
-export const Ball = ({position, tex}: {position: V3; tex: THREE.Texture}) => (
-  <mesh position={position} castShadow rotation={[0, -0.6, 0]}>
+export const Ball = ({position, tex, spin = 0}: {position: V3; tex: THREE.Texture; spin?: number}) => (
+  <mesh position={position} castShadow rotation={[0, -0.6, -spin]}>
     <sphereGeometry args={[0.28, 48, 48]} />
     <meshPhysicalMaterial color="#FFFFFF" map={tex} roughness={0.3} metalness={0.05} clearcoat={1} clearcoatRoughness={0.2} emissive={ORANGE} emissiveIntensity={0.18} />
   </mesh>
