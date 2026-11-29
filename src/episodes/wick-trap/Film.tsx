@@ -500,7 +500,8 @@ const CaptionBox = ({f}: {f: number}) => {
     let len = 0;
     words.forEach((w, i) => {
       len += w.text.length + 1;
-      const end = /[.?!:,]$/.test(w.text) && len > 14;
+      // A sentence always ends its box (the next one starts fresh); commas and colons end it once it is long enough.
+      const end = /[.?!]$/.test(w.text) || (/[:,]$/.test(w.text) && len > 14);
       if (end || len > 32 || i - s >= 6 || i === words.length - 1) {
         out.push([s, i]);
         s = i + 1;
