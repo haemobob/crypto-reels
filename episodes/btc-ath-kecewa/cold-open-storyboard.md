@@ -1,34 +1,21 @@
 # Cold open 0–12 s — btc-ath-kecewa
 
-Build and review this as its own mini-story before animating the rest (retention rules, Rule 3). Checkpoints are editorial, not fixed edit points. Order (opening rules): statement → real-world anchor → designed card/diagram → explanation; restrained motion only.
-
-| Time | Job | Narration (exact) | Main visual + headline | Evidence on screen (source, date, qualifier) | Audio |
+| Time | Job | Narration | Main visual + headline | Evidence | Audio |
 |---|---|---|---|---|---|
-| 0–1.5 s | Interrupt: bold statement, scale or contradiction in large clean type | | | | |
-| 1.5–4 s | Substantiate: the real anchor (photo, logo, chart, document) with its fact, date or number | | | | |
-| 4–8 s | First answer: the anchor becomes a designed card/diagram carrying one concrete fact (a reward, not another teaser) | | | | |
-| 8–12 s | Open the next consequential question that leads into the mechanism | | | | |
+| 0–1.5 s | Interrupt | "Banyak yang nunggu Bitcoin satu juta dolar." | low wide angle: six colourful people with "$1 JUTA!" signs looking up at a flag on the far peak; title boxes BANYAK YANG NUNGGU / BITCOIN $1 JUTA from frame 0 | — | music in |
+| 1.5–4 s | Substantiate | "Polanya bilang lain:" | hard cut to the whole valley: the real BTC chart as the far ridge, colour-coded cliffs at the real cycle lows | real weekly BTC chart (Yahoo) | whoosh |
+| 4–8 s | First answer | "tiap siklus, naiknya makin kecil." | ball drops onto the 2011 cliff | — | drop |
+| 8–12 s | Next question | "Hitung berapa kali harganya dobel, dari dasar ke puncak." | overview holds; the first bounce starts at "Siklus dua ribu sebelas" (12.1 s) | — | — |
 
-## What the viewer knows / still wants to know
 | Second | Knows | Open question |
 |---|---|---|
-| 0 | | |
-| 1 | | |
-| 3 | | |
-| 5 | | |
-| 8 | | |
-| 12 | | |
+| 0 | people wait for $1M Bitcoin | will it get there? |
+| 1 | — | — |
+| 3 | there is a pattern that disagrees | what pattern? |
+| 5 | each cycle rises less | by how much? |
+| 8 | measure it in doublings | what are the numbers? |
+| 12 | the first cycle is starting | how many for 2011? (paid 14.1 s: 9×) |
 
-Reject the cold open if it gives zero educational value by 8 s, or if it re-introduces the topic ("second intro") at 8–15 s.
-
-## The three questions (answered by the end of the cold open)
-- Who or what is this about:
-- Why it is important:
-- Why keep watching:
-
-## Animatic review (stills, sound off)
-- First frame legible as a thumbnail, one dominant subject:
-- Evidence object animating in the first 3 s (counter, document, marker, ID card) where the subject warrants it:
-- Recognisably real by second 3–5; no pure abstract 3D or generic motion graphics before second 8:
-- Feels like premium financial editorial, not a generic animated explainer:
-- Approved to animate the rest: YES / NO (why)
+- Who/what: Bitcoin's next peak. Why it matters: $1M expectations. Why keep watching: the count per cycle.
+- First-frame test: two title boxes + a crowd with $1M signs; legible muted.
+- Approved to animate the rest: YES (user approved the script and the valley direction, 29 Nov 2026).

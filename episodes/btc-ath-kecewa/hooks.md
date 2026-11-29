@@ -1,34 +1,23 @@
 # Hook Lab — btc-ath-kecewa
 
-At least five meaningfully different Indonesian cold opens, using at least three different entry points (viewer-value directive §3, retention rules Rule 2). Pick the entry point that best serves the subject, not the same type every time. No "Halo", channel name, long scene-setting, "di video ini", unexplained jargon or disclaimer monologue in the first three seconds. Scores are an internal editorial rubric, not a predictor of virality.
+## Opening archetype
+- **Archetype**: Asset/Market.
+- **Real-world anchor**: the real BTC weekly chart (Yahoo Finance) as the far mountain ridge, and the real cycle lows and ATHs as cliffs and bounce apexes. No person: the story is a pattern in data (`cryptonite-story-visuals.md` §9).
+- **Designed form**: a low-poly valley where each cycle is one bounce of a Bitcoin ball.
+- **Asset hierarchy level**: 3 (real chart data), rebuilt in 3D with identical values.
 
-## Opening archetype (opening rules)
-- **Archetype** (Authority / Asset-Market / News-Document):
-- **Real-world anchor** (photo, logo, chart screenshot, document or clipping, map/currency/commodity visual; where it comes from):
-- **Designed form it turns into** (profile card, company card, institutional panel, diagram, chart environment):
-- **Asset hierarchy level used** (1 photo · 2 logo · 3 screenshot/chart/document · 4 realistic render · 5 abstract; if below 3, why nothing real exists):
+Scoring 0–5: C consequence · N novelty · S specificity · E evidence · V visual.
 
-Scoring 0–5: **C** personal consequence · **N** novelty/curiosity · **S** specificity · **E** evidence/trust · **V** one striking visual.
+| # | Entry point | Stay-board row → waiting for | Cold open | First-frame headline | C | N | S | E | V | Total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Contradiction | 3 belief → contradiction → *why* | "Banyak yang nunggu Bitcoin satu juta dolar. Polanya bilang lain: tiap siklus, naiknya makin kecil." | BANYAK YANG NUNGGU / BITCOIN $1 JUTA | 5 | 4 | 4 | 4 | 5 | **22** |
+| 2 | Problem | 5 won't work → unless → *how* | "ATH Bitcoin berikutnya bisa bikin kecewa, kecuali ekspektasinya lo hitung ulang." | ATH BERIKUTNYA BIKIN KECEWA? | 4 | 3 | 2 | 3 | 3 | 15 |
+| 3 | Evidence | 1 result first → *the steps* | "Sembilan, tujuh, empat setengah, tiga. Itu berapa kali Bitcoin dobel tiap siklus." | 9× → 7× → 4,5× → 3× | 3 | 4 | 5 | 5 | 4 | 21 |
+| 4 | Simulation | 2 A → B in C → *how* | "Dari lima puluh lima ribu ke dua ratus dua puluh ribu, dalam dua kali dobel. Itu kalau polanya jalan." | $55RB → $220RB? | 4 | 3 | 4 | 3 | 4 | 18 |
+| 5 | Question | 3 → *the answer* | "Kapan puncak Bitcoin berikutnya? Polanya nunjuk ke akhir dua ribu dua puluh sembilan." | PUNCAK BERIKUTNYA: 2029? | 4 | 3 | 3 | 3 | 3 | 16 |
 
-| # | Entry point (authority / problem / contradiction / evidence / simulation / question) | Stay-board row (1 result first · 2 A→B in C · 3 belief→contradict · 5 won't work unless) + what the viewer waits for | Cold open (Indonesian, as spoken) | First-frame headline (3–8 words) + real anchor | C | N | S | E | V | Total | Reasoning |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | | |
-| 2 | | | | | | | | | | | |
-| 3 | | | | | | | | | | | |
-| 4 | | | | | | | | | | | |
-| 5 | | | | | | | | | | | |
+**Selected: #1** (user, 29 Nov 2026 approved the $1M hook switch). It names a belief the viewer has heard, contradicts it in the same breath, and the first answer (the 9× bounce) lands by 14 s. The original #2 was the first draft; replaced because "kecewa" alone doesn't say what is at stake.
 
-**Selected hook:**
-**Why it wins for this audience:**
-**Alternative for broader audiences:**
-**Alternative for financially literate viewers:**
-**Genuine surprise check** (if none, rewrite the angle):
-
-## A/B hook variants (Rule 7, same factual body, 0–8 s)
-- **Variant A — personal / economic consequence:**
-- **Variant B — authority / contradiction / scale:**
-- Silent comparison (stills or contact sheet, sound off):
-- Variant used for release, and why:
-
-## First-frame test
-A non-follower understands the stakes from the picture and main headline alone in about one second? The micro caption is never the only opening text; narration starts within the first few frames; no logo before the hook; something recognisably real on screen by second 3–5, no pure abstract 3D before second 8.
+- **Broad alternative**: #2 (works for viewers who don't know what a cycle is).
+- **Niche alternative**: #3 (for traders who already think in multiples).
+- **A/B (stills only)**: A = #1 (consequence for $1M holders), B = #3 (scale/evidence). Same body.

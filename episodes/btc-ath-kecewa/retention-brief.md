@@ -1,43 +1,36 @@
 # Retention brief — btc-ath-kecewa
 
-Written before any full script (viewer-value directive §1 and retention rules, Rule 1).
+Written before the full script (viewer-value directive §1, retention rules Rule 1). Content source: a reference reel the user chose (see `sources.md`); every number re-checked, with no credit on screen or in the caption (user, 29 Nov 2026).
 
-## Viewer reward (answer concretely first)
-Weak: "The viewer learns about cryptocurrency." Strong: "The viewer learns how to identify two warning signs of low liquidity before buying an altcoin."
-
-- **Who it is for**:
-- **Viewer's problem, question or misconception**:
-- **What exactly they learn** (know, understand, or be able to do after watching):
-- **Why it matters to an Indonesian crypto investor**:
-- **What they keep afterwards** (practical check / mental model / comparison / warning; the reason to save it):
+## Viewer reward
+- **Who it is for**: Indonesian Bitcoin holders and new buyers who hear "$1 juta" targets and wonder what this cycle can realistically do.
+- **Viewer's problem or misconception**: every cycle is assumed to be as big as the last ones, so the $1M talk sounds plausible.
+- **What exactly they learn**: how to measure a cycle in *doublings* (low → peak), that the count has shrunk every cycle (9 → 7 → 4.5 → 3), and how to use that to sanity-check any price target: $1M from the $55K low needs 4.2 doublings.
+- **Why it matters to an Indonesian crypto investor**: expectations drive when people buy, add leverage or sell; a target that needs more than the last cycle delivered is a reason to size risk, not to dream.
+- **What they keep**: the check "hitung dobelnya": divide the target by today's low, count the doublings, compare with the last cycle's 3.
 
 ## Discovery sequence
-- **Early useful insight** (by 8–12 s):
-- **Visual demonstration** (the mechanism shown, not decorated):
-- **Final takeaway** (the last content beat; answers the opening):
-- **Real assets the mechanism needs** (and which ones the user must supply):
+- **Early useful insight** (8–22 s): the doublings per cycle, 9 → 7 → 4.5 → 3, each shown as a bounce that gets lower.
+- **Visual demonstration**: the Bitcoin ball bounces from cliff to cliff; cliff tops are the real cycle lows, apexes the real ATHs, height is log2(price) so each unit is one doubling; the far ridge is the real weekly BTC chart.
+- **Final takeaway**: "$1 juta butuh lebih dari 4 dobel; siklus terakhir cuma 3. Pola, bukan jaminan."
+- **Real assets the mechanism needs**: real BTC price history (Yahoo Finance daily, `evidence/yahoo-btc-daily.json`); realized price from on-chain trackers. No photos needed.
 
-## Concept scorecard (1–5 each; score = sum × 4)
-Rework the angle when any criterion is below 3, or Educational payoff or Credibility is below 4. An editorial filter, not a prediction.
+## Concept scorecard
+| Criterion | Score | Why |
+|---|---|---|
+| Viewer relevance | 5 | BTC cycle targets are the most-asked question after the Nov 2026 low |
+| Educational payoff | 4 | A reusable check (count doublings) rather than a prediction |
+| Retention structure | 4 | Countdown of shrinking numbers, then the forecast, then the $1M test |
+| Credibility | 4 | All lows/ATHs from data; the 70% rule is shown as a fit on three ratios; SIMULASI on the forecast |
+| Visual explanation | 5 | Height = doublings makes the shrinking visible without reading numbers |
+| **Score** | **88/100** | |
 
-| Criterion | Question | Score | Why |
-|---|---|---|---|
-| Viewer relevance | Would an Indonesian crypto investor care? | | |
-| Educational payoff | Does the viewer leave with a useful insight? | | |
-| Retention structure | Is there a clear reason to watch each section? | | |
-| Credibility | Are facts and examples accurate and properly framed? | | |
-| Visual explanation | Do the graphics clarify how something works? | | |
-
-Concept score: /100
-
-## Retention brief (V3) If the topic is only "news happened" with no viewer-facing consequence, reframe the angle instead of manufacturing stakes.
-
-- **Audience** (exactly who should care):
-- **Consequence** ("Why should I spend a minute on this?", one sentence):
-- **Counterintuitive fact** (verified surprise or contradiction, if the evidence supports one):
-- **Evidence** (exact person / event / date / number that makes the premise credible, with source):
-- **One-sentence payoff** (what the viewer understands by the end):
-- **Misconception** (what the viewer might wrongly believe now):
-- **Share trigger** (who a viewer would send this to, and why it is useful to them):
-- **Emotional shape** (concern / curiosity / surprise / relief / clarity; no fabricated fear):
-- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why:
+## V3 brief
+- **Consequence**: if you are waiting for $1M this cycle, the pattern says you are asking for more than the last cycle gave.
+- **Counterintuitive fact**: Bitcoin's peaks keep rising in dollars, yet each cycle's growth (in doublings) has shrunk every time.
+- **Evidence**: $15,599 (21 Nov 2022) → $126,198 (6 Oct 2025) = 3.0 doublings; earlier cycles 9.2, 6.9, 4.4.
+- **One-sentence payoff**: count the doublings a target needs and compare with 3.
+- **Misconception**: "next ATH will be like 2017/2021".
+- **Share trigger**: a friend who posts $1M targets or is holding out for one.
+- **Emotional shape**: curiosity → clarity → mild relief (expectations reset, no fear).
+- **Chosen length**: ~65 s voice + 2 s outro. Four cycles, the rule, the math, the timing and the $1M test can't fit in 45 s without dropping the timing beat, which is what tells viewers *when* the pattern would play out.
