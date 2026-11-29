@@ -1,7 +1,7 @@
 # Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
 # Source (user, 29 Nov 2026): Crypto Banter reel of 26 Nov 2026 (https://www.instagram.com/reel/DgM5MwQuamq/), re-checked
-# against daily prices; design from emas-bank-sentral. DRAFT for Gate 1.
+# against daily prices; design from emas-bank-sentral. Approved 29 Nov 2026 (no on-screen or caption credit, user).
 
 [[hook]] ATH Bitcoin berikutnya mungkin bikin lo kecewa. Tiap siklus, naiknya makin kecil.
 

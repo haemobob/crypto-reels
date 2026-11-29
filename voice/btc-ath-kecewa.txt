@@ -1,0 +1,23 @@
+[serious] ATH Bitcoin berikutnya mungkin bikin lo kecewa.
+Tiap siklus...
+[intrigued] naiknya makin kecil.
+
+[curious] Hitung berapa kali harganya dobel, dari dasar ke puncak. Siklus dua ribu sebelas: sembilan kali. Dua ribu lima belas: tujuh. Dua ribu delapan belas: empat setengah. Dua ribu dua puluh dua... cuma tiga.
+
+[matter-of-fact] Tiap siklus sekitar tujuh puluh persen dari sebelumnya. Jadi siklus ini, sisa sekitar dua kali dobel.
+
+[calm] Mulai dari titik terendah sejauh ini, lima puluh lima ribu dolar, dekat harga rata-rata beli semua pemegang. Dobel sekali: seratus sepuluh ribu. Dobel lagi: dua ratus dua puluh ribu.
+
+[thoughtful] Dasar Bitcoin biasanya lima ratus hari sebelum halving. Halving berikutnya sekitar April dua ribu dua puluh delapan, jadi kita di jendela itu. Kalau polanya sama, puncaknya akhir dua ribu dua puluh sembilan.
+
+[slowly] Jadi kalau ada yang janji satu juta dolar di siklus ini, hitung dobelnya: lebih dari empat kali. Siklus terakhir cuma tiga. Pola, bukan jaminan. Tapi cukup buat nurunin ekspektasi.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Ongky Himawan – Calm, Deep · Stability: Natural · intriguing and slow · no CAPS · target 62–75 s
+- ATH: "a-te-ha" (Indonesian letters).
+- Bitcoin: "bit-koin".
+- dobel: Indonesian, "do-bel".
+- halving: English, "ha-ving" / "hal-ving".
+- "Tiap siklus..." sits on its own line: let it hang a beat before "naiknya makin kecil".
+- If the voice reads a bracketed tag aloud, keep the take; I'll cut it.
