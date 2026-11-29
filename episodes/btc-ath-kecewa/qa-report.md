@@ -44,7 +44,7 @@ Visual-quality audit result: PASS
 - [x] Fonts loaded; logo on a navy plate from frame 0; outro signature ≤ 2 s.
 
 ### Pace (`npm run pace`, outro excluded, 65.8 s)
-- [x] Still time 21.9% (≤ 25%) · longest still 1.4 s · no still over 1.5 s · 36.5 events/min, median gap 1.73 s, max 3.9 s (58.7 s) · first change 0.77 s.
+- [x] Voice at 1.1× (user, 29 Nov 2026), 62.0 s render: still 20.7% · longest still 0.93 s · 42.1 events/min, median gap 1.47 s, max 3.53 s · first change 0.8 s.
 - First final render failed (25.4% still, max gap 4.5 s at 15–19.5 s: continuous glides through bounces 2–4). Fixed with a quick move onto each bounce on its year word plus a linear drift, a hold on bounce 4 until "Tiap siklus", and a push-in during the ×0,7 overview; re-rendered.
 
 ### Layout and truth

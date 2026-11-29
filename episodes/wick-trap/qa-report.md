@@ -14,8 +14,8 @@ Visual-quality audit result: PASS
 - No follow/comment request; the checklist is the last content beat.
 
 ## Part B — Visual-quality audit (`output/wick-trap.mp4`, 29 Nov 2026)
-- ffprobe: 1080×1920, 30 fps, H.264 + AAC, 56.5 s; −14 LUFS; validate passed.
-- Pace: still 17.4% · longest still 0.53 s · 43 events/min, median gap 1.43 s, max 4.07 s (11.6 s, tool PASS) · first change 0.03 s.
+- ffprobe: 1080×1920, 30 fps, H.264 + AAC, 51.0 s; −14 LUFS; validate passed.
+- Pace (voice at 1.21×, 51.0 s render): still 15.3% · longest still 0.6 s · 46 events/min, median gap 1.3 s, max 3.03 s · first change 0.03 s.
 - Stills: 24-frame review sheet across every beat, 1 fps contact sheet of the render, cover and grid crop. Fixed: "SETENGAH WICK" clipped at the edge, "SWING LOW" over candles, empty payoff card, "= UMPAN" over the stop label, crowd sway loop.
 - Motion watched in a full render: NOT REVIEWED (stills, contact sheet, pace only).
 
