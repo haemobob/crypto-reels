@@ -1,7 +1,7 @@
 # QA report — btc-ath-kecewa
 
 Retention audit result: PASS
-Visual-quality audit result: PENDING
+Visual-quality audit result: PASS
 
 ## Part A — Retention audit (times from `captions.json`)
 
@@ -37,5 +37,35 @@ Visual-quality audit result: PENDING
 
 ### Rejection gates: none triggered.
 
-## Part B — Visual-quality audit
-See the final-render section below.
+## Part B — Visual-quality audit (final render `output/btc-ath-kecewa.mp4`, 29 Nov 2026)
+
+### Technical
+- [x] ffprobe: 1080×1920, 30 fps, H.264 + AAC, 67.9 s (65.0 s voice + tail + 2 s outro); loudnorm −14 LUFS; `validate` passed in `npm run render`.
+- [x] Fonts loaded; logo on a navy plate from frame 0; outro signature ≤ 2 s.
+
+### Pace (`npm run pace`, outro excluded, 65.8 s)
+- [x] Still time 21.9% (≤ 25%) · longest still 1.4 s · no still over 1.5 s · 36.5 events/min, median gap 1.73 s, max 3.9 s (58.7 s) · first change 0.77 s.
+- First final render failed (25.4% still, max gap 4.5 s at 15–19.5 s: continuous glides through bounces 2–4). Fixed with a quick move onto each bounce on its year word plus a linear drift, a hold on bounce 4 until "Tiap siklus", and a push-in during the ×0,7 overview; re-rendered.
+
+### Layout and truth
+- [x] Caption box at the bottom (y ≈ 1430) clear of the scene's key objects; title boxes only in the hook.
+- [x] SIMULASI on the fifth bounce and $110K/$220K, ILUSTRASI on the arcs, "POLA, BUKAN JAMINAN" on screen at 60.9 s.
+- [x] All numbers on screen match `sources.md` (9× · 7× · 4,5× · 3× · ×0,7 · $55rb · ≈ $53rb realized · $110rb · $220rb · ±500 HARI · April 2028 · ±akhir 2029 · 4,2× dobel).
+
+### Visual inspection
+- [x] Contact sheet every 2.5 s over the whole render; first frame and last frames at full size; stills across 12–26 s after the camera fix.
+- [ ] Motion watched in a full render: NOT REVIEWED (checked with stills, the contact sheet and the pace measurement only).
+
+## Scores (1–5)
+| Hook | First 12 s | Real-world opening | Educational payoff | Reward ladder | Understanding | Hierarchy | Camera | Transitions | Rhythm | Brand | Factual accuracy |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 4 | 4 | 5 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 5 |
+
+## Known limitations
+- The voice is "Zephlyn – Calm Neutral and Measured", not the house voice "Ongky Himawan – Calm, Deep" (the user supplied this take).
+- The local fonts lack "→", so labels like "2026 → ?" and "$2 → $1.163" use a thinner fallback arrow.
+- A "×0,7" tag is partly cut at the left edge around 27 s as the camera pushes in (it fades out at 28.7 s).
+- The small "n× dobel" counters beside the ball are hard to read at phone size; the big n× labels carry the numbers.
+
+## Final verified artifact path
+`output/btc-ath-kecewa.mp4`, cover `output/btc-ath-kecewa-cover.jpg` (grid crop `-cover-grid.jpg`), subtitles `episodes/btc-ath-kecewa/btc-ath-kecewa.srt`.
