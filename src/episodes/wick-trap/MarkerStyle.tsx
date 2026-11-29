@@ -10,46 +10,46 @@ import {CornerLogo} from '../../components/CornerLogo';
 import {fonts} from '../../theme/typography';
 import candles from './candles.json';
 
-type Candle = {t: string; o: number; h: number; l: number; c: number};
-const K = candles as Candle[];
+export type Candle = {t: string; o: number; h: number; l: number; c: number};
+export const K = candles as Candle[];
 
-const PAPER = '#F7F5EF';
-const INK = '#0F172A';
-const BLUE = '#1677FF';
-const GREEN = '#16C79A';
-const RED = '#FF5263';
-const YELLOW = '#FFD43B';
+export const PAPER = '#F7F5EF';
+export const INK = '#0F172A';
+export const BLUE = '#1677FF';
+export const GREEN = '#16C79A';
+export const RED = '#FF5263';
+export const YELLOW = '#FFD43B';
 
 // Real levels from the data (indices into candles.json).
-const SWING_HIGH = 22; // 29 Jun 06:00, high 60,346
-const SWEEP = 28; // 29 Jun 12:00, wick to 60,781, closes back at 59,949
-const SWING_LOW = 24; // 29 Jun 08:00, low 59,745
-const MSS = 29; // 29 Jun 13:00, closes 59,580 (below the swing low)
-const RETEST = 33; // 29 Jun 17:00, trades back into the zone
-const TP = 40; // 30 Jun 00:00, low 59,700 reaches the swing low
-const STOP_LEVEL = 60420;
-const top = (c: Candle) => Math.max(c.o, c.c);
-const ZONE_LO = top(K[SWEEP]) + (K[SWEEP].h - top(K[SWEEP])) / 2; // middle of the wick
-const ZONE_HI = K[SWEEP].h;
+export const SWING_HIGH = 22; // 29 Jun 06:00, high 60,346
+export const SWEEP = 28; // 29 Jun 12:00, wick to 60,781, closes back at 59,949
+export const SWING_LOW = 24; // 29 Jun 08:00, low 59,745
+export const MSS = 29; // 29 Jun 13:00, closes 59,580 (below the swing low)
+export const RETEST = 33; // 29 Jun 17:00, trades back into the zone
+export const TP = 40; // 30 Jun 00:00, low 59,700 reaches the swing low
+export const STOP_LEVEL = 60420;
+export const top = (c: Candle) => Math.max(c.o, c.c);
+export const ZONE_LO = top(K[SWEEP]) + (K[SWEEP].h - top(K[SWEEP])) / 2; // middle of the wick
+export const ZONE_HI = K[SWEEP].h;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Chart space
 
-type View = {i0: number; i1: number; p0: number; p1: number};
-const PLOT = {x0: 100, x1: 930, y0: 640, y1: 1330};
-const sx = (v: View, i: number) => PLOT.x0 + ((i - v.i0 + 0.5) / (v.i1 - v.i0 + 1)) * (PLOT.x1 - PLOT.x0);
-const sy = (v: View, p: number) => PLOT.y1 - ((p - v.p0) / (v.p1 - v.p0)) * (PLOT.y1 - PLOT.y0);
-const cw = (v: View) => ((PLOT.x1 - PLOT.x0) / (v.i1 - v.i0 + 1)) * 0.7;
+export type View = {i0: number; i1: number; p0: number; p1: number};
+export const PLOT = {x0: 100, x1: 930, y0: 640, y1: 1330};
+export const sx = (v: View, i: number) => PLOT.x0 + ((i - v.i0 + 0.5) / (v.i1 - v.i0 + 1)) * (PLOT.x1 - PLOT.x0);
+export const sy = (v: View, p: number) => PLOT.y1 - ((p - v.p0) / (v.p1 - v.p0)) * (PLOT.y1 - PLOT.y0);
+export const cw = (v: View) => ((PLOT.x1 - PLOT.x0) / (v.i1 - v.i0 + 1)) * 0.7;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Hand-drawn marks (deterministic jitter)
 
-const rnd = (i: number) => {
+export const rnd = (i: number) => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
-type P = [number, number];
-const smooth = (pts: P[]) => {
+export type P = [number, number];
+export const smooth = (pts: P[]) => {
   let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for (let k = 0; k < pts.length - 1; k++) {
     const p0 = pts[Math.max(0, k - 1)];
@@ -60,9 +60,9 @@ const smooth = (pts: P[]) => {
   }
   return d;
 };
-const jitter = (pts: P[], seed: number, amp: number): P[] => pts.map(([x, y], k) => [x + (rnd(seed + k * 2) - 0.5) * 2 * amp, y + (rnd(seed + k * 2 + 1) - 0.5) * 2 * amp]);
-const roughLine = (a: P, b: P, seed: number, amp = 2.5, n = 5) => smooth(jitter(Array.from({length: n + 1}, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n] as P), seed, amp));
-const handCircle = (c: P, rx: number, ry: number, seed: number) => {
+export const jitter = (pts: P[], seed: number, amp: number): P[] => pts.map(([x, y], k) => [x + (rnd(seed + k * 2) - 0.5) * 2 * amp, y + (rnd(seed + k * 2 + 1) - 0.5) * 2 * amp]);
+export const roughLine = (a: P, b: P, seed: number, amp = 2.5, n = 5) => smooth(jitter(Array.from({length: n + 1}, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n] as P), seed, amp));
+export const handCircle = (c: P, rx: number, ry: number, seed: number) => {
   const pts: P[] = [];
   const a0 = -2.2;
   const turn = Math.PI * 2 + 0.7; // overshoot, like a real hand-drawn loop
@@ -91,7 +91,7 @@ const Arrow = ({a, b, seed, color = BLUE}: {a: P; b: P; seed: number; color?: st
     </>
   );
 };
-const Highlight = ({x0, x1, y0, y1, seed, color = YELLOW, opacity = 0.55}: {x0: number; x1: number; y0: number; y1: number; seed: number; color?: string; opacity?: number}) => {
+export const Highlight = ({x0, x1, y0, y1, seed, color = YELLOW, opacity = 0.55}: {x0: number; x1: number; y0: number; y1: number; seed: number; color?: string; opacity?: number}) => {
   const n = 8;
   const topE: P[] = Array.from({length: n + 1}, (_, k) => [x0 + ((x1 - x0) * k) / n, y0 + (rnd(seed + k) - 0.5) * 8]);
   const botE: P[] = Array.from({length: n + 1}, (_, k) => [x1 - ((x1 - x0) * k) / n, y1 + (rnd(seed + 40 + k) - 0.5) * 8]);
@@ -142,7 +142,7 @@ const Candles = ({v, upto, dim = []}: {v: View; upto: number; dim?: number[]}) =
 };
 
 /** Price ticks on the right edge, like a chart app, so the numbers stay honest. */
-const Ticks = ({v, step = 500}: {v: View; step?: number}) => {
+export const Ticks = ({v, step = 500}: {v: View; step?: number}) => {
   const out = [];
   for (let p = Math.ceil(v.p0 / step) * step; p <= v.p1; p += step) {
     const y = sy(v, p);
@@ -159,14 +159,14 @@ const Ticks = ({v, step = 500}: {v: View; step?: number}) => {
   return <>{out}</>;
 };
 
-const Source = () => (
+export const Source = () => (
   <text x={PLOT.x0} y={PLOT.y1 + 62} fontFamily={fonts.mono} fontWeight={600} fontSize={22} fill={INK} fillOpacity={0.55} letterSpacing="0.06em">
     BTC/USDT · 1 JAM · BINANCE · 28–30 JUN 2026
   </text>
 );
 
 /** A little stop-loss person standing on its price level; `eaten` turns it into a pop. */
-const Stopper = ({x, y, h = 48, eaten = 0, seed = 0}: {x: number; y: number; h?: number; eaten?: number; seed?: number}) => {
+export const Stopper = ({x, y, h = 48, eaten = 0, seed = 0}: {x: number; y: number; h?: number; eaten?: number; seed?: number}) => {
   if (eaten > 0) {
     const r = 12 + eaten * 8;
     return (
@@ -189,7 +189,7 @@ const Stopper = ({x, y, h = 48, eaten = 0, seed = 0}: {x: number; y: number; h?:
 };
 
 /** The one sticker metaphor: a mousetrap with the cheese on the swing high. */
-const Mousetrap = ({x, y, s = 1, snapped = false}: {x: number; y: number; s?: number; snapped?: boolean}) => (
+export const Mousetrap = ({x, y, s = 1, snapped = false}: {x: number; y: number; s?: number; snapped?: boolean}) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(-5)`} style={{filter: 'drop-shadow(0 6px 0 rgba(15,23,42,0.18))'}}>
     <g stroke="#FFFFFF" strokeWidth={14} strokeLinejoin="round" fill="#FFFFFF">
       <rect x={-86} y={-20} width={172} height={40} rx={10} />
@@ -222,14 +222,14 @@ const Mousetrap = ({x, y, s = 1, snapped = false}: {x: number; y: number; s?: nu
 // Frame chrome
 
 /** Series title sticker, fixed at the top of every beat. */
-const SeriesTag = () => (
+export const SeriesTag = () => (
   <div style={{position: 'absolute', right: 90, top: 176, transform: 'rotate(2deg)', background: INK, color: '#FFFFFF', fontFamily: fonts.heading, fontWeight: 800, fontSize: 34, padding: '8px 18px 10px', borderRadius: 10, letterSpacing: '0.02em'}}>
     JEBAKAN <span style={{color: YELLOW}}>WICK</span>
   </div>
 );
 
 /** Bottom karaoke caption box (as in the last two Reels): the current word in yellow. */
-const Caption = ({words, hot}: {words: string; hot: number}) => (
+export const Caption = ({words, hot}: {words: string; hot: number}) => (
   <div style={{position: 'absolute', left: 90, right: 90, top: 1480, display: 'flex', justifyContent: 'center'}}>
     <div style={{background: INK, borderRadius: 16, padding: '16px 28px 20px', fontFamily: fonts.heading, fontWeight: 700, fontSize: 44, lineHeight: 1.15, color: '#FFFFFF', textAlign: 'center'}}>
       {words.split(' ').map((w, i) => (
@@ -241,7 +241,7 @@ const Caption = ({words, hot}: {words: string; hot: number}) => (
   </div>
 );
 
-const Headline = ({lines, mark}: {lines: [string, string]; mark: string}) => (
+export const Headline = ({lines, mark}: {lines: [string, string]; mark: string}) => (
   <div style={{position: 'absolute', left: 90, right: 90, top: 300, fontFamily: fonts.heading, fontWeight: 800, fontSize: 92, lineHeight: 1.02, letterSpacing: '-0.025em', color: INK}}>
     <div>{lines[0]}</div>
     <div>
