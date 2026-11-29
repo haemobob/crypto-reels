@@ -31,7 +31,7 @@ const W = (t: string, n = 0) => {
 const Cu = (k: string) => Math.round(cap.cues[k] * FPS);
 
 export const T = {
-  kecewa: W('kecewa'), kecil: W('kecil'),
+  kecewa: W('nunggu'), kecil: W('kecil'),
   cycles: Cu('cycles'), sebelas: W('sebelas'), sembilan: W('sembilan'), tujuh0: W('tujuh'), empat0: W('empat'), tiga0: W('tiga'),
   rule: Cu('rule'), tujuh1: W('tujuh', 1), sisa: W('sisa'),
   math: Cu('math'), mulai: W('mulai'), ratarata: W('ratarata'), sekali: W('sekali'), lagi: W('lagi'),

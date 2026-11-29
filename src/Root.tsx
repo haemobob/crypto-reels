@@ -3,6 +3,7 @@ import {CryptoReel} from './compositions/CryptoReel';
 import {LantaiStyle} from './compositions/LantaiStyle';
 import {EmasStyle} from './episodes/emas-bank-sentral/Style';
 import {BounceStyle} from './episodes/btc-ath-kecewa/BounceStyle';
+import {ValleyStyle} from './episodes/btc-ath-kecewa/ValleyStyle';
 import {LookTest} from './compositions/LookTest';
 import {MotionKitDemo} from './compositions/MotionKitDemo';
 import {episodes} from './episodes';
@@ -36,6 +37,8 @@ export const RemotionRoot = () => (
     <Composition id="look-test" component={LookTest} durationInFrames={150} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     {/* Style frames for the lantai-hammer rebuild (stills; input prop shot = hook | crowd | floor | payoff). */}
     <Composition id="lantai-style" component={LantaiStyle} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+    {/* Style frames for btc-ath-kecewa, the bright low-poly valley (shot = hook | cycles | math | payoff). */}
+    <Composition id="btc-valley-style" component={ValleyStyle} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{shot: 'cycles'}} />
     {/* Style frames for btc-ath-kecewa, the bouncing ball (input prop shot = hook | cycles | math | payoff). */}
     <Composition id="btc-bounce-style" component={BounceStyle} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{shot: 'cycles'}} />
     {/* Style frames for emas-bank-sentral (input prop shot = chart | vault). */}

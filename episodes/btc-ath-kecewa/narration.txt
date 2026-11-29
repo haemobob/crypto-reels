@@ -1,9 +1,10 @@
 # Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
 # Source (user, 29 Nov 2026): Crypto Banter reel of 26 Nov 2026 (https://www.instagram.com/reel/DgM5MwQuamq/), re-checked
-# against daily prices; design from emas-bank-sentral. Approved 29 Nov 2026 (no on-screen or caption credit, user).
+# against daily prices. Approved 29 Nov 2026 (no on-screen or caption credit, user). Hook switched to the $1M expectation
+# and the look changed to a bright low-poly world (user, 29 Nov 2026).
 
-[[hook]] ATH Bitcoin berikutnya mungkin bikin lo kecewa. Tiap siklus, naiknya makin kecil.
+[[hook]] Banyak yang nunggu Bitcoin satu juta dolar. Polanya bilang lain: tiap siklus, naiknya makin kecil.
 
 [[cycles]] Hitung berapa kali harganya dobel, dari dasar ke puncak. Siklus dua ribu sebelas: *sembilan* kali. Dua ribu lima belas: tujuh. Dua ribu delapan belas: empat setengah. Dua ribu dua puluh dua: cuma *tiga*.
 
