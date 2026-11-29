@@ -178,9 +178,9 @@ export const Clouds = ({f}: {f: number}) => {
     () =>
       Array.from({length: 14}, (_, i) => ({
         x0: -20 + rnd(i * 3 + 1) * 70,
-        y: 10.5 + rnd(i * 3 + 2) * 6,
-        z: -14 + rnd(i * 3 + 3) * 10,
-        s: 0.8 + rnd(i * 5) * 1.2,
+        y: 14 + rnd(i * 3 + 2) * 6,
+        z: -30 + rnd(i * 3 + 3) * 10,
+        s: 1.6 + rnd(i * 5) * 1.6,
         v: 0.012 + rnd(i * 7) * 0.012,
       })),
     [],

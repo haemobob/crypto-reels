@@ -16,6 +16,7 @@ import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
 import {Ball, bounceCurve, HALVINGS, LOWS, ONE_M, TOPS, Trail, X, Y} from './Bounce';
 import data from './data.json';
+import {Sound} from './Sound';
 import {Cliff, Clouds, CYCLE, Folk, Grove, Meadow, Peak, Pennant, Ridge, SKY} from './Valley';
 
 const cap = captionsJson as Captions;
@@ -48,7 +49,7 @@ const RED = '#E0473C';
 // Camera
 
 const view = (f: number, look: V3, dist: number, fov: number, side = 0.1, lift = 0.04): CamKey => ({f, look, fov, pos: [look[0] + dist * side, look[1] + dist * lift, look[2] + dist]});
-const HOOK_A: CamKey = {f: 0, pos: [X(2027.6), 1.7, 13.5], look: [X(2031.6), 3.4, 1.0], fov: 46};
+const HOOK_A: CamKey = {f: 0, pos: [X(2027.2), 1.6, 15.5], look: [X(2031.9), 3.0, 0.5], fov: 58};
 const mid = (i: number) => (Y(LOWS[i][1]) + Y(TOPS[i][1])) / 2 + 0.6;
 const KEYS: CamKey[] = [
   HOOK_A,
@@ -81,12 +82,14 @@ const KEYS: CamKey[] = [
 // ---------------------------------------------------------------------------------------------------------------
 // The ball's schedule: [start, end] per bounce (frames); bounce 4 is the SIMULASI, in two hops.
 
-const WINDOWS: Array<[number, number]> = [
+const RAW_WINDOWS: Array<[number, number]> = [
   [T.siklus1 - 2, T.sembilan0 + 22],
   [T.dua1 - 6, T.tujuh0 + 16],
   [T.dua2 - 4, T.setengah + 12],
   [T.dua3 - 4, T.tiga0 + 12],
 ];
+/** Each bounce ends before the next one starts (fast reads can make the word windows overlap). */
+export const WINDOWS: Array<[number, number]> = RAW_WINDOWS.map(([a, b], i) => [a, Math.min(b, i < 3 ? RAW_WINDOWS[i + 1][0] - 1 : b)]);
 const curves = LOWS.map((_, i) => bounceCurve(i));
 /** What $1M would need from the 2026 low: a 4.2-doubling bounce (red dashed). */
 const JUTA_CURVE = (() => {
@@ -358,6 +361,7 @@ export const ValleyFilm = (): ReactNode => {
       )}
       <Title />
       <CaptionBox />
+      <Sound />
     </AbsoluteFill>
   );
 };
