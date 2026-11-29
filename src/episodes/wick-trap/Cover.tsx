@@ -16,7 +16,6 @@ const Mark = ({d, color = BLUE, w = 10}: {d: string; color?: string; w?: number}
 export const Cover = () => {
   const wk = K[SWEEP];
   const wx = sx(v, SWEEP);
-  const tipY = sy(v, wk.h) - 48;
   return (
     <AbsoluteFill style={{background: PAPER}}>
       <MarkerStyle shot="cover" />
@@ -24,9 +23,6 @@ export const Cover = () => {
         <g transform="translate(0 -120)">
         <Ticks v={v} />
         <Mark d={handCircle([wx, (sy(v, wk.h) + sy(v, top(wk))) / 2], 54, (sy(v, top(wk)) - sy(v, wk.h)) / 2 + 38, 11)} />
-        <g transform={`translate(${wx} ${tipY})`}>
-          <Mark d="M 0 6 L 0 -44 Q 0 -80 30 -80 Q 60 -80 60 -50 L 60 -34 L 46 -48" w={9} />
-        </g>
         </g>
       </svg>
       <div style={{position: 'absolute', left: 76, top: 276, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>

@@ -160,8 +160,8 @@ export const Ticks = ({v, step = 500}: {v: View; step?: number}) => {
 };
 
 export const Source = () => (
-  <text x={PLOT.x0} y={PLOT.y1 + 62} fontFamily={fonts.mono} fontWeight={600} fontSize={22} fill={INK} fillOpacity={0.55} letterSpacing="0.06em">
-    BTC/USDT · 1 JAM · BINANCE · 28–30 JUN 2026
+  <text x={PLOT.x0} y={PLOT.y1 + 62} fontFamily={fonts.body} fontWeight={500} fontSize={26} fill={INK} fillOpacity={0.6}>
+    Data: Binance, BTC/USDT 1 jam, 28–30 Juni 2026
   </text>
 );
 
@@ -435,8 +435,8 @@ const CheckShot = () => {
         <Note x={130} y={1336} size={46} rot={-2}>
           4× DAPET ENTRY
         </Note>
-        <text x={130} y={1420} fontFamily={fonts.mono} fontWeight={600} fontSize={22} fill={INK} fillOpacity={0.55} letterSpacing="0.06em">
-          BTC/USDT · 1 JAM · BINANCE · JUN–NOV 2026
+        <text x={130} y={1420} fontFamily={fonts.body} fontWeight={500} fontSize={26} fill={INK} fillOpacity={0.6}>
+          Data: Binance, BTC/USDT 1 jam, Juni–November 2026
         </text>
       </svg>
       <SeriesTag />
@@ -452,8 +452,8 @@ const CoverShot = () => {
       <g transform="translate(0 -120)">
         <Candles v={v} upto={31} />
       </g>
-      <text x={PLOT.x0} y={PLOT.y1 - 58} fontFamily={fonts.mono} fontWeight={600} fontSize={22} fill={INK} fillOpacity={0.55} letterSpacing="0.06em">
-        BTC/USDT · 1 JAM · BINANCE · 29 JUN 2026
+      <text x={PLOT.x0} y={PLOT.y1 - 58} fontFamily={fonts.body} fontWeight={500} fontSize={26} fill={INK} fillOpacity={0.6}>
+        Data: Binance, BTC/USDT 1 jam, 29 Juni 2026
       </text>
     </svg>
   );

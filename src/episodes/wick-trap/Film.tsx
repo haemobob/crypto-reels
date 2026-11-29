@@ -194,11 +194,18 @@ const Highlighter = ({x0, x1, y0, y1, t, seed, color = YELLOW, o = 1}: {x0: numb
 };
 
 /** The "pancingan": a hook drawn in marker on the wick tip (tip at x, y). */
-const HookMark = ({x, y, t, o = 1}: {x: number; y: number; t: number; o?: number}) => (
-  <g transform={`translate(${x} ${y})`}>
-    <Mk d="M 0 6 L 0 -44 Q 0 -80 30 -80 Q 60 -80 60 -50 L 60 -34" t={t} w={8} o={o} />
-    <Mk d="M 60 -34 L 46 -48" t={ramp(t, 0.85, 1)} w={8} o={o} />
-  </g>
+/** A fishing hook drawn like an icon (🪝): eye on top, shank, J bend, barbed point. */
+const FishHook = ({size = 80}: {size?: number}) => (
+  <svg width={size * 0.62} height={size} viewBox="0 0 62 100" style={{display: 'inline-block', verticalAlign: 'middle', marginLeft: 6, overflow: 'visible'}}>
+    <g fill="none" stroke={INK} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={38} cy={12} r={8} />
+      <path d="M 38 20 L 38 70 Q 38 92 20 92 Q 6 92 6 76 L 6 64 L 16 72" />
+    </g>
+    <g fill="none" stroke="#9AA6B8" strokeWidth={5.5} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={38} cy={12} r={8} />
+      <path d="M 38 20 L 38 70 Q 38 92 20 92 Q 6 92 6 76 L 6 64 L 16 72" />
+    </g>
+  </svg>
 );
 
 /** A stop-loss person: pops in at `at`, is swept at `pop` (burst ring, flies off). */
@@ -259,7 +266,6 @@ const ChartPage = ({f, v}: {f: number; v: View}) => {
       <Ticks v={v} />
       {/* hook beat */}
       <Mk d={handCircle([wx, (sy(v, wk.h) + sy(v, top(wk))) / 2], 52, (sy(v, top(wk)) - sy(v, wk.h)) / 2 + 36, 11)} t={draw(f, T.wick0 - 2, 14)} o={fadeOut(f, T.contoh)} />
-      <HookMark x={wx} y={sy(v, wk.h) - 48} t={draw(f, T.pancingan - 4, 12)} o={fadeOut(f, T.contoh)} />
       {/* bait beat: swing high, the crowd on its stop level */}
       <Mk d={roughLine([sx(v, 14.2), sy(v, hi)], [sx(v, 23.2), sy(v, hi)], 31, 1.5, 6)} t={draw(f, T.swing0, 10)} w={6} dash="16 14" span={[sx(v, 14.2), sx(v, 23.2)]} o={fadeOut(f, T.baru)} />
       <Note x={sx(v, 14.3)} y={sy(v, hi) - 66} f={f} at={T.high0} out={T.harga} size={38} rot={-2}>
@@ -291,7 +297,6 @@ const ChartPage = ({f, v}: {f: number; v: View}) => {
         DIBANTING
       </Note>
       <Mk d={handCircle([wx, (sy(v, wk.h) + sy(v, top(wk))) / 2], 46, (sy(v, top(wk)) - sy(v, wk.h)) / 2 + 30, 13)} t={draw(f, T.itulah, 12)} o={fadeOut(f, T.baru)} />
-      <HookMark x={wx} y={sy(v, wk.h) - 44} t={draw(f, T.itulah + 6, 10)} o={fadeOut(f, T.baru)} />
       {/* rule beat: don't sell the first wick; the shift below the swing low */}
       <Note x={wx - 70} y={sy(v, wk.h) + 10} f={f} at={T.jangan} out={T.tunggu + 6} size={44} rot={-4} color={RED} anchor="end">
         JANGAN JUAL DI SINI
@@ -334,8 +339,8 @@ const ChartPage = ({f, v}: {f: number; v: View}) => {
       {/* payoff: the wick alone is not the signal */}
       <Mk d={handCircle([wx, (sy(v, wk.h) + sy(v, top(wk))) / 2], 46, (sy(v, top(wk)) - sy(v, wk.h)) / 2 + 30, 17)} t={draw(f, T.wick5 - 4, 10)} color={RED} />
       <Mk d={roughLine([wx - 46, sy(v, wk.h) - 10], [wx + 46, sy(v, top(wk)) + 20], 19, 2, 3)} t={draw(f, T.wick5 + 4, 6)} color={RED} />
-      <text x={PLOT.x0} y={PLOT.y1 + 62} fontFamily={fonts.mono} fontWeight={600} fontSize={22} fill={INK} fillOpacity={0.55} letterSpacing="0.06em">
-        BTC/USDT · 1 JAM · BINANCE · 28–30 JUN 2026
+      <text x={PLOT.x0} y={PLOT.y1 + 62} fontFamily={fonts.body} fontWeight={500} fontSize={26} fill={INK} fillOpacity={0.6}>
+        Data: Binance, BTC/USDT 1 jam, 28–30 Juni 2026
       </text>
     </svg>
   );
@@ -346,7 +351,7 @@ const ChartPage = ({f, v}: {f: number; v: View}) => {
 
 const TallyPage = ({f}: {f: number}) => {
   const dots = Array.from({length: 10}, (_, k) => ({x: 210 + (k % 5) * 165, y: 860 + Math.floor(k / 5) * 190, miss: k < 6}));
-  const src = 'BTC/USDT · 1 JAM · BINANCE · 15 JUN–29 NOV 2026';
+  const src = 'Bitcoin, grafik 1 jam, 15 Juni – 29 November 2026 (Binance)';
   const typed = Math.round(src.length * ramp(f, T.bitcoin1, T.november + 6, (x) => x));
   const head = ramp(f, T.cek - 2, T.cek + 8);
   const ten = ramp(f, T.sepuluh - 2, T.sepuluh + 8);
@@ -361,9 +366,8 @@ const TallyPage = ({f}: {f: number}) => {
           </span>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 92, top: 560, fontFamily: fonts.mono, fontWeight: 600, fontSize: 26, color: INK, opacity: 0.7, letterSpacing: '0.04em'}}>
+      <div style={{position: 'absolute', left: 92, top: 560, fontFamily: fonts.body, fontWeight: 500, fontSize: 30, color: INK, opacity: 0.7}}>
         {src.slice(0, typed)}
-        {typed < src.length && typed > 0 ? '▍' : ''}
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         {dots.map((d, k) => {
@@ -394,8 +398,8 @@ const TallyPage = ({f}: {f: number}) => {
         <Note x={130} y={1352} f={f} at={T.zona1} size={46} rot={-2}>
           4× BALIK KE ZONA
         </Note>
-        <text x={130} y={1410} fontFamily={fonts.mono} fontWeight={600} fontSize={20} fill={INK} fillOpacity={0.55 * ramp(f, T.pola, T.pola + 10)} letterSpacing="0.04em">
-          SETUP = SAPU SWING HIGH + TUTUP DI BAWAH SWING LOW
+        <text x={130} y={1410} fontFamily={fonts.body} fontWeight={500} fontSize={26} fill={INK} fillOpacity={0.6 * ramp(f, T.pola, T.pola + 10)}>
+          Setup: stop di atas swing high kesapu, lalu tutup di bawah swing low.
         </text>
       </svg>
     </>
@@ -428,8 +432,8 @@ const HookHeadline = ({f}: {f: number}) => {
         </div>
       </div>
       {pan > 0.01 && (
-        <div style={{position: 'absolute', left: 450, top: 118, transform: `rotate(-7deg) scale(${0.55 + 0.45 * pan + Math.sin(pan * Math.PI) * 0.14})`, transformOrigin: 'left center', opacity: Math.min(1, pan * 1.5), fontFamily: fonts.heading, fontWeight: 800, fontSize: 80, color: BLUE, letterSpacing: '-0.02em'}}>
-          PANCINGAN!
+        <div style={{position: 'absolute', left: 446, top: 120, transform: `rotate(-7deg) scale(${0.55 + 0.45 * pan + Math.sin(pan * Math.PI) * 0.14})`, transformOrigin: 'left center', opacity: Math.min(1, pan * 1.5), fontFamily: fonts.heading, fontWeight: 800, fontSize: 64, color: BLUE, letterSpacing: '-0.02em', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center'}}>
+          PANCINGAN! <FishHook size={80} />
         </div>
       )}
     </div>
@@ -479,7 +483,7 @@ const Example = ({f}: {f: number}) => {
       <div style={{display: 'inline-block', background: INK, color: '#FFFFFF', fontFamily: fonts.heading, fontWeight: 800, fontSize: 72, padding: '6px 22px 12px', borderRadius: 12, letterSpacing: '-0.02em'}}>
         CONTOH <span style={{color: YELLOW}}>NYATA</span>
       </div>
-      <div style={{marginTop: 14, fontFamily: fonts.mono, fontWeight: 700, fontSize: 30, color: INK, letterSpacing: '0.04em'}}>BITCOIN · 1 JAM · 29 JUNI 2026</div>
+      <div style={{marginTop: 14, fontFamily: fonts.body, fontWeight: 600, fontSize: 34, color: INK, opacity: 0.75}}>Bitcoin, grafik 1 jam, 29 Juni 2026</div>
     </div>
   );
 };
