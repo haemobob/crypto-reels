@@ -445,7 +445,21 @@ const CheckShot = () => {
   );
 };
 
-const SHOTS: Record<string, () => ReactNode> = {hook: HookShot, trap: TrapShot, sweep: SweepShot, setup: SetupShot, check: CheckShot};
+const CoverShot = () => {
+  const v: View = {i0: 15, i1: 32, p0: 58750, p1: 60950};
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      <g transform="translate(0 -120)">
+        <Candles v={v} upto={31} />
+      </g>
+      <text x={PLOT.x0} y={PLOT.y1 - 58} fontFamily={fonts.mono} fontWeight={600} fontSize={22} fill={INK} fillOpacity={0.55} letterSpacing="0.06em">
+        BTC/USDT · 1 JAM · BINANCE · 29 JUN 2026
+      </text>
+    </svg>
+  );
+};
+
+const SHOTS: Record<string, () => ReactNode> = {cover: CoverShot, hook: HookShot, trap: TrapShot, sweep: SweepShot, setup: SetupShot, check: CheckShot};
 
 export const MarkerStyle = ({shot = 'hook'}: {shot?: string}) => {
   const Shot = SHOTS[shot] ?? HookShot;
@@ -453,7 +467,7 @@ export const MarkerStyle = ({shot = 'hook'}: {shot?: string}) => {
     <AbsoluteFill style={{background: PAPER}}>
       <Paper />
       <Shot />
-      <CornerLogo from={0} plate />
+      {shot !== 'cover' && <CornerLogo from={0} plate />}
     </AbsoluteFill>
   );
 };

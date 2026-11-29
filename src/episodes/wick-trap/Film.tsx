@@ -224,9 +224,8 @@ const Stopper = ({x, y, f, at, pop, h = 74, seed}: {x: number; y: number; f: num
     );
   }
   const s = a < 1 ? 0.5 + 0.5 * a + Math.sin(a * Math.PI) * 0.15 : 1;
-  const bob = Math.sin((f - at) * 0.25 + seed) * 2;
   return (
-    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
       <circle cy={-h * 0.8} r={h * 0.16} fill="#475569" stroke={INK} strokeWidth={2.5} />
       <rect x={-h * 0.21} y={-h * 0.6} width={h * 0.42} height={h * 0.6} rx={h * 0.17} fill="#64748B" stroke={INK} strokeWidth={2.5} />
       <rect x={-h * 0.12} y={-h * 0.42} width={h * 0.24} height={h * 0.15} rx={3} fill={RED} />
@@ -279,7 +278,7 @@ const ChartPage = ({f, v}: {f: number; v: View}) => {
       <Note x={sx(v, 32.8)} y={stopY - 102} f={f} at={T.short} out={T.harga} size={42} rot={-3} anchor="end" color={RED}>
         PARA SHORT
       </Note>
-      <Note x={sx(v, 23.6)} y={stopY - 112} f={f} at={T.umpannya} out={T.harga} size={52} rot={-5} color="#B08900">
+      <Note x={sx(v, 23.1)} y={stopY - 34} f={f} at={T.umpannya} out={T.harga} size={52} rot={-5} color="#B08900" anchor="end">
         = UMPAN
       </Note>
       {/* sweep beat */}

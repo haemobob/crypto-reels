@@ -1,0 +1,127 @@
+1
+00:00:00,060 --> 00:00:01,570
+Lihat wick panjang di atas,
+
+2
+00:00:01,610 --> 00:00:03,220
+banyak yang langsung jual.
+
+3
+00:00:03,260 --> 00:00:05,251
+Padahal sering itu cuma pancingan.
+
+4
+00:00:05,611 --> 00:00:07,460
+Contoh nyata: Bitcoin,
+
+5
+00:00:07,500 --> 00:00:08,620
+dua puluh sembilan Juni.
+
+6
+00:00:08,660 --> 00:00:09,850
+Lihat swing high ini.
+
+7
+00:00:09,890 --> 00:00:10,800
+Di atasnya numpuk
+
+8
+00:00:10,840 --> 00:00:12,083
+stop loss orang yang short.
+
+9
+00:00:12,341 --> 00:00:13,181
+Itu umpannya.
+
+10
+00:00:13,489 --> 00:00:15,583
+Harga naik, nyapu semua stop itu,
+
+11
+00:00:15,711 --> 00:00:16,991
+terus dibanting balik.
+
+12
+00:00:17,198 --> 00:00:18,328
+Itulah wick panjangnya.
+
+13
+00:00:18,591 --> 00:00:20,650
+Jadi jangan jual wick pertama.
+
+14
+00:00:20,690 --> 00:00:22,350
+Tunggu dua hal: stop di atas
+
+15
+00:00:22,390 --> 00:00:24,520
+swing high kesapu, lalu ada candle
+
+16
+00:00:24,560 --> 00:00:26,383
+yang tutup di bawah swing low terakhir.
+
+17
+00:00:26,604 --> 00:00:28,050
+Baru tandai setengah wick.
+
+18
+00:00:28,090 --> 00:00:28,890
+Itu zonanya.
+
+19
+00:00:29,160 --> 00:00:31,460
+Masuk kalau harga balik ke situ, stop loss
+
+20
+00:00:31,500 --> 00:00:33,388
+di atas wick, target di swing low.
+
+21
+00:00:33,644 --> 00:00:34,980
+Di contoh ini, harga balik
+
+22
+00:00:35,020 --> 00:00:37,032
+ke zona, lalu turun kena target.
+
+23
+00:00:37,358 --> 00:00:38,773
+Tapi cek jujur dulu.
+
+24
+00:00:39,008 --> 00:00:41,240
+Bitcoin, grafik satu jam, Juni sampai
+
+25
+00:00:41,280 --> 00:00:43,828
+November: pola ini muncul sepuluh kali.
+
+26
+00:00:44,110 --> 00:00:44,830
+Enam kali, harga
+
+27
+00:00:44,870 --> 00:00:46,424
+nggak pernah balik ke zona.
+
+28
+00:00:46,663 --> 00:00:48,548
+Jadi kuncinya bukan nyari wick.
+
+29
+00:00:48,761 --> 00:00:49,764
+Tunggu sapuannya,
+
+30
+00:00:49,922 --> 00:00:51,204
+tunggu strukturnya patah.
+
+31
+00:00:51,405 --> 00:00:52,800
+Dan kalau harga nggak balik,
+
+32
+00:00:52,840 --> 00:00:53,920
+nggak usah dikejar.

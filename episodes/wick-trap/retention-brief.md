@@ -1,43 +1,27 @@
 # Retention brief — wick-trap
 
-Written before any full script (viewer-value directive §1 and retention rules, Rule 1).
+## Viewer reward
+- **Who**: Indonesian crypto traders who sell (or short) every long upper wick.
+- **Problem**: a long wick at the top is read as an instant sell signal; many get stopped out when price is first pushed through the high.
+- **What they learn**: a long wick often sweeps the stop losses above a swing high first; wait for two things (stops swept, then a close below the last swing low), then use half the wick as the zone with the stop above the wick and the target at the swing low; and know that in real BTC data the price often does not come back to that zone within a day.
+- **Why it matters**: avoids selling into the sweep and chasing entries that never come.
+- **What they keep**: a two-item checklist plus "if it doesn't come back, don't chase".
 
-## Viewer reward (answer concretely first)
-Weak: "The viewer learns about cryptocurrency." Strong: "The viewer learns how to identify two warning signs of low liquidity before buying an altcoin."
+## Concept scorecard
+| Criterion | Score | Why |
+|---|---|---|
+| Viewer relevance | 5 | wicks are on every chart traders read |
+| Educational payoff | 4 | a usable two-condition check, a real example and a real limitation |
+| Retention structure | 4 | belief → contradiction → real example → rule → setup → honest check → checklist |
+| Credibility | 4 | real dated candles; honest tally with a stated definition; no win rate claimed |
+| Visual explanation | 5 | the crowd of stops is literally swept by the wick |
+| **Score** | **88/100** | |
 
-- **Who it is for**:
-- **Viewer's problem, question or misconception**:
-- **What exactly they learn** (know, understand, or be able to do after watching):
-- **Why it matters to an Indonesian crypto investor**:
-- **What they keep afterwards** (practical check / mental model / comparison / warning; the reason to save it):
-
-## Discovery sequence
-- **Early useful insight** (by 8–12 s):
-- **Visual demonstration** (the mechanism shown, not decorated):
-- **Final takeaway** (the last content beat; answers the opening):
-- **Real assets the mechanism needs** (and which ones the user must supply):
-
-## Concept scorecard (1–5 each; score = sum × 4)
-Rework the angle when any criterion is below 3, or Educational payoff or Credibility is below 4. An editorial filter, not a prediction.
-
-| Criterion | Question | Score | Why |
-|---|---|---|---|
-| Viewer relevance | Would an Indonesian crypto investor care? | | |
-| Educational payoff | Does the viewer leave with a useful insight? | | |
-| Retention structure | Is there a clear reason to watch each section? | | |
-| Credibility | Are facts and examples accurate and properly framed? | | |
-| Visual explanation | Do the graphics clarify how something works? | | |
-
-Concept score: /100
-
-## Retention brief (V3) If the topic is only "news happened" with no viewer-facing consequence, reframe the angle instead of manufacturing stakes.
-
-- **Audience** (exactly who should care):
-- **Consequence** ("Why should I spend a minute on this?", one sentence):
-- **Counterintuitive fact** (verified surprise or contradiction, if the evidence supports one):
-- **Evidence** (exact person / event / date / number that makes the premise credible, with source):
-- **One-sentence payoff** (what the viewer understands by the end):
-- **Misconception** (what the viewer might wrongly believe now):
-- **Share trigger** (who a viewer would send this to, and why it is useful to them):
-- **Emotional shape** (concern / curiosity / surprise / relief / clarity; no fabricated fear):
-- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why:
+## V3 brief
+- **Consequence**: selling the first wick sells into the trap.
+- **Counterintuitive fact**: the long wick is often the bait, not the signal; and even the "right" setup frequently gives no entry within a day.
+- **Evidence**: BTC/USDT 1h, 29 Jun 2026 (sweep 60,781, close below the 59,745 swing low, back to the 60,368 zone, target hit); 6 of 10 setups Jun–Nov 2026 not back within 24 h.
+- **Payoff**: wait for the sweep and the break; don't chase.
+- **Share trigger**: a friend who shorts every wick.
+- **Emotional shape**: "caught" → curiosity → clarity → honest caution.
+- **Length**: 53.9 s voice (user's take at 1.1×) + 2 s outro.
