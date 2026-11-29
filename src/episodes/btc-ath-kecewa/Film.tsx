@@ -64,9 +64,11 @@ const CAM: Array<[number, V3, number]> = [
   [T.sembilan - 6, [18.5, 3.6, -4.0], 14.6],
   [T.empat0 - 6, [20.5, 3.2, -4.0], 14.2],
   [T.tiga0 + 10, [22.5, 2.8, -4.0], 14.0],
-  [T.rule + 16, [23.5, 2.6, -4.0], 14.4],
-  [T.sisa + 10, [27.5, 2.2, -3.8], 11.0],
-  [T.math - 1, [28.5, 2.0, -3.8], 10.4],
+  [T.rule - 2, [22.6, 2.8, -4.0], 13.6],
+  [T.rule + 10, [21.5, 2.4, -3.6], 12.4],
+  [T.sisa - 2, [22.0, 2.4, -3.6], 11.8],
+  [T.sisa + 10, [28.5, 2.2, -3.8], 10.8],
+  [T.math - 1, [28.8, 2.0, -3.8], 10.4],
   [T.math, [30.6, 1.5, -3.4], 8.6],
   [T.sekali, [30.6, 1.8, -3.4], 8.4],
   [T.lagi + 10, [30.6, 2.3, -3.4], 8.6],
@@ -209,6 +211,7 @@ const loadAssets = async (): Promise<Assets> => {
       y2011: t('2011', 110), y2015: t('2015', 110), y2018: t('2018', 110), y2022: t('2022', 110), y2026: o('2026 →', 110),
       d9: o('9× DOBEL', 90), d7: o('7×', 90), d45: o('4,5×', 90), d3: o('3×', 90), d2: o('±2×', 90),
       seventy: t('≈70%', 100),
+      x07: textTexture('×0,7', {family: fonts.heading, weight: 800, px: 100, color: '#1653D8', bg: '#F4F7FF', pad: 22, radius: 16}),
       seventyLine: t('TIAP SIKLUS ≈ 70% DARI SEBELUMNYA', 64),
       realized: t('HARGA RATA-RATA BELI ±$53rb', 64),
       low: sign('$55rb', ORANGE),
@@ -367,7 +370,7 @@ const City = ({a}: {a: Assets}) => {
         );
       })}
       {[0, 1, 2].map((i) => (
-        <GT key={i} tex={a.txt.seventy} at={T.tujuh1 + i * 6} out={T.math} height={0.55} position={[16 + i * 4, 0.03, 0.15]} />
+        <SignPost key={i} position={[16 + i * 4, 0, TZ + 1.9]} tex={a.txt.x07} h={0.5} lift={f >= T.tujuh1 + i * 8 && f < T.math ? Math.max(0.05, 0.9 * ramp(f, T.tujuh1 + i * 8, T.tujuh1 + i * 8 + 10, ease.out)) : 0} />
       ))}
       <GT tex={a.txt.seventyLine} at={T.tujuh1 + 20} out={T.math} height={0.42} position={[20, 0.03, 1.05]} />
       {/* the fifth plot */}
