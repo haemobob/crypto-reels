@@ -20,10 +20,12 @@ import tigaHammer from './tiga-hammer';
 import lantaiHammer from './lantai-hammer';
 import burryNvidia from './burry-nvidia';
 import emasBankSentral from './emas-bank-sentral';
+import btcAthKecewa from './btc-ath-kecewa';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'btc-ath-kecewa': btcAthKecewa,
   'emas-bank-sentral': emasBankSentral,
   'burry-nvidia': burryNvidia,
   'lantai-hammer': lantaiHammer,
