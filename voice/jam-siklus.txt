@@ -1,0 +1,26 @@
+[curious] Bear market Bitcoin biasanya sekitar setahun: tiga ratus enam puluh tiga hari, tiga ratus tujuh puluh enam, paling lama empat ratus sepuluh.
+Yang sekarang?
+[serious] Udah empat ratus sembilan belas.
+
+[intrigued] Dan itu bukan satu-satunya jam siklus yang udah lewat rekor.
+
+[matter-of-fact] Dari halving ke dasar: paling lama sembilan ratus dua puluh empat hari. Sekarang... sembilan ratus lima puluh tiga.
+
+Dari dasar ke dasar: paling lama seribu empat ratus tiga puluh tujuh hari. Sekarang... seribu empat ratus enam puluh sembilan.
+
+[calm] Sentimennya juga: Fear and Greed nyangkut di angka sepuluhan, tujuh belas hari ketakutan ekstrem.
+
+[intrigued] Yang menarik: titik terendah sejauh ini, lima puluh lima ribu dolar tanggal dua puluh satu November, jatuh tepat empat tahun setelah dasar dua ribu dua puluh dua.
+
+[thoughtful] Jadi cuma dua kemungkinan: dasarnya udah lewat di lima puluh lima ribu, atau siklus ini mecahin semua rekor. Tiga jam ini nggak ngasih tanggal pasti, tapi ngasih tahu satu hal: kita udah telat di siklus. [slowly] Pola, bukan jaminan.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: same as Jebakan Wick (Zephlyn – Calm Neutral and Measured) or the house voice Ongky Himawan – Calm, Deep · Stability: Natural · no CAPS · target ~58–62 s raw (≈ 50–55 s after the 1.1–1.2× speed-up)
+- Bitcoin: "bit-koin".
+- bear market: English, "beer mar-ket".
+- halving: English, "hal-ving".
+- Fear and Greed: English, "fir en grid".
+- "Yang sekarang?" sits on its own line: let it hang a beat before "Udah empat ratus sembilan belas."
+- The "..." before each "sekarang" number is a small hold so the new number lands.
+- If the voice reads a bracketed tag aloud, keep the take; I'll cut it.
