@@ -22,10 +22,12 @@ import burryNvidia from './burry-nvidia';
 import emasBankSentral from './emas-bank-sentral';
 import btcAthKecewa from './btc-ath-kecewa';
 import wickTrap from './wick-trap';
+import rugiSama from './rugi-sama';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'rugi-sama': rugiSama,
   'wick-trap': wickTrap,
   'btc-ath-kecewa': btcAthKecewa,
   'emas-bank-sentral': emasBankSentral,
