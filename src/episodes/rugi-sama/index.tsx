@@ -5,12 +5,12 @@ import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
 import {Cover} from './Cover';
 import {Sound} from './Sound';
-import {Split} from './Split';
+import {Film} from './Film';
 
 /** Wordless split-screen story (no narration, no captions: user request, 29 Nov 2026). */
 const Scene = () => (
   <AbsoluteFill>
-    <Split />
+    <Film />
     <Sound />
   </AbsoluteFill>
 );

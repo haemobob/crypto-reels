@@ -1,8 +1,8 @@
 {
   "id": "rugi-sama",
   "title": "Rugi Sama (tanpa narasi)",
-  "minSeconds": 9,
-  "maxSeconds": 14,
+  "minSeconds": 10,
+  "maxSeconds": 17,
   "captions": "none",
   "tailSeconds": 0,
   "outro": true
