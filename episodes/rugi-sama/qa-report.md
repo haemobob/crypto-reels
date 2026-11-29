@@ -16,6 +16,6 @@ Visual-quality audit result: PASS
 
 ## Part B — Visual
 - ffprobe: 1080×1920, 30 fps, H.264 + AAC, 14.1 s (12 s + 2 s outro); −14 LUFS; validate passed.
-- Pace: still 2.2% · longest still 0 s · 40 events/min, median gap 1.07 s, max 2 s · first change 0.5 s.
-- Stills across every shot at full resolution; fixed: hand covering the face, glow reading as a rash, head-on-desk arms, sleeper off the pillow, clock under the tag, card overlapping the sliding panel, cover frame.
+- Pace: still 12% · longest still 0 s · 45 events/min, median gap 1.03 s, max 3.03 s · first change 0.5 s.
+- Stills across every shot at full resolution; fixed: hand covering the face, glow reading as a rash, head-on-desk pose replaced by elbows on the desk with both hands over the face, sobbing, tears dripping (user: "crying posture looks off"), sleeper off the pillow, clock under the tag, card overlapping the sliding panel, cover frame.
 - Motion watched in a full render: NOT REVIEWED (stills, contact sheet, pace only).

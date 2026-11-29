@@ -348,7 +348,7 @@ const topPose = (f: number): Pose => {
     {f: SHOT[5] - 1, p: 'hunch', x: TOP_SEAT_X + 6},
     {f: SHOT[5] + 6, p: 'hands', x: TOP_SEAT_X, e: ease.out},
     {f: EV.headDown - 1, p: 'hands', x: TOP_SEAT_X},
-    {f: EV.headDown + 8, p: 'desk', x: TOP_SEAT_X + 30, e: ease.in},
+    {f: EV.headDown + 8, p: 'cry', x: TOP_SEAT_X + 40, e: ease.inOut},
   ];
   const p = poseAt(f, keys);
   if (f >= SHOT[3] && f < SHOT[4]) {
@@ -356,7 +356,13 @@ const topPose = (f: number): Pose => {
     p.fN += Math.sin(f * 2.2) * 9;
     p.fF += Math.cos(f * 2.5) * 9;
   }
-  if (f >= EV.headDown + 8) p.lean += Math.sin(f * 0.5) * 1.5; // sobbing
+  if (f >= EV.headDown + 8) {
+    // sobbing: the shoulders hitch in short bursts, the head bobs with them
+    const sob = Math.max(0, Math.sin(f * 0.21)) * Math.abs(Math.sin(f * 1.3));
+    p.lean += sob * 2.2;
+    p.head += sob * 2.5;
+    p.y += sob * 1.5;
+  }
   return p;
 };
 const topExpr = (f: number): Expr => {
@@ -365,7 +371,7 @@ const topExpr = (f: number): Expr => {
   if (f < SHOT[2]) return {brow: 1, eye: 'squint', mouth: f >= EV.slam && f < EV.slam + 10 ? 'shout' : 'grit', vein: ramp(f, EV.angry + 4, EV.angry + 10), glow, glowA: 0.36};
   if (f < SHOT[5]) return {brow: 1, eye: 'squint', mouth: 'grit', vein: 1, sweat: 0.7, glow, glowA: 0.4, look: 3};
   if (f < EV.headDown) return {brow: -1, eye: 'wide', mouth: 'wobble', sweat: 1, glow, glowA: 0.5};
-  return {brow: -0.8, eye: 'closed', mouth: 'frown', tear: ramp(f, EV.headDown + 10, EV.headDown + 60, ease.inOut), glow, glowA: 0.2};
+  return {brow: -1, eye: 'closed', mouth: 'frown', glow, glowA: 0.15};
 };
 
 const Top = ({f}: {f: number}) => {
@@ -392,7 +398,20 @@ const Top = ({f}: {f: number}) => {
       <Laptop jump={hit * 16}>
         <MiniChart kind={dead ? 'dead' : 'red'} f={f} />
       </Laptop>
-      <Trader p={p} e={e} look={TOP_LOOK} f={f} />
+      <Trader p={p} e={e} look={TOP_LOOK} f={f} farOver={f >= EV.headDown + 4} />
+      {f >= EV.headDown + 10 &&
+        [0, 1, 2].map((k) => {
+          const hd = joints(p).armN.h;
+          const u = (((f - EV.headDown) / 22 + k / 3) % 1);
+          const x0 = hd[0] + (k - 1) * 8;
+          const y0 = hd[1] + 14;
+          const y = y0 + u * u * (DESK.y - 4 - y0);
+          return (
+            <g key={k} opacity={u < 0.95 ? 1 : 0}>
+              <path d={`M ${x0} ${y - 7} Q ${x0 + 5} ${y + 1} ${x0} ${y + 5} Q ${x0 - 5} ${y + 1} ${x0} ${y - 7} Z`} fill="#8FD3FF" />
+            </g>
+          );
+        })}
       {f >= EV.angry && f < SHOT[2] && (
         <g stroke={RED} strokeWidth={6} strokeLinecap="round" opacity={0.9}>
           <path d={`M ${head[0] - 56} ${head[1] - 34} l -16 -14 M ${head[0] - 42} ${head[1] - 50} l -8 -18 M ${head[0] - 22} ${head[1] - 56} l 0 -18`} />

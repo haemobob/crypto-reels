@@ -29,6 +29,7 @@ export const POSES: Record<string, Omit<Pose, 'x' | 'y'>> = {
   hunch: {lean: 30, head: 16, uN: 66, fN: 108, uF: 62, fF: 104, ...seated},
   hands: {lean: 6, head: -4, uN: 174, fN: 234, uF: 166, fF: 228, ...seated},
   desk: {lean: 62, head: 22, uN: 98, fN: 252, uF: 92, fF: 246, ...seated},
+  cry: {lean: 30, head: 32, uN: 44, fN: 179, uF: 44, fF: 152, ...seated},
   calm: {lean: 0, head: -4, uN: 22, fN: 66, uF: 18, fF: 62, ...seated},
   reach: {lean: 24, head: 6, uN: 92, fN: 84, uF: 24, fF: 66, ...seated},
   stand: {lean: 2, head: 0, uN: 4, fN: 10, uF: -4, fF: 4, thN: 3, shN: 0, thF: -3, shF: 0},
@@ -228,7 +229,7 @@ export const Face = ({e, look, f}: {e: Expr; look: Look; f: number}) => {
 };
 
 /** The whole trader. `prop` draws in the near hand (a mug). */
-export const Trader = ({p, e, look, f, prop}: {p: Pose; e: Expr; look: Look; f: number; prop?: 'mug'}) => {
+export const Trader = ({p, e, look, f, prop, farOver = false}: {p: Pose; e: Expr; look: Look; f: number; prop?: 'mug'; /** Draw the far arm over the head (hands on the face). */ farOver?: boolean}) => {
   const j = joints(p);
   const limb = (a: readonly [number, number], b: readonly [number, number], c: readonly [number, number], color: string, w: number) => (
     <path d={`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]} L ${c[0]} ${c[1]}`} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
@@ -239,8 +240,8 @@ export const Trader = ({p, e, look, f, prop}: {p: Pose; e: Expr; look: Look; f: 
       {/* far side */}
       {limb(j.legF.s, j.legF.k, j.legF.f, '#161C28', 28)}
       {shoe(j.legF.f, '#B8C0CC')}
-      {limb(j.armF.s, j.armF.e, j.armF.h, look.hoodieShade, 24)}
-      <circle cx={j.armF.h[0]} cy={j.armF.h[1]} r={10.5} fill={look.skinShade} />
+      {!farOver && limb(j.armF.s, j.armF.e, j.armF.h, look.hoodieShade, 24)}
+      {!farOver && <circle cx={j.armF.h[0]} cy={j.armF.h[1]} r={10.5} fill={look.skinShade} />}
       {/* torso: hoodie */}
       <g transform={`translate(${p.x} ${p.y}) rotate(${p.lean})`}>
         <path d="M -28 4 L 26 4 Q 34 -56 30 -98 Q 28 -112 12 -114 L -16 -114 Q -32 -112 -34 -98 Q -38 -56 -28 4 Z" fill={look.hoodie} />
@@ -257,6 +258,8 @@ export const Trader = ({p, e, look, f, prop}: {p: Pose; e: Expr; look: Look; f: 
         <Hair look={look} />
         <Face e={e} look={look} f={f} />
       </g>
+      {farOver && limb(j.armF.s, j.armF.e, j.armF.h, look.hoodieShade, 24)}
+      {farOver && <ellipse cx={j.armF.h[0]} cy={j.armF.h[1] - 6} rx={14} ry={17} fill={look.skinShade} />}
       {/* near arm */}
       {limb(j.armN.s, j.armN.e, j.armN.h, look.hoodie, 24)}
       {prop === 'mug' && (
@@ -268,7 +271,7 @@ export const Trader = ({p, e, look, f, prop}: {p: Pose; e: Expr; look: Look; f: 
           ))}
         </g>
       )}
-      <circle cx={j.armN.h[0]} cy={j.armN.h[1]} r={11} fill={look.skin} />
+      {farOver ? <ellipse cx={j.armN.h[0]} cy={j.armN.h[1] - 8} rx={15} ry={18} fill={look.skin} /> : <circle cx={j.armN.h[0]} cy={j.armN.h[1]} r={11} fill={look.skin} />}
     </g>
   );
 };
