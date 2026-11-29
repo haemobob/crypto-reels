@@ -3,14 +3,14 @@
 # Source (user, 29 Nov 2026): Crypto Banter reel of 26 Nov 2026 (https://www.instagram.com/reel/DgM5MwQuamq/), re-checked
 # against daily prices; design from emas-bank-sentral. DRAFT for Gate 1.
 
-[[hook]] ATH Bitcoin berikutnya mungkin bikin lo kecewa. Bukan karena Bitcoin gagal, tapi karena tiap siklus, naiknya makin kecil.
+[[hook]] ATH Bitcoin berikutnya mungkin bikin lo kecewa. Tiap siklus, naiknya makin kecil.
 
-[[cycles]] Hitung pakai doubling: berapa kali harga berlipat dua, dari dasar ke puncak. Siklus dua ribu sebelas: *sembilan* kali. Dua ribu lima belas: tujuh. Dua ribu delapan belas: empat setengah. Dua ribu dua puluh dua: cuma *tiga*.
+[[cycles]] Hitung berapa kali harganya dobel, dari dasar ke puncak. Siklus dua ribu sebelas: *sembilan* kali. Dua ribu lima belas: tujuh. Dua ribu delapan belas: empat setengah. Dua ribu dua puluh dua: cuma *tiga*.
 
-[[rule]] Tiap siklus kira-kira tujuh puluh persen dari siklus sebelumnya. Tujuh puluh persen dari tiga, sisa sekitar *dua* doubling.
+[[rule]] Tiap siklus sekitar tujuh puluh persen dari sebelumnya. Jadi siklus ini, sisa sekitar *dua* kali dobel.
 
-[[math]] Titik awalnya: harga realisasi, rata-rata harga beli semua pemegang Bitcoin, sekarang sekitar lima puluh tiga ribu dolar. Dasar siklus biasanya di sekitar situ. Dari lima puluh lima ribu, dobel sekali: seratus sepuluh ribu. Dobel lagi: *dua ratus dua puluh ribu*.
+[[math]] Mulai dari titik terendah sejauh ini, lima puluh lima ribu dolar, dekat harga rata-rata beli semua pemegang. Dobel sekali: seratus sepuluh ribu. Dobel lagi: *dua ratus dua puluh ribu*.
 
-[[timing]] Waktunya? Dasar Bitcoin biasanya sekitar lima ratus hari sebelum halving. Halving berikutnya diperkirakan April dua ribu dua puluh delapan. Kita di jendela itu sekarang. Kalau polanya sama, puncaknya sekitar akhir dua ribu dua puluh sembilan.
+[[timing]] Dasar Bitcoin biasanya lima ratus hari sebelum halving. Halving berikutnya sekitar April dua ribu dua puluh delapan, jadi kita di jendela itu. Kalau polanya sama, puncaknya akhir dua ribu dua puluh sembilan.
 
-[[payoff]] Jadi kalau ada yang janji satu juta dolar di siklus ini, hitung doubling-nya: itu lebih dari *empat* kali. Siklus terakhir cuma tiga. Ini pola, bukan jaminan. Tapi cukup buat nurunin ekspektasi.
+[[payoff]] Jadi kalau ada yang janji satu juta dolar di siklus ini, hitung dobelnya: lebih dari *empat* kali. Siklus terakhir cuma tiga. Pola, bukan jaminan. Tapi cukup buat *nurunin ekspektasi*.
