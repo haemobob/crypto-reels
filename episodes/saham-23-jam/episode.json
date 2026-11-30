@@ -1,0 +1,9 @@
+{
+  "id": "saham-23-jam",
+  "title": "Saham AS Buka Pagi WIB",
+  "minSeconds": 38,
+  "maxSeconds": 62,
+  "captions": "none",
+  "tailSeconds": 0.6,
+  "outro": true
+}

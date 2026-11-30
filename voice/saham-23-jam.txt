@@ -1,0 +1,26 @@
+[curious] Mulai enam Desember, saham Amerika bisa lo beli jam sembilan pagi WIB.
+[matter-of-fact] Nasdaq dan NYSE Arca buka sesi malam: dua puluh tiga jam sehari, lima hari seminggu.
+
+[curious] Kenapa? Delapan puluh persen transaksi malam datang dari Asia. Buat kita, sesi itu jatuh di jam kerja: jam sembilan pagi sampai empat sore WIB.
+
+[serious] Tapi...
+lebih lama buka bukan berarti lebih banyak pembeli. Sekarang, transaksi malam nggak sampai satu persen dari total.
+
+[matter-of-fact] Pembeli sedikit, selisih harga beli dan jual melebar, menurut riset sampai tiga kali lipat. Saham seratus dolar bisa ditawar sembilan puluh sembilan, dijual seratus satu.
+
+[intrigued] Dan pasar yang tipis gampang dibanting. Anak crypto udah kenal ini: wick tengah malam.
+
+[calm] Makanya di sesi malam, pakainya limit order: lo yang tentuin harga.
+
+[thoughtful] Jadi, investor jangka panjang nggak perlu ngapa-ngapain. Mau trading pagi WIB? Cek dulu aplikasi lo ikut sesi malam atau nggak, pakai limit order, dan jangan kejar harga yang loncat.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (as Jam Siklus) · Stability: Natural · no CAPS · target ~52–56 s raw (≈ 48–50 s after 1.1×)
+- WIB: spell it, "we-i-be".
+- Nasdaq: "nes-dak".
+- NYSE Arca: "en-wai-es-i ar-ka" (letters, then "Arca").
+- limit order: English, "li-mit or-der".
+- wick: English, "wik".
+- crypto: "krip-to".
+- "Tapi..." sits on its own line: let it hang a beat.
