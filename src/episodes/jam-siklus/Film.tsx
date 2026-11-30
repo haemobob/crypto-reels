@@ -8,6 +8,7 @@ import type {ReactNode} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import captionsJson from '../../../episodes/jam-siklus/captions.json';
 import {Card, CaptionBox, draw, handCircle, Highlighter, Item, Mk, MK, Note, Paper, ramp, roughLine, SeriesTag, smooth, type P} from '../../components/marker';
+import {BrandLogo} from '../../components/BrandLogo';
 import type {Captions} from '../../lib/types';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
@@ -61,7 +62,8 @@ const Overlay = ({f}: {f: number}) => {
   ];
   const now = bear('now');
   // the current bear market is on screen from frame 0 (to day 380); it runs to 419 on "udah empat ratus sembilan belas"
-  const nowDays = Math.round(mix(380, 419, ramp(f, T.udah0, T.belas + 10, ease.inOut)));
+  // the clock keeps running: the current line creeps from day 300 at frame 0 to day 419 on "sembilan belas"
+  const nowDays = Math.round(mix(300, 419, ramp(f, 0, T.belas + 10, (x) => x)));
   const tip = now.pts.filter(([x]) => x <= nowDays).at(-1) ?? [0, 0];
   const counting = f >= T.udah0;
   return (
@@ -309,7 +311,7 @@ const Weekly = ({f}: {f: number}) => {
       <Note x={CX(2027.55)} y={CY(150000) + 30} f={f} at={T.dasarnya} size={26} rot={0} color={MK.grey} anchor="end" weight={700}>
         ILUSTRASI
       </Note>
-      <text x={90} y={650} fontFamily={fonts.body} fontWeight={500} fontSize={22} fill={MK.ink} fillOpacity={0.6}>
+      <text x={90} y={650} fontFamily={fonts.body} fontWeight={500} fontSize={22} fill={MK.ink} fillOpacity={0.6 * (1 - ramp(f, T.telat - 8, T.telat))}>
         Data: Yahoo Finance BTC-USD mingguan; titik terendah dari harga harian
       </text>
     </svg>
@@ -383,22 +385,32 @@ const Thesis = ({f}: {f: number}) => {
 // ---------------------------------------------------------------------------------------------------------------
 
 const PAGES = [0, T.halving, T.bottoms, T.fear, T.twist];
+const pageDrift = (f: number, i: number) => {
+  const start = PAGES[i];
+  const end = PAGES[i + 1] ?? T.end + 60;
+  return Math.min(1, Math.max(0, (f - start) / (end - start)));
+};
 const Page = ({i, px, f, children}: {i: number; px: number; f: number; children: ReactNode}) => {
   const x = i * 1080 + px;
   if (x < -1100 || x > 1100) return null;
-  const start = PAGES[i];
-  const z = 1 + 0.035 * Math.min(1, Math.max(0, (f - start) / 300));
-  return <AbsoluteFill style={{transform: `translateX(${x}px) scale(${z})`, transformOrigin: '50% 60%'}}>{children}</AbsoluteFill>;
+  const u = pageDrift(f, i);
+  // the last page holds twist and payoff: a second move from the payoff on, toward the two paths
+  const u2 = i === PAGES.length - 1 ? Math.min(1, Math.max(0, (f - T.payoff) / (T.end + 60 - T.payoff))) : 0;
+  const u1 = i === PAGES.length - 1 ? Math.min(1, Math.max(0, (f - PAGES[i]) / (T.payoff - PAGES[i]))) : u;
+  // a steady camera move on every page: a push-in and a lift, so the sheet never parks
+  return <AbsoluteFill style={{transform: `translateX(${x - 50 * u2}px) translateY(${-40 * u1 - 20 * u2}px) scale(${1 + 0.05 * u1 + 0.06 * u2})`, transformOrigin: '50% 58%'}}>{children}</AbsoluteFill>;
 };
 
-export const Film = () => {
-  const f = useCurrentFrame();
+export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) => {
+  const now = useCurrentFrame();
+  const f = frame ?? now;
   // the sheet slides one page to the left on each scene's first word
   const page = PAGES.reduce((acc, at, i) => (i === 0 ? 0 : acc + ramp(f, at - 6, at + 8, ease.inOut)), 0);
   const px = -1080 * page;
   return (
     <AbsoluteFill style={{background: MK.paper}}>
-      <Paper ox={px} oy={0} />
+      <Paper ox={px} oy={-40 * pageDrift(f, Math.min(PAGES.length - 1, Math.round(page)))} />
+      <AbsoluteFill style={{transform: cover ? 'translateY(100px)' : undefined}}>
       <Page i={0} px={px} f={f}>
         <Overlay f={f} />
       </Page>
@@ -418,10 +430,17 @@ export const Film = () => {
       <ClockCard f={f} />
       <TwoWays f={f} />
       <Thesis f={f} />
-      <SeriesTag f={f} at={T.rehook}>
-        JAM <span style={{color: MK.yellow}}>SIKLUS</span>
-      </SeriesTag>
-      <CaptionBox f={f} captions={cap} />
+      </AbsoluteFill>
+      {cover ? (
+        <div style={{position: 'absolute', left: 90, top: 262, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>
+          <BrandLogo width={190} style={{opacity: 1}} />
+        </div>
+      ) : (
+        <SeriesTag f={f} at={T.rehook}>
+          JAM <span style={{color: MK.yellow}}>SIKLUS</span>
+        </SeriesTag>
+      )}
+      {!cover && <CaptionBox f={f} captions={cap} />}
     </AbsoluteFill>
   );
 };

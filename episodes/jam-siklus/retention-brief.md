@@ -1,43 +1,24 @@
 # Retention brief — jam-siklus
 
-Written before any full script (viewer-value directive §1 and retention rules, Rule 1).
+## Viewer reward
+- **Who**: Indonesian Bitcoin holders asking "is the bottom in?" after the Nov 2026 low.
+- **Problem**: cycle-timing claims fly around with wrong numbers; viewers can't judge where we are.
+- **What they learn**: three cycle clocks (peak → bottom, halving → bottom, bottom → bottom), their records (410 / 924 / 1,437 days), where we are (419 / 953 / 1,469 on 29 Nov 2026), and that the low so far ($55,150, 21 Nov 2026) came exactly four years after the 2022 bottom.
+- **What they keep**: a three-clock check; the honest reading "late in the cycle", not "the bottom is in".
 
-## Viewer reward (answer concretely first)
-Weak: "The viewer learns about cryptocurrency." Strong: "The viewer learns how to identify two warning signs of low liquidity before buying an altcoin."
+## Concept scorecard
+| Criterion | Score | Why |
+|---|---|---|
+| Viewer relevance | 5 | the most-asked question after the Nov 2026 low |
+| Educational payoff | 4 | a reusable three-clock check with real records |
+| Retention structure | 4 | record vs now, three times, then a twist and a two-way payoff |
+| Credibility | 5 | every number re-measured; the reference's errors corrected; paths labelled ILUSTRASI |
+| Visual explanation | 4 | overlaid bear markets and record lines make "past the record" visible |
+| **Score** | **88/100** | |
 
-- **Who it is for**:
-- **Viewer's problem, question or misconception**:
-- **What exactly they learn** (know, understand, or be able to do after watching):
-- **Why it matters to an Indonesian crypto investor**:
-- **What they keep afterwards** (practical check / mental model / comparison / warning; the reason to save it):
-
-## Discovery sequence
-- **Early useful insight** (by 8–12 s):
-- **Visual demonstration** (the mechanism shown, not decorated):
-- **Final takeaway** (the last content beat; answers the opening):
-- **Real assets the mechanism needs** (and which ones the user must supply):
-
-## Concept scorecard (1–5 each; score = sum × 4)
-Rework the angle when any criterion is below 3, or Educational payoff or Credibility is below 4. An editorial filter, not a prediction.
-
-| Criterion | Question | Score | Why |
-|---|---|---|---|
-| Viewer relevance | Would an Indonesian crypto investor care? | | |
-| Educational payoff | Does the viewer leave with a useful insight? | | |
-| Retention structure | Is there a clear reason to watch each section? | | |
-| Credibility | Are facts and examples accurate and properly framed? | | |
-| Visual explanation | Do the graphics clarify how something works? | | |
-
-Concept score: /100
-
-## Retention brief (V3) If the topic is only "news happened" with no viewer-facing consequence, reframe the angle instead of manufacturing stakes.
-
-- **Audience** (exactly who should care):
-- **Consequence** ("Why should I spend a minute on this?", one sentence):
-- **Counterintuitive fact** (verified surprise or contradiction, if the evidence supports one):
-- **Evidence** (exact person / event / date / number that makes the premise credible, with source):
-- **One-sentence payoff** (what the viewer understands by the end):
-- **Misconception** (what the viewer might wrongly believe now):
-- **Share trigger** (who a viewer would send this to, and why it is useful to them):
-- **Emotional shape** (concern / curiosity / surprise / relief / clarity; no fabricated fear):
-- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why:
+## V3 brief
+- **Consequence**: by every historical clock, this bear market is already overdue.
+- **Counterintuitive fact**: the low so far landed exactly 1,461 days after the 2022 bottom.
+- **Payoff**: two outcomes only: the bottom is in at $55K, or this cycle breaks every record. "Pola, bukan jaminan."
+- **Share trigger**: a friend waiting to buy the bottom.
+- **Length**: 54.96 s voice (user's take at 1.1×) + tail + 2 s outro = 57.6 s.
