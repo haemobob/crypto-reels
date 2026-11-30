@@ -4,7 +4,7 @@ Banyak yang nunggu
 
 2
 00:00:01,310 --> 00:00:03,028
-Bitcoin satu juta dolar.
+Bitcoin 1.000.000 dolar.
 
 3
 00:00:03,238 --> 00:00:04,955
@@ -24,27 +24,27 @@ dobel, dari dasar ke puncak.
 
 7
 00:00:11,052 --> 00:00:13,570
-Siklus dua ribu sebelas: sembilan kali.
+Siklus 2011: 9 kali.
 
 8
 00:00:13,610 --> 00:00:15,470
-Dua ribu lima belas: tujuh.
+2015: 7.
 
 9
 00:00:15,510 --> 00:00:17,670
-Dua ribu delapan belas: empat setengah.
+2018: 4 setengah.
 
 10
 00:00:17,710 --> 00:00:20,030
-Dua ribu dua puluh dua: cuma tiga.
+2022: cuma 3.
 
 11
-00:00:20,337 --> 00:00:21,380
-Tiap siklus sekitar
+00:00:20,337 --> 00:00:21,699
+Tiap siklus sekitar 70
 
 12
-00:00:21,420 --> 00:00:23,110
-tujuh puluh persen dari sebelumnya.
+00:00:21,739 --> 00:00:23,110
+persen dari sebelumnya.
 
 13
 00:00:23,150 --> 00:00:24,390
@@ -52,27 +52,27 @@ Jadi siklus ini, sisa
 
 14
 00:00:24,430 --> 00:00:25,812
-sekitar dua kali dobel.
+sekitar 2 kali dobel.
 
 15
-00:00:26,071 --> 00:00:28,030
-Mulai dari titik terendah sejauh ini,
+00:00:26,071 --> 00:00:27,610
+Mulai dari titik terendah sejauh
 
 16
-00:00:28,070 --> 00:00:29,710
-lima puluh lima ribu dolar, dekat
+00:00:27,650 --> 00:00:30,000
+ini, 55.000 dolar, dekat harga
 
 17
-00:00:29,750 --> 00:00:31,644
-harga rata-rata beli semua pemegang.
+00:00:30,040 --> 00:00:31,644
+rata-rata beli semua pemegang.
 
 18
 00:00:31,907 --> 00:00:33,772
-Dobel sekali: seratus sepuluh ribu.
+Dobel sekali: 110.000.
 
 19
 00:00:33,961 --> 00:00:36,011
-Dobel lagi: dua ratus dua puluh ribu.
+Dobel lagi: 220.000.
 
 20
 00:00:36,220 --> 00:00:37,270
@@ -80,48 +80,40 @@ Dasar Bitcoin biasanya
 
 21
 00:00:37,310 --> 00:00:39,077
-lima ratus hari sebelum halving.
+500 hari sebelum halving.
 
 22
 00:00:39,276 --> 00:00:41,000
 Halving berikutnya sekitar April
 
 23
-00:00:41,040 --> 00:00:42,050
-dua ribu dua puluh delapan,
+00:00:41,040 --> 00:00:43,720
+2028, jadi kita di jendela itu.
 
 24
-00:00:42,090 --> 00:00:43,720
-jadi kita di jendela itu.
+00:00:43,908 --> 00:00:47,321
+Kalau polanya sama, puncaknya akhir 2029.
 
 25
-00:00:43,908 --> 00:00:45,750
-Kalau polanya sama, puncaknya
+00:00:47,548 --> 00:00:48,820
+Jadi kalau ada yang janji
 
 26
-00:00:45,790 --> 00:00:47,321
-akhir dua ribu dua puluh sembilan.
+00:00:48,860 --> 00:00:50,688
+1.000.000 dolar di siklus ini,
 
 27
-00:00:47,548 --> 00:00:49,660
-Jadi kalau ada yang janji satu juta dolar
+00:00:50,827 --> 00:00:53,145
+hitung dobelnya: lebih dari 4 kali.
 
 28
-00:00:49,700 --> 00:00:51,780
-di siklus ini, hitung dobelnya:
+00:00:53,391 --> 00:00:55,300
+Siklus terakhir cuma 3.
 
 29
-00:00:51,820 --> 00:00:53,145
-lebih dari empat kali.
-
-30
-00:00:53,391 --> 00:00:55,300
-Siklus terakhir cuma tiga.
-
-31
 00:00:55,390 --> 00:00:56,755
 Pola, bukan jaminan.
 
-32
+30
 00:00:56,934 --> 00:00:59,160
 Tapi cukup buat nurunin ekspektasi.

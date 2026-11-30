@@ -18,6 +18,7 @@ import {Ball, bounceCurve, HALVINGS, LOWS, ONE_M, TOPS, Trail, X, Y} from './Bou
 import data from './data.json';
 import {Sound} from './Sound';
 import {Cliff, Clouds, CYCLE, Folk, Grove, Meadow, Peak, Pennant, Ridge, SKY} from './Valley';
+import {numeralize} from '../../lib/numerals';
 
 const cap = captionsJson as Captions;
 const FPS = 30;
@@ -304,7 +305,8 @@ const World = ({a}: {a: A}) => {
 const CaptionBox = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const words = cap.words;
+  // numbers show as digits in the caption box (user decision, 30 Nov 2026)
+  const words = useMemo(() => numeralize(cap.words), []);
   const chunks = useMemo(() => {
     const out: Array<[number, number]> = [];
     let s = 0;

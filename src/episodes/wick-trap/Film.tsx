@@ -15,6 +15,7 @@ import {
   BLUE, cw, GREEN, handCircle, INK, K, MSS, PAPER, PLOT, RED, rnd, roughLine, smooth, STOP_LEVEL, SWEEP, SWING_HIGH, SWING_LOW, sx, sy, Ticks, top, TP, YELLOW, ZONE_HI, ZONE_LO,
   type Candle, type P, type View,
 } from './MarkerStyle';
+import {numeralize} from '../../lib/numerals';
 
 const FPS = 30;
 const cap = captionsJson as Captions;
@@ -493,7 +494,8 @@ const Example = ({f}: {f: number}) => {
 
 const CaptionBox = ({f}: {f: number}) => {
   const t = f / FPS;
-  const words = cap.words;
+  // numbers show as digits in the caption box (user decision, 30 Nov 2026)
+  const words = useMemo(() => numeralize(cap.words), []);
   const chunks = useMemo(() => {
     const out: Array<[number, number]> = [];
     let s = 0;

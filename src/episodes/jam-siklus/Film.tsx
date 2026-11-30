@@ -54,6 +54,15 @@ const PAST_STYLE: Record<string, {color: string; label: string}> = {
   '2022': {color: '#22C55E', label: '2021–22'},
   '2015': {color: '#8B5CF6', label: '2013–15'},
 };
+/** The curve's point at a fractional day (linear between data points). */
+const tipAt = (b: Bear, day: number): [number, number] => {
+  const i = b.pts.findIndex(([x]) => x >= day);
+  if (i <= 0) return [b.pts[0][0], b.pts[0][1]];
+  const [x0, y0] = b.pts[i - 1];
+  const [x1, y1] = b.pts[i];
+  const u = (day - x0) / Math.max(1e-6, x1 - x0);
+  return [day, y0 + (y1 - y0) * u];
+};
 const Overlay = ({f}: {f: number}) => {
   const past: Array<[string, number]> = [
     ['2018', T.d363],
@@ -63,8 +72,10 @@ const Overlay = ({f}: {f: number}) => {
   const now = bear('now');
   // the current bear market is on screen from frame 0 (to day 380); it runs to 419 on "udah empat ratus sembilan belas"
   // the clock keeps running: the current line creeps from day 300 at frame 0 to day 419 on "sembilan belas"
-  const nowDays = Math.round(mix(300, 419, ramp(f, 0, T.belas + 10, (x) => x)));
-  const tip = now.pts.filter(([x]) => x <= nowDays).at(-1) ?? [0, 0];
+  // eased (not a constant crawl) and interpolated between data points, so the tip glides instead of stepping
+  const dayF = mix(300, 419, ramp(f, 0, T.belas + 10, ease.inOut));
+  const nowDays = Math.round(dayF);
+  const tip = tipAt(now, dayF);
   const counting = f >= T.udah0;
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
@@ -107,7 +118,7 @@ const Overlay = ({f}: {f: number}) => {
         REKOR 410
       </Note>
       {/* now: the line runs past the record */}
-      <Mk d={curvePath(now, nowDays)} t={1} color={MK.blue} w={9} />
+      <Mk d={smooth([...now.pts.filter(([x]) => x < dayF).map(([x, y]) => [OX(x), OY(y)] as P), [OX(tip[0]), OY(tip[1])]])} t={1} color={MK.blue} w={9} />
       <circle cx={OX(tip[0])} cy={OY(tip[1])} r={13} fill={MK.blue} stroke={MK.paper} strokeWidth={5} />
       {f >= T.sekarang0 && (
         <g transform={`translate(${OX(tip[0]) - 18} ${OY(tip[1]) - 150}) rotate(-3)`}>

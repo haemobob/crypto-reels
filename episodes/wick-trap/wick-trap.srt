@@ -11,117 +11,109 @@ banyak yang langsung jual.
 Padahal sering itu cuma pancingan.
 
 4
-00:00:05,100 --> 00:00:06,610
-Contoh nyata: Bitcoin,
+00:00:05,100 --> 00:00:07,840
+Contoh nyata: Bitcoin, 29 Juni.
 
 5
-00:00:06,650 --> 00:00:07,840
-dua puluh sembilan Juni.
-
-6
 00:00:07,880 --> 00:00:09,000
 Lihat swing high ini.
 
-7
+6
 00:00:09,040 --> 00:00:09,800
 Di atasnya numpuk
 
-8
+7
 00:00:09,840 --> 00:00:11,190
 stop loss orang yang short.
 
-9
+8
 00:00:11,230 --> 00:00:12,030
 Itu umpannya.
 
-10
+9
 00:00:12,259 --> 00:00:14,179
 Harga naik, nyapu semua stop itu,
 
-11
+10
 00:00:14,276 --> 00:00:15,459
 terus dibanting balik.
 
-12
+11
 00:00:15,645 --> 00:00:16,666
 Itulah wick panjangnya.
 
-13
+12
 00:00:16,902 --> 00:00:18,770
 Jadi jangan jual wick pertama.
 
+13
+00:00:18,810 --> 00:00:20,950
+Tunggu 2 hal: stop di atas swing high
+
 14
-00:00:18,810 --> 00:00:20,230
-Tunggu dua hal: stop di atas
+00:00:20,990 --> 00:00:22,790
+kesapu, lalu ada candle yang tutup
 
 15
-00:00:20,270 --> 00:00:22,280
-swing high kesapu, lalu ada candle
+00:00:22,830 --> 00:00:24,130
+di bawah swing low terakhir.
 
 16
-00:00:22,320 --> 00:00:24,130
-yang tutup di bawah swing low terakhir.
-
-17
 00:00:24,170 --> 00:00:25,610
 Baru tandai setengah wick.
 
-18
+17
 00:00:25,650 --> 00:00:26,450
 Itu zonanya.
 
-19
+18
 00:00:26,510 --> 00:00:28,610
 Masuk kalau harga balik ke situ, stop loss
 
-20
+19
 00:00:28,650 --> 00:00:30,361
 di atas wick, target di swing low.
 
-21
+20
 00:00:30,600 --> 00:00:31,800
 Di contoh ini, harga balik
 
-22
+21
 00:00:31,840 --> 00:00:33,677
 ke zona, lalu turun kena target.
 
-23
+22
 00:00:33,965 --> 00:00:35,259
 Tapi cek jujur dulu.
 
+23
+00:00:35,471 --> 00:00:37,090
+Bitcoin, grafik satu jam, Juni
+
 24
-00:00:35,471 --> 00:00:37,480
-Bitcoin, grafik satu jam, Juni sampai
+00:00:37,130 --> 00:00:39,844
+sampai November: pola ini muncul 10 kali.
 
 25
-00:00:37,520 --> 00:00:39,844
-November: pola ini muncul sepuluh kali.
+00:00:40,097 --> 00:00:42,203
+6 kali, harga nggak pernah balik ke zona.
 
 26
-00:00:40,097 --> 00:00:40,760
-Enam kali, harga
-
-27
-00:00:40,800 --> 00:00:42,203
-nggak pernah balik ke zona.
-
-28
 00:00:42,418 --> 00:00:44,290
 Jadi kuncinya bukan nyari wick.
 
-29
+27
 00:00:44,330 --> 00:00:45,248
 Tunggu sapuannya,
 
-30
+28
 00:00:45,394 --> 00:00:46,548
 tunggu strukturnya patah.
 
-31
+29
 00:00:46,737 --> 00:00:47,990
 Dan kalau harga nggak balik,
 
-32
+30
 00:00:48,030 --> 00:00:49,040
 nggak usah dikejar.

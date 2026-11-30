@@ -6,6 +6,7 @@
  */
 import {writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {numeralize} from '../src/lib/numerals';
 import type {Captions} from '../src/lib/types';
 import {episodeDir, p, readJson, requireEpisodeId} from './lib';
 
@@ -22,7 +23,7 @@ const LEANS_FORWARD = new Set([
 ]);
 
 const id = requireEpisodeId();
-const {words} = readJson<Captions>(path.join(episodeDir(id), 'captions.json'));
+const words = numeralize(readJson<Captions>(path.join(episodeDir(id), 'captions.json')).words);
 
 type Word = (typeof words)[number];
 type Cue = {start: number; end: number; text: string};

@@ -5,6 +5,7 @@
  */
 import {useId, useMemo, type ReactNode} from 'react';
 import {interpolate} from 'remotion';
+import {numeralize} from '../lib/numerals';
 import type {Captions} from '../lib/types';
 import {ease} from '../theme/motion';
 import {fonts} from '../theme/typography';
@@ -133,7 +134,8 @@ export const SeriesTag = ({f, at = 0, children}: {f: number; at?: number; childr
 /** Bottom karaoke caption box. A sentence always ends its box; commas and colons end it once it is long enough. */
 export const CaptionBox = ({f, captions, fps = 30, top = 1450}: {f: number; captions: Captions; fps?: number; top?: number}) => {
   const t = f / fps;
-  const words = captions.words;
+  // numbers show as digits ("410", "1.437"): one caption word per spoken number
+  const words = useMemo(() => numeralize(captions.words), [captions.words]);
   const chunks = useMemo(() => {
     const out: Array<[number, number]> = [];
     let s = 0;
