@@ -1,43 +1,24 @@
 # Retention brief — saham-23-jam
 
-Written before any full script (viewer-value directive §1 and retention rules, Rule 1).
+## Viewer reward
+- **Who**: Indonesian investors who buy US stocks through apps, and crypto traders.
+- **Problem**: "23-hour trading" sounds like pure upside; the costs of the thin night session are invisible.
+- **What they learn**: from 6 Dec 2026 (scheduled) Nasdaq and NYSE Arca add a 21:00–04:00 ET session = 09:00–16:00 WIB, our working day; ~80% of night volume is from Asia; the night is under 1% of volume, spreads up to ~3× wider; thin markets get "wicks" (crypto knows); night orders are limit orders.
+- **What they keep**: a three-step check before trading the morning session in WIB: does your app offer it, use limit orders, don't chase jumps (long-term investors: change nothing).
 
-## Viewer reward (answer concretely first)
-Weak: "The viewer learns about cryptocurrency." Strong: "The viewer learns how to identify two warning signs of low liquidity before buying an altcoin."
+## Concept scorecard
+| Criterion | Score | Why |
+|---|---|---|
+| Viewer relevance | 5 | the new session lands in Indonesian working hours, a week away |
+| Educational payoff | 4 | when, why it's costly, what to do |
+| Retention structure | 4 | big news → why it's for us → the catch → spread → wick → rule → checklist |
+| Credibility | 4 | sourced; uncertain figures (Korea share, BTC ETF) left out; ILUSTRASI on the $99/$101 example |
+| Visual explanation | 5 | the WIB clock makes "09.00–16.00" instant; spread gap and a real wick |
+| **Score** | **88/100** | |
 
-- **Who it is for**:
-- **Viewer's problem, question or misconception**:
-- **What exactly they learn** (know, understand, or be able to do after watching):
-- **Why it matters to an Indonesian crypto investor**:
-- **What they keep afterwards** (practical check / mental model / comparison / warning; the reason to save it):
-
-## Discovery sequence
-- **Early useful insight** (by 8–12 s):
-- **Visual demonstration** (the mechanism shown, not decorated):
-- **Final takeaway** (the last content beat; answers the opening):
-- **Real assets the mechanism needs** (and which ones the user must supply):
-
-## Concept scorecard (1–5 each; score = sum × 4)
-Rework the angle when any criterion is below 3, or Educational payoff or Credibility is below 4. An editorial filter, not a prediction.
-
-| Criterion | Question | Score | Why |
-|---|---|---|---|
-| Viewer relevance | Would an Indonesian crypto investor care? | | |
-| Educational payoff | Does the viewer leave with a useful insight? | | |
-| Retention structure | Is there a clear reason to watch each section? | | |
-| Credibility | Are facts and examples accurate and properly framed? | | |
-| Visual explanation | Do the graphics clarify how something works? | | |
-
-Concept score: /100
-
-## Retention brief (V3) If the topic is only "news happened" with no viewer-facing consequence, reframe the angle instead of manufacturing stakes.
-
-- **Audience** (exactly who should care):
-- **Consequence** ("Why should I spend a minute on this?", one sentence):
-- **Counterintuitive fact** (verified surprise or contradiction, if the evidence supports one):
-- **Evidence** (exact person / event / date / number that makes the premise credible, with source):
-- **One-sentence payoff** (what the viewer understands by the end):
-- **Misconception** (what the viewer might wrongly believe now):
-- **Share trigger** (who a viewer would send this to, and why it is useful to them):
-- **Emotional shape** (concern / curiosity / surprise / relief / clarity; no fabricated fear):
-- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why:
+## V3 brief
+- **Consequence**: US stocks become tradable in our daytime, at a worse price.
+- **Counterintuitive fact**: longer hours don't bring more buyers; the night is thinner and costlier.
+- **Payoff**: a three-item checklist.
+- **Share trigger**: a friend who trades US stocks from an app.
+- **Length**: 59.06 s voice (user's take at 1.1×) + tail + 2 s outro = 61.7 s (longer than the 50 s estimate: the voice said "waktu Indonesia Barat" for each "WIB").

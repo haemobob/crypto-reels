@@ -67,7 +67,7 @@ const arc = (h0: number, h1: number, r: number) => {
   return smooth(Array.from({length: n + 1}, (_, k) => at(h0 + ((h1 - h0) * k) / n, r)));
 };
 
-const Dial = ({f}: {f: number}) => {
+const Dial = ({f, legend = true}: {f: number; legend?: boolean}) => {
   const newT = draw(f, T.sembilan0 - 4, 18);
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
@@ -98,6 +98,19 @@ const Dial = ({f}: {f: number}) => {
       <Note x={at(12.5, R - 120)[0]} y={at(12.5, R - 120)[1]} f={f} at={T.sembilan0 + 10} size={40} rot={-3} color={MK.blue} anchor="middle">
         BARU
       </Note>
+      {/* the "now" hand sweeps through the new session: trading during our working day */}
+      {f >= T.sembilan0 + 14 && (() => {
+        const run = f < T.why ? ramp(f, T.sembilan0 + 14, T.why, (x) => x) : ramp(f, T.payoff, T.end + 60, (x) => x);
+        const h = 9 + 7 * run;
+        const [hx, hy] = at(h, R - 60);
+        return (
+          <g>
+            <line x1={CX} y1={CY} x2={hx} y2={hy} stroke={MK.blue} strokeWidth={8} strokeLinecap="round" opacity={0.85} />
+            <circle cx={at(h, R)[0]} cy={at(h, R)[1]} r={18} fill={MK.paper} stroke={MK.blue} strokeWidth={7} />
+            <circle cx={CX} cy={CY} r={12} fill={MK.blue} />
+          </g>
+        );
+      })()}
       <text x={CX} y={CY - 20} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={52} fill={MK.ink}>
         WIB
       </text>
@@ -108,7 +121,7 @@ const Dial = ({f}: {f: number}) => {
         23 JAM · 5 HARI
       </Note>
       {/* legend */}
-      <g opacity={ramp(f, 4, 14)}>
+      <g opacity={legend ? ramp(f, 4, 14) * (1 - ramp(f, T.payoff - 10, T.payoff)) : 0}>
         <rect x={110} y={1420 - 60} width={34} height={14} rx={7} fill={MK.ink} />
         <text x={154} y={1420 - 48} fontFamily={fonts.body} fontWeight={600} fontSize={24} fill={MK.ink} fillOpacity={0.7}>
           reguler
@@ -163,7 +176,6 @@ const Clock = ({x, y, h, label, f, at: a, color}: {x: number; y: number; h: numb
 
 const WhyPage = ({f}: {f: number}) => (
   <>
-    <Title sub="Siapa yang trading saham AS waktu New York tidur?">Transaksi malam</Title>
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       {Array.from({length: 100}, (_, k) => {
         const x = 170 + (k % 20) * 37;
@@ -191,7 +203,6 @@ const WhyPage = ({f}: {f: number}) => (
       <Note x={540} y={1340} f={f} at={T.kerja} size={40} rot={0} color={MK.ink} anchor="middle">
         09.00–16.00 WIB = jam kerja kita
       </Note>
-      <Source y={1410}>Data: riset Iowa State (Chakrabarty) via pemberitaan Nov 2026</Source>
     </svg>
   </>
 );
@@ -203,7 +214,6 @@ const CatchPage = ({f}: {f: number}) => {
   const day = draw(f, T.catch, 16);
   return (
     <>
-      <Title sub="Lebih lama buka, bukan berarti lebih ramai">Seberapa ramai malamnya?</Title>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <text x={110} y={700} fontFamily={fonts.heading} fontWeight={800} fontSize={40} fill={MK.ink}>
           Siang (semua sesi lain)
@@ -222,7 +232,6 @@ const CatchPage = ({f}: {f: number}) => {
         <Note x={190} y={1150} f={f} at={T.total} size={30} rot={-3} color={MK.grey} weight={700}>
           dari total transaksi saham AS
         </Note>
-        <Source>Data: SEC / riset industri, 2026: volume malam 0,2–0,9% dari total</Source>
       </svg>
     </>
   );
@@ -244,7 +253,6 @@ const Spread = ({f}: {f: number}) => {
   );
   return (
     <>
-      <Title sub="Selisih harga beli dan jual (spread)">Malam = selisih melebar</Title>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <text x={110} y={690} fontFamily={fonts.heading} fontWeight={800} fontSize={40} fill={MK.ink}>
           Siang
@@ -271,7 +279,6 @@ const Spread = ({f}: {f: number}) => {
         <Note x={X(103)} y={650} f={f} at={T.seratus} size={26} rot={0} color={MK.grey} anchor="end" weight={700}>
           ILUSTRASI · saham $100
         </Note>
-        <Source>Riset Iowa State (Chakrabarty); ringkasan riset Nasdaq: 40–144% lebih lebar</Source>
       </svg>
     </>
   );
@@ -292,7 +299,6 @@ const WickPage = ({f}: {f: number}) => {
   const wc = NW[wi];
   return (
     <>
-      <Title sub="Pasar tipis gampang dibanting">Wick tengah malam</Title>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         <Highlighter x0={X(4) - 30} x1={X(10) + 30} y0={690} y1={1300} t={ramp(f, T.crypto - 6, T.crypto + 6)} seed={31} color="#C7D2FE" o={0.8} />
         <Note x={X(7)} y={680} f={f} at={T.crypto} size={30} rot={0} color="#4F46E5" anchor="middle">
@@ -318,13 +324,7 @@ const WickPage = ({f}: {f: number}) => {
         <Note x={X(wi) + 56} y={Y(wc.l) + 20} f={f} at={T.wickW + 4} size={40} rot={-3} color={MK.blue}>
           WICK
         </Note>
-        <Note x={X(wi) + 56} y={Y(wc.l) + 58} f={f} at={T.tengah} size={26} rot={-3} color={MK.blue} weight={700}>
-          02.00 WIB: turun ke $57.778,
-        </Note>
-        <Note x={X(wi) + 56} y={Y(wc.l) + 90} f={f} at={T.tengah + 3} size={26} rot={-3} color={MK.blue} weight={700}>
-          lalu balik lagi
-        </Note>
-        <Source>Contoh nyata: Binance BTC/USDT 1 jam, 20–21 Nov 2026 (WIB)</Source>
+
       </svg>
     </>
   );
@@ -337,7 +337,6 @@ const RulePage = ({f}: {f: number}) => {
   const a = ramp(f, T.rule - 4, T.rule + 8);
   return (
     <>
-      <Title sub="Di sesi malam, market order dibatasi">Pakai limit order</Title>
       <div style={{position: 'absolute', left: 190, top: 700, width: 700, padding: '34px 40px 40px', background: '#FFFFFF', border: `5px solid ${MK.ink}`, borderRadius: 22, boxShadow: '0 10px 0 rgba(15,23,42,0.15)', transform: `rotate(-1.5deg) scale(${0.7 + 0.3 * a})`, opacity: a, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink}}>
         <div style={{fontSize: 34, color: MK.grey, letterSpacing: '0.04em'}}>ORDER BELI · SESI MALAM</div>
         {[
@@ -363,7 +362,6 @@ const RulePage = ({f}: {f: number}) => {
         <Note x={760} y={1200} f={f} at={T.tentuin} size={44} rot={-4} color={MK.blue} anchor="middle">
           lo yang tentuin harga
         </Note>
-        <Source>NYSE Arca: limit order saja, batas harga ±20% · Nasdaq: jenis order terbatas</Source>
       </svg>
     </>
   );
@@ -373,11 +371,11 @@ const RulePage = ({f}: {f: number}) => {
 
 const Checklist = ({f}: {f: number}) => (
   <Card f={f} at={T.payoff - 2}>
-    <div style={{fontSize: 38, letterSpacing: '0.02em', color: MK.blue}}>SEBELUM TRADING PAGI WIB:</div>
-    <Item f={f} at={T.payoff + 2} tick={T.investor + 8} text="Investor jangka panjang? Santai aja" size={40} />
-    <Item f={f} at={T.cek - 4} tick={T.aplikasi + 8} text="Cek aplikasi lo ikut sesi malam" size={40} />
-    <Item f={f} at={T.limit1 - 6} tick={T.limit1 + 8} text="Pakai limit order" size={40} />
-    <Item f={f} at={T.kejar - 6} tick={T.loncat} text="Jangan kejar harga yang loncat" size={40} mark="cross" />
+    <div style={{fontSize: 34, letterSpacing: '0.02em', color: MK.blue}}>SEBELUM TRADING PAGI WIB:</div>
+    <Item f={f} at={T.payoff + 2} tick={T.investor + 8} text="Investor jangka panjang? Santai aja" size={36} />
+    <Item f={f} at={T.cek - 4} tick={T.aplikasi + 8} text="Cek aplikasi lo ikut sesi malam" size={36} />
+    <Item f={f} at={T.limit1 - 6} tick={T.limit1 + 8} text="Pakai limit order" size={36} />
+    <Item f={f} at={T.kejar - 6} tick={T.loncat} text="Jangan kejar harga yang loncat" size={36} mark="cross" />
   </Card>
 );
 
@@ -399,10 +397,49 @@ export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) 
   const f = frame ?? now;
   const page = pageAt(f);
   const px = -1080 * page;
+  // titles and source lines hold still (they only slide with the page); the graphics drift
+  const fixed: ReactNode[] = [
+    <>{f < T.payoff - 10 && <HookTitle f={f} />}</>,
+    <>
+      <Title sub="Siapa yang trading saham AS waktu New York tidur?">Transaksi malam</Title>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Source y={1410}>Data: riset Iowa State (Chakrabarty) via pemberitaan Nov 2026</Source>
+      </svg>
+    </>,
+    <>
+      <Title sub="Lebih lama buka, bukan berarti lebih ramai">Seberapa ramai malamnya?</Title>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Source>Data: SEC / riset industri, 2026: volume malam 0,2–0,9% dari total</Source>
+      </svg>
+    </>,
+    <>
+      <Title sub="Selisih harga beli dan jual (spread)">Malam = selisih melebar</Title>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Source>Riset Iowa State (Chakrabarty); ringkasan riset Nasdaq: 40–144% lebih lebar</Source>
+      </svg>
+    </>,
+    <>
+      <Title sub="Pasar tipis gampang dibanting">Wick tengah malam</Title>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Source>Contoh nyata: Binance BTC/USDT 1 jam, 20–21 Nov 2026 (WIB)</Source>
+        <Note x={90} y={560} f={f} at={T.tengah} size={34} rot={-2} color={MK.blue} weight={800}>
+          02.00 WIB: BTC turun ke $57.778, lalu balik lagi
+        </Note>
+      </svg>
+    </>,
+    <>
+      <Title sub="Di sesi malam, market order dibatasi">Pakai limit order</Title>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Source>NYSE Arca: limit order saja, batas harga ±20% · Nasdaq: jenis order terbatas</Source>
+      </svg>
+    </>,
+  ];
   const pages: ReactNode[] = [
     <>
-      {f < T.payoff - 10 && <HookTitle f={f} />}
-      <Dial f={f} />
+      {/* in the payoff the clock shrinks into the space under the checklist card */}
+      <AbsoluteFill style={{transform: `translateY(${110 * ramp(f, T.payoff - 10, T.payoff + 6, ease.inOut)}px) scale(${1 - 0.2 * ramp(f, T.payoff - 10, T.payoff + 6, ease.inOut)})`, transformOrigin: '540px 1010px'}}>
+        <Dial f={f} legend={!cover} />
+      </AbsoluteFill>
     </>,
     <WhyPage f={f} />,
     <CatchPage f={f} />,
@@ -412,20 +449,31 @@ export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) 
   ];
   return (
     <AbsoluteFill style={{background: MK.paper}}>
-      <Paper ox={px} oy={-36 * drift(f, Math.min(5, Math.max(0, Math.round(page))))} />
+      <Paper ox={px} oy={-70 * drift(f, Math.min(5, Math.max(0, Math.round(page))))} />
+      <AbsoluteFill style={{transform: cover ? 'translateY(100px)' : undefined}}>
       {pages.map((node, i) => {
         const x = i * 1080 + px;
         if (x < -1100 || x > 1100) return null;
         const u = drift(f, i);
         return (
-          <AbsoluteFill key={i} style={{transform: `translateX(${x}px) translateY(${-36 * u}px) scale(${1 + 0.05 * u})`, transformOrigin: '50% 20%'}}>
+          <AbsoluteFill key={i} style={{transform: `translateX(${x}px) translateY(${-70 * u}px) scale(${1 + 0.09 * u})`, transformOrigin: '50% 20%'}}>
+            {node}
+          </AbsoluteFill>
+        );
+      })}
+      {fixed.map((node, i) => {
+        const x = i * 1080 + px;
+        if (x < -1100 || x > 1100) return null;
+        return (
+          <AbsoluteFill key={`fx${i}`} style={{transform: `translateX(${x}px)`}}>
             {node}
           </AbsoluteFill>
         );
       })}
       <Checklist f={f} />
+      </AbsoluteFill>
       {cover ? (
-        <div style={{position: 'absolute', right: 90, top: 176, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>
+        <div style={{position: 'absolute', left: 90, top: 262, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>
           <BrandLogo width={190} style={{opacity: 1}} />
         </div>
       ) : (
