@@ -145,11 +145,11 @@ const HookTitle = ({f, cover = false}: {f: number; cover?: boolean}) => {
   const rise = ramp(f, 0, 8);
   return (
     <div style={{position: 'absolute', left: 90, right: 90, top: 280, opacity: 1 - out, transform: `translateY(${(1 - rise) * 24 - out * 60}px)`, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em'}}>
-      <div style={{fontSize: cover ? 84 : 70, lineHeight: 1.05}}>{cover ? <><span style={{color: MK.blue}}>NASDAQ</span> BUKA</> : 'SAHAM AS BUKA'}</div>
+      <div style={{fontSize: 70, lineHeight: 1.05}}>SAHAM AS BUKA</div>
       <div style={{fontSize: 96, lineHeight: 1.05}}>
         <Hl>JAM 9 PAGI WIB</Hl>
       </div>
-      <div style={{fontSize: 34, color: MK.grey, marginTop: 12, letterSpacing: '-0.01em'}}>{cover ? 'Mulai 6 Des 2026 (dijadwalkan) · juga NYSE Arca' : <>Mulai 6 Des 2026 (dijadwalkan) · Nasdaq &amp; NYSE Arca</>}</div>
+      <div style={{fontSize: 34, color: MK.grey, marginTop: 12, letterSpacing: '-0.01em'}}>Mulai 6 Des 2026 (dijadwalkan) · Nasdaq &amp; NYSE Arca</div>
     </div>
   );
 };
