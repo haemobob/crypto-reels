@@ -139,17 +139,17 @@ const Dial = ({f, legend = true}: {f: number; legend?: boolean}) => {
   );
 };
 
-const HookTitle = ({f}: {f: number}) => {
+const HookTitle = ({f, cover = false}: {f: number; cover?: boolean}) => {
   const out = ramp(f, T.why - 8, T.why, ease.in);
   if (out >= 1) return null;
   const rise = ramp(f, 0, 8);
   return (
     <div style={{position: 'absolute', left: 90, right: 90, top: 280, opacity: 1 - out, transform: `translateY(${(1 - rise) * 24 - out * 60}px)`, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em'}}>
-      <div style={{fontSize: 70, lineHeight: 1.05}}>SAHAM AS BUKA</div>
+      <div style={{fontSize: cover ? 84 : 70, lineHeight: 1.05}}>{cover ? <><span style={{color: MK.blue}}>NASDAQ</span> BUKA</> : 'SAHAM AS BUKA'}</div>
       <div style={{fontSize: 96, lineHeight: 1.05}}>
         <Hl>JAM 9 PAGI WIB</Hl>
       </div>
-      <div style={{fontSize: 34, color: MK.grey, marginTop: 12, letterSpacing: '-0.01em'}}>Mulai 6 Des 2026 (dijadwalkan) · Nasdaq &amp; NYSE Arca</div>
+      <div style={{fontSize: 34, color: MK.grey, marginTop: 12, letterSpacing: '-0.01em'}}>{cover ? 'Mulai 6 Des 2026 (dijadwalkan) · juga NYSE Arca' : <>Mulai 6 Des 2026 (dijadwalkan) · Nasdaq &amp; NYSE Arca</>}</div>
     </div>
   );
 };
@@ -399,7 +399,7 @@ export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) 
   const px = -1080 * page;
   // titles and source lines hold still (they only slide with the page); the graphics drift
   const fixed: ReactNode[] = [
-    <>{f < T.payoff - 10 && <HookTitle f={f} />}</>,
+    <>{f < T.payoff - 10 && <HookTitle f={f} cover={cover} />}</>,
     <>
       <Title sub="Siapa yang trading saham AS waktu New York tidur?">Transaksi malam</Title>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
