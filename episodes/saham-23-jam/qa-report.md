@@ -11,7 +11,7 @@ Visual-quality audit result: PASS
 - Spoken "waktu Indonesia Barat" (instead of WIB) and a slurred "NYSE Arca": noted; screen carries the exact names.
 
 ## Part B — Visual
-- ffprobe: 1080×1920, 30 fps, H.264 + AAC, 61.7 s; −14 LUFS; validate passed.
-- Pace: still 5.2% · longest still 0 s · 40.2 events/min, median gap 1.4 s, max 3.67 s · first change 0.03 s. (First full render 34.6% still; fixed with a stronger page drift, a "now" hand sweeping the new session, and titles/sources moved to a fixed layer so they hold still.)
+- ffprobe: 1080×1920, 30 fps, H.264 + AAC, 55.0 s (Zephlyn take at 1.1×); −14 LUFS; validate passed.
+- Pace: still 6.9% · longest still 0 s · 45.3 events/min, median gap 1.43 s, max 2.6 s · first change 0.03 s. (First full render 34.6% still; fixed with a stronger page drift, a "now" hand sweeping the new session, and titles/sources moved to a fixed layer so they hold still.)
 - Stills at estimated and real timing, 2 s contact sheet, end-of-page frames, cover and grid crop. Fixed: titles under the logo, beli/jual labels, wick note over the time axis, LIMIT circle, checklist over the clock, legend crowding, cover logo outside the crop.
 - Motion watched in a full render: NOT REVIEWED (stills, contact sheet, pace only).

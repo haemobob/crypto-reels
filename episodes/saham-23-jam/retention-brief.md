@@ -21,4 +21,4 @@
 - **Counterintuitive fact**: longer hours don't bring more buyers; the night is thinner and costlier.
 - **Payoff**: a three-item checklist.
 - **Share trigger**: a friend who trades US stocks from an app.
-- **Length**: 59.06 s voice (user's take at 1.1×) + tail + 2 s outro = 61.7 s (longer than the 50 s estimate: the voice said "waktu Indonesia Barat" for each "WIB").
+- **Length**: 52.32 s voice (user's Zephlyn take at 1.1×) + tail + 2 s outro = 55.0 s.
