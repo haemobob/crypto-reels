@@ -1,18 +1,17 @@
-import {AbsoluteFill} from 'remotion';
 import captions from '../../../episodes/buffett-tiga-surat/captions.json';
 import config from '../../../episodes/buffett-tiga-surat/episode.json';
-import {Ground} from '../../components/Ground';
-import {Headline} from '../../components/Headline';
 import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
+import {Film} from './Film';
+import {T} from './timeline';
 
-const Scene = () => (
-  <Ground polarity="navy">
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: '0 90px'}}>
-      <Headline>buffett-tiga-surat</Headline>
-    </AbsoluteFill>
-  </Ground>
-);
+const Scene = () => <Film />;
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene};
+const episode: EpisodeModule = {
+  config: config as EpisodeConfig,
+  captions: captions as Captions,
+  Scene,
+  // The off-white "racun tikus" flip: the white logo needs a dark ground, so it steps out.
+  logoHide: [[T.rat, T.snap + 8]],
+};
 export default episode;

@@ -1,34 +1,15 @@
-# Cold open 0–12 s — buffett-tiga-surat
+# Cold-open storyboard (0–12 s) — buffett-tiga-surat
 
-Build and review this as its own mini-story before animating the rest (retention rules, Rule 3). Checkpoints are editorial, not fixed edit points. Order (opening rules): statement → real-world anchor → designed card/diagram → explanation; restrained motion only.
+| s | Picture | Audio | Viewer knows | Question left |
+|---|---|---|---|---|
+| 0 | WARREN BUFFETT / 1930–2026 rising in; extreme close-up of his face (real photo) | "Warren Buffett…" | Buffett, and the dates say he has died | why on a crypto account? |
+| 1–3 | camera pulls back to his profile card; a light runs round the edge; "96 TAHUN" badge on "sembilan puluh enam" | "…meninggal di usia sembilan puluh enam." | he died at 96 | what does it mean for me? |
+| 3–5 | hard cut to off-white; ₿ coin falls in; RACUN TIKUS² word by word; red X drawn; CNBC 2018 source | "Bitcoin pernah dia sebut racun tikus kuadrat." | he despised Bitcoin (real quote) | so why should crypto people care? |
+| 5–8 | flood back to dark from the coin; the coin flips into three letter pages 1986 / 2010 / 1996; 3 KALIMAT | "Tapi tiga kalimatnya justru pas banget buat crypto hari ini." | there are three sentences, from his letters | which three? |
+| 8–12 | one gold coin (1965) stacks into a tower; 55.024× rolls in; pull-back reveal | "Saham Berkshire… lima puluh lima ribu kali lipat dalam enam puluh tahun." | why his rules carry weight (first reward) | rule 1? |
 
-| Time | Job | Narration (exact) | Main visual + headline | Evidence on screen (source, date, qualifier) | Audio |
-|---|---|---|---|---|---|
-| 0–1.5 s | Interrupt: bold statement, scale or contradiction in large clean type | | | | |
-| 1.5–4 s | Substantiate: the real anchor (photo, logo, chart, document) with its fact, date or number | | | | |
-| 4–8 s | First answer: the anchor becomes a designed card/diagram carrying one concrete fact (a reward, not another teaser) | | | | |
-| 8–12 s | Open the next consequential question that leads into the mechanism | | | | |
+Who/what: Warren Buffett. Why it matters: his three rules target the mistakes crypto holders make in this fear market. Why keep watching: the set of three is named and shown.
 
-## What the viewer knows / still wants to know
-| Second | Knows | Open question |
-|---|---|---|
-| 0 | | |
-| 1 | | |
-| 3 | | |
-| 5 | | |
-| 8 | | |
-| 12 | | |
+Hook checks: topic first ("Warren Buffett") ✓ · lean by ~3 s (his death at 96) ✓ · snapback by ~5 s ("Tapi…") ✓ (estimated timing; re-check on the real voice).
 
-Reject the cold open if it gives zero educational value by 8 s, or if it re-introduces the topic ("second intro") at 8–15 s.
-
-## The three questions (answered by the end of the cold open)
-- Who or what is this about:
-- Why it is important:
-- Why keep watching:
-
-## Animatic review (stills, sound off)
-- First frame legible as a thumbnail, one dominant subject:
-- Evidence object animating in the first 3 s (counter, document, marker, ID card) where the subject warrants it:
-- Recognisably real by second 3–5; no pure abstract 3D or generic motion graphics before second 8:
-- Feels like premium financial editorial, not a generic animated explainer:
-- Approved to animate the rest: YES / NO (why)
+Approved to animate the rest: YES (Gate 1 approved 2 Dec 2026; previews at Gate 2).

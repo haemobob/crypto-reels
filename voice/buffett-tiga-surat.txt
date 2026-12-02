@@ -1,0 +1,32 @@
+[respectful] Warren Buffett meninggal di usia sembilan puluh enam.
+[wry] Bitcoin pernah dia sebut racun tikus kuadrat.
+
+[intrigued] Tapi...
+tiga kalimatnya justru pas banget buat crypto hari ini.
+
+[matter-of-fact] Saham Berkshire yang dia pimpin naik lima puluh lima ribu kali lipat dalam enam puluh tahun.
+
+[calm] Satu, surat delapan puluh enam: takut saat orang lain serakah, serakah saat orang lain takut.
+[serious] Awal Desember, Fear and Greed crypto di angka dua belas: takut ekstrem.
+[thoughtful] Bukan sinyal beli otomatis. Intinya, jangan biarin emosi pasar yang ngeklik buat lo.
+
+[serious] Aturan kedua paling mahal kalau dilanggar. Surat dua ribu sepuluh: deretan angka positif, sebagus apa pun, lenyap kalau dikali satu nol.
+[matter-of-fact] Di crypto, nol itu namanya likuidasi. Sepuluh kali untung, diputar terus pakai leverage. [pause] Sekali kena, semuanya nol.
+
+[calm] Tiga, surat sembilan puluh enam: lo nggak perlu ngerti semua. Yang penting, tahu batas lingkaran pemahaman lo.
+[curious] Koin yang lo beli karena lagi rame? Di luar lingkaran.
+
+[thoughtful] Jadi sebelum beli, tanya: ini keputusan gue, atau emosi pasar? Kalau salah, bisa jadi nol? Gue ngerti nggak yang gue beli?
+[warm] Buffett nolak Bitcoin. Tapi tiga aturannya bisa jagain apa pun yang lo pegang.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (as Jam Siklus and Saham 23 Jam) · Stability: Natural · no CAPS · target ~64–68 s raw (≈ 58–62 s after 1.1×)
+- Warren Buffett: English, "wo-ren ba-fet".
+- Berkshire: "berk-syer".
+- Fear and Greed: English, "fir en grid".
+- leverage: English, "le-ve-rej".
+- likuidasi: "li-ku-i-da-si".
+- crypto: "krip-to".
+- "Tapi..." sits on its own line: let it hang a beat.
+- Tone: respectful at the start (it is a tribute), never mocking on "racun tikus".
