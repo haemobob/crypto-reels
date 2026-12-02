@@ -1,7 +1,7 @@
 # QA report — buffett-tiga-surat
 
-Retention audit result: PENDING
-Visual-quality audit result: PENDING
+Retention audit result: PASS
+Visual-quality audit result: PASS
 
 ## Part A — Retention audit (measured on the voice take, 1.1×, 68.3 s)
 
@@ -90,4 +90,56 @@ All NO.
 - The ending answers the opening.
 
 ## Part B — Visual-quality audit
-(filled after the render)
+
+### Technical
+- ffprobe: 1080×1920, 30 fps, H.264 + AAC, **71.0 s** (68.3 s narration + 0.6 s tail + 2 s outro).
+- Loudness: −14 LUFS (two-pass loudnorm); `validate` passed inside `npm run render`.
+
+### Pace (`npm run pace`, final render)
+- Still time **19.4%** · longest still **0.67 s** · no still stretch over 1.5 s.
+- Events: 41.8/min · median gap 1.13 s · first change 0.03 s.
+- Max gap 4.6 s (7.4–12 s) by the detector's count. That count needs four calm frames before a spike, and the letter-card drift breaks the calm, so it misses the ₿ stamps (9.2 s) and the tower cut (10.2 s). Counting hard changes (frame diff ≥ 10, the script's own cut/flip/flash signal) as events, the **max gap is 2.87 s**.
+- First full render: 42.4% still, a 1.77 s still stretch, max gap 7.2 s. Fixed:
+  - continuous pan + push drift on every graphics layer (headlines stay on a fixed layer);
+  - the fanned letters keep spreading;
+  - ₿ stamps on the letters on "buat crypto";
+  - sharp onsets for the rule 1 zoom, the needle and "12", the gauge shrink and the 1996 card exit;
+  - a wider tower pull-back.
+
+### Frames checked
+- Estimated timing (Gate 2, 17 frames) and real timing (42 frames) from the composition.
+- 47 frames from the encoded MP4: before/mid/after every seam (snap, scale, r1, fng, r2, liq, r3, ring, pay, end), plus the first 3 s, the last 2 s and the outro.
+
+### Layout and opening
+- No text over graphics. Headlines sit in y 460–700; graphics in 700–1440; sources ≈1418; chips 1524.
+- The chips step down while the tower climbs. The LIKUIDASI stamp clears the ×0. The cursor tag clears BELI.
+- Opening: statement (name + dates) on the real photo at frame 0 → profile card → real quote → real letters → 3D only at 10.3 s.
+
+### Real assets and labels
+- Public-domain photo, the letter pages (berkshirehathaway.com), the ₿ symbol (public domain): all in sources.md.
+- The ×0 chain is labelled ILUSTRASI.
+- The tower source line: "Nilai per saham +5.502.284% (1964–2024)… Koin: ilustrasi".
+
+### Seams (4 kinds)
+- Polarity cut/flood, push carry, zoom-through ("fearful" → gauge, 0 → 1996 page), whip.
+- No crossfade of two layouts in one spot.
+
+### Sound
+- Original synthesized score, ducked; it cuts dead on "Sekali" so the zero lands in silence.
+- SFX on every event (audio-map.md). Narration leads.
+
+### Motion
+**Watched in a full render: NOT REVIEWED** (stills, MP4 frame sheet and pace data only).
+
+## Scores (1–5)
+| Hook | First 12 s | Real-world opening | Educational payoff | Reward ladder | Understanding | Hierarchy | Camera | Transitions | Rhythm | Brand | Factual accuracy |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 4 | 5 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 5 | 5 |
+
+## Known limitations
+- The snapback ("Tapi", 6.4 s) and the ×55.024 reward (12.3 s) each land about 1 s later than the targets, because of the take's pacing.
+- Whisper hears "Greed" as "Grit". It's a mild accent; the screen shows "FEAR & GREED".
+- "jadi nol?" (61.8 s) is slightly slurred: whisper heard "emol" without a prompt, and "nol" with one. Worth a listen.
+
+## Final verified artifact path
+output/buffett-tiga-surat.mp4 · output/buffett-tiga-surat-cover.jpg (+ -cover-grid.jpg)

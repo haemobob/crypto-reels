@@ -165,7 +165,7 @@ const LETTERS = [
 const CHIP_Y = 1524;
 const chipX = (i: number) => 540 + (i - 1) * 300;
 
-export const MiniLetter = ({i, style}: {i: number; style?: CSSProperties}) => {
+export const MiniLetter = ({i, style, stamp = 0}: {i: number; style?: CSSProperties; stamp?: number}) => {
   const L = LETTERS[i];
   return (
     <div style={{...abs, width: 280, height: 370, marginLeft: -140, marginTop: -185, borderRadius: 18, background: C.paper, boxShadow: '0 30px 70px rgba(0,0,0,0.5)', overflow: 'hidden', ...style}}>
@@ -175,6 +175,11 @@ export const MiniLetter = ({i, style}: {i: number; style?: CSSProperties}) => {
       <div style={{...abs, left: 16, right: 16, top: 190, bottom: 16, overflow: 'hidden', borderTop: '1px solid #d9dce2'}}>
         <Img src={ep(L.img)} style={{width: 248 * 1.5, marginLeft: -10, marginTop: 6, opacity: 0.9}} />
       </div>
+      {stamp > 0 && (
+        <div style={{...abs, right: 18, bottom: 18, width: 92, height: 92, borderRadius: 46, background: C.blue, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 24px rgba(22,119,255,0.45)', opacity: Math.min(1, stamp * 3), transform: `scale(${mix(1.9, 1, stamp)}) rotate(${mix(-24, -8, stamp)}deg)`}}>
+          <Img src={ep('bitcoin-symbol.svg')} style={{width: 64, height: 64}} />
+        </div>
+      )}
     </div>
   );
 };
@@ -200,7 +205,7 @@ const SnapBeat = ({f}: {f: number}) => {
           const cx = mix(x, chipX(i), toChips);
           const cy = mix(y, CHIP_Y, toChips);
           const s = mix(mix(0.2, 1, fan), 0.16, toChips);
-          return <MiniLetter key={i} i={i} style={{left: cx, top: cy, transform: `rotate(${d * (7 + 4 * Math.min(1, Math.max(0, (f - T.snap - 22) / 90))) * (1 - toChips)}deg) scale(${s}) scaleX(${Math.min(1, fan * 1.4)})`, opacity: 1 - ramp(f, T.scale + 4, T.scale + 10)}} />;
+          return <MiniLetter key={i} i={i} stamp={ramp(f, T.crypto0 + i * 4, T.crypto0 + i * 4 + 7, ease.out)} style={{left: cx, top: cy, transform: `rotate(${d * (7 + 4 * Math.min(1, Math.max(0, (f - T.snap - 22) / 90))) * (1 - toChips)}deg) scale(${s}) scaleX(${Math.min(1, fan * 1.4)})`, opacity: 1 - ramp(f, T.scale + 4, T.scale + 10)}} />;
         })}
       <Words f={f} words={['3', 'KALIMAT']} at={track(['tiga', 'kalimatnya'], T.snap)} out={T.scale - 4} size={128} mode="punch" top={470} accent={{0: C.elec}} />
       <Words f={f} words={['BUAT', 'CRYPTO', 'HARI', 'INI.']} at={track(['buat', 'crypto', 'hari', 'ini'], T.snap)} out={T.scale - 4} size={50} mode="rise" top={612} color={C.muted} accent={{1: '#fff'}} />
@@ -336,7 +341,7 @@ const centerOf = (rs: Rect[]): [number, number] => {
 // S5: rule 1 on the 1986 page.
 const R1_TOP = 772;
 const R1_O = centerOf(rectsOf(0));
-const r1Zoom = (f: number) => mix(1, 1.32, ramp(f, T.takut0 - 6, T.takut0 + 14, ease.inOut));
+const r1Zoom = (f: number) => mix(1, 1.32, ramp(f, T.takut0 - 2, T.takut0 + 12, ease.out));
 /** "fearful" in the 1986 crop: rect 0 starts at "be fearful when…" (≈20.8 px per character). */
 const FEARFUL: [number, number] = [rectsOf(0)[0].x + 3 * 20.8 + 73, rectsOf(0)[0].y + rectsOf(0)[0].h / 2];
 
@@ -373,9 +378,9 @@ const arcD = (v0: number, v1: number, r: number) => {
 const SEGS: Array<[number, number, string]> = [[0, 25, C.red], [25, 45, '#FF9AA2'], [45, 55, '#5B6B85'], [55, 75, '#7BE3C0'], [75, 100, C.green]];
 
 const needleValue = (f: number) => {
-  const a = T.dua0 - 10;
+  const a = T.dua0 - 6;
   if (f < a) return 50 + Math.sin(f / 7) * 1.5;
-  const t = (f - a) / 22;
+  const t = (f - a) / 18;
   if (t >= 1) return 12 + Math.sin((f - a) / 9) * 0.4;
   // Damped swing 50 → 12 (overshoot to ~6).
   return 12 + 38 * Math.exp(-4.2 * t) * Math.cos(t * Math.PI * 1.6);
@@ -385,7 +390,7 @@ const Gauge = ({f}: {f: number}) => {
   const draw = ramp(f, T.fng - 2, T.fng + 16, ease.out);
   const v = needleValue(f);
   const [nx, ny] = gPt(v, G.r - 70);
-  const num = ramp(f, T.dua0 - 4, T.dua0 + 8, ease.out);
+  const num = ramp(f, T.dua0 - 6, T.dua0 + 4, ease.out);
   const ex = ramp(f, T.ekstrem - 2, T.ekstrem + 8, ease.out);
   const L = Math.PI * G.r;
   return (
@@ -430,7 +435,7 @@ const Lock = ({t}: {t: number}) => (
 
 const BUTTON = {x: 540, y: 1232, w: 440, h: 124};
 const GaugeBeat = ({f}: {f: number}) => {
-  const shrink = ramp(f, T.r1x - 4, T.r1x + 14, ease.inOut);
+  const shrink = ramp(f, T.r1x - 4, T.r1x + 12, ease.out);
   const gs = mix(1, 0.56, shrink);
   const gy = mix(0, 880 - G.cy, shrink);
   const btn = ramp(f, T.r1x + 4, T.r1x + 16, ease.out);
@@ -626,7 +631,7 @@ const Flame = ({size}: {size: number}) => (
 
 const Rule3 = ({f}: {f: number}) => {
   const rs = rectsOf(2);
-  const cardOut = ramp(f, T.lingkaran0 - 8, T.lingkaran0 + 2, ease.in);
+  const cardOut = ramp(f, T.lingkaran0 - 8, T.lingkaran0 + 2, ease.out);
   const sweep = sweepAcross(f, T.nggak0, T.batas + 10, rs);
   const zoom = mix(1, 1.16, ramp(f, T.nggak0 - 4, T.nggak0 + 14, ease.inOut));
   const ringT = ramp(f, T.lingkaran0 + 2, T.lingkaran0 + 18, ease.out);

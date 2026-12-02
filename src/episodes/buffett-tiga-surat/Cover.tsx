@@ -17,13 +17,13 @@ export const Cover = () => (
     <div style={{...abs, top: 268, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
       <BrandLogo width={250} />
     </div>
-    <div style={{...abs, top: 390, left: 60, right: 60, textAlign: 'center', fontFamily: fonts.heading, fontWeight: 800, fontSize: 112, lineHeight: 1.02, letterSpacing: '-0.02em', color: '#fff'}}>
+    <div style={{...abs, top: 380, left: 40, right: 40, textAlign: 'center', fontFamily: fonts.heading, fontWeight: 800, fontSize: 94, whiteSpace: 'nowrap', lineHeight: 1.02, letterSpacing: '-0.02em', color: '#fff'}}>
       <span style={{color: C.blue}}>3 ATURAN</span> BUFFETT
       <br />
       BUAT CRYPTO?
     </div>
     {/* Photo card. */}
-    <div style={{...abs, left: 290, top: 680, width: 500, height: 560, borderRadius: 30, overflow: 'hidden', background: C.navy, boxShadow: `0 0 0 3px ${C.blue}, 0 40px 90px rgba(0,0,0,0.6)`}}>
+    <div style={{...abs, left: 290, top: 640, width: 500, height: 560, borderRadius: 30, overflow: 'hidden', background: C.navy, boxShadow: `0 0 0 3px ${C.blue}, 0 40px 90px rgba(0,0,0,0.6)`}}>
       <Img src={staticFile('episodes/buffett-tiga-surat/buffett-2015.jpg')} style={{...abs, left: 0, top: 0, width: 500, height: 450, objectFit: 'cover', objectPosition: '55% 28%'}} />
       <div style={{...abs, left: 28, top: 466, fontFamily: fonts.heading, fontWeight: 800, fontSize: 38, color: '#fff'}}>Warren E. Buffett</div>
       <div style={{...abs, left: 28, top: 512, fontFamily: fonts.mono, fontWeight: 500, fontSize: 26, color: C.light}}>1930–2026</div>
@@ -31,7 +31,7 @@ export const Cover = () => (
     {/* The three letters, fanned below the card. */}
     {[0, 1, 2].map((i) => {
       const d = i - 1;
-      return <MiniLetter key={i} i={i} style={{left: 540 + d * 300, top: 1420 + Math.abs(d) * 24, transform: `rotate(${d * 7}deg) scale(0.82)`}} />;
+      return <MiniLetter key={i} i={i} style={{left: 540 + d * 300, top: 1372 + Math.abs(d) * 24, transform: `rotate(${d * 7}deg) scale(0.82)`}} />;
     })}
   </AbsoluteFill>
 );
