@@ -60,6 +60,14 @@ Truth limits (these win over the board):
 - **Row 4:** "best" means best for understanding or risk control, never "the best coin or trade".
 - **Row 5:** "won't work… unless" must be literally true. Otherwise soften it to "jarang nolong" or "nggak cukup".
 
+### The three hook checks (user decision, 2 Dec 2026)
+From the hook study (`reference/hook-study-triple-hook.md`): **context → lean → snapback**. Every Hook Lab candidate must pass all three; a "no" on any one means a rewrite, not a lower score.
+1. **Context in the first three spoken words:** the topic noun comes first (Bitcoin, saham AS, wick, bear market), not a date, "jadi", a greeting or set-up. The same topic is in the frame-0 headline and picture, so audio, picture and text all say it at once.
+2. **Lean by ~3 s:** a reason to want more about that topic: a verified number, a pain, a benefit, or a surprise.
+3. **Snapback by ~5 s:** a turn against what the viewer now expects ("Padahal…", "Tapi…", "Justru…", "Polanya bilang lain…"). It must be literally true (the truth limits above apply).
+
+Also: name the thing when there is one (Jebakan Wick, 3 jam siklus) and show the set (a 1/2/3 card) so the viewer wants all of it; in the hook the picture changes on each phrase (about every 0.5–1 s).
+
 **First-frame test:** A non-follower should understand the stakes from the picture/main title alone in about one second. A one-word upper microcaption is NEVER the only opening text. Display an immediately readable focal headline or unmistakable visual event; narration begins within the first few frames. Brand/logo does not precede the hook.
 
 ## Rule 3 — The first 12 seconds are their own mini-story

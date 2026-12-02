@@ -8,10 +8,10 @@ At least five meaningfully different Indonesian cold opens, using at least three
 - **Designed form it turns into** (profile card, company card, institutional panel, diagram, chart environment):
 - **Asset hierarchy level used** (1 photo · 2 logo · 3 screenshot/chart/document · 4 realistic render · 5 abstract; if below 3, why nothing real exists):
 
-Scoring 0–5: **C** personal consequence · **N** novelty/curiosity · **S** specificity · **E** evidence/trust · **V** one striking visual.
+Three hook checks first (retention rules, "The three hook checks"): a ✗ on any one means rewrite the line. Then scoring 0–5: **C** personal consequence · **N** novelty/curiosity · **S** specificity · **E** evidence/trust · **V** one striking visual.
 
-| # | Entry point (authority / problem / contradiction / evidence / simulation / question) | Stay-board row (1 result first · 2 A→B in C · 3 belief→contradict · 5 won't work unless) + what the viewer waits for | Cold open (Indonesian, as spoken) | First-frame headline (3–8 words) + real anchor | C | N | S | E | V | Total | Reasoning |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+| # | Entry point (authority / problem / contradiction / evidence / simulation / question) | Stay-board row (1 result first · 2 A→B in C · 3 belief→contradict · 5 won't work unless) + what the viewer waits for | Cold open (Indonesian, as spoken) | First-frame headline (3–8 words) + real anchor | Topic in first 3 words? | Lean by 3 s? | Snapback by 5 s? | C | N | S | E | V | Total | Reasoning |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | | | | | | | | | | | |
 | 2 | | | | | | | | | | | |
 | 3 | | | | | | | | | | | |
