@@ -193,12 +193,14 @@ const SnapBeat = ({f}: {f: number}) => {
       {fan > 0 &&
         [0, 1, 2].map((i) => {
           const d = i - 1;
-          const x = mix(COIN_C[0], 540 + d * 300, fan);
-          const y = mix(COIN_C[1], 1040 + Math.abs(d) * 26, fan);
+          // After the fan lands the cards keep spreading and lifting (the world never parks).
+          const creep = Math.min(1, Math.max(0, (f - T.snap - 22) / Math.max(1, T.scale - T.snap - 26)));
+          const x = mix(COIN_C[0], 540 + d * (300 + 34 * creep), fan);
+          const y = mix(COIN_C[1], 1040 + Math.abs(d) * 26 - 44 * creep, fan);
           const cx = mix(x, chipX(i), toChips);
           const cy = mix(y, CHIP_Y, toChips);
           const s = mix(mix(0.2, 1, fan), 0.16, toChips);
-          return <MiniLetter key={i} i={i} style={{left: cx, top: cy, transform: `rotate(${d * 7 * (1 - toChips)}deg) scale(${s}) scaleX(${Math.min(1, fan * 1.4)})`, opacity: 1 - ramp(f, T.scale + 4, T.scale + 10)}} />;
+          return <MiniLetter key={i} i={i} style={{left: cx, top: cy, transform: `rotate(${d * (7 + 4 * Math.min(1, Math.max(0, (f - T.snap - 22) / 90))) * (1 - toChips)}deg) scale(${s}) scaleX(${Math.min(1, fan * 1.4)})`, opacity: 1 - ramp(f, T.scale + 4, T.scale + 10)}} />;
         })}
       <Words f={f} words={['3', 'KALIMAT']} at={track(['tiga', 'kalimatnya'], T.snap)} out={T.scale - 4} size={128} mode="punch" top={470} accent={{0: C.elec}} />
       <Words f={f} words={['BUAT', 'CRYPTO', 'HARI', 'INI.']} at={track(['buat', 'crypto', 'hari', 'ini'], T.snap)} out={T.scale - 4} size={50} mode="rise" top={612} color={C.muted} accent={{1: '#fff'}} />
@@ -789,6 +791,12 @@ const PayText = ({f}: {f: number}) => (
 
 // ---------------------------------------------------------------------------------------------------------------
 
+/** Continuous camera drift for a graphics layer: a slow pan plus a push, constant speed, never parked. */
+const Drift = ({f, from, to, pan = [0, 0], push = 0.04, origin = '50% 57%', children}: {f: number; from: number; to: number; pan?: [number, number]; push?: number; origin?: string; children: ReactNode}) => {
+  const p = Math.min(1, Math.max(0, (f - from) / Math.max(1, to - from)));
+  return <div style={{...abs, inset: 0, transformOrigin: origin, transform: `translateX(${mix(pan[0], pan[1], p)}px) scale(${1 + push * p})`}}>{children}</div>;
+};
+
 const Stage = ({f, from, to, children, style}: {f: number; from: number; to: number; children: ReactNode; style?: CSSProperties}) => (f >= from && f < to ? <div style={{...abs, inset: 0, ...style}}>{children}</div> : null);
 
 /** Image-space "fearful" → screen, for the zoom-through into the gauge. */
@@ -828,34 +836,46 @@ export const Film = () => {
 
       {/* S5 rule 1 – zoom through "fearful" into the gauge */}
       <Stage f={f} from={T.r1} to={T.fng + 1} style={f < T.fng - 8 ? seam('push', f, T.r1, 'in', {dur: 12}) : seam('zoom', f, T.fng, 'out', {dur: 12, origin: fearO})}>
-        <Rule1 f={f} />
+        <Drift f={f} from={T.r1} to={T.fng} pan={[-26, 26]}>
+          <Rule1 f={f} />
+        </Drift>
       </Stage>
 
       {/* S6–S7 gauge + locked BELI – whip to rule 2 */}
       <Stage f={f} from={T.fng} to={T.r2 + 1} style={f < T.r2 - 8 ? seam('zoom', f, T.fng, 'in', {dur: 12}) : seam('whip', f, T.r2, 'out', {dur: 10})}>
-        <GaugeBeat f={f} />
+        <Drift f={f} from={T.fng} to={T.r2} pan={[24, -24]} push={0.05}>
+          <GaugeBeat f={f} />
+        </Drift>
       </Stage>
 
       {/* S8 rule 2 – pushed out by the chain */}
       <Stage f={f} from={T.r2} to={T.liq + 1} style={f < T.liq - 8 ? seam('whip', f, T.r2, 'in', {dur: 10}) : seam('push', f, T.liq, 'out', {dur: 12})}>
-        <Rule2 f={f} />
+        <Drift f={f} from={T.r2} to={T.liq} pan={[-26, 26]}>
+          <Rule2 f={f} />
+        </Drift>
       </Stage>
 
       {/* S9 the ×0 chain – zoom through the zero into rule 3 */}
       <Stage f={f} from={T.liq} to={T.r3 + 1} style={f < T.r3 - 8 ? seam('push', f, T.liq, 'in', {dur: 12}) : seam('zoom', f, T.r3, 'out', {dur: 12, origin: BAL_C})}>
-        <Chain f={f} />
-        <Balance f={f} />
+        <Drift f={f} from={T.liq} to={T.r3} push={0.05} origin="50% 52%">
+          <Chain f={f} />
+          <Balance f={f} />
+        </Drift>
       </Stage>
 
       {/* S10–S11 rule 3 and the circle (the ring shrinks into the checklist) */}
       <Stage f={f} from={T.r3} to={T.ngerti1} style={seam('zoom', f, T.r3, 'in', {dur: 12})}>
-        <Rule3 f={f} />
+        <Drift f={f} from={T.r3} to={T.pay} pan={[24, -24]}>
+          <Rule3 f={f} />
+        </Drift>
       </Stage>
 
       {/* S12–S13 checklist and the callback */}
       <Stage f={f} from={T.pay - 2} to={T.END + 90}>
-        <Checklist f={f} />
-        <Finale f={f} />
+        <Drift f={f} from={T.pay} to={T.END} pan={[-22, 22]} push={0.05}>
+          <Checklist f={f} />
+          <Finale f={f} />
+        </Drift>
       </Stage>
 
       <Chips f={f} />

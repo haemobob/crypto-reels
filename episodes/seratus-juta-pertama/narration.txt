@@ -1,0 +1,23 @@
+# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+# DRAFT for Gate 1 (2 Dec 2026). All amounts ILUSTRASI: setor Rp2 jt/bulan, tumbuh 10%/tahun (see research.md).
+
+[[hook]] *Seratus juta* pertama: empat puluh tiga bulan.
+
+[[snap]] Tapi seratus juta kesepuluh? Cuma *sebelas* bulan. Setorannya sama: dua juta sebulan, tumbuh sepuluh persen setahun.
+
+[[why]] Di seratus juta pertama, *delapan puluh enam juta* itu setoran lo sendiri. Cuannya cuma enam belas.
+
+[[engine]] Soalnya sepuluh persen dari modal kecil, ya kecil. Tapi tiap bulan modalnya nambah, cuannya ikut nambah.
+
+[[cross]] Di sekitar *dua ratus lima puluh juta*, uang lo mulai nabung dua juta sebulan sendiri. Sama kayak lo.
+
+[[x10]] Pas tembus satu miliar, *enam puluh persen* isinya cuan, bukan setoran.
+
+[[trap]] Masalahnya, fase pertama ini paling ngebosenin. Makanya di crypto, banyak yang ambil jalan pintas: leverage, koin yang lagi rame.
+
+[[reset]] Kalau seluruh modal kena *likuidasi*, jam lo balik ke bulan nol.
+
+[[pay]] Jadi di seratus juta pertama, yang paling ngaruh itu *setoran*, bukan cuan. Naikin setoran, jaga modal.
+
+[[end]] Empat puluh tiga bulan itu bukan lambat. Itu lagi ngerakit *mesinnya*.

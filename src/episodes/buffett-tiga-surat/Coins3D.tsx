@@ -49,7 +49,7 @@ const DropCoin = ({symbol, f, at, dimAt}: {symbol: THREE.Shape[]; f: number; at:
   const bounce = f < at + 12 ? 0 : Math.sin(ramp(f, at + 12, at + 22, ease.out) * Math.PI) * 0.18;
   const y = 3.4 * (1 - fall) + bounce;
   const spin = (1 - ramp(f, at, at + 20, ease.out)) * Math.PI * 3;
-  const idle = Math.sin((f - at) / 26) * 0.22 + (f - at) * 0.004;
+  const idle = Math.sin((f - at) / 26) * 0.22 + (f - at) * 0.012;
   const dim = 0.45 * ramp(f, dimAt, dimAt + 10);
   return <BitcoinCoin symbol={symbol} dim={dim} scale={0.86} position={[0, y, 0]} rotation={[0.08, spin + idle, 0]} />;
 };
@@ -82,7 +82,7 @@ export const Tower = ({t}: {t: TowerTimes}) => {
     }
     const full = N * H;
     k.push({f: t.reveal + 26, pos: [3.1, 5.6, 31], look: [2.9, 4.6, 0], fov: 40, ease: 'inOut'});
-    k.push({f: t.end, pos: [3.3, 5.5, 32.5], look: [2.9, 4.6, 0], fov: 40, ease: 'linear'});
+    k.push({f: t.end, pos: [4.1, 5.2, 35], look: [2.9, 4.6, 0], fov: 40, ease: 'linear'});
     return k;
   }, [t]);
   return (
