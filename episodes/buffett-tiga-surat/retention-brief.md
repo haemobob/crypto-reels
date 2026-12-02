@@ -32,4 +32,4 @@ Concept score: 88/100
 - **Misconception**: "Extreme fear = Buffett says buy." The letter itself says he never tries to time it; the rule is about not letting crowd emotion decide.
 - **Share trigger**: the friend who trades with leverage or buys whatever is trending.
 - **Emotional shape**: respect → surprise → clarity.
-- **Chosen length**: ~58–62 s (window 50–66 s). Three rules plus the tribute and the scale beat; cutting any rule breaks the "three" promise.
+- **Chosen length**: ~58–62 s planned (window 50–66 s); the real take runs 68.3 s at the 1.1× house speed, so the window is 50–70 s (updated 2 Dec 2026 at voice lock). Three rules plus the tribute and the scale beat; cutting any rule breaks the "three" promise.

@@ -165,7 +165,7 @@ const LETTERS = [
 const CHIP_Y = 1524;
 const chipX = (i: number) => 540 + (i - 1) * 300;
 
-const MiniLetter = ({i, style}: {i: number; style?: CSSProperties}) => {
+export const MiniLetter = ({i, style}: {i: number; style?: CSSProperties}) => {
   const L = LETTERS[i];
   return (
     <div style={{...abs, width: 280, height: 370, marginLeft: -140, marginTop: -185, borderRadius: 18, background: C.paper, boxShadow: '0 30px 70px rgba(0,0,0,0.5)', overflow: 'hidden', ...style}}>
