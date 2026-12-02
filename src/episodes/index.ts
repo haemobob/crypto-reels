@@ -25,10 +25,12 @@ import wickTrap from './wick-trap';
 import rugiSama from './rugi-sama';
 import jamSiklus from './jam-siklus';
 import saham23Jam from './saham-23-jam';
+import buffettTigaSurat from './buffett-tiga-surat';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'buffett-tiga-surat': buffettTigaSurat,
   'saham-23-jam': saham23Jam,
   'jam-siklus': jamSiklus,
   'rugi-sama': rugiSama,

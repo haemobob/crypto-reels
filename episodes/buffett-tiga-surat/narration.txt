@@ -1,0 +1,20 @@
+# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+[[cue:hook]] Warren *Buffett* meninggal di usia sembilan puluh enam.
+[[cue:rat]] Bitcoin pernah dia sebut *racun tikus* kuadrat.
+[[cue:snap]] Tapi tiga kalimatnya justru pas banget buat crypto hari ini.
+
+[[cue:scale]] Saham Berkshire yang dia pimpin naik *lima puluh lima ribu* kali lipat dalam enam puluh tahun.
+
+[[cue:r1]] *Satu*, surat delapan puluh enam: takut saat orang lain serakah, serakah saat orang lain takut.
+[[cue:fng]] Awal Desember, Fear and Greed crypto di angka *dua belas*: takut ekstrem.
+[[cue:r1x]] Bukan sinyal beli otomatis. Intinya, jangan biarin emosi pasar yang ngeklik buat lo.
+
+[[cue:r2]] Aturan kedua paling mahal kalau dilanggar. Surat dua ribu sepuluh: deretan angka positif, sebagus apa pun, *lenyap* kalau dikali satu nol.
+[[cue:liq]] Di crypto, nol itu namanya *likuidasi*. Sepuluh kali untung, diputar terus pakai leverage. Sekali kena, semuanya nol.
+
+[[cue:r3]] *Tiga*, surat sembilan puluh enam: lo nggak perlu ngerti semua. Yang penting, tahu *batas* lingkaran pemahaman lo.
+[[cue:r3x]] Koin yang lo beli karena lagi rame? Di luar lingkaran.
+
+[[cue:pay]] Jadi sebelum beli, tanya: ini keputusan gue, atau emosi pasar? Kalau salah, bisa jadi nol? Gue ngerti nggak yang gue beli?
+[[cue:end]] Buffett nolak Bitcoin. Tapi tiga aturannya bisa jagain apa pun yang lo pegang.
