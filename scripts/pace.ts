@@ -110,6 +110,8 @@ const report = {
   medianEventGap: +median.toFixed(2),
   maxEventGap: +(gaps.length ? gaps[gaps.length - 1] : seconds).toFixed(2),
   hardChangesPerMin: +((hard.length / seconds) * 60).toFixed(1),
+  /** Seconds of each hard change (frame difference at or above the cut/flip/flash level). */
+  hardTimes: hard.map((i) => +(i / fps).toFixed(2)),
   firstChange: firstChange > 0 ? t(firstChange) : null,
   meanActivity: +(d.reduce((a, b) => a + b, 0) / n).toFixed(3),
   eventTimes: events.map(t),

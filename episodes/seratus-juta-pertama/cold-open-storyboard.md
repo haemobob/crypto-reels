@@ -31,4 +31,4 @@ Reject the cold open if it gives zero educational value by 8 s, or if it re-intr
 - Evidence object animating in the first 3 s: the month counter and the filling tank.
 - Recognisably real by second 3–5: the real anchor (BPS) lands at ~8 s, inside the 3–8 s window but after the 3–5 s target; the first 5 s carry the simulated result and its contrast (labelled SIMULASI). Known trade-off, recorded in hooks.md.
 - Feels like premium financial editorial: pending the user's Gate 2 review (draft motion test supplied).
-- Approved to animate the rest: pending Gate 2 (the whole film was built on estimated cues so motion could be judged at once).
+- Approved to animate the rest: YES, implicitly. The whole film was built on estimated cues so motion could be judged at once. The user gave three fixes (4 Dec 2026), then sent the voice take; there was no explicit sign-off, so Gate 3 is the check.

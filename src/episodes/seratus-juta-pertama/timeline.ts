@@ -1,4 +1,4 @@
-/** Narration-keyed frames for seratus-juta-pertama (from captions.json: an estimate until the voice is aligned). */
+/** Narration-keyed frames for seratus-juta-pertama (from captions.json, aligned to the ElevenLabs take at 1.1×). */
 import captionsJson from '../../../episodes/seratus-juta-pertama/captions.json';
 import type {Captions} from '../../lib/types';
 
@@ -27,7 +27,7 @@ export const T = {
   x10: Cu('x10'), miliar: W('miliar'), tahun1: W('tahun', 1), tiga1: W('tiga', 1), lebih1: W('lebih', 1), cuan0: W('cuan'), bukan0: W('bukan'),
   trap: Cu('trap'), ngebosenin: W('ngebosenin'), makanya: W('makanya'), jalan: W('jalan'), leverage: W('leverage'), koin: W('koin'), rame: W('rame'),
   reset: Cu('reset'), likuidasi: W('likuidasi'), jam: W('jam'), nol: W('nol'),
-  pay: Cu('pay'), setoran3: W('setoran', 3), bukan1: W('bukan', 1), naikin: W('naikin'), jaga: W('jaga'),
+  pay: Cu('pay'), ngaruh: W('ngaruh'), setoran3: W('setoran', 3), bukan1: W('bukan', 1), naikin: W('naikin'), jaga: W('jaga'),
   end: Cu('end'), lambat: W('lambat'), ngerakit: W('ngerakit'), mesinnya: W('mesinnya'),
   narrationEnd: fr(cap.durationSec),
 };

@@ -25,6 +25,8 @@ const rnd = (i: number) => {
 // ---------------------------------------------------------------------------------------------------------------
 // Time-lapse: which month the simulation shows at frame f.
 const PAY_FROM = T.pay;
+/** The 74/26 split holds through "…dua puluh enam" (the take runs straight on into "Soalnya"), then flies back. */
+const SPLIT_END = T.engine + 20;
 const END_FROM = T.end;
 const DROP_LAND = T.tumbuh + 22;
 const x10Month = (f: number) => mix(CROSS_MONTH - 1, TANKS[9].m1 + 0.6, ramp(f, T.x10 + 3, T.miliar + 18, ease.inOut));
@@ -36,10 +38,10 @@ export const monthAt = (f: number): number => {
     return mix(TANKS[9].m0, TANKS[9].m1 + 0.6, ramp(f, T.cuma0 - 4, T.setahun0 + 8, lin));
   }
   if (f < T.why) return f < DROP_LAND ? 0 : 1;
-  if (f < T.engine) return 1 + 73 * ramp(f, T.why - 4, T.tujuh0 - 6, lin);
+  if (f < SPLIT_END) return 1 + 73 * ramp(f, T.why - 4, T.tujuh0 - 6, lin);
   if (f < T.cross) {
-    if (f < T.tapi1) return mix(74, 10, ramp(f, T.engine, T.engine + 14, ease.inOut)) + 2 * ramp(f, T.engine + 14, T.tapi1, lin);
-    return mix(12, 74, ramp(f, T.tapi1 + 6, T.nambah1 + 8, ease.inOut));
+    if (f < T.tapi1) return mix(74, 10, ramp(f, SPLIT_END, SPLIT_END + 14, ease.inOut)) + 2 * ramp(f, SPLIT_END + 14, T.tapi1, lin);
+    return mix(12, 74, ramp(f, T.tapi1 + 6, T.nambah1 + 2, ease.inOut));
   }
   if (f < T.x10) return mix(74, CROSS_MONTH - 1, ramp(f, T.cross + 4, T.sejuta, ease.inOut));
   if (f < T.trap) return x10Month(f);
@@ -76,13 +78,13 @@ const MOVES: Move[] = [
   {a: T.cuannya0 + 20, b: T.engine, x: 1455, s: 0.96, e: lin},
   // Engine: in on the machine; ease back as it speeds up.
   // (framed so the funnel stays off the left edge and the pipe below the headline zone)
-  {a: T.engine, b: T.engine + 20, x: 1530, y: 950, s: 1.3, e: ease.out},
-  {a: T.engine + 20, b: T.tapi1, s: 1.34, e: lin},
+  {a: T.engine + 6, b: T.engine + 26, x: 1530, y: 950, s: 1.3, e: ease.out},
+  {a: T.engine + 26, b: T.tapi1, s: 1.34, e: lin},
   {a: T.tapi1, b: T.nambah1 + 8, y: 950, s: 1.24},
   {a: T.nambah1 + 8, b: T.cross, x: 1560, e: lin},
   // Cross: slide to see tanks 1 and 2 together.
-  {a: T.cross, b: T.cross + 36, x: 1750, y: 960, s: 0.86},
-  {a: T.cross + 36, b: T.x10, x: 1765, s: 0.9, e: lin},
+  {a: T.cross, b: T.cross + 10, x: 1750, y: 960, s: 0.86, e: ease.out},
+  {a: T.cross + 10, b: T.x10, x: 1765, s: 0.9, e: lin},
   // ×10: the hero pull-back over all ten tanks as they regroup.
   {a: T.x10, b: T.miliar + 26, x: GX, y: 1185, s: 0.42},
   {a: T.miliar + 26, b: T.trap, x: GX + 20, s: 0.44, e: lin},
@@ -99,7 +101,9 @@ const MOVES: Move[] = [
   {a: END_FROM, b: T.narrationEnd + 20, x: 1470, y: 935, s: 1.38, e: lin},
 ];
 const PUNCH: Array<[number, number]> = [
-  [T.enam0, 0.04], [T.setahun0, 0.05], [T.tujuh0 + 14, 0.03], [T.dua0, 0.03], [T.sama1, 0.04], [T.miliar, 0.03], [T.likuidasi, 0.07], [T.nol, 0.04], [T.ngerakit, 0.04],
+  [T.enam0, 0.04], [T.setahun0, 0.05], [T.tumbuh + 4, 0.025], [T.tumbuh + 22, 0.035], [T.why + 3, 0.03], [T.tujuh0 + 14, 0.03], [T.dua0, 0.03],
+  [T.modalnya, 0.03], [T.sejuta, 0.04], [T.sama1, 0.04], [T.miliar, 0.03], [T.tahun1 + 2, 0.025], [T.lebih1, 0.03], [T.cuan0 - 4, 0.03],
+  [T.likuidasi, 0.07], [T.nol, 0.04], [T.ngerakit, 0.04],
 ];
 const camBase = (f: number): Cam => {
   let c = {...START};
@@ -187,8 +191,8 @@ const headlines = (f: number): HL[] => {
     {from: T.kesepuluh - 2, to: T.setorannya - 4, l1: {text: '100 JUTA KE-10', size: 66}, kind: 'blur', l2: big('12 BULAN'), l2at: T.cuma0 + 6, kind2: 'scale'},
     {from: T.setorannya + 2, to: T.setup - 3, l1: {text: 'SETORANNYA SAMA', size: 60}, kind: 'wipe', l2: big('Rp1 JUTA SEBULAN', C.white, 80), l2at: T.sama0, kind2: 'wipe'},
     {from: T.sisihin, to: T.why - 4, l1: {text: 'SISIHIN Rp1 JUTA SEBULAN', size: 60}, kind: 'rise', l2: big('+10% SETAHUN', C.green, 84), l2at: T.tumbuh + 4, kind2: 'scale'},
-    {from: T.why + 3, to: T.engine - 4, l1: {text: '100 JUTA PERTAMA', size: 60}, kind: 'blur', l2: {text: 'KEBANYAKAN SETORAN LO', size: 60, color: C.blue, weight: 700}, l2at: T.setoran0, kind2: 'wipe'},
-    {from: T.engine + 6, to: T.x10 - 4, l1: {text: <>Modal <Num w="4.6em" color={C.blue}>{rb(balAt(m))}</Num></>, size: 66, weight: 700}, kind: 'scale', l2: f < T.sama1 ? {text: <>Cuan sebulan <Num w="4.4em" color={C.green}>+{rb(balAt(m) * I)}</Num></>, size: 66, weight: 700} : {text: <><span style={{color: C.green}}>Cuan</span> = <span style={{color: C.blue}}>setoran</span></>, size: 76, weight: 800}, l2at: f < T.sama1 ? T.kecil0 : T.sama1, kind2: f < T.sama1 ? 'rise' : 'scale'},
+    {from: T.why + 3, to: T.engine - 4, l1: {text: '100 JUTA PERTAMA', size: 60}, kind: 'cut', l2: {text: 'KEBANYAKAN SETORAN LO', size: 60, color: C.blue, weight: 700}, l2at: T.setoran0, kind2: 'wipe'},
+    {from: SPLIT_END + 8, to: T.x10 - 4, l1: {text: <>Modal <Num w="4.6em" color={C.blue}>{rb(balAt(m))}</Num></>, size: 66, weight: 700}, kind: 'scale', l2: f < T.sama1 ? {text: <>Cuan sebulan <Num w="4.4em" color={C.green}>+{rb(balAt(m) * I)}</Num></>, size: 66, weight: 700} : {text: <><span style={{color: C.green}}>Cuan</span> = <span style={{color: C.blue}}>setoran</span></>, size: 76, weight: 800}, l2at: f < T.sama1 ? T.kecil0 : T.sama1, kind2: f < T.sama1 ? 'rise' : 'scale'},
     {from: T.x10 + 4, to: T.trap - 4, l1: big('1 MILIAR', C.white, 96), kind: 'scale', l2: {text: 'TAHUN KE-23', size: 60}, l2at: T.tahun1, kind2: 'wipe'},
     {from: T.ngebosenin - 2, to: T.jalan - 2, l1: {text: 'FASE 1:', size: 60}, l2: {text: 'NGEBOSENIN', size: 84, weight: 800, color: C.muted}, kind: 'blur', l2at: T.ngebosenin + 4, kind2: 'scale'},
     {from: T.jalan, to: T.likuidasi - 3, l1: {text: 'JALAN PINTAS?', size: 76, color: C.red, weight: 800}, kind: 'cut'},
@@ -246,8 +250,8 @@ const WorldView = ({f}: {f: number}) => {
 
   // The split (why): blue dots to a block on the left, green to the right, back before the engine beat.
   const splitOut = (i: number, color: 'blue' | 'green') => {
-    if (f < T.why || f >= T.engine) return 0;
-    const back = ramp(f, T.engine - 18 + (i % 10) * 0.6, T.engine - 4 + (i % 10) * 0.6, ease.inOut);
+    if (f < T.why || f >= SPLIT_END) return 0;
+    const back = ramp(f, T.engine + 2 + (i % 10) * 0.6, T.engine + 14 + (i % 10) * 0.6, ease.inOut);
     const go = color === 'blue' ? ramp(f, T.tujuh0 + i * 0.22, T.tujuh0 + i * 0.22 + 12, ease.out) : ramp(f, T.cuannya0 + (i - 74) * 0.3, T.cuannya0 + (i - 74) * 0.3 + 12, ease.out);
     return go * (1 - back);
   };
@@ -283,7 +287,7 @@ const WorldView = ({f}: {f: number}) => {
       s = mix(1, 0.95, p);
     }
     if (!inX10 && (x + 260 < x0 || x - 260 > x1)) continue;
-    if (k > 1 && f >= T.tujuh0 - 10 && f < T.engine) continue;
+    if (k > 1 && f >= T.tujuh0 - 10 && f < SPLIT_END) continue;
     const st = tankAt(k, m);
     const isReset = f >= T.reset && f < PAY_FROM && k === 1;
     const glassO = isReset && fallD >= 0 ? (fallD < 1 ? 0 : 0) : 1;
@@ -299,7 +303,7 @@ const WorldView = ({f}: {f: number}) => {
           s={s}
           lit={st.lit}
           blue={st.blue}
-          override={k === 1 ? (f >= T.why && f < T.engine ? split : isReset ? shatter : undefined) : undefined}
+          override={k === 1 ? (f >= T.why && f < SPLIT_END ? split : isReset ? shatter : undefined) : undefined}
           glassO={glassO}
           nozzle={pipeO}
           stream={k === act && !(f >= T.setup && f < DROP_LAND - 6) ? stream : 0}
@@ -376,14 +380,14 @@ const WorldView = ({f}: {f: number}) => {
   const arrowO = trapOn ? 1 - ramp(f, T.likuidasi - 4, T.likuidasi + 4) : 0;
 
   // ×10: the 1 miliar bar under the grid (27.5% deposits, 72.5% growth).
-  const barT = inX10 ? ramp(f, T.lebih1 - 4, T.lebih1 + 30, ease.inOut) : 0;
+  const barT = inX10 ? ramp(f, T.lebih1 - 2, T.lebih1 + 18, ease.out) : 0;
   const barW = 2120;
   const blueShare = 277 / balAt(277);
 
   // Why: the two blocks' numbers.
   const blueNum = ramp(f, T.tujuh0 + 4, T.tujuh0 + 26, ease.out);
-  const greenNum = ramp(f, T.dua0 - 4, T.dua0 + 16, ease.out);
-  const blocksO = f >= T.why && f < T.engine ? 1 - ramp(f, T.engine - 18, T.engine - 8) : 0;
+  const greenNum = ramp(f, T.dua0 - 6, T.dua0 + 10, ease.out);
+  const blocksO = f >= T.why && f < SPLIT_END ? 1 - ramp(f, T.engine + 2, T.engine + 10) : 0;
 
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -417,7 +421,7 @@ const WorldView = ({f}: {f: number}) => {
               <rect x={GX - barW / 2} y={1760} width={barW} height={64} rx={14} fill={C.dim} />
               <rect x={GX - barW / 2} y={1760} width={barW * Math.min(blueShare, barT)} height={64} rx={14} fill={C.blue} />
               {barT > blueShare && <rect x={GX - barW / 2 + barW * blueShare} y={1760} width={barW * (barT - blueShare)} height={64} fill={C.green} />}
-              <g opacity={ramp(f, T.cuan0 - 14, T.cuan0 - 4)}>
+              <g opacity={ramp(f, T.cuan0 - 6, T.cuan0 - 2)}>
                 <text x={GX - barW / 2} y={1910} fontFamily={fonts.heading} fontWeight={800} fontSize={84} fill={C.blue}>
                   Setoran 27,5%
                 </text>
@@ -490,7 +494,7 @@ const Block = ({n, cols, pitch, r, color, x, y, at, o = 1}: {n: number; cols: nu
 const Payoff = ({f}: {f: number}) => {
   const lever = f >= T.naikin;
   const blocksOut = ramp(f, T.naikin - 2, T.naikin + 8, ease.in);
-  const punch = 1 + 0.06 * imp(f - T.setoran3);
+  const punch = 1 + 0.05 * imp(f - T.ngaruh) + 0.06 * imp(f - T.setoran3);
   const dimGreen = 1 - 0.65 * ramp(f, T.bukan1, T.bukan1 + 8);
   const rows: Array<[string, number, number]> = [
     ['Rp1 jt', firstHundredAt(1), T.naikin + 2],
@@ -503,19 +507,19 @@ const Payoff = ({f}: {f: number}) => {
         <g transform={`translate(0 ${-blocksOut * 500})`} opacity={1 - blocksOut}>
           <g transform={`translate(330 1180) scale(${punch}) translate(-330 -1180)`}>
             <Block n={74} cols={8} pitch={38} r={16} color={C.deep} x={200} y={1300} at={PAY_FROM + 8} />
-            <text x={333} y={880} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={64} fill={C.deep} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 30)}>
+            <text x={333} y={880} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={64} fill={C.deep} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 24)}>
               74 juta
             </text>
-            <text x={333} y={1380} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.ink} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 30)}>
+            <text x={333} y={1380} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.ink} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 24)}>
               Setoran lo
             </text>
           </g>
           <g opacity={dimGreen}>
             <Block n={26} cols={8} pitch={38} r={16} color="#0E9F7A" x={620} y={1300} at={PAY_FROM + 16} />
-            <text x={753} y={1130} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={64} fill="#0E9F7A" opacity={ramp(f, PAY_FROM + 26, PAY_FROM + 36)}>
+            <text x={753} y={1130} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={64} fill="#0E9F7A" opacity={ramp(f, PAY_FROM + 30, PAY_FROM + 34)}>
               26 juta
             </text>
-            <text x={753} y={1380} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.ink} opacity={ramp(f, PAY_FROM + 26, PAY_FROM + 36)}>
+            <text x={753} y={1380} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.ink} opacity={ramp(f, PAY_FROM + 30, PAY_FROM + 34)}>
               Cuan
             </text>
           </g>
