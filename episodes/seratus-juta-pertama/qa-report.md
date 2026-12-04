@@ -97,15 +97,21 @@ All NO.
 ## Part B — Visual-quality audit
 
 ### Technical
-- ffprobe and loudness: filled in from the final render below.
+- ffprobe: 1080×1920, 30 fps, H.264 + AAC, **60.3 s** (57.61 s narration + 0.6 s tail + 2 s outro).
+- Loudness: −14.0 LUFS integrated, LRA 2.5 LU, peak −1.3 dBFS. `validate` passed inside `npm run render`.
 
-### Pace (`npm run pace`)
-Filled in from the final render below.
+### Pace (`npm run pace`, final render, outro excluded)
+- Still time **7.9%** · longest still **1.27 s** · no still stretch over 1.5 s · first change 0.07 s.
+- Events: 37.1/min · median gap 1.17 s.
+- Max gap: **4.67 s** (11.6–16.2 s) by the detector. It is measured against the previous second's motion, so the camera carrying the juta into the tank hides the "+10% setahun" pop (13.3 s) and the drop landing (13.9 s). Counting hard changes (frame diff at or above the cut/flip/flash level, now in `pace --json` as `hardTimes`) as events, as for buffett-tiga-surat, the **max gap is 3.8 s** (30.4–34.2 s, the 1 miliar pull-back).
 
 ### Frames checked
 - Estimated timing: the 16 Gate 2 frames and a 16-frame layout sweep.
 - Real timing: an 18-frame sheet at the key words (enam, setahun, tiga, sisihin, tujuh, dua, kecil, sejuta, sama, miliar, ngebosenin, leverage, likuidasi, nol, setoran, jaga, ngerakit, the last frame).
-- The encoded MP4: filled in below.
+- The encoded MP4 (`output/seratus-juta-pertama-review/mp4-seams.jpg`), 43 frames:
+  - the first 3 s;
+  - before/mid/after every seam: snap whip, cut to the worker, carry, why, split → engine, cross, 1 miliar, cut back to the worker, reset whip, likuidasi flash, flood in, flood out;
+  - the last 2 s and the outro.
 
 ### Layout and opening
 - No text over graphics:
