@@ -24,7 +24,8 @@ export const C = {
 export const FLOOR = 1230;
 export const PIPE_Y = 700;
 export const FUNNEL_X = 1000;
-export const TX = (k: number) => 1300 + (k - 1) * 600;
+/** Tank k's centre. Tank 1 sits 450 right of the funnel, so close-ups on it keep the funnel out of frame (and out of the headline zone). */
+export const TX = (k: number) => 1450 + (k - 1) * 600;
 export const TANK_Y = 960;
 export const PITCH = 34;
 
@@ -94,7 +95,7 @@ export const Tank = ({x, y, s = 1, lit, blue, override, glassO = 1, nozzle = 0, 
       {drops}
       {/* base / engine housing */}
       <rect x={-200} y={190} width={400} height={80} rx={14} fill="#0E1D3A" stroke="#1E3561" strokeWidth={3} />
-      <text x={-172} y={244} fontFamily={fonts.mono} fontWeight={700} fontSize={30} fill={C.muted}>
+      <text x={-172} y={244} fontFamily={fonts.heading} fontWeight={700} fontSize={30} fill={C.muted}>
         #{k}
       </text>
       {gear && <Gear x={0} y={230} r={46} teeth={12} angle={gearAngle} color={C.blue} />}
@@ -114,11 +115,11 @@ export const Tank = ({x, y, s = 1, lit, blue, override, glassO = 1, nozzle = 0, 
       </g>
       {label && labelO > 0.01 && (
         <g opacity={labelO}>
-          <text x={0} y={350} textAnchor="middle" fontFamily={fonts.mono} fontWeight={800} fontSize={66} fill={C.white}>
+          <text x={0} y={350} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={70} fill={C.white}>
             {label}
           </text>
           {sub && (
-            <text x={0} y={420} textAnchor="middle" fontFamily={fonts.mono} fontWeight={600} fontSize={40} fill={C.muted}>
+            <text x={0} y={420} textAnchor="middle" fontFamily={fonts.body} fontWeight={500} fontSize={40} fill={C.muted}>
               {sub}
             </text>
           )}
@@ -181,7 +182,7 @@ export const Hall = ({x0, x1}: {x0: number; x1: number}) => {
 
 export const Floor = ({x0, x1}: {x0: number; x1: number}) => (
   <g>
-    <rect x={x0} y={FLOOR} width={x1 - x0} height={1400} fill={C.floor} />
+    <rect x={x0} y={FLOOR} width={x1 - x0} height={4000} fill={C.floor} />
     <rect x={x0} y={FLOOR} width={x1 - x0} height={4} fill="#1E3561" />
   </g>
 );
@@ -191,19 +192,19 @@ export const WageCard = ({x, y, o, s = 1}: {x: number; y: number; o: number; s?:
   if (o <= 0.01) return null;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
-      <rect x={0} y={0} width={860} height={300} rx={26} fill="#0E1D3A" stroke="#2A4677" strokeWidth={3} />
-      <rect x={0} y={0} width={14} height={300} rx={7} fill={C.deep} />
-      <text x={48} y={66} fontFamily={fonts.mono} fontWeight={700} fontSize={28} letterSpacing="0.08em" fill={C.muted}>
-        RATA-RATA UPAH BURUH · AGUSTUS 2026
+      <rect x={0} y={0} width={860} height={270} rx={26} fill="#0E1D3A" stroke="#2A4677" strokeWidth={3} />
+      <rect x={0} y={0} width={14} height={270} rx={7} fill={C.deep} />
+      <text x={48} y={62} fontFamily={fonts.body} fontWeight={600} fontSize={32} fill={C.muted}>
+        Rata-rata upah buruh di Indonesia
       </text>
-      <text x={44} y={178} fontFamily={fonts.heading} fontWeight={800} fontSize={104} fill={C.white}>
-        Rp3,42 juta
-        <tspan fontSize={44} fontWeight={600} fill={C.muted}>
-          {' '}/bulan
+      <text x={44} y={166} fontFamily={fonts.heading} fontWeight={800} fontSize={100} fill={C.white}>
+        Rp3,<tspan dx={-14}>42</tspan> juta
+        <tspan fontSize={42} fontWeight={600} fill={C.muted}>
+          {' '}per bulan
         </tspan>
       </text>
-      <text x={48} y={250} fontFamily={fonts.mono} fontWeight={600} fontSize={24} fill={C.muted}>
-        Sumber: BPS, Sakernas Agustus 2026 (via Katadata, 6 Nov 2026)
+      <text x={48} y={228} fontFamily={fonts.body} fontWeight={500} fontSize={25} fill={C.muted}>
+        Agustus 2026. Sumber: BPS (Sakernas), dikutip Katadata 6 Nov 2026
       </text>
     </g>
   );
@@ -219,8 +220,8 @@ export const WageBar = ({x, y, o, grow, sliceAt}: {x: number; y: number; o: numb
       <rect x={x} y={y} width={full * grow} height={64} rx={12} fill="#1E3561" />
       {sliceAt <= 0 && grow > 0.7 && <rect x={x + full - unit} y={y} width={unit * Math.min(1, (grow - 0.7) / 0.3)} height={64} rx={12} fill={C.blue} />}
       {grow > 0.98 && (
-        <text x={x + 18} y={y + 44} fontFamily={fonts.mono} fontWeight={700} fontSize={30} fill={C.white}>
-          GAJI Rp3,42 JT
+        <text x={x + 20} y={y + 43} fontFamily={fonts.heading} fontWeight={700} fontSize={32} fill={C.white}>
+          Gaji Rp3,42 jt
         </text>
       )}
     </g>

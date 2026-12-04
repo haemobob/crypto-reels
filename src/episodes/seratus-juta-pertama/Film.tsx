@@ -6,9 +6,7 @@
  */
 import type {CSSProperties, ReactNode} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {Actor, Pill, type Pose} from '../../components/actors';
-import {MicroCaptions} from '../../components/MicroCaptions';
-import {useEpisode} from '../../lib/cues';
+import {Worker, workerPoseAt} from './Worker';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
 import {CROSS_MONTH, I, TANKS, balAt, firstHundredAt, grownBy, tankAt} from './sim';
@@ -54,13 +52,13 @@ export const monthAt = (f: number): number => {
 type Cam = {x: number; y: number; s: number};
 type Move = {a: number; b: number; x?: number; y?: number; s?: number; e?: (t: number) => number};
 const GX = 4000;
-const START: Cam = {x: 1300, y: 960, s: 1.45};
+const START: Cam = {x: 1470, y: 935, s: 1.38};
 const MOVES: Move[] = [
   // Hook: a steady push while the first tank fills.
-  {a: 0, b: T.snap, x: 1320, y: 950, s: 1.56, e: lin},
+  {a: 0, b: T.snap, x: 1470, y: 935, s: 1.46, e: lin},
   // "Tapi seratus juta kesepuluh?": whip along the row to tank 10.
-  {a: T.snap + 6, b: T.kesepuluh, x: TX(10), y: 960, s: 1.45},
-  {a: T.kesepuluh, b: T.setorannya, x: TX(10) + 30, s: 1.55, e: lin},
+  {a: T.snap + 6, b: T.kesepuluh, x: TX(10), y: 935, s: 1.38},
+  {a: T.kesepuluh, b: T.setorannya, x: TX(10) + 30, s: 1.45, e: lin},
   // "Setorannya sama persis": pull back to the pipe and its nozzle.
   {a: T.setorannya, b: T.setorannya + 26, y: 880, s: 1.0, e: ease.out},
   {a: T.setorannya + 26, b: T.setup, x: TX(10) + 70, s: 0.96, e: lin},
@@ -68,36 +66,37 @@ const MOVES: Move[] = [
   {a: T.setup, b: T.setup, x: 520, y: 930, s: 1.0},
   {a: T.setup, b: T.sisihin, x: 560, s: 1.06, e: lin},
   {a: T.sisihin, b: T.sisihin + 34, x: 1000, y: 900, s: 1.1},
-  {a: T.sisihin + 34, b: DROP_LAND - 2, x: 1300, y: 960, s: 1.35},
-  {a: DROP_LAND - 2, b: T.why, x: 1310, s: 1.42, e: lin},
+  {a: T.sisihin + 34, b: DROP_LAND - 2, x: 1450, y: 960, s: 1.35},
+  {a: DROP_LAND - 2, b: T.why, x: 1460, s: 1.42, e: lin},
   // Why: push while it fills, then pull back for the split.
   {a: T.why, b: T.tujuh0 - 8, s: 1.5, e: lin},
-  {a: T.tujuh0 - 8, b: T.tujuh0 + 12, x: 1290, y: 960, s: 0.86, e: ease.out},
-  {a: T.tujuh0 + 12, b: T.cuannya0, x: 1275, s: 0.9, e: lin},
-  {a: T.cuannya0, b: T.cuannya0 + 20, x: 1320, s: 0.92},
-  {a: T.cuannya0 + 20, b: T.engine, x: 1305, s: 0.96, e: lin},
+  {a: T.tujuh0 - 8, b: T.tujuh0 + 12, x: 1440, y: 960, s: 0.86, e: ease.out},
+  {a: T.tujuh0 + 12, b: T.cuannya0, x: 1425, s: 0.9, e: lin},
+  {a: T.cuannya0, b: T.cuannya0 + 20, x: 1470, s: 0.92},
+  {a: T.cuannya0 + 20, b: T.engine, x: 1455, s: 0.96, e: lin},
   // Engine: in on the machine; ease back as it speeds up.
-  {a: T.engine, b: T.engine + 20, x: 1300, y: 985, s: 1.45, e: ease.out},
-  {a: T.engine + 20, b: T.tapi1, s: 1.52, e: lin},
-  {a: T.tapi1, b: T.nambah1 + 8, y: 965, s: 1.36},
-  {a: T.nambah1 + 8, b: T.cross, x: 1330, e: lin},
+  // (framed so the funnel stays off the left edge and the pipe below the headline zone)
+  {a: T.engine, b: T.engine + 20, x: 1530, y: 950, s: 1.3, e: ease.out},
+  {a: T.engine + 20, b: T.tapi1, s: 1.34, e: lin},
+  {a: T.tapi1, b: T.nambah1 + 8, y: 950, s: 1.24},
+  {a: T.nambah1 + 8, b: T.cross, x: 1560, e: lin},
   // Cross: slide to see tanks 1 and 2 together.
-  {a: T.cross, b: T.cross + 36, x: 1600, y: 960, s: 0.95},
-  {a: T.cross + 36, b: T.x10, x: 1660, s: 1.03, e: lin},
+  {a: T.cross, b: T.cross + 36, x: 1750, y: 960, s: 0.86},
+  {a: T.cross + 36, b: T.x10, x: 1765, s: 0.9, e: lin},
   // ×10: the hero pull-back over all ten tanks as they regroup.
   {a: T.x10, b: T.miliar + 26, x: GX, y: 1185, s: 0.42},
   {a: T.miliar + 26, b: T.trap, x: GX + 20, s: 0.44, e: lin},
   // Trap: hard cut back to the worker; drift toward the shortcut.
-  {a: T.trap, b: T.trap, x: 800, y: 960, s: 0.7},
-  {a: T.trap, b: T.jalan, x: 760, s: 0.74, e: lin},
-  {a: T.jalan, b: T.jalan + 22, x: 720, y: 920, s: 0.78, e: ease.out},
-  {a: T.jalan + 22, b: T.reset, x: 700, s: 0.8, e: lin},
+  {a: T.trap, b: T.trap, x: 860, y: 960, s: 0.7},
+  {a: T.trap, b: T.jalan, x: 820, s: 0.74, e: lin},
+  {a: T.jalan, b: T.jalan + 22, x: 780, y: 920, s: 0.78, e: ease.out},
+  {a: T.jalan + 22, b: T.reset, x: 760, s: 0.8, e: lin},
   // Reset: back to the tank; it breaks.
-  {a: T.reset, b: T.likuidasi - 6, x: 1300, y: 975, s: 1.25},
+  {a: T.reset, b: T.likuidasi - 6, x: 1510, y: 975, s: 1.25},
   {a: T.likuidasi - 6, b: PAY_FROM, s: 1.12, e: lin},
   // End: back in the world, pushing in to the opening frame (the loop).
-  {a: END_FROM, b: END_FROM, x: 1300, y: 990, s: 1.25},
-  {a: END_FROM, b: T.narrationEnd + 20, x: 1300, y: 960, s: 1.45, e: lin},
+  {a: END_FROM, b: END_FROM, x: 1500, y: 960, s: 1.2},
+  {a: END_FROM, b: T.narrationEnd + 20, x: 1470, y: 935, s: 1.38, e: lin},
 ];
 const PUNCH: Array<[number, number]> = [
   [T.enam0, 0.04], [T.setahun0, 0.05], [T.tujuh0 + 14, 0.03], [T.dua0, 0.03], [T.sama1, 0.04], [T.miliar, 0.03], [T.likuidasi, 0.07], [T.nol, 0.04], [T.ngerakit, 0.04],
@@ -124,7 +123,12 @@ const camTransform = (c: Cam & {dx: number; dy: number}) => `translate(${540 + c
 
 // ---------------------------------------------------------------------------------------------------------------
 // Headline zone (screen space): one idea at a time, lands and holds.
-type Line = {text: ReactNode; size?: number; color?: string; mono?: boolean; weight?: number};
+type Line = {text: ReactNode; size?: number; color?: string; mono?: boolean; weight?: number; /** Tabular digits, only for lines whose number counts. */ tnum?: boolean};
+
+/** A changing number held in a fixed-width box, so the line doesn't jitter while it counts (proportional digits). */
+const Num = ({children, w, color}: {children: ReactNode; w: string; color: string}) => (
+  <span style={{display: 'inline-block', minWidth: w, textAlign: 'left', color}}>{children}</span>
+);
 type HL = {from: number; to: number; l1?: Line; l2?: Line; l2at?: number; kind?: 'rise' | 'blur' | 'scale' | 'wipe' | 'cut'; kind2?: 'rise' | 'blur' | 'scale' | 'wipe' | 'cut'};
 
 const enterCss = (kind: HL['kind'], t: number): CSSProperties => {
@@ -146,7 +150,7 @@ const enterCss = (kind: HL['kind'], t: number): CSSProperties => {
 };
 
 const LineView = ({line, ink}: {line: Line; ink: string}) => (
-  <div style={{fontFamily: line.mono ? fonts.mono : fonts.heading, fontWeight: line.weight ?? (line.mono ? 800 : 600), fontSize: line.size ?? 60, color: line.color ?? ink, letterSpacing: line.mono ? '0' : '-0.01em', lineHeight: 1.12, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{line.text}</div>
+  <div style={{fontFamily: fonts.heading, fontWeight: line.weight ?? (line.mono ? 800 : 600), fontSize: line.size ?? 60, color: line.color ?? ink, letterSpacing: line.mono ? '-0.02em' : '-0.01em', lineHeight: 1.12, whiteSpace: 'nowrap', fontVariantNumeric: line.tnum ? 'tabular-nums' : 'normal'}}>{line.text}</div>
 );
 
 const Headline = ({f, items, ink}: {f: number; items: HL[]; ink: string}) => {
@@ -177,22 +181,38 @@ const rb = (juta: number) => (juta >= 0.995 ? `Rp${(Math.round(juta * 10) / 10).
 
 const headlines = (f: number): HL[] => {
   const m = monthAt(f);
-  const big = (text: ReactNode, color = C.blue, size = 96): Line => ({text, size, color, mono: true});
+  const big = (text: ReactNode, color = C.blue, size = 100): Line => ({text, size, color, mono: true, weight: 800});
   return [
-    {from: -5, to: T.snap - 4, l1: {text: '100 JUTA PERTAMA', size: 66}, kind: 'rise', l2: f < T.enam0 ? big(`BULAN ${Math.floor(m)}`, C.white, 84) : big('6 TAHUN+'), l2at: f < T.enam0 ? -5 : T.enam0, kind2: f < T.enam0 ? 'cut' : 'scale'},
+    {from: -5, to: T.snap - 4, l1: {text: '100 JUTA PERTAMA', size: 66}, kind: 'rise', l2: f < T.enam0 ? {...big(`BULAN ${Math.floor(m)}`, C.white, 84), tnum: true} : big('6 TAHUN+'), l2at: f < T.enam0 ? -5 : T.enam0, kind2: f < T.enam0 ? 'cut' : 'scale'},
     {from: T.kesepuluh - 2, to: T.setorannya - 4, l1: {text: '100 JUTA KE-10', size: 66}, kind: 'blur', l2: big('12 BULAN'), l2at: T.cuma0 + 6, kind2: 'scale'},
-    {from: T.setorannya + 2, to: T.setup - 3, l1: {text: 'SETORANNYA SAMA', size: 60}, kind: 'wipe', l2: big('Rp1 JT/BULAN', C.white, 80), l2at: T.sama0, kind2: 'wipe'},
-    {from: T.sisihin, to: T.why - 4, l1: {text: 'SISIHIN Rp1 JT/BULAN', size: 60}, kind: 'rise', l2: big('+10%/TAHUN', C.green, 84), l2at: T.tumbuh + 4, kind2: 'scale'},
+    {from: T.setorannya + 2, to: T.setup - 3, l1: {text: 'SETORANNYA SAMA', size: 60}, kind: 'wipe', l2: big('Rp1 JUTA SEBULAN', C.white, 80), l2at: T.sama0, kind2: 'wipe'},
+    {from: T.sisihin, to: T.why - 4, l1: {text: 'SISIHIN Rp1 JUTA SEBULAN', size: 60}, kind: 'rise', l2: big('+10% SETAHUN', C.green, 84), l2at: T.tumbuh + 4, kind2: 'scale'},
     {from: T.why + 3, to: T.engine - 4, l1: {text: '100 JUTA PERTAMA', size: 60}, kind: 'blur', l2: {text: 'KEBANYAKAN SETORAN LO', size: 60, color: C.blue, weight: 700}, l2at: T.setoran0, kind2: 'wipe'},
-    {from: T.engine + 6, to: T.x10 - 4, l1: {text: <>MODAL <span style={{color: C.blue}}>{rb(balAt(m))}</span></>, size: 62, mono: true}, kind: 'scale', l2: f < T.sama1 ? {text: <>CUAN <span style={{color: C.green}}>+{rb(balAt(m) * I)}</span>/BLN</>, size: 62, mono: true} : {text: <><span style={{color: C.green}}>CUAN</span> = <span style={{color: C.blue}}>SETORAN</span></>, size: 66, mono: true}, l2at: f < T.sama1 ? T.kecil0 : T.sama1, kind2: f < T.sama1 ? 'rise' : 'scale'},
+    {from: T.engine + 6, to: T.x10 - 4, l1: {text: <>Modal <Num w="4.6em" color={C.blue}>{rb(balAt(m))}</Num></>, size: 66, weight: 700}, kind: 'scale', l2: f < T.sama1 ? {text: <>Cuan sebulan <Num w="4.4em" color={C.green}>+{rb(balAt(m) * I)}</Num></>, size: 66, weight: 700} : {text: <><span style={{color: C.green}}>Cuan</span> = <span style={{color: C.blue}}>setoran</span></>, size: 76, weight: 800}, l2at: f < T.sama1 ? T.kecil0 : T.sama1, kind2: f < T.sama1 ? 'rise' : 'scale'},
     {from: T.x10 + 4, to: T.trap - 4, l1: big('1 MILIAR', C.white, 96), kind: 'scale', l2: {text: 'TAHUN KE-23', size: 60}, l2at: T.tahun1, kind2: 'wipe'},
     {from: T.ngebosenin - 2, to: T.jalan - 2, l1: {text: 'FASE 1:', size: 60}, l2: {text: 'NGEBOSENIN', size: 84, weight: 800, color: C.muted}, kind: 'blur', l2at: T.ngebosenin + 4, kind2: 'scale'},
     {from: T.jalan, to: T.likuidasi - 3, l1: {text: 'JALAN PINTAS?', size: 76, color: C.red, weight: 800}, kind: 'cut'},
-    {from: T.likuidasi, to: PAY_FROM - 4, l1: {text: 'LIKUIDASI', size: 84, color: C.red, weight: 800}, kind: 'scale', l2: big(`BULAN ${Math.round(mix(Math.floor(monthAt(T.likuidasi)), 0, ramp(f, T.jam, T.nol, ease.inOut)))}`, C.white, 84), l2at: T.jam, kind2: 'cut'},
+    {from: T.likuidasi, to: PAY_FROM - 4, l1: {text: 'LIKUIDASI', size: 84, color: C.red, weight: 800}, kind: 'scale', l2: {...big(`BULAN ${Math.round(mix(Math.floor(monthAt(T.likuidasi)), 0, ramp(f, T.jam, T.nol, ease.inOut)))}`, C.white, 84), tnum: true}, l2at: T.jam, kind2: 'cut'},
     {from: PAY_FROM + 6, to: T.naikin - 4, l1: {text: '100 JUTA PERTAMA:', size: 60}, l2: {text: 'SETORAN > CUAN', size: 84, weight: 800, color: C.deep}, l2at: T.setoran3, kind: 'blur', kind2: 'scale'},
     {from: T.naikin, to: END_FROM - 4, l1: {text: 'NAIKIN SETORAN', size: 72, weight: 800, color: C.deep}, kind: 'cut', l2: {text: 'JAGA MODAL', size: 72, weight: 800}, l2at: T.jaga, kind2: 'scale'},
     {from: END_FROM + 4, to: T.narrationEnd + 40, l1: {text: '6 TAHUN', size: 84, weight: 800, mono: true}, kind: 'blur', l2: f < T.ngerakit ? {text: 'BUKAN LAMBAT', size: 64} : {text: 'NGERAKIT MESIN', size: 72, weight: 800, color: C.blue}, l2at: f < T.ngerakit ? T.lambat : T.ngerakit, kind2: f < T.ngerakit ? 'wipe' : 'scale'},
   ];
+};
+
+/** A warning sign on the shortcut: sentence case, red outline, pops on its word. */
+const Tag = ({x, y, text, at, f}: {x: number; y: number; text: string; at: number; f: number}) => {
+  const t = ramp(f, at, at + 9, ease.out);
+  if (t <= 0) return null;
+  const w = text.length * 23 + 48;
+  const s = 0.8 + 0.2 * t + Math.sin(Math.PI * t) * 0.06;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={Math.min(1, t * 2)}>
+      <rect x={-w / 2} y={-34} width={w} height={68} rx={16} fill="#2A0E16" stroke={C.red} strokeWidth={4} />
+      <text x={0} y={14} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.white}>
+        {text}
+      </text>
+    </g>
+  );
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -286,7 +306,7 @@ const WorldView = ({f}: {f: number}) => {
           gear={k === 1}
           gearAngle={gearAngle}
           extraGears={f >= END_FROM ? ramp(f, T.ngerakit - 4, T.ngerakit + 14, ease.out) : 0}
-          label={inX10 ? `${TANKS[k - 1].months} BLN` : undefined}
+          label={inX10 ? `${TANKS[k - 1].months} bulan` : undefined}
           labelO={inX10 ? ramp(f, T.tahun1 - 6 + (k - 1) * 2.5, T.tahun1 + 2 + (k - 1) * 2.5, ease.out) : 0}
         />
         {isReset && ghost > 0 && (
@@ -335,13 +355,21 @@ const WorldView = ({f}: {f: number}) => {
     slice = (
       <g>
         <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={Math.min(w, h) / 2} fill={C.blue} />
-        <text x={x} y={y - h / 2 - 18} textAnchor="middle" fontFamily={fonts.mono} fontWeight={800} fontSize={40} fill={C.white} opacity={1 - ramp(fly, 0.6, 0.9)}>
-          Rp1 JT
+        <text x={x} y={y - h / 2 - 18} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={44} fill={C.white} opacity={1 - ramp(fly, 0.6, 0.9)}>
+          Rp1 juta
         </text>
       </g>
     );
   }
-  const pose = trapOn ? (f >= T.jalan ? 'point' : f >= T.ngebosenin ? 'slump' : 'stand') : f >= T.sisihin - 6 && f < T.sisihin + 20 ? 'hold' : 'stand';
+  const expr = trapOn
+    ? f >= T.jalan - 2
+      ? ({brow: 1, eye: 'wide', mouth: 'o'} as const)
+      : f >= T.ngebosenin - 2
+        ? ({brow: -0.4, eye: 'down', mouth: 'sigh'} as const)
+        : ({brow: 0, eye: 'open', mouth: 'flat'} as const)
+    : f >= T.sisihin - 4
+      ? ({brow: 0.3, eye: 'happy', mouth: 'smile'} as const)
+      : ({brow: 0, eye: 'open', mouth: 'flat'} as const);
 
   // Trap: the shortcut arrow and its two signs.
   const arrow = trapOn ? ramp(f, T.jalan - 2, T.jalan + 14, ease.out) : 0;
@@ -390,11 +418,11 @@ const WorldView = ({f}: {f: number}) => {
               <rect x={GX - barW / 2} y={1760} width={barW * Math.min(blueShare, barT)} height={64} rx={14} fill={C.blue} />
               {barT > blueShare && <rect x={GX - barW / 2 + barW * blueShare} y={1760} width={barW * (barT - blueShare)} height={64} fill={C.green} />}
               <g opacity={ramp(f, T.cuan0 - 14, T.cuan0 - 4)}>
-                <text x={GX - barW / 2} y={1910} fontFamily={fonts.mono} fontWeight={800} fontSize={76} fill={C.blue}>
-                  SETORAN 27,5%
+                <text x={GX - barW / 2} y={1910} fontFamily={fonts.heading} fontWeight={800} fontSize={84} fill={C.blue}>
+                  Setoran 27,5%
                 </text>
-                <text x={GX + barW / 2} y={1910} textAnchor="end" fontFamily={fonts.mono} fontWeight={800} fontSize={76} fill={C.green}>
-                  CUAN 72,5%
+                <text x={GX + barW / 2} y={1910} textAnchor="end" fontFamily={fonts.heading} fontWeight={800} fontSize={84} fill={C.green}>
+                  Cuan 72,5%
                 </text>
               </g>
             </g>
@@ -403,38 +431,38 @@ const WorldView = ({f}: {f: number}) => {
             <g opacity={blocksO}>
               {blueNum > 0 && (
                 <g>
-                  <text x={TX(1) - 351} y={TANK_Y - 110} textAnchor="middle" fontFamily={fonts.mono} fontWeight={800} fontSize={64} fill={C.blue}>
-                    {jt(74 * blueNum)} JT
+                  <text x={TX(1) - 351} y={TANK_Y - 110} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={66} fill={C.blue}>
+                    {jt(74 * blueNum)} juta
                   </text>
                   <text x={TX(1) - 351} y={FLOOR + 70} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={42} fill={C.white}>
-                    SETORAN LO
+                    Setoran lo
                   </text>
                 </g>
               )}
               {greenNum > 0 && (
                 <g>
-                  <text x={TX(1) + 351} y={TANK_Y + 50} textAnchor="middle" fontFamily={fonts.mono} fontWeight={800} fontSize={64} fill={C.green}>
-                    {jt(26 * greenNum)} JT
+                  <text x={TX(1) + 351} y={TANK_Y + 50} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={66} fill={C.green}>
+                    {jt(26 * greenNum)} juta
                   </text>
                   <text x={TX(1) + 351} y={FLOOR + 70} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={42} fill={C.white}>
-                    CUAN
+                    Cuan
                   </text>
                 </g>
               )}
             </g>
           )}
           {workerOn && (
-            <Actor x={300} y={FLOOR} h={330} pose={pose as Pose} pop={trapOn ? T.trap : T.setup + 1} ring={false} />
+            <Worker x={300} floor={FLOOR} k={1.05} p={workerPoseAt(f, trapOn ? [{f: T.trap, p: 'stand'}, {f: T.ngebosenin - 2, p: 'bored'}, {f: T.jalan - 2, p: 'point'}] : [{f: T.setup, p: 'stand'}, {f: T.sisihin - 4, p: 'give'}, {f: T.sisihin + 26, p: 'stand'}])} e={expr} f={f} />
           )}
-          <WageCard x={100} y={560} o={cardO} s={mix(1.06, 1, cardIn)} />
+          <WageCard x={100} y={545} o={cardO} s={mix(1.06, 1, cardIn)} />
           <WageBar x={420} y={1000} o={setupOn ? 1 - ramp(f, T.why - 6, T.why + 4) : 0} grow={barGrow} sliceAt={f >= T.sisihin ? 1 : 0} />
           {slice}
           {arrow > 0 && arrowO > 0 && (
             <g opacity={arrowO}>
-              <path d="M 420 1010 Q 560 700 960 470" fill="none" stroke={C.red} strokeWidth={10} strokeDasharray="28 18" strokeLinecap="round" pathLength={1} style={{strokeDasharray: `${arrow} 1`}} />
+              <path d="M 400 860 Q 560 640 960 470" fill="none" stroke={C.red} strokeWidth={10} strokeDasharray="28 18" strokeLinecap="round" pathLength={1} style={{strokeDasharray: `${arrow} 1`}} />
               <path d="M 960 470 l -64 2 M 960 470 l -30 56" stroke={C.red} strokeWidth={10} strokeLinecap="round" opacity={ramp(f, T.jalan + 10, T.jalan + 14)} />
-              <Pill x={590} y={800} text="LEVERAGE 10×" size={40} at={T.leverage} color={C.white} border={C.red} bg="#1A0E18" />
-              <Pill x={800} y={640} text="KOIN LAGI RAME" size={40} at={T.koin} color={C.white} border={C.red} bg="#1A0E18" />
+              <Tag x={600} y={800} text="Leverage 10×" at={T.leverage} f={f} />
+              <Tag x={790} y={640} text="Koin yang lagi rame" at={T.koin} f={f} />
             </g>
           )}
         </g>
@@ -475,41 +503,41 @@ const Payoff = ({f}: {f: number}) => {
         <g transform={`translate(0 ${-blocksOut * 500})`} opacity={1 - blocksOut}>
           <g transform={`translate(330 1180) scale(${punch}) translate(-330 -1180)`}>
             <Block n={74} cols={8} pitch={38} r={16} color={C.deep} x={200} y={1300} at={PAY_FROM + 8} />
-            <text x={333} y={880} textAnchor="middle" fontFamily={fonts.mono} fontWeight={800} fontSize={60} fill={C.deep} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 30)}>
-              74 JT
+            <text x={333} y={880} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={64} fill={C.deep} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 30)}>
+              74 juta
             </text>
             <text x={333} y={1380} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.ink} opacity={ramp(f, PAY_FROM + 20, PAY_FROM + 30)}>
-              SETORAN LO
+              Setoran lo
             </text>
           </g>
           <g opacity={dimGreen}>
             <Block n={26} cols={8} pitch={38} r={16} color="#0E9F7A" x={620} y={1300} at={PAY_FROM + 16} />
-            <text x={753} y={1130} textAnchor="middle" fontFamily={fonts.mono} fontWeight={800} fontSize={60} fill="#0E9F7A" opacity={ramp(f, PAY_FROM + 26, PAY_FROM + 36)}>
-              26 JT
+            <text x={753} y={1130} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={64} fill="#0E9F7A" opacity={ramp(f, PAY_FROM + 26, PAY_FROM + 36)}>
+              26 juta
             </text>
             <text x={753} y={1380} textAnchor="middle" fontFamily={fonts.heading} fontWeight={700} fontSize={40} fill={C.ink} opacity={ramp(f, PAY_FROM + 26, PAY_FROM + 36)}>
-              CUAN
+              Cuan
             </text>
           </g>
         </g>
       )}
       {lever && (
         <g>
-          <text x={120} y={790} fontFamily={fonts.mono} fontWeight={700} fontSize={28} letterSpacing="0.06em" fill="#4A5568" opacity={ramp(f, T.naikin, T.naikin + 8)}>
-            SETORAN/BULAN → 100 JT PERTAMA
+          <text x={120} y={790} fontFamily={fonts.body} fontWeight={600} fontSize={32} fill="#4A5568" opacity={ramp(f, T.naikin, T.naikin + 8)}>
+            Setoran per bulan, dan lama ke 100 juta pertama
           </text>
           {rows.map(([label, months, at], i) => {
             const t = ramp(f, at, at + 14, ease.out);
             const y = 900 + i * 150;
-            const w = (months / 74) * 520 * t;
+            const w = (months / 74) * 380 * t;
             return (
               <g key={label} opacity={Math.min(1, t * 2)}>
-                <text x={120} y={y + 22} fontFamily={fonts.mono} fontWeight={800} fontSize={44} fill={C.ink}>
+                <text x={120} y={y + 22} fontFamily={fonts.heading} fontWeight={800} fontSize={46} fill={C.ink}>
                   {label}
                 </text>
                 <rect x={370} y={y - 18} width={w} height={52} rx={12} fill={i === 0 ? '#8FA3BF' : C.deep} />
-                <text x={380 + w + 14} y={y + 22} fontFamily={fonts.mono} fontWeight={800} fontSize={44} fill={i === 0 ? '#4A5568' : C.deep}>
-                  {Math.round(months * t)} bln
+                <text x={380 + w + 14} y={y + 22} fontFamily={fonts.heading} fontWeight={800} fontSize={46} fill={i === 0 ? '#4A5568' : C.deep}>
+                  {Math.round(months * t)} bulan
                 </text>
               </g>
             );
@@ -530,7 +558,6 @@ const Payoff = ({f}: {f: number}) => {
 
 export const Film = () => {
   const f = useCurrentFrame();
-  const {captions} = useEpisode();
   const offWhite = f >= PAY_FROM && f < END_FROM + 16;
   const floodIn = ramp(f, PAY_FROM, PAY_FROM + 14, ease.inOut);
   const floodBack = ramp(f, END_FROM, END_FROM + 16, ease.inOut);
@@ -556,12 +583,11 @@ export const Film = () => {
       {dark > 0 && <AbsoluteFill style={{background: '#000', opacity: dark}} />}
       <Headline f={f} items={headlines(f)} ink={ink} />
       {simOn && (
-        <div style={{position: 'absolute', left: 90, right: 90, top: 1528, textAlign: 'center', fontFamily: fonts.mono, fontWeight: 600, fontSize: 22, letterSpacing: '0.04em', color: ink === C.ink ? '#4A5568' : C.muted}}>
-          SIMULASI · Rp1 jt/bulan · 10%/tahun · tanpa biaya & pajak
+        <div style={{position: 'absolute', left: 90, right: 90, top: 1512, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 14, fontFamily: fonts.body, fontWeight: 500, fontSize: 27, color: ink === C.ink ? '#4A5568' : C.muted}}>
+          <span style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 22, letterSpacing: '0.05em', color: ink === C.ink ? C.ink : C.white, border: `2px solid ${ink === C.ink ? '#4A5568' : '#4A6390'}`, borderRadius: 8, padding: '3px 10px'}}>SIMULASI</span>
+          <span>Nabung Rp1 juta tiap bulan, tumbuh 10% setahun</span>
         </div>
       )}
-      {/* Micro captions in ink while the ground is off-white (the master track is muted there). */}
-      <MicroCaptions words={captions.words} color={C.ink} mute={[[0, PAY_FROM + 6], [END_FROM + 4, 1e9]]} />
     </AbsoluteFill>
   );
 };
