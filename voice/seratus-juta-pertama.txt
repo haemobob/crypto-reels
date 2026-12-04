@@ -1,0 +1,33 @@
+[matter-of-fact] Seratus juta pertama: enam tahun lebih.
+
+[intrigued] Tapi...
+seratus juta kesepuluh? Cuma setahun. [pause] Setorannya sama persis.
+
+[calm] Gaji rata-rata karyawan kita: tiga koma empat juta. Sisihin satu juta sebulan, tumbuh sepuluh persen setahun.
+
+[matter-of-fact] Di seratus juta pertama, tujuh puluh empat juta itu setoran lo sendiri. Cuannya cuma dua puluh enam.
+
+[thoughtful] Soalnya sepuluh persen dari modal kecil, ya kecil. Tapi tiap bulan modalnya nambah, cuannya ikut nambah.
+
+[curious] Di sekitar seratus dua puluh tujuh juta, cuannya udah sejuta sebulan. Sama kayak setoran lo.
+
+[impressed] Pas tembus satu miliar, di tahun kedua puluh tiga, lebih dari tujuh puluh persen isinya cuan... bukan setoran.
+
+[serious] Masalahnya, fase pertama ini ngebosenin. Makanya di crypto banyak yang ambil jalan pintas: leverage, koin yang lagi rame.
+[grave] Kalau seluruh modal kena likuidasi, jam lo balik ke bulan nol.
+
+[calm] Jadi di seratus juta pertama, yang paling ngaruh itu setoran, bukan cuan. Naikin setoran, jaga modal.
+
+[warm] Enam tahun itu bukan lambat. Itu lagi ngerakit mesinnya.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Buffett, Jam Siklus, Saham 23 Jam) · Stability: Natural · no CAPS · target ~62–64 s raw (≈ 56–58 s after 1.1×)
+- leverage: English, "le-ve-rej".
+- likuidasi: "li-ku-i-da-si".
+- crypto: "krip-to".
+- cuan: one syllable, "chwan".
+- ngebosenin: "nge-bo-se-nin".
+- "Tapi..." sits on its own line: let it hang a beat, then land "setahun" hard.
+- Numbers are written as spoken; read "tiga koma empat juta", not "tiga empat".
+- Tone: calm, a friend doing the maths with you; grave only on "likuidasi".
