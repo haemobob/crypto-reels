@@ -583,10 +583,9 @@ export const Film = () => {
       {dark > 0 && <AbsoluteFill style={{background: '#000', opacity: dark}} />}
       <Headline f={f} items={headlines(f)} ink={ink} />
       {simOn && (
-        <div style={{position: 'absolute', left: 90, right: 90, top: 1512, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 14, fontFamily: fonts.body, fontWeight: 500, fontSize: 27, color: ink === C.ink ? '#4A5568' : C.muted}}>
-          <span style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 22, letterSpacing: '0.05em', color: ink === C.ink ? C.ink : C.white, border: `2px solid ${ink === C.ink ? '#4A5568' : '#4A6390'}`, borderRadius: 8, padding: '3px 10px'}}>SIMULASI</span>
-          <span>Nabung Rp1 juta tiap bulan, tumbuh 10% setahun</span>
-        </div>
+        // The required simulation label, kept to one quiet word (user, 4 Dec 2026: drop the sentence; the
+        // assumptions are already spoken and on screen in the setup headlines).
+        <div style={{position: 'absolute', left: 90, right: 90, top: 1520, textAlign: 'center', fontFamily: fonts.body, fontWeight: 500, fontSize: 24, color: ink === C.ink ? '#7A8496' : '#6F84A8'}}>Simulasi</div>
       )}
     </AbsoluteFill>
   );
