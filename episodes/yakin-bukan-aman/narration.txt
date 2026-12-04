@@ -1,0 +1,25 @@
+# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+# DRAFT for Gate 1 (4 Dec 2026). Prices real (Binance daily closes, 4 and 13 May 2022); the two portfolios are ILUSTRASI.
+
+[[hook]] *Seratus juta* jadi nggak sampai seribu perak. Sembilan hari. Satu koin.
+
+[[snap]] Tapi orang di sebelahnya, modal sama, masih pegang hampir *tujuh puluh juta*.
+
+[[setup]] Empat Mei dua ribu dua puluh dua. *LUNA* delapan puluh enam dolar, koin nomor delapan terbesar di crypto.
+
+[[a]] Orang pertama yakin banget. Seratus juta, semua masuk LUNA.
+
+[[b]] Orang kedua juga suka LUNA. Tapi cuma dua puluh juta. Empat puluh ke Bitcoin, empat puluh tetap rupiah.
+
+[[crash]] Sembilan hari kemudian, LUNA anjlok *sembilan puluh sembilan koma sembilan sembilan persen*.
+
+[[ra]] Orang pertama: habis.
+
+[[rb]] Orang kedua juga rugi, Bitcoin ikut turun dua puluh enam persen. Tapi hampir tujuh puluh juta masih ada. Besok dia masih bisa main.
+
+[[lesson]] Yakin itu bukan *aman*.
+
+[[pay]] Sebelum masuk, tanya: kalau koin ini jadi nol besok, gue masih bisa jalan? Kalau jawabannya nggak, porsinya kegedean.
+
+[[end]] Jangan biarin satu koin nentuin *semua* yang lo punya.
