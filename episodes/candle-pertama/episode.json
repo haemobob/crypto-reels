@@ -3,7 +3,7 @@
   "title": "Candle pertama jam 21.30",
   "minSeconds": 25,
   "maxSeconds": 40,
-  "captions": "micro",
+  "captions": "none",
   "tailSeconds": 0.6,
   "outro": true
 }

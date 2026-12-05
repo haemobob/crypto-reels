@@ -1,0 +1,24 @@
+[matter-of-fact] Bitcoin, jam setengah sepuluh malam: enam dari sepuluh yang ngejar candle pertama... kena stop.
+
+[intrigued] Yang sabar nunggu?
+Tiga.
+
+[calm] Tunggu candle-nya tutup. High dan low-nya jadi garis. Entry cuma kalau harga tembus, balik nyentuh garis, dan bertahan. Stop di garis seberang.
+
+[thoughtful] Soalnya jam segitu bursa Amerika buka: lima belas menit paling liar sehari, dan arahnya... lempar koin.
+
+[warm] Candle pertama itu garis, bukan sinyal. Bukan jaminan cuan, tapi dari awal lo udah tahu di mana lo salah.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Seratus Juta Pertama, Buffett, Jam Siklus, Saham 23 Jam) · Stability: Natural · no CAPS · target ~31–33 s raw (≈ 28–30 s after 1.1×)
+- candle: English, "ken-del".
+- high: English, "hai". low: English, "lou".
+- entry: English, "en-tri".
+- stop: "stop" (short o).
+- Bitcoin: "bit-koin".
+- ngejar: "nge-jar". nyentuh: "nyen-tuh".
+- cuan: one syllable, "chwan".
+- "Yang sabar nunggu?" rises; "Tiga." sits alone on its own line: give it a beat, then land it flat and sure.
+- "jam setengah sepuluh malam": read the words; the subtitles show 21.30.
+- Tone: a calm friend who has watched this happen many times; no hype on "kena stop".

@@ -47,11 +47,45 @@ const parse = (toks: string[]) => {
   return total + group + cur;
 };
 
+/**
+ * "setengah sepuluh malam" → "21.30" (user, 5 Dec 2026: captions show clock times as digits). "setengah X" is X−1
+ * and a half; the period word picks the 24-hour clock: pagi as is, siang/sore/malam in the afternoon or evening
+ * (malam before 06.00 stays early morning, "setengah tiga malam" → "02.30"). Returns the merged word and the index
+ * after it, or null when the words aren't a clock time.
+ */
+const PERIOD = new Set(['pagi', 'siang', 'sore', 'malam']);
+const clockTime = (words: CaptionWord[], i: number): [CaptionWord, number] | null => {
+  if (bare(words[i].text) !== 'setengah' || ends(words[i].text)) return null;
+  let j = i + 1;
+  const run: string[] = [];
+  while (j < words.length && run.length < 2 && isNum(words[j].text)) {
+    run.push(words[j].text);
+    if (ends(words[j].text)) break;
+    j++;
+  }
+  const p = words[j];
+  if (!run.length || !p || ends(words[j - 1].text) || !PERIOD.has(bare(p.text))) return null;
+  const x = parse(run);
+  if (x < 1 || x > 12) return null;
+  let h = x - 1;
+  const period = bare(p.text);
+  if ((period === 'siang' && h < 11) || (period === 'sore' && h < 12) || (period === 'malam' && h >= 6 && h < 12)) h += 12;
+  const trail = p.text.match(/[^\p{L}\p{N}*]+$/u)?.[0] ?? '';
+  const merged = words.slice(i, j + 1);
+  return [{...words[i], text: `${String(h).padStart(2, '0')}.30${trail}`, end: p.end, highlight: merged.some((m) => m.highlight)}, j + 1];
+};
+
 export const numeralize = (words: CaptionWord[]): CaptionWord[] => {
   const out: CaptionWord[] = [];
   for (let i = 0; i < words.length; ) {
     const w = words[i];
     const b = bare(w.text);
+    const clock = clockTime(words, i);
+    if (clock) {
+      out.push(clock[0]);
+      i = clock[1];
+      continue;
+    }
     // a run starts on a unit word or a whole word (sepuluh, seratus, seribu), never on a scale word
     if (!(b in UNIT || b in WHOLE || b === 'seribu') || /-/.test(w.text)) {
       out.push(w);
