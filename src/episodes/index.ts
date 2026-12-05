@@ -28,10 +28,12 @@ import saham23Jam from './saham-23-jam';
 import buffettTigaSurat from './buffett-tiga-surat';
 import seratusJutaPertama from './seratus-juta-pertama';
 import yakinBukanAman from './yakin-bukan-aman';
+import candlePertama from './candle-pertama';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'candle-pertama': candlePertama,
   'yakin-bukan-aman': yakinBukanAman,
   'seratus-juta-pertama': seratusJutaPertama,
   'buffett-tiga-surat': buffettTigaSurat,
