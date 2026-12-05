@@ -1,3 +1,15 @@
 # Storyboard — candle-pertama
 
 `shot_id | in/out | narrator phrase | new fact | visual noun | camera | transition | polarity | audio | source/qualifier`
+
+All shots are one off-white grid sheet in world space. The camera is a look point (x, y), zoom, roll and perspective tilt, with punches on key words and motion blur from camera speed. Frames are at 30 fps from the measured take.
+
+| Shot | In/out | Narrator phrase | New fact | Visual noun | Camera | Transition out | Audio | Source/qualifier |
+|---|---|---|---|---|---|---|---|---|
+| S1 hook | f0–167 (0–5.6 s) | "Bitcoin jam … kena stop." | chasing gets stopped | real chart; 21.30 candle forms (dump); SHORT, stop line, spike, red X, "kena!" | tilted desk (17°, roll −4.5°) settling flat over 1.3 s; slow push 1.34 → 1.46; punch on "malam"; punch + shake on "stop" | whip down the sheet | boom, whoosh, pop, marker, whoosh-and-hit; C minor pad + heartbeat cut on "stop" | "Binance, 25 Nov 2026"; "ilustrasi" |
+| S2 tally | f167–236 (5.6–7.9 s) | "Yang sabar nunggu? Tiga." | waiting: 3/10 | ten-box rows; crosses; 6/10, 3/10 | whip lands (roll 2.2°), drift, settle on "Tiga"; punch | whip back up with a roll | swoosh, counter ticks, bounce ×2; Dsus4 → D | "Uji historis setahun: 254 hari bursa AS" |
+| S3 close + lines | f236–367 (7.9–12.2 s) | "Tunggu … jadi garis." | steps 1–2 | candles rewind; circle "tutup ✓"; lines + highlighter; high/low prices; card ticks | whip back to the first candle (1.34); push on its close (1.4); pull back and lean the sheet 16° on "garis" | push | swoosh, rewind spin, marker strokes, clicks; D major, one pluck per beat | real H/L |
+| S4 entry + stop | f367–493 (12.2–16.4 s) | "Entry … seberang." | steps 3–4 | candles replay; arrow; "tembus"; retest circle "tes"; ENTRY; STOP + dashed link | track the breakout (1.3); push on the retest (1.42) with a slow creep; down to the far line (1.18); punches on each step | fly across the sheet | data whoosh, marker, pop, button, clicks | real candles 22.45, 23.00 |
+| S5 ruler | f493–673 (16.4–22.4 s) | "Soalnya … paling liar sehari," | US open = widest 15 min | 96 bars sweep in; dashed "rata-rata"; 21.30 bar grows last; circle; "2,5× rata-rata" | fly to the ruler (zoom 0.36), drift; push into the spike (0.55) with a roll and a punch on "liar" | reframe right to the coin | deep whoosh, reveal, counter ticks, impact on "liar"; A minor pulse | "90 hari bursa, Binance"; DST note in the title sub |
+| S6 coin | f673–717 (22.4–23.9 s) | "dan arahnya lempar koin." | direction ≈ coin flip | coin flips NAIK, then TURUN | reframe to the coin; punch on "lempar" | fly back | slow whoosh, two lands; Asus2 unresolved | "benar 136 dari 254 hari" |
+| S7 payoff | f717–901 (23.9–30.0 s) | "Candle pertama itu garis …" | the model | the whole night draws in; lines re-stroked; "sinyal" struck out; STOP circled | fly back to the whole night (0.52); drift; slow push toward the first candle (0.68) ending on the last word | outro | swoosh, counter ticks, marker strokes; open D major + the rule's pluck, cut after the last word | "Bukan jaminan cuan: target 1:2 cuma kena 1 dari 8" |

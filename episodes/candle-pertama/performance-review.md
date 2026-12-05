@@ -1,11 +1,11 @@
 # Cryptonite post-publication retention review
 
-Episode:
-Published (WIB):
-Length (s):
-Topic and audience:
-Hook variant / first 8s transcript:
-First frame visual:
+Episode: candle-pertama ("Candle pertama jam 21.30")
+Published (WIB): NOT YET PUBLISHED
+Length (s): 32.7 (30.04 narration + tail + 2 s outro)
+Topic and audience: why chasing Bitcoin's 21.30 WIB candle (the US open) gets stopped 6 days in 10, and the wait-for-the-lines rule; Indonesian BTC traders active at night
+Hook variant / first 8s transcript: B (#1, result first): "Bitcoin jam setengah sepuluh malam: enam dari sepuluh yang ngejar candle pertama, kena stop. Yang sabar nunggu? Tiga."
+First frame visual: "Bitcoin jam 21.30 WIB" over the real 25 Nov 2026 BTC/USDT 15-minute chart on grid paper, marker note "Binance, 25 Nov 2026"
 
 ## Real Instagram Insights (never invent missing metrics)
 

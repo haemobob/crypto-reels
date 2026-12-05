@@ -11,6 +11,7 @@
  */
 import type {ReactNode} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {BrandLogo} from '../../components/BrandLogo';
 import {CaptionBox, Card, draw, handCircle, Highlighter, Item, Mk, MK, Note, ramp, roughLine, smooth} from '../../components/marker';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
@@ -41,8 +42,9 @@ const AXIS_Y = py(57280);
 
 // tally under the chart
 const TAL_X = 40;
-const ROW1 = 1960;
-const ROW2 = 2160;
+const LBL_X = cx(14) + 10; // right end of the high/low price labels: inside the frame in every rule framing
+const ROW1 = 2020;
+const ROW2 = 2220;
 const BOX = 58;
 const GAP = 68;
 
@@ -63,8 +65,12 @@ const SPIKE_X = rx(SPIKE) + BW / 2;
 type Cam = {x: number; y: number; s: number; r: number; tx: number};
 type Move = Partial<Cam> & {a: number; b: number; e?: (t: number) => number};
 const START: Cam = {x: 300, y: 875, s: 1.34, r: -4.5, tx: 17};
-const REST_A = T.seberang + 16;
-const REST_B = Math.max(REST_A + 24, T.why + 6);
+export const REST_A = T.seberang + 10; // the rule's labels clear as the camera leaves for the ruler
+// The rest of the night (23.15 onwards) draws in as the payoff flies back to the chart.
+export const FLY_BACK = T.payoff + 4;
+export const NIGHT_A = FLY_BACK + 2;
+export const NIGHT_B = FLY_BACK + 26;
+const nightAt = (i: number) => NIGHT_A + ((NIGHT_B - NIGHT_A) * (i - 11)) / (CS.length - 11);
 const LOOK_Y = 1050;
 const MOVES: Move[] = [
   // Hook: the sheet settles from a tilted desk view while the 21.30 candle dumps; slow push; follow the spike.
@@ -72,30 +78,28 @@ const MOVES: Move[] = [
   {a: 36, b: T.kena - 4, x: 335, y: 858, s: 1.46, r: -1.4, tx: 6, e: lin},
   {a: T.kena - 4, b: T.stop0 + 6, x: 372, y: 850, s: 1.45, e: ease.out},
   // Whip down the sheet to the tally.
-  {a: T.stop0 + 12, b: T.stop0 + 24, x: 495, y: 2165, s: 0.96, r: 2.2, tx: 4},
-  {a: T.stop0 + 24, b: T.sabar - 4, x: 500, y: 2170, s: 0.97, r: 1.6, e: lin},
-  {a: T.sabar - 4, b: T.sabar + 10, y: 2185, s: 0.99, r: 0.6, e: ease.out},
-  {a: T.sabar + 10, b: T.rule - 8, x: 505, s: 1.01, e: lin},
+  {a: T.stop0 + 10, b: T.stop0 + 22, x: 495, y: 2225, s: 0.96, r: 2.2, tx: 4},
+  {a: T.stop0 + 22, b: T.tiga - 2, x: 500, y: 2235, s: 0.975, r: 1.4, e: lin},
+  {a: T.tiga - 2, b: T.tiga + 10, y: 2245, s: 0.99, r: 0.6, e: ease.out},
+  {a: T.tiga + 10, b: T.rule - 8, x: 505, s: 1.01, e: lin},
   // Rule: whip back up with a roll while the chart rewinds to the first candle; push on its close.
   {a: T.rule - 8, b: T.rule + 8, x: 310, y: 780, s: 1.34, r: -3, tx: 10},
   {a: T.rule + 8, b: T.tutup + 8, x: 300, y: 776, s: 1.4, r: -2, e: lin},
   // "jadi garis": pull back and lean the sheet so the lines run off into the night.
-  {a: T.garis0 - 4, b: T.garis0 + 18, x: 560, y: 850, s: 1.1, r: -1, tx: 16, e: ease.inOut},
+  {a: T.garis0 - 14, b: T.garis0 + 20, x: 560, y: 850, s: 1.1, r: -1, tx: 16, e: ease.inOut},
   // "tembus": track with the breakout; "nyentuh": in on the retest; "seberang": down to the far line.
   {a: T.tembus - 10, b: T.tembus + 6, x: 560, y: 820, s: 1.3, tx: 9, e: ease.out},
   {a: T.nyentuh - 6, b: T.nyentuh + 10, x: 650, y: 790, s: 1.42, r: 0.5, tx: 6, e: ease.out},
   {a: T.nyentuh + 10, b: T.stop1 - 4, x: 662, s: 1.46, e: lin},
   {a: T.stop1 - 4, b: T.seberang + 8, x: 560, y: 880, s: 1.18, r: -1, e: ease.out},
-  // The rest of the night draws in while the camera pulls back and tracks right.
-  {a: REST_A, b: T.why - 2, x: 1000, y: 620, s: 0.6, r: 2, tx: 15, e: ease.inOut},
   // Why: fly across the sheet to the day ruler; push in on the 21.30 spike; the coin.
-  {a: T.why - 2, b: T.why + 16, x: rx(48), y: 700, s: 0.36, r: 0, tx: 5, e: ease.inOut},
+  {a: T.seberang + 10, b: T.why + 16, x: rx(48), y: 700, s: 0.36, r: 0, tx: 5, e: ease.inOut},
   {a: T.why + 16, b: T.liar - 6, x: rx(49), s: 0.365, e: lin},
   {a: T.liar - 6, b: T.liar + 12, x: SPIKE_X + 40, y: 600, s: 0.55, r: -1.5, tx: 8, e: ease.out},
   {a: T.lempar - 6, b: T.koin + 8, x: SPIKE_X + 100, y: 610, s: 0.55, r: 0.6, e: ease.out},
   // Payoff: fly back to the whole night with the two lines across it; then push into the first candle (the loop).
-  {a: T.payoff - 4, b: T.payoff + 16, x: 990, y: 600, s: 0.52, r: 0, tx: 12, e: ease.inOut},
-  {a: T.payoff + 16, b: T.awal - 4, x: 960, s: 0.56, e: lin},
+  {a: FLY_BACK, b: FLY_BACK + 20, x: 990, y: 600, s: 0.52, r: 0, tx: 12, e: ease.inOut},
+  {a: FLY_BACK + 20, b: T.awal - 4, x: 960, s: 0.56, e: lin},
   {a: T.awal - 4, b: T.end - 2, x: 760, y: 630, s: 0.68, r: -1, tx: 13, e: ease.inOut},
 ];
 const PUNCH: Array<[number, number]> = [
@@ -131,11 +135,11 @@ const candleAt = (i: number, f: number): Candle | null => {
   const c = CS[i];
   if (i < FIRST) return c;
   if (i === FIRST) return f < T.hook + 2 ? grow(c, 0.04) : grow(c, ramp(f, T.hook + 2, T.malam + 12, ease.inOut));
-  if (f >= T.payoff - 4) return c;
   if (i >= 11) {
-    const a = REST_A + ((REST_B - REST_A) * (i - 11)) / (CS.length - 11);
+    const a = nightAt(i);
     return f < a ? null : grow(c, ramp(f, a, a + 4));
   }
+  if (f >= T.payoff - 4) return c;
   // the hook: 21.45 rises, 22.00 spikes through the stop on "stop"
   if (f < T.rule - 6) {
     if (i === 5) return f < T.ngejar + 4 ? null : grow(c, ramp(f, T.ngejar + 4, T.kena, ease.inOut));
@@ -223,7 +227,7 @@ const ChartArea = ({f, x0, x1}: {f: number; x0: number; x1: number}) => {
         <Mk d={roughLine([-60, AXIS_Y], [LINE_END + 20, AXIS_Y], 11, 2, 12)} t={1} color={MK.ink} w={3} o={0.45} />
         {CS.map((c, i) =>
           i % 4 === 0 && cx(i) > x0 - 100 && cx(i) < x1 + 100 ? (
-            <text key={i} x={cx(i)} y={AXIS_Y + 40} textAnchor="middle" fontFamily={fonts.body} fontWeight={i === FIRST ? 800 : 600} fontSize={i === FIRST ? 30 : 26} fill={i === FIRST ? MK.blue : MK.grey} opacity={i > RET + 1 ? ramp(f, REST_A, REST_A + 8) : 1}>
+            <text key={i} x={cx(i)} y={AXIS_Y + 40} textAnchor="middle" fontFamily={fonts.body} fontWeight={i === FIRST ? 800 : 600} fontSize={i === FIRST ? 30 : 26} fill={i === FIRST ? MK.blue : MK.grey} opacity={i > RET + 1 ? ramp(f, nightAt(i), nightAt(i) + 6) : 1}>
               {c.t}
             </text>
           ) : null,
@@ -233,7 +237,7 @@ const ChartArea = ({f, x0, x1}: {f: number; x0: number; x1: number}) => {
       <Note x={cx(3)} y={AXIS_Y + 88} f={f} at={-20} out={T.stop0 + 12} size={32} rot={-2} color={MK.grey} weight={700}>
         Binance, 25 Nov 2026
       </Note>
-      <Note x={cx(3)} y={AXIS_Y + 88} f={f} at={T.payoff + 8} size={32} rot={-2} color={MK.grey} weight={700}>
+      <Note x={cx(3)} y={AXIS_Y + 88} f={f} at={FLY_BACK + 12} size={32} rot={-2} color={MK.grey} weight={700}>
         Binance, 25 Nov 2026
       </Note>
       {/* hook: a short at the first candle's close, its stop above the candle, hit by the spike */}
@@ -268,10 +272,10 @@ const ChartArea = ({f, x0, x1}: {f: number; x0: number; x1: number}) => {
           <Mk d={roughLine([xF, yLo], [LINE_END, yLo], 52, 1.6, 16)} t={draw(f, T.garis0 + 3, 18)} color={MK.blue} w={8} />
           <Mk d={roughLine([xF, yHi], [LINE_END, yHi], 53, 1.2, 16)} t={restroke} color={MK.blue} w={13} o={0.85} />
           <Mk d={roughLine([xF, yLo], [LINE_END, yLo], 54, 1.2, 16)} t={draw(f, T.garis3 + 3, 12)} color={MK.blue} w={13} o={0.85} />
-          <Note x={cx(13) + 10} y={yHi - 16} f={f} at={T.high + 2} out={REST_A} size={30} rot={0} weight={800}>
+          <Note x={LBL_X} y={yHi - 16} f={f} at={T.high + 2} out={REST_A} size={30} rot={0} weight={800} anchor="end">
             {`high ${idr(HI)}`}
           </Note>
-          <Note x={cx(13) + 10} y={yLo + 44} f={f} at={T.high + 8} out={REST_A} size={30} rot={0} weight={800}>
+          <Note x={LBL_X} y={yLo + 58} f={f} at={T.high + 8} out={REST_A} size={30} rot={0} weight={800} anchor="end">
             {`low ${idr(LO)}`}
           </Note>
           {/* breakout arrow */}
@@ -383,8 +387,9 @@ const Ruler = ({f}: {f: number}) => {
 const Coin = ({f, x, y}: {f: number; x: number; y: number}) => {
   const a = ramp(f, T.lempar - 4, T.lempar + 4);
   if (a <= 0.01) return null;
-  const t1 = ramp(f, T.lempar, T.lempar + 16, ease.out);
-  const t2 = ramp(f, T.koin + 12, T.koin + 28, ease.out);
+  // NAIK on "lempar", then TURUN on "koin", landing before the camera flies back (FLY_BACK)
+  const t1 = ramp(f, T.lempar - 2, T.lempar + 10, ease.out);
+  const t2 = ramp(f, T.koin - 1, Math.min(T.koin + 9, FLY_BACK - 8), ease.out);
   const turns = 3 * t1 + 2.5 * t2; // whole turns land NAIK, half turns TURUN
   const ang = turns * Math.PI * 2;
   const sx = Math.cos(ang);
@@ -410,10 +415,10 @@ const Coin = ({f, x, y}: {f: number; x: number; y: number}) => {
 // ---------------------------------------------------------------------------------------------------------------
 // The sheet under the camera (perspective tilt, roll, motion blur from camera velocity).
 
-const Sheet = ({f}: {f: number}) => {
-  const c = camAt(f);
-  const prev = camBase(f - 1);
-  const next = camBase(f + 1);
+const Sheet = ({f, cf = f}: {f: number; /** camera frame (the cover holds the camera before the whip) */ cf?: number}) => {
+  const c = camAt(cf);
+  const prev = camBase(cf - 1);
+  const next = camBase(cf + 1);
   const vx = ((next.x - prev.x) / 2) * c.s;
   const vy = ((next.y - prev.y) / 2) * c.s;
   const vs = (Math.abs(next.s - prev.s) / 2 / c.s) * 600;
@@ -449,7 +454,7 @@ const Sheet = ({f}: {f: number}) => {
                 <TallyRow f={f} y={ROW2} label="Sabar nunggu" n={3} crossAt={T.tiga} color={MK.blue} big="3/10" show={T.sabar - 4} />
               </>
             )}
-            {f > T.seberang && f < T.payoff + 20 && <Ruler f={f} />}
+            {f > T.seberang && f < FLY_BACK + 24 && <Ruler f={f} />}
           </g>
         </g>
       </svg>
@@ -503,32 +508,48 @@ const HookTitle = ({f}: {f: number}) => {
 };
 
 
-export const Film = () => {
-  const f = useCurrentFrame();
+/** The cover's title: the viewer's choice, in the hook's type. */
+const CoverTitle = () => (
+  <div style={{position: 'absolute', left: 90, right: 90, top: 400, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em', fontSize: 96, lineHeight: 1.04}}>
+    Candle <Hl>21.30 WIB</Hl>:
+    <br />
+    kejar atau <span style={{color: MK.blue}}>tunggu?</span>
+  </div>
+);
+
+export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) => {
+  const now = useCurrentFrame();
+  const f = frame ?? now;
   return (
     <AbsoluteFill style={{background: MK.paper, overflow: 'hidden'}}>
-      <Sheet f={f} />
-      <HookTitle f={f} />
+      <Sheet f={f} cf={cover ? T.stop0 + 4 : f} />
+      {cover ? <CoverTitle /> : <HookTitle f={f} />}
       <Title f={f} from={T.stop0 + 16} to={T.rule - 9} kind="wipe" sub="Uji historis setahun: 254 hari bursa AS" subAt={T.stop0 + 22}>
         Kena stop berapa kali?
       </Title>
-      <Card f={f} at={T.rule - 2} out={T.seberang + 12}>
+      <Card f={f} at={T.rule - 2} out={T.seberang + 6}>
         <div style={{fontSize: 34, letterSpacing: '0.01em', color: MK.blue}}>Candle 21.30, jangan ditebak:</div>
         <Item f={f} at={T.rule + 2} tick={T.tutup + 2} text="Tunggu candle tutup" size={40} />
         <Item f={f} at={T.high - 4} tick={T.garis0 + 6} text="High & low jadi garis" size={40} />
         <Item f={f} at={T.entry - 2} tick={T.bertahan + 2} text="Tembus, tes, bertahan: entry" size={40} />
         <Item f={f} at={T.stop1 - 4} tick={T.seberang + 2} text="Stop di garis seberang" size={40} />
       </Card>
-      <Title f={f} from={T.why - 2} to={T.arahnya - 9} kind="scale" sub="09.30 New York. Mulai 14 Maret 2027: 20.30 WIB" subAt={T.buka}>
+      <Title f={f} from={T.why + 4} to={T.arahnya - 9} kind="scale" sub="09.30 New York. Mulai 14 Maret 2027: 20.30 WIB" subAt={T.buka}>
         <Hl>21.30 WIB</Hl>: bursa AS buka
       </Title>
-      <Title f={f} from={T.arahnya - 2} to={T.payoff - 9} kind="cut" sub="Ikut arahnya sampai bursa tutup: benar 136 dari 254 hari" subAt={T.koin}>
+      <Title f={f} from={T.arahnya - 2} to={FLY_BACK - 7} kind="cut" sub="Ikut arahnya sampai bursa tutup: benar 136 dari 254 hari" subAt={T.koin}>
         Arahnya? Lempar koin
       </Title>
-      <Title f={f} from={T.payoff - 2} to={T.end + 200} kind="blur" sub="Bukan jaminan cuan: target 1:2 cuma kena 1 dari 8" subAt={T.jaminan}>
+      <Title f={f} from={FLY_BACK} to={T.end + 200} kind="blur" sub="Bukan jaminan cuan: target 1:2 cuma kena 1 dari 8" subAt={T.jaminan}>
         <Hl>Garis</Hl>, bukan sinyal
       </Title>
-      <CaptionBox f={f} captions={cap} />
+      {cover ? (
+        <div style={{position: 'absolute', left: 90, top: 262, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>
+          <BrandLogo width={190} style={{opacity: 1}} />
+        </div>
+      ) : (
+        <CaptionBox f={f} captions={cap} />
+      )}
     </AbsoluteFill>
   );
 };

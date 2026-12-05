@@ -1,10 +1,28 @@
 # Visual brief — candle-pertama
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework:** Remotion, with the whiteboard (marker) kit `src/components/marker.tsx`. The user asked for "whiteboard style that we had done before", plus a more dynamic camera than a static angle (5 Dec 2026).
+- **Visual subject:** the real BTC/USDT 15-minute chart of 25 Nov 2026 (Binance), centred on the 21.30 WIB candle; then a day ruler built from a year of real data.
+  - No person or institution is central: the story is a market mechanism, so the data carries it.
+  - The hook's SHORT trade is hypothetical and labelled "ilustrasi" in marker.
+- **Visual concept:** one sheet of grid paper under a moving camera.
+  - The chart, the tally and the day ruler are places on the same sheet. The camera travels between them with whips and flies, and leans the sheet in perspective.
+  - Marker annotations turn the first candle into two lines. Those lines are the spine: drawn at 10.7 s, re-stroked at the payoff.
+- **Different from recent episodes:**
+  - jam-siklus and saham-23-jam used whiteboard pages that slide, with fixed titles and steady push-ins. This one is a single world-space sheet with a tilted-desk camera that rolls, punches on key words, whips with motion blur, and rewinds and replays the real candles.
+  - seratus-juta-pertama was a navy factory hall; this goes back to off-white marker.
+  - The marker kit is reused on purpose, for continuity of the whiteboard series the user asked for.
+- **Opening asset hierarchy level:** 3 (real market data as a chart). The candle is the subject; no photo or logo is more relevant.
+- **Visual nouns:**
+  - the real candles;
+  - SHORT pill + dashed stop line + red X ("ilustrasi");
+  - a tally of ten boxes (6/10 red, 3/10 blue);
+  - a yellow checklist card;
+  - two blue marker lines + highlighter band;
+  - breakout arrow, retest circle, ENTRY and STOP pills;
+  - the day ruler (96 bars, 21.30 grows last) with "2,5× rata-rata";
+  - a marker coin (NAIK, then TURUN).
+- **Polarity chapters:** none. One off-white ground throughout; chapters are places on the sheet (chart → tally → chart → ruler → chart).
+- **Hero move(s):**
+  - the fly across the sheet to the day ruler and the push into the 21.30 spike on "liar";
+  - the fly back to the whole night at the payoff, while the rest of the night's candles draw in.
+- **Sources on screen:** short marker notes only, following the 5 Dec 2026 rule (no footnote lines): "Binance, 25 Nov 2026" under the time axis; "90 hari bursa, Binance" under the ruler bars.

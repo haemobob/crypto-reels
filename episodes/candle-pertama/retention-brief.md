@@ -38,4 +38,4 @@ Concept score: 96/100
 - **Misconception:** "a big candle at the open shows the day's direction", or "the opening-range rule is a winning strategy".
 - **Share trigger:** the friend who always FOMOs into the 21:30 pump or dump.
 - **Emotional shape:** recognition (I do that) → surprise (coin flip) → clarity (the rule) → honesty (it isn't magic).
-- **Chosen length:** ~30 s at the usual 1.1× pace (75 words; window 25–40 s). The user asked for a shorter Reel with only the essential information (5 Dec 2026). The example, the 2.5× figure and the 1-in-8 target rate are carried on screen, not spoken.
+- **Chosen length:** ~30 s at the usual 1.1× pace (75 words; window 25–40 s). **Measured on the take: 30.04 s** (+0.6 s tail +2 s outro = 32.7 s file). The user asked for a shorter Reel with only the essential information (5 Dec 2026). The example, the 2.5× figure and the 1-in-8 target rate are carried on screen, not spoken.
