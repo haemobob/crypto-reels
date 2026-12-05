@@ -1,10 +1,5 @@
-[[hook]] *Bitcoin* jam setengah sepuluh malam: lima belas menit paling liar dalam sehari.
-[[snap]] Tapi arahnya? *Lempar koin*.
-[[why]] Itu jam bursa Amerika buka. Ikut arah candle pertamanya sampai bursa tutup, bener cuma *separuh* hari.
-[[example]] Contoh, dua puluh lima November: Bitcoin dibanting merah. Yang ikut short, stop di atas candle. Setengah jam kemudian: *kena*.
-[[rule]] Jadi jangan tebak. Tunggu candle-nya tutup. High dan low-nya jadi *garis*.
-[[retest]] Tunggu harga tembus, balik nyentuh garis, dan bertahan. Baru entry. Stop di garis seberang.
-[[result]] Jam empat pagi: Bitcoin udah di atas *enam puluh ribu* dolar.
-[[check]] Cek jujur, setahun data: setup ini kena stop *tiga dari sepuluh*. Yang ngejar candle pertama: enam dari sepuluh.
-[[catch]] Tapi ini bukan mesin cuan. Target satu banding dua cuma kena satu dari delapan.
-[[payoff]] Jadi candle pertama itu bukan sinyal. Itu *garis*. Biarin harga milih arah, dan lo udah tahu di mana lo salah.
+[[hook]] *Bitcoin* jam setengah sepuluh malam: enam dari sepuluh yang ngejar candle pertama, *kena stop*.
+[[snap]] Yang sabar nunggu? *Tiga*.
+[[rule]] Tunggu candle-nya tutup. High dan low-nya jadi *garis*. Entry cuma kalau harga tembus, balik nyentuh garis, dan bertahan. Stop di garis seberang.
+[[why]] Soalnya jam segitu bursa Amerika buka: lima belas menit paling liar sehari, dan arahnya *lempar koin*.
+[[payoff]] Candle pertama itu *garis*, bukan sinyal. Bukan jaminan cuan, tapi dari awal lo udah tahu di mana lo salah.

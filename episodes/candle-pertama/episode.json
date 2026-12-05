@@ -1,8 +1,8 @@
 {
   "id": "candle-pertama",
   "title": "Candle pertama jam 21.30",
-  "minSeconds": 45,
-  "maxSeconds": 60,
+  "minSeconds": 25,
+  "maxSeconds": 40,
   "captions": "micro",
   "tailSeconds": 0.6,
   "outro": true

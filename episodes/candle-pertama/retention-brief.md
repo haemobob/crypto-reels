@@ -12,12 +12,10 @@
 - **What they keep:** a time to watch (21:30 WIB), a four-step checklist, and the mental model "candle pertama itu garis, bukan sinyal".
 
 ## Discovery sequence
-- **Early insight (by ~8 s):** 21:30 WIB is the widest candle of the day, it's the US open, and its direction is a coin flip.
-- **Visual demonstration:**
-  - a real 96-bar "day ruler" of average 15-minute ranges with the 21:30 spike;
-  - the real 25 Nov 2026 chart: the trap, then the range drawn in marker, the breakout, the retest, the entry and the far-side stop;
-  - a tally page of 164 setups against the chasers.
-- **Final takeaway:** "Candle pertama itu bukan sinyal. Itu garis."
+- **Big picture first (0–6 s):** chasing the 21:30 candle is stopped 6 in 10; waiting, 3 in 10 (revision of 5 Dec 2026: the user wants the takeaway up front, not at the end).
+- **Early insight (6–14 s):** the rule itself, demonstrated on the real 25 Nov 2026 chart: the trap, the range in marker, the breakout, the retest, the entry and the far-side stop.
+- **Proof (14–21 s):** it's the US open, the widest 15 minutes of the day (the 96-bar day ruler), and its direction is a coin flip (136 of 254 days).
+- **Final takeaway:** "Candle pertama itu garis, bukan sinyal." Not a profit promise (1:2 target 1 in 8, on screen).
 - **Real assets:** Binance BTC/USDT 15-minute candles (real data drawn in ink on the notebook). No logo or screenshot is needed; the NYSE hours are a fact on a note.
 
 ## Concept scorecard
@@ -25,11 +23,11 @@
 |---|---|---|
 | Viewer relevance | 5 | 21:30 WIB is the evening session for Indonesian traders |
 | Educational payoff | 4 | A time, a four-step rule, and an honest expectation of what it does and doesn't do |
-| Retention structure | 4 | Result-first hook → trap example → rule → honest check → payoff |
+| Retention structure | 5 | The result in the first 6 s (6 vs 3), the rule by 14 s, the proof by 21 s, the model at the end |
 | Credibility | 5 | A year of real candles, one script, the limits stated; no profit claim |
 | Visual explanation | 5 | The day ruler, the marked range and the tally *are* the argument |
 
-Concept score: 92/100
+Concept score: 96/100
 
 ## Retention brief (V3)
 - **Audience:** Indonesian BTC traders, beginner to intermediate, active at night.
@@ -40,4 +38,4 @@ Concept score: 92/100
 - **Misconception:** "a big candle at the open shows the day's direction", or "the opening-range rule is a winning strategy".
 - **Share trigger:** the friend who always FOMOs into the 21:30 pump or dump.
 - **Emotional shape:** recognition (I do that) → surprise (coin flip) → clarity (the rule) → honesty (it isn't magic).
-- **Chosen length:** ~50–55 s at the usual 1.1× pace (139 words; window 45–60 s). The mechanism needs the example plus the honest check; the 2.5× figure is on screen only, to keep the hook short.
+- **Chosen length:** ~30 s at the usual 1.1× pace (76 words; window 25–40 s). The user asked for a shorter Reel with only the essential information (5 Dec 2026). The example, the 2.5× figure and the 1-in-8 target rate are carried on screen, not spoken.
