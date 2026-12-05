@@ -229,12 +229,22 @@ const ChartArea = ({f, x0, x1}: {f: number; x0: number; x1: number}) => {
           ) : null,
         )}
       </g>
+      {/* where the chart is from, written on the sheet under the axis: hook, then again on the payoff overview */}
+      <Note x={cx(3)} y={AXIS_Y + 88} f={f} at={-20} out={T.stop0 + 12} size={32} rot={-2} color={MK.grey} weight={700}>
+        Binance, 25 Nov 2026
+      </Note>
+      <Note x={cx(3)} y={AXIS_Y + 88} f={f} at={T.payoff + 8} size={32} rot={-2} color={MK.grey} weight={700}>
+        Binance, 25 Nov 2026
+      </Note>
       {/* hook: a short at the first candle's close, its stop above the candle, hit by the spike */}
       {hookO > 0.01 && (
         <g opacity={hookO}>
           <Pill x={xF - 30} y={py(CS[FIRST].c) - 4} f={f} at={T.ngejar - 2} color={MK.red} anchor="end">
             SHORT
           </Pill>
+          <Note x={xF - 96} y={py(CS[FIRST].c) - 50} f={f} at={T.ngejar + 2} color={MK.red} size={28} rot={-3} weight={700} anchor="middle">
+            ilustrasi
+          </Note>
           <Mk d={roughLine([xF - 30, yHi], [cx(8) + 20, yHi], 21, 1.5, 6)} t={1} span={[xF - 30, cx(8) + 20]} dash="18 14" color={MK.red} w={6} o={ramp(f, T.ngejar + 4, T.ngejar + 14)} />
           <Note x={cx(8) + 30} y={yHi + 10} f={f} at={T.ngejar + 10} color={MK.red} size={32} rot={0} weight={800}>
             stop
@@ -361,6 +371,9 @@ const Ruler = ({f}: {f: number}) => {
       <Note x={SPIKE_X - 90} y={RBASE - RULER[SPIKE] * RH - 90} f={f} at={T.liar + 6} size={96} rot={-5} anchor="end">
         2,5× rata-rata
       </Note>
+      <Note x={SPIKE_X - 360} y={RBASE + 210} f={f} at={T.why + 18} size={56} rot={-2} color={MK.grey} weight={700} anchor="middle">
+        90 hari bursa, Binance
+      </Note>
       <Coin f={f} x={SPIKE_X + 540} y={RBASE - 560} />
     </g>
   );
@@ -485,22 +498,10 @@ const HookTitle = ({f}: {f: number}) => {
         Bitcoin jam <Hl>21.30 WIB</Hl>
       </div>
       <div style={{fontSize: 44, color: MK.grey, marginTop: 14, letterSpacing: '-0.01em', height: 54, ...(st > 0 ? enterStyle('wipe', st) : {opacity: 0})}}>Ngejar candle pertamanya?</div>
-      <div style={{fontFamily: fonts.body, fontWeight: 600, fontSize: 22, color: MK.ink, opacity: 0.6, marginTop: 6, letterSpacing: 0}}>Data nyata: Binance BTC/USDT 15 menit, 25 Nov 2026 (WIB)</div>
     </div>
   );
 };
 
-const Source = ({lines, f, from, to}: {lines: string[]; f: number; from: number; to: number}) => {
-  const o = ramp(f, from, from + 8) * (1 - ramp(f, to, to + 6));
-  if (o <= 0.01) return null;
-  return (
-    <div style={{position: 'absolute', left: 90, right: 90, top: 1372, fontFamily: fonts.body, fontWeight: 500, fontSize: 24, lineHeight: 1.3, color: MK.ink, opacity: 0.62 * o}}>
-      {lines.map((l) => (
-        <div key={l}>{l}</div>
-      ))}
-    </div>
-  );
-};
 
 export const Film = () => {
   const f = useCurrentFrame();
@@ -517,7 +518,6 @@ export const Film = () => {
         <Item f={f} at={T.high - 4} tick={T.garis0 + 6} text="High & low jadi garis" size={40} />
         <Item f={f} at={T.entry - 2} tick={T.bertahan + 2} text="Tembus, tes, bertahan: entry" size={40} />
         <Item f={f} at={T.stop1 - 4} tick={T.seberang + 2} text="Stop di garis seberang" size={40} />
-        <div style={{fontFamily: fonts.body, fontWeight: 600, fontSize: 22, color: MK.grey, marginTop: 12}}>Contoh nyata: Binance BTC/USDT 15 menit, 25 Nov 2026 (WIB)</div>
       </Card>
       <Title f={f} from={T.why - 2} to={T.arahnya - 9} kind="scale" sub="09.30 New York. Mulai 14 Maret 2027: 20.30 WIB" subAt={T.buka}>
         <Hl>21.30 WIB</Hl>: bursa AS buka
@@ -528,9 +528,6 @@ export const Film = () => {
       <Title f={f} from={T.payoff - 2} to={T.end + 200} kind="blur" sub="Bukan jaminan cuan: target 1:2 cuma kena 1 dari 8" subAt={T.jaminan}>
         <Hl>Garis</Hl>, bukan sinyal
       </Title>
-      <Source f={f} from={T.stop0 + 22} to={T.rule - 8} lines={['Ngejar: entry di close candle 21.30, stop di ujung seberangnya.', 'Nunggu: aturan di bawah. Target 1:2, keluar saat bursa tutup.']} />
-      <Source f={f} from={T.why + 6} to={T.payoff - 6} lines={['Rata-rata rentang candle 15 menit, hari bursa AS, jam musim dingin AS', 'Des 2025–Des 2026. Data: Binance BTC/USDT']} />
-      <Source f={f} from={T.jaminan} to={T.end + 200} lines={['Uji historis setahun di BTC/USDT. Bukan saran investasi.']} />
       <CaptionBox f={f} captions={cap} />
     </AbsoluteFill>
   );
