@@ -9,7 +9,7 @@
   - the separately narrated example, the "$60,000 by 04:00" result and the 1-in-8 line are cut from the voice:
     - the 25 Nov chart still carries the hook and the rule visually;
     - the 1-in-8 target rate stays on screen at the payoff as the qualifier.
-- 164 → 76 words, ~30 s.
+- 164 → 75 words, ~30 s.
 
 ## Opening archetype
 - **Archetype:** Asset/Market (a chart-driven mechanism; no person or institution is central).

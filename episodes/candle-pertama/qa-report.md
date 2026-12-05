@@ -46,7 +46,7 @@ Visual-quality audit result: PENDING
 - [x] Worth remembering: a time, a four-step rule, an honest expectation.
 - [x] Delivers the promise; no follow/save/share request.
 
-### Retention ladder (estimated, 76 words ≈ 29 s)
+### Retention ladder (estimated, 75 words ≈ 29 s)
 | Time | Reward |
 |---|---|
 | 0.1 s | chasing the 21:30 candle: stopped 6 in 10 |
