@@ -82,6 +82,16 @@ At a thesis interruption, remove all supporting objects, optionally mute the mic
 
 If accessibility or client instructions require traditional subtitles, offer an alternate caption layout with safe positioning; do not stack both systems indiscriminately.
 
+### No generated-looking text (user decision, 5 Dec 2026)
+The user called both of these "AI slop", so they don't appear on screen:
+- footnote-style source sentences: small grey lines at the bottom of the frame, such as "Rata-rata … Data: Binance BTC/USDT" or "Uji historis … Bukan saran investasi.";
+- mono or dot-separated labels, such as "BTC/USDT · 15m · Binance".
+
+What to do instead:
+- **Sources on screen:** a few words built into the picture, such as a marker note on the chart ("Binance, 25 Nov 2026"), an axis label or a card heading. Place it beside the graphic or inside it, never on top of it.
+- **Labels and qualifiers:** SIMULASI/ILUSTRASI labels and qualifiers needed at the moment of a claim stay on screen, in the same built-in way (e.g. a marker "ilustrasi" next to a hypothetical trade, or a title's sub line).
+- **Everything else:** the full method and data window go in `sources.md` and the Instagram caption. "Bukan saran investasi" goes in the Instagram caption.
+
 ## 4. Cinematography: restrained by default, spectacular by exception
 
 > **Superseded on pace and camera (20 Nov 2026).** The living-frame rules in `reference/retention-playbook.md` and the `reel-motion` skill win where this section conflicts:
