@@ -33,20 +33,21 @@ Visual-quality audit result: PENDING
 7. **Promise/payoff** ✓
    - The opening asks why printing doesn't make everyone rich.
    - The rule answers it, and the ending applies the same rule to coins ("nambah lebih cepat dari pembelinya, harganya yang ngalah").
-   - The final frame returns to the kampung's sacks beside the two coin cards.
+   - The final frame repeats the rule's race under the two coin cards: uang vs barang becomes koin vs pembeli, "harga ngalah ↓" (a visual callback).
 8. **Truth test** ✓
    - The 1966 figure is the standard annual one.
    - The kampung is labelled ilustrasi.
    - "Dikunci bukan berarti naik terus", with a dated −26.9% (Binance closes 2 → 5 Dec 2026).
    - No prediction for any coin; Dogecoin is shown factually (no maximum, ~3.3% a year), not as a sell call.
    - "Bukan saran investasi" goes in the caption.
-9. **Silent test** (to check on stills at Gate 2)
+9. **Silent test** ✓ on the Gate 2 stills (`previews/cetak-uang/`, 6 Dec 2026); motion NOT REVIEWED
    - 0–5 s: the headline and the rolling 1 miliar.
    - The tower (635%) beside the sliver (3,01%).
    - Tags 1 jt → 10 jt over the same 10 sacks.
    - A lock on Bitcoin's press with 20,12 jt / 21 jt.
    - Red candles −27%.
-   - Two cards, beredar vs maksimal.
+   - Two cards, beredar vs maksimal, and the race koin vs pembeli.
+   - Added after the first sheet: the kampung title "10 karung, uang Rp10 juta / Sekarung Rp1 juta", so the kampung reads without sound.
 10. **Share reason** ✓ The friend who says "cetak aja uangnya", or the one who says Bitcoin can only go up because it's limited.
 
 ### Hook checks (2 Dec 2026 rule)

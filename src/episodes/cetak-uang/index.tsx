@@ -1,18 +1,10 @@
-import {AbsoluteFill} from 'remotion';
 import captions from '../../../episodes/cetak-uang/captions.json';
 import config from '../../../episodes/cetak-uang/episode.json';
-import {Ground} from '../../components/Ground';
-import {Headline} from '../../components/Headline';
 import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
+import {Film} from './Film';
 
-const Scene = () => (
-  <Ground polarity="navy">
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: '0 90px'}}>
-      <Headline>cetak-uang</Headline>
-    </AbsoluteFill>
-  </Ground>
-);
+const Scene = () => <Film />;
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene};
+const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene, logoPlate: true};
 export default episode;

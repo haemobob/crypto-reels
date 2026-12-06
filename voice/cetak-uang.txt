@@ -1,0 +1,30 @@
+[curious] Rupiah kan dicetak sendiri. Kenapa nggak bagi satu miliar... ke semua orang?
+
+[matter-of-fact] Tapi Indonesia pernah nyetak gila-gilaan. Tahun enam puluh enam, harga naik... enam ratus tiga puluh lima persen.
+
+[calm] Bayangin satu kampung. Sepuluh karung beras, uangnya sepuluh juta: sekarung sejuta.
+
+[calm] Uangnya dicetak sepuluh kali, berasnya tetap. Sekarung jadi... sepuluh juta.
+
+[thoughtful] Uang bisa dicetak semalam, padi butuh empat bulan. Harga naik kalau uang nambah lebih cepat dari barangnya.
+
+[intrigued] Di crypto, mesin cetaknya bisa lo cek. Bitcoin dikunci: maksimal dua puluh satu juta, nambahnya kurang dari satu persen setahun.
+
+[serious] Tapi dikunci bukan berarti naik terus. Awal Desember ini, Bitcoin turun dua puluh tujuh persen dalam tiga hari.
+
+[warm] Jadi sebelum beli koin, cek yang beredar dan maksimalnya. Kalau koinnya nambah lebih cepat dari pembelinya, harganya yang ngalah.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Candle Pertama, Seratus Juta Pertama, Buffett, Jam Siklus, Saham 23 Jam) · Stability: Natural · no CAPS · target ~56–59 s raw (≈ 51–54 s after 1.1×)
+- Rupiah: "ru-pi-ah", stress on "pi".
+- nyetak: "nye-tak". gila-gilaan: "gi-la gi-la-an".
+- enam puluh enam: the year 1966, read as written ("tahun enam puluh enam").
+- enam ratus tiga puluh lima persen: steady, each word clear; the small pause before it is the dramatic beat.
+- crypto: English, "krip-to".
+- Bitcoin: "bit-koin".
+- ngalah: "nga-lah" (ng as in "nganga").
+- "Kenapa nggak bagi satu miliar... ke semua orang?" is a real question: let it rise at the end.
+- "Tapi" opens the second paragraph flat and certain, like correcting a friend.
+- "Sekarung jadi... sepuluh juta." lands the number after the beat.
+- Tone: a calm friend explaining over coffee; no alarm on 635% or on the 27% drop.

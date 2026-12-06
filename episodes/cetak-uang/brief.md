@@ -1,10 +1,34 @@
 # Visual brief — cetak-uang
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework:** Remotion with the whiteboard (marker) kit `src/components/marker.tsx` and the candle-pertama camera (one grid sheet, tilt, roll, whips with motion blur, punches on the beats).
+- **Visual subject:** a mechanism, so data and objects carry it; no person or institution is central.
+  - Real data: Indonesia's yearly inflation (1966 635% vs Nov 2026 3,01%), Bitcoin's supply (CoinGecko, 6 Des 2026), BTC daily candles 22 Nov – 5 Des 2026 (Binance).
+  - Illustration, labelled "ilustrasi" in marker: one kampung with 10 sacks of rice, Rp10 juta, a rice stall and a price tag.
+  - Banknotes are drawn generic notes (green paper, "Rp" seal), never reproductions of real rupiah.
+- **Visual concept:** a printing press that keeps coming back.
+  - It prints wildly beside the 1966 tower, prints ×10 in the kampung, prints overnight under a moon, and finally gets a padlock as Bitcoin's press.
+  - The rule is a race of two arrows (uang vs barang, money and a sack riding the heads); the same race returns at the end as koin vs pembeli (a coin and a buyer), so the payoff applies the rule just learnt.
+- **Different from recent episodes** (`reference/episode-visual-log.md`):
+  - candle-pertama was one chart and its tally; this sheet holds five places (a banknote, a bar chart, a kampung, a locked press, candles and cards) and the camera travels a longer route.
+  - First illustrated "world" in the whiteboard series: people, a stall, sacks, a moon and a rice plant, not just charts.
+  - seratus-juta-pertama was the navy factory; buffett-tiga-surat used real letter pages. The marker kit is reused on purpose for the whiteboard series' continuity.
+- **Opening asset hierarchy level:** 3 (real figures as a rebuilt chart).
+  - The hook's banknote is a drawn generic note: the question is about money in general, and a real note would be a reproduction.
+  - The real anchor is the inflation chart from "Tapi Indonesia pernah…" (~5.2 s on the estimate), sourced on screen ("BPS", "Jurnal UGM").
+- **Visual nouns:**
+  - the banknote whose amount rolls 100.000 → 1.000.000.000, and five people each holding one;
+  - the press (CETAK) with bills flying out; two bars, a sliver (3,01%) and a red tower (635%);
+  - the kampung: three people, a rice stall (BERAS), 10 sacks, piles of money (Rp10 jt → Rp100 jt), the price tag (Rp1 jt → Rp10 jt);
+  - a moon (semalam), a rice plant with a four-box calendar (4 bulan);
+  - the race: two arrows, money and a sack riding them, the gap highlighted "harga naik ↑";
+  - Bitcoin's press with a padlock that snaps shut; the supply display 20.119.925 with a bar to "maks 21 juta"; one coin dripping out (+0,8% setahun);
+  - real candles that sit flat, then fall three days: "−27%", "3 hari";
+  - two coin cards (Bitcoin, Dogecoin): Beredar / Maksimal highlighted, "tidak ada" circled; the race again: koin vs pembeli, "harga ngalah ↓".
+- **Polarity chapters:** none. One off-white ground; the chapters are places on the sheet (note → chart → kampung → race → Bitcoin → candles → cards).
+- **Hero move(s):**
+  - the pull back and tilt up as the 1966 tower grows to 635%;
+  - the push into the supply bar on "maksimal" (s 0.92 → 1.2), leaving only a sliver of the locked press and its dripping coin;
+  - the follow down into the three red candles on "turun", with a shake on "dua puluh tujuh persen".
+- **Sources on screen:** short marker notes only (5 Dec 2026 rule): "BPS", "Jurnal UGM" under the bars; "CoinGecko, 6 Des 2026" beside the display and under the cards; "Binance, harian" on the candle axis. "Bukan saran investasi" goes in the Instagram caption.
+- **Titles** (land and hold, screen space, top 300): "Rupiah 1 miliar per orang?" (readable on frame 0) → "Indonesia, 1966 / Harga naik 635% setahun" → "10 karung, uang Rp10 juta / Sekarung Rp1 juta" → "Uang 10×, beras tetap" → "Semalam vs 4 bulan" → "Uang lebih cepat dari barang / = harga naik" → "Bitcoin: mesin cetak dikunci / Nambah kurang dari 1% setahun" → "Dikunci ≠ naik terus" → "Cek: beredar vs maksimal / Nambah lebih cepat dari pembeli? Harga ngalah."
+- **Captions:** the bottom caption box (marker kit), numbers as digits; round millions and billions keep their word ("1 miliar", "21 juta") through the new `scaleWords` option.

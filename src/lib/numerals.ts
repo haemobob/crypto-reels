@@ -75,7 +75,11 @@ const clockTime = (words: CaptionWord[], i: number): [CaptionWord, number] | nul
   return [{...words[i], text: `${String(h).padStart(2, '0')}.30${trail}`, end: p.end, highlight: merged.some((m) => m.highlight)}, j + 1];
 };
 
-export const numeralize = (words: CaptionWord[]): CaptionWord[] => {
+/**
+ * `scaleWords`: a round number of juta / miliar / triliun keeps its scale as a word ("1 miliar", "21 juta") instead of
+ * a long run of zeros ("1.000.000.000"). Opt-in per episode; the default output is unchanged.
+ */
+export const numeralize = (words: CaptionWord[], opts: {scaleWords?: boolean} = {}): CaptionWord[] => {
   const out: CaptionWord[] = [];
   for (let i = 0; i < words.length; ) {
     const w = words[i];
@@ -102,7 +106,9 @@ export const numeralize = (words: CaptionWord[]): CaptionWord[] => {
     }
     const v = parse(run.map((r) => r.text));
     const year = bare(run[0].text) === 'dua' && run[1] && bare(run[1].text) === 'ribu' && v >= 2000 && v < 2100;
-    const digits = year || v < 1000 ? String(v) : v.toLocaleString('id-ID');
+    const lastBare = bare(run[run.length - 1].text);
+    const scaled = opts.scaleWords && lastBare in BIG && v % BIG[lastBare] === 0 && v / BIG[lastBare] < 1000;
+    const digits = scaled ? `${v / BIG[lastBare]} ${lastBare}` : year || v < 1000 ? String(v) : v.toLocaleString('id-ID');
     const last = run[run.length - 1].text;
     const trail = last.match(/[^\p{L}\p{N}*]+$/u)?.[0] ?? '';
     const lead = run[0].text.match(/^[^\p{L}\p{N}]+/u)?.[0] ?? '';

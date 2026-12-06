@@ -132,10 +132,10 @@ export const SeriesTag = ({f, at = 0, children}: {f: number; at?: number; childr
 };
 
 /** Bottom karaoke caption box. A sentence always ends its box; commas and colons end it once it is long enough. */
-export const CaptionBox = ({f, captions, fps = 30, top = 1450}: {f: number; captions: Captions; fps?: number; top?: number}) => {
+export const CaptionBox = ({f, captions, fps = 30, top = 1450, scaleWords = false}: {f: number; captions: Captions; fps?: number; top?: number; scaleWords?: boolean}) => {
   const t = f / fps;
-  // numbers show as digits ("410", "1.437"): one caption word per spoken number
-  const words = useMemo(() => numeralize(captions.words), [captions.words]);
+  // numbers show as digits ("410", "1.437"; with scaleWords "1 miliar"): one caption word per spoken number
+  const words = useMemo(() => numeralize(captions.words, {scaleWords}), [captions.words, scaleWords]);
   const chunks = useMemo(() => {
     const out: Array<[number, number]> = [];
     let s = 0;
@@ -163,7 +163,8 @@ export const CaptionBox = ({f, captions, fps = 30, top = 1450}: {f: number; capt
           const i = a + j;
           return (
             <span key={i} style={{color: i === cur ? MK.yellow : i < cur ? '#FFFFFF' : 'rgba(255,255,255,0.45)'}}>
-              {w.text.replace(/\*/g, '')}
+              {/* a word never breaks at its own hyphen ("gila-gilaan") */}
+              <span style={{whiteSpace: 'nowrap'}}>{w.text.replace(/\*/g, '')}</span>
               {j < b - a ? ' ' : ''}
             </span>
           );

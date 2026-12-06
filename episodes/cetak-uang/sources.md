@@ -19,6 +19,12 @@ Reference Reel the user uploaded on 6 Dec 2026 (https://www.instagram.com/reels/
 | 8 | BTC issuance 3.125 BTC a block (since the 20 Apr 2024 halving) → ~450 a day, ~0.82% a year | protocol schedule; calculation in `research.md` #8 | 6 Dec 2026 | calculation |
 | 9 | DOGE 10,000 a block, 1-minute blocks → ~3.35% a year | protocol schedule; calculation in `research.md` #10 | 6 Dec 2026 | calculation |
 | 10 | BTC/USDT daily closes 2 Dec 58,934.83 → 5 Dec 43,078.71 (−26.9%) | Binance public market data (data-api.binance.vision `/api/v3/klines`, 1d) → `evidence/btcusdt-1d-binance-dec2026.json` | 6 Dec 2026 | public market data |
+| 11 | BTC/USDT daily candles 22 Nov – 5 Dec 2026, drawn on screen as marker candles with identical OHLC values | Binance public market data (data-api.binance.vision `/api/v3/klines`, 1d) → `evidence/btcusdt-1d-binance-22nov-5dec-2026.json`, copied to `src/episodes/cetak-uang/data.json` | 6 Dec 2026 | public market data |
 
 ## Illustration
 - The kampung (10 sacks of rice, Rp10 juta, ×10) is an illustration of the quantity of money vs goods, labelled "ilustrasi" in marker while it is shown. Banknotes in the film are drawn generic notes, never reproductions of real rupiah.
+
+## On screen
+- The inflation chart is rebuilt as marker bars with identical values (635% for 1966, 3,01% for Nov 2026), labelled "Jurnal UGM" and "BPS" under the bars.
+- The Bitcoin display and coin cards use the CoinGecko values of 6 Dec 2026 (#6), labelled "CoinGecko, 6 Des 2026" beside them; "+0,8% setahun", "≈450 BTC sehari" and "+3,3% setahun" are the calculations #8 and #9.
+- The candles carry "Binance, harian" on their axis; the dashed line and "−27%" mark the 2 Dec → 5 Dec closes (#10).
