@@ -31,6 +31,7 @@ export const Sound = () => {
     // Kampung: whip down; the stall draws on, the sacks pop in, the money, the Rp1 jt tag.
     ['whoosh-deep-short', T.kampung - 5, 0.34],
     ['chalk-slide-medium', T.kampung, 0.15, 14],
+    ...[0, 1, 2].map((k): [SfxName, number, number] => ['ui-clicks-notification-pop', T.kampung + 22 + k * 4, 0.17]),
     ['ui-clicks-notification-pop', T.sepuluh0 - 2, 0.16],
     ['ui-clicks-notification-pop', T.sepuluh0 + 6, 0.15],
     ['ui-clicks-notification-pop', T.sepuluh0 + 13, 0.15],

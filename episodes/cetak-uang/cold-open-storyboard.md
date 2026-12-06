@@ -1,6 +1,6 @@
 # Cold open 0–12 s — cetak-uang
 
-Built and reviewed on stills before the rest (retention rules, Rule 3). Times are estimates (6.8 syllables/s at 1.1×) until the take is aligned. Order: statement → real anchor → designed chart → explanation.
+Built and reviewed on stills before the rest (retention rules, Rule 3). Times were estimates at Gate 2; measured on the take: "Tapi" 4.90 s, "Tahun" 7.58 s, "persen" 10.99–11.28 s, "Bayangin" 11.63 s. Order: statement → real anchor → designed chart → explanation.
 
 | Time | Job | Narration (exact) | Main visual + headline | Evidence on screen (source, date, qualifier) | Audio |
 |---|---|---|---|---|---|
@@ -30,7 +30,7 @@ No second intro at 8–15 s: the kampung starts the mechanism, it doesn't restat
 ## Animatic review (stills, sound off)
 - **First frame:** one dominant subject: the headline with "1 miliar" highlighted above a banknote. Legible as a thumbnail (`previews/cetak-uang/00-frame0.png`).
 - **Evidence object in the first 3 s:** the rolling amount on the note (counter). The real figures follow at the snapback.
-- **Real by second 3–5:** partly. The real anchor (BPS 3,01%) lands at ~5.3 s on the estimate, because the hook question takes ~5 s to say. It is a real chart with its source, never abstract 3D. Check the timing on the take: if "Tapi" lands after ~5.5 s, tighten the hook's pause before "ke semua orang".
+- **Real by second 3–5:** yes, measured on the take: "Tapi" at 4.90 s and the real anchor (BPS 3,01%, a real figure with its source, never abstract 3D) on screen from ~5.0 s.
 - **Premium editorial, not a generic explainer:** the marker world with a tilted-desk camera, real figures with their sources, and no decoration.
 - **Silent test:** the headline carries the hook; the tower beside the sliver carries 1966; the title "10 karung, uang Rp10 juta" and the tag carry the kampung.
 - **Approved to animate the rest:** YES (stills reviewed 6 Dec 2026; motion NOT REVIEWED, since no render was watched).

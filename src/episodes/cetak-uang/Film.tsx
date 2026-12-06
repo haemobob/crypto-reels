@@ -254,8 +254,8 @@ const MOVES: Move[] = [
   // Snap: whip right to the real inflation chart; follow the 1966 tower up.
   {a: T.snap - 6, b: T.snap + 8, x: 1650, y: 1040, s: 1.05, r: 1.6, tx: 6},
   {a: T.snap + 8, b: T.harga0 - 4, x: 1640, s: 1.08, r: 0.8, e: lin},
-  {a: T.harga0 - 4, b: T.persen0 + 6, x: 1650, y: 830, s: 0.72, r: -0.6, tx: 9, e: ease.inOut},
-  {a: T.persen0 + 6, b: T.kampung - 5, x: 1655, s: 0.71, r: -1, e: lin},
+  {a: T.harga0 - 4, b: T.persen0 - 10, x: 1650, y: 830, s: 0.72, r: -0.6, tx: 9, e: ease.inOut},
+  {a: T.persen0 - 10, b: T.kampung - 5, x: 1655, s: 0.71, r: -1, e: lin},
   // Kampung: whip down; push to the tag; pan to the money and the press; back to the sacks; into the tag.
   {a: T.kampung - 5, b: T.kampung + 8, x: 1746, y: 2480, s: 0.84, r: 1.2, tx: 8},
   {a: T.kampung + 8, b: T.sejuta - 6, x: 1760, s: 0.87, r: 0.6, e: lin},
@@ -426,7 +426,7 @@ const Kampung = ({f}: {f: number}) => {
       </g>
       {/* people of the kampung */}
       {FOLKS_K.map((x, k) => (
-        <Folk key={k} x={x} y={2600} h={150} f={f} at={T.kampung + 6 + k * 3} hold={T.kali + 4 + k * 3} />
+        <Folk key={k} x={x} y={2600} h={150} f={f} at={T.kampung + 22 + k * 4} hold={T.kali + 4 + k * 3} />
       ))}
       {/* the money: one pile → ten piles */}
       {printed < 1 &&
@@ -582,7 +582,7 @@ const CoinIcon: Icon = (x, y, k) => (
 const FolkIcon: Icon = (x, y, k) => <Folk x={x} y={y + 44 * k} h={88 * k} f={100} at={0} />;
 
 const Bitcoin = ({f}: {f: number}) => {
-  if (f < T.crypto - 12 || f > T.payoff + 12) return null;
+  if (f < T.crypto - 12 || f > T.payoff + 1) return null;
   const fill = draw(f, T.maksimal + 2, 16);
   const pct = data.btc.circ / data.btc.max;
   return (
@@ -836,7 +836,7 @@ const HookTitle = ({f}: {f: number}) => {
 
 /** Cover title: the hook's question, over the answer (the 1966 tower beside today's sliver). */
 const CoverTitle = () => (
-  <div style={{position: 'absolute', left: 90, right: 90, top: 380, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em', fontSize: 96, lineHeight: 1.04}}>
+  <div style={{position: 'absolute', left: 90, right: 90, top: 368, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em', fontSize: 88, lineHeight: 1.04}}>
     Cetak <Hl>1 miliar</Hl>
     <br />
     per orang<span style={{color: MK.blue}}>?</span>
