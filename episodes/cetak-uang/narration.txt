@@ -1,0 +1,11 @@
+# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+# DRAFT for Gate 1 (6 Dec 2026), not yet approved.
+[[hook]] *Rupiah* kan dicetak sendiri. Kenapa nggak bagi *satu miliar* ke semua orang?
+[[snap]] Tapi Indonesia pernah nyetak gila-gilaan. Tahun enam puluh enam, harga naik *enam ratus tiga puluh lima persen*.
+[[kampung]] Bayangin satu kampung. Sepuluh karung beras, uangnya sepuluh juta: sekarung *sejuta*.
+[[print]] Uangnya dicetak sepuluh kali, berasnya tetap. Sekarung jadi *sepuluh juta*.
+[[rule]] Uang bisa dicetak semalam, padi butuh empat bulan. Harga naik kalau uang nambah lebih cepat dari *barangnya*.
+[[crypto]] Di crypto, mesin cetaknya bisa lo cek. *Bitcoin* dikunci: maksimal dua puluh satu juta, nambahnya kurang dari *satu persen* setahun.
+[[limit]] Tapi dikunci bukan berarti naik terus. Awal Desember ini, Bitcoin turun *dua puluh tujuh persen* dalam tiga hari.
+[[payoff]] Jadi sebelum beli koin, cek yang beredar dan *maksimalnya*. Kalau koinnya nambah lebih cepat dari pembelinya, harganya yang *ngalah*.

@@ -29,10 +29,12 @@ import buffettTigaSurat from './buffett-tiga-surat';
 import seratusJutaPertama from './seratus-juta-pertama';
 import yakinBukanAman from './yakin-bukan-aman';
 import candlePertama from './candle-pertama';
+import cetakUang from './cetak-uang';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'cetak-uang': cetakUang,
   'candle-pertama': candlePertama,
   'yakin-bukan-aman': yakinBukanAman,
   'seratus-juta-pertama': seratusJutaPertama,
