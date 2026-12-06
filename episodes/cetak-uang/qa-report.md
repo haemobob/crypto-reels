@@ -50,10 +50,27 @@ Visual-quality audit result: PENDING
    - Added after the first sheet: the kampung title "10 karung, uang Rp10 juta / Sekarung Rp1 juta", so the kampung reads without sound.
 10. **Share reason** ✓ The friend who says "cetak aja uangnya", or the one who says Bitcoin can only go up because it's limited.
 
+### Re-measured on the take (6 Dec 2026; captions.json, 49.68 s)
+- **Hook:** "Rupiah" at 0.06 s; frame 0 shows "Rupiah 1 miliar per orang?" with the drawn note.
+- **Lean:** "satu miliar" at 2.91–3.65 s; the note's amount reaches 1.000.000.000 on "miliar".
+- **Snapback:** "Tapi" at 4.90 s.
+- **Real anchor:** the BPS 3,01% sliver is on screen from ~5.0 s, inside the 3–5 s target. The cold open's earlier estimate of ~5.3 s is now beaten.
+- **First payoff:** "enam ratus tiga puluh lima persen" ends at 11.28 s; the tower lands on 635% and is circled on that word (by 8–12 s ✓).
+- **No second intro:** "Bayangin satu kampung" (11.63 s) starts the mechanism.
+- **Ladder:**
+  - kampung 11.63 s;
+  - ×10 printed 17.27 s; "Sekarung jadi sepuluh juta" 19.97–21.84 s;
+  - the rule 22.19–28.12 s;
+  - re-hook "Di crypto, mesin cetaknya bisa lo cek" 28.44 s (24 s after the snapback), paid at once by the lock (31.30 s) and fully by the check (44.30 s);
+  - the limit "Tapi dikunci bukan berarti naik terus" 36.13 s, paid with −27% at 41.11 s;
+  - the payoff "Jadi sebelum beli koin, cek yang beredar dan maksimalnya" 42.69–45.90 s; the rule for coins ends with "ngalah" at 49.56 s.
+- **Payoff timing:** the check starts at 86% of the runtime and is the last content beat. The final frame shows the two cards and the koin vs pembeli race: it answers the opening's "why not print?" with the same rule.
+- **Length:** 49.68 s of narration + 0.6 s tail + 2 s outro, inside the 38–56 s window.
+
 ### Hook checks (2 Dec 2026 rule)
 - **Context:** "Rupiah kan dicetak": the topic noun is the first word, the same as the frame-0 headline ✓.
-- **Lean by ~3 s:** "satu miliar" at ~2.6 s ✓.
-- **Snapback by ~5 s:** "Tapi Indonesia pernah…" at ~4.6 s ✓.
+- **Lean by ~3 s:** "satu miliar" at 2.91 s (measured) ✓.
+- **Snapback by ~5 s:** "Tapi Indonesia pernah…" at 4.90 s (measured) ✓.
 
 ### Viewer-value gate
 - [x] Understandable within three seconds.

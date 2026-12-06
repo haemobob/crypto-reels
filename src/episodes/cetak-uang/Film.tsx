@@ -13,6 +13,7 @@
  */
 import type {ReactNode} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {BrandLogo} from '../../components/BrandLogo';
 import {CaptionBox, draw, handCircle, Highlighter, Mk, MK, Note, ramp, rnd, roughLine, smooth} from '../../components/marker';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
@@ -253,10 +254,10 @@ const MOVES: Move[] = [
   // Snap: whip right to the real inflation chart; follow the 1966 tower up.
   {a: T.snap - 6, b: T.snap + 8, x: 1650, y: 1040, s: 1.05, r: 1.6, tx: 6},
   {a: T.snap + 8, b: T.harga0 - 4, x: 1640, s: 1.08, r: 0.8, e: lin},
-  {a: T.harga0 - 4, b: T.persen0e + 4, x: 1650, y: 830, s: 0.72, r: -0.6, tx: 9, e: ease.inOut},
-  {a: T.persen0e + 4, b: T.kampung - 8, x: 1655, s: 0.71, r: -1, e: lin},
+  {a: T.harga0 - 4, b: T.persen0 + 6, x: 1650, y: 830, s: 0.72, r: -0.6, tx: 9, e: ease.inOut},
+  {a: T.persen0 + 6, b: T.kampung - 5, x: 1655, s: 0.71, r: -1, e: lin},
   // Kampung: whip down; push to the tag; pan to the money and the press; back to the sacks; into the tag.
-  {a: T.kampung - 8, b: T.kampung + 8, x: 1746, y: 2480, s: 0.84, r: 1.2, tx: 8},
+  {a: T.kampung - 5, b: T.kampung + 8, x: 1746, y: 2480, s: 0.84, r: 1.2, tx: 8},
   {a: T.kampung + 8, b: T.sejuta - 6, x: 1760, s: 0.87, r: 0.6, e: lin},
   {a: T.sejuta - 6, b: T.sejuta + 8, x: 2085, y: 2480, s: 1.0, r: -0.8, e: ease.out},
   {a: T.print - 4, b: T.print + 10, x: 1290, y: 2560, s: 1.1, r: 0.8, e: ease.inOut},
@@ -348,7 +349,7 @@ const Stream = ({f, from, to, n, sx, sy, spread, dir = 1, seed}: {f: number; fro
 const Chart = ({f}: {f: number}) => {
   const show = ramp(f, T.snap - 2, T.snap + 8);
   if (show <= 0.01 || f > T.kampung + 8) return null;
-  const tower = ramp(f, T.harga0, T.persen0e, ease.inOut);
+  const tower = ramp(f, T.harga0, T.persen0 + 2, ease.inOut);
   const h66 = 635 * K * tower;
   const h26 = Math.max(6, 3.01 * K);
   const spin = Math.max(0, Math.min(f, T.harga0 + 12) - T.nyetak) / 18;
@@ -548,12 +549,12 @@ const Race = ({f, x0, a, b, ya, yb, la, lb, at, slow, gapNote, gapColor, seed, k
   const gap0 = b + 100 * k;
   return (
     <g>
-      <Note x={x0} y={ya - 34 * k} f={f} at={at - 2} size={44 * k} rot={0} color={MK.blue}>
+      <Note x={x0} y={ya - 48 * k} f={f} at={at - 2} size={44 * k} rot={0} color={MK.blue}>
         {la}
       </Note>
       <Arrow x0={x0} y0={ya} x1={a} y1={ya} t={ta} color={MK.blue} w={10 * k} seed={seed} />
       {iconA && <g opacity={ramp(ta, 0, 0.2)}>{iconA(mix(x0, a, ta) + 52 * k, ya, k)}</g>}
-      <Note x={x0} y={yb - 34 * k} f={f} at={at} size={44 * k} rot={0} color={MK.ink}>
+      <Note x={x0} y={yb - 48 * k} f={f} at={at} size={44 * k} rot={0} color={MK.ink}>
         {lb}
       </Note>
       <Arrow x0={x0} y0={yb} x1={b} y1={yb} t={tb} color={MK.ink} w={10 * k} seed={seed + 3} />
@@ -571,7 +572,7 @@ const MoneyIcon: Icon = (x, y, k) => (
     <Bill x={x + 6 * k} y={y - 18 * k} w={96 * k} h={44 * k} label="" f={1} at={0} len={1} rot={5} seed={42} />
   </g>
 );
-const SackIcon: Icon = (x, y, k) => <Sack x={x} y={y + 40 * k} w={78 * k} h={84 * k} f={100} at={0} />;
+const SackIcon: Icon = (x, y, k) => <Sack x={x} y={y + 44 * k} w={78 * k} h={84 * k} f={100} at={0} />;
 const CoinIcon: Icon = (x, y, k) => (
   <g>
     <circle cx={x} cy={y} r={30 * k} fill={MK.yellow} stroke={MK.ink} strokeWidth={4} />
@@ -833,14 +834,33 @@ const HookTitle = ({f}: {f: number}) => {
   );
 };
 
-export const Film = ({frame}: {frame?: number}) => {
+/** Cover title: the hook's question, over the answer (the 1966 tower beside today's sliver). */
+const CoverTitle = () => (
+  <div style={{position: 'absolute', left: 90, right: 90, top: 380, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em', fontSize: 96, lineHeight: 1.04}}>
+    Cetak <Hl>1 miliar</Hl>
+    <br />
+    per orang<span style={{color: MK.blue}}>?</span>
+  </div>
+);
+
+export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) => {
   const now = useCurrentFrame();
   const f = frame ?? now;
+  if (cover)
+    return (
+      <AbsoluteFill style={{background: MK.paper, overflow: 'hidden'}}>
+        <Sheet f={f} />
+        <CoverTitle />
+        <div style={{position: 'absolute', left: 90, top: 262, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>
+          <BrandLogo width={190} style={{opacity: 1}} />
+        </div>
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill style={{background: MK.paper, overflow: 'hidden'}}>
       <Sheet f={f} />
       <HookTitle f={f} />
-      <Title f={f} from={T.snap + 2} to={T.kampung - 9} kind="cut" sub={<>Harga naik <span style={{color: MK.red}}>635%</span> setahun</>} subAt={T.persen0}>
+      <Title f={f} from={T.snap + 2} to={T.kampung - 7} kind="cut" sub={<>Harga naik <span style={{color: MK.red}}>635%</span> setahun</>} subAt={T.persen0}>
         Indonesia, <Hl>1966</Hl>
       </Title>
       <Title f={f} from={T.sepuluh0 - 2} to={T.print - 9} kind="scale" sub={<>Sekarung <span style={{color: MK.greenInk}}>Rp1 juta</span></>} subAt={T.sejuta}>
