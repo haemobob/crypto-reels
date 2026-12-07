@@ -1,0 +1,31 @@
+[curious] Lima candle yang katanya wajib lo hafal. Kami uji setahun data Bitcoin: sendirian... semuanya lempar koin.
+
+[matter-of-fact] Hammer, katanya mau naik: enam jam kemudian, cuma separuh yang naik.
+
+[matter-of-fact] Shooting star, katanya mau turun: separuh juga.
+
+[dry] Engulfing hijau, engulfing merah: lima puluh, lima puluh.
+
+[amused] Doji, katanya gerakan besar mau datang: justru gerakannya lebih kecil dari biasa.
+
+[intrigued] Tapi ada satu hal yang ngubah angkanya: tempatnya.
+
+[calm] Kalau muncul di titik terendah atau tertinggi dua hari terakhir, benarnya jadi sekitar enam dari sepuluh. Lebih baik, tapi bukan jaminan.
+
+[warm] Jadi jangan cuma hafal bentuknya. Cek dulu dia muncul di mana. Di tengah jalan? Lewatin.
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Cetak Uang, Candle Pertama) · Stability: Natural · no CAPS · target ~42–44 s raw (≈ 38–40 s after 1.1×)
+- Pace: a notch quicker than Cetak Uang. The list (Hammer → Doji) is brisk, each line a quick verdict. Slow down only at "Tapi ada satu hal…" and the last paragraph.
+- candle: English, "ken-del".
+- Bitcoin: "bit-koin".
+- Hammer: English, "hem-mer".
+- Shooting star: English, "shu-ting star".
+- Engulfing: English, "en-gal-fing".
+- Doji: "do-ji".
+- lo: casual "you", short "lo".
+- "lima puluh, lima puluh": light and quick, like "fifty-fifty".
+- "sendirian... semuanya lempar koin.": the small beat after "sendirian" is the turn; "lempar koin" lands flat, a little amused.
+- Lewatin: "le-wa-tin", a casual shrug, not a command.
+- Tone: a friend who just checked the numbers; no hype, no alarm.
