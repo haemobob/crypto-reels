@@ -1,0 +1,40 @@
+{
+ "hammer": {
+  "n": 131,
+  "right": 66,
+  "at_n": 29,
+  "at_right": 21,
+  "mid_n": 102,
+  "mid_right": 45
+ },
+ "shooting star": {
+  "n": 112,
+  "right": 56,
+  "at_n": 27,
+  "at_right": 15,
+  "mid_n": 85,
+  "mid_right": 41
+ },
+ "bullish engulfing": {
+  "n": 388,
+  "right": 191,
+  "at_n": 18,
+  "at_right": 12,
+  "mid_n": 370,
+  "mid_right": 179
+ },
+ "bearish engulfing": {
+  "n": 410,
+  "right": 211,
+  "at_n": 19,
+  "at_right": 11,
+  "mid_n": 391,
+  "mid_right": 200
+ },
+ "doji": {
+  "n": 808,
+  "median_move": 0.46883366593147846,
+  "median_all": 0.5354556652112985,
+  "bigger": 371
+ }
+}

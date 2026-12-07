@@ -1,0 +1,11 @@
+# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+# Draft for Gate 1 (7 Dec 2026). Every number: episodes/lima-candle/evidence/analyze.py and robust.py.
+[[hook]] *Lima candle* yang katanya wajib lo hafal. Kami uji setahun data *Bitcoin*: sendirian, semuanya *lempar koin*.
+[[hammer]] *Hammer*, katanya mau naik: enam jam kemudian, cuma *separuh* yang naik.
+[[star]] *Shooting star*, katanya mau turun: separuh juga.
+[[engulf]] Engulfing *hijau*, engulfing *merah*: lima puluh, lima puluh.
+[[doji]] *Doji*, katanya gerakan besar mau datang: justru gerakannya *lebih kecil* dari biasa.
+[[turn]] Tapi ada satu hal yang ngubah angkanya: *tempatnya*.
+[[level]] Kalau muncul di titik terendah atau tertinggi *dua hari* terakhir, benarnya jadi sekitar *enam dari sepuluh*. Lebih baik, tapi bukan jaminan.
+[[payoff]] Jadi jangan cuma hafal bentuknya. Cek dulu dia muncul *di mana*. Di tengah jalan? *Lewatin*.
