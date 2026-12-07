@@ -27,5 +27,9 @@ No second intro: each beat is a new candle and a new number.
 - **Why it is important:** alone they're a coin flip, so entering on them alone is a guess.
 - **Why keep watching:** to see each one's number, then what changes the odds.
 
-## Animatic review
-Pending (Gate 2 stills).
+## Animatic review (Gate 2 stills, estimated timing)
+- **Frame 0** (`previews/lima-candle/00-frame0.png`): "5 candle wajib hafal?" with sketches 1 and 2 large and numbered. The stake is readable without sound.
+- **Is it real by second 3–5?** Yes. The real year line draws from ~3 s, and "8.760 candle" lands with "1 jam, Binance" by ~4.3 s.
+- **First answer:** "Sendirian? lempar koin" and the coin ≈ 50:50 by ~6.6 s; the hammer's 66/131 by ~11 s.
+- **Silent test:** title + sketches + bars carry the claim and the result without narration.
+- Approved to animate the rest: built in full on estimated cues for Gate 2; awaiting the user's review.
