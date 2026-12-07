@@ -13,7 +13,6 @@
  */
 import type {ReactNode} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {BrandLogo} from '../../components/BrandLogo';
 import {CaptionBox, draw, handCircle, Highlighter, Mk, MK, Note, ramp, rnd, roughLine, smooth} from '../../components/marker';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
@@ -834,28 +833,9 @@ const HookTitle = ({f}: {f: number}) => {
   );
 };
 
-/** Cover title: the hook's question, over the answer (the 1966 tower beside today's sliver). */
-const CoverTitle = () => (
-  <div style={{position: 'absolute', left: 90, right: 90, top: 368, fontFamily: fonts.heading, fontWeight: 800, color: MK.ink, letterSpacing: '-0.025em', fontSize: 88, lineHeight: 1.04}}>
-    Cetak <Hl>1 miliar</Hl>
-    <br />
-    per orang<span style={{color: MK.blue}}>?</span>
-  </div>
-);
-
-export const Film = ({frame, cover = false}: {frame?: number; cover?: boolean}) => {
+export const Film = ({frame}: {frame?: number}) => {
   const now = useCurrentFrame();
   const f = frame ?? now;
-  if (cover)
-    return (
-      <AbsoluteFill style={{background: MK.paper, overflow: 'hidden'}}>
-        <Sheet f={f} />
-        <CoverTitle />
-        <div style={{position: 'absolute', left: 90, top: 262, padding: '12px 16px', borderRadius: 12, background: 'rgba(5,11,24,0.92)', lineHeight: 0}}>
-          <BrandLogo width={190} style={{opacity: 1}} />
-        </div>
-      </AbsoluteFill>
-    );
   return (
     <AbsoluteFill style={{background: MK.paper, overflow: 'hidden'}}>
       <Sheet f={f} />
