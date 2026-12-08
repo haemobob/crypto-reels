@@ -30,32 +30,32 @@ const SP = 720;
 const SX = (k: number) => k * SP;
 const TILE_C = 65; // tile centre (local x)
 const SBASE = 60; // sketch y = SBASE - p
-type SK = {x: number; o: number; c: number; h: number; l: number; hot?: boolean};
-const HAMMER: SK[] = [
+export type SK = {x: number; o: number; c: number; h: number; l: number; hot?: boolean};
+export const HAMMER: SK[] = [
   {x: -180, o: 300, c: 240, h: 315, l: 230},
   {x: -60, o: 240, c: 170, h: 250, l: 160},
   {x: 60, o: 170, c: 110, h: 180, l: 95},
   {x: 180, o: 100, c: 122, h: 128, l: -40, hot: true},
 ];
-const STAR: SK[] = [
+export const STAR: SK[] = [
   {x: -180, o: 20, c: 80, h: 90, l: 10},
   {x: -60, o: 80, c: 150, h: 160, l: 70},
   {x: 60, o: 150, c: 210, h: 222, l: 142},
   {x: 180, o: 220, c: 198, h: 360, l: 192, hot: true},
 ];
-const BULL: SK[] = [
+export const BULL: SK[] = [
   {x: -180, o: 300, c: 235, h: 310, l: 225},
   {x: -60, o: 235, c: 170, h: 245, l: 160},
   {x: 60, o: 165, c: 120, h: 172, l: 110, hot: true},
   {x: 180, o: 112, c: 205, h: 214, l: 100, hot: true},
 ];
-const BEAR: SK[] = [
+export const BEAR: SK[] = [
   {x: -180, o: 20, c: 85, h: 95, l: 10},
   {x: -60, o: 85, c: 150, h: 160, l: 75},
   {x: 60, o: 155, c: 200, h: 210, l: 148, hot: true},
   {x: 180, o: 208, c: 115, h: 220, l: 106, hot: true},
 ];
-const DOJI: SK[] = [
+export const DOJI: SK[] = [
   {x: -180, o: 150, c: 185, h: 200, l: 140},
   {x: -60, o: 185, c: 160, h: 195, l: 150},
   {x: 60, o: 160, c: 178, h: 188, l: 150},
@@ -134,7 +134,7 @@ const MOVES: Move[] = [
   {a: T.sendirian - 4, b: T.sendirian + 9, x: COIN[0] + 250, y: COIN[1], s: 0.42, r: -1.2, tx: 8},
   {a: T.sendirian + 8, b: T.hammer - 8, x: COIN[0] + 270, s: 0.44, r: -0.6, e: lin},
   // The five, one by one: whips along the row, a slow push on each.
-  {a: T.hammer - 8, b: T.hammer + 6, x: close(0), y: -30, s: 1.22, r: -1.5, tx: 7},
+  {a: T.hammer - 5, b: T.hammer + 7, x: close(0), y: -30, s: 1.22, r: -1.5, tx: 7},
   {a: T.hammer + 6, b: T.star - 8, x: close(0) + 12, s: 1.28, r: -0.6, e: lin},
   {a: T.star - 8, b: T.star + 4, x: close(1), s: 1.24, r: 1.2},
   {a: T.star + 4, b: T.engulf - 8, x: close(1) + 12, s: 1.29, r: 0.4, e: lin},
@@ -201,7 +201,7 @@ const Arrow = ({from, to, t, color, w = 9, head = 30}: {from: P; to: P; t: numbe
   );
 };
 
-const SketchCandle = ({c, f, hlAt}: {c: SK; f: number; hlAt: number}) => {
+export const SketchCandle = ({c, f, hlAt}: {c: SK; f: number; hlAt: number}) => {
   const top = SBASE - Math.max(c.o, c.c);
   const bot = SBASE - Math.min(c.o, c.c);
   const green = c.c >= c.o;
