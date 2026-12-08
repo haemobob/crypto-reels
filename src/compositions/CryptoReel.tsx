@@ -16,7 +16,8 @@ export const CryptoReel = ({episodeId}: {episodeId: string}) => {
   if (!ep) throw new Error(`Episode "${episodeId}" is not registered in src/episodes/index.ts`);
   const {config, captions, Scene, captionMute, logoHide, logoPlate, Soundtrack} = ep;
   const outroFrom = Math.round((captions.durationSec + (config.tailSeconds ?? 0.6)) * fps);
-  const hasVoice = captions.words.length > 0;
+  // estimated timings (no take yet) have no narration file: a silent draft can still render
+  const hasVoice = captions.words.length > 0 && !captions.timing.startsWith("ESTIMATE");
   return (
     <EpisodeContext.Provider value={{episode: config, captions}}>
       <AbsoluteFill>
