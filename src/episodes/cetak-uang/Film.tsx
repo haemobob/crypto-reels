@@ -32,7 +32,7 @@ const roughRect = (x0: number, y0: number, x1: number, y1: number, seed: number,
 };
 
 /** A box that draws its outline on (t) and fills in as the outline closes. */
-const Box = ({x0, y0, x1, y1, t, seed, fill = '#FFFFFF', stroke = MK.ink, w = 5, r = 14, o = 1}: {x0: number; y0: number; x1: number; y1: number; t: number; seed: number; fill?: string; stroke?: string; w?: number; r?: number; o?: number}) => {
+export const Box = ({x0, y0, x1, y1, t, seed, fill = '#FFFFFF', stroke = MK.ink, w = 5, r = 14, o = 1}: {x0: number; y0: number; x1: number; y1: number; t: number; seed: number; fill?: string; stroke?: string; w?: number; r?: number; o?: number}) => {
   if (t <= 0.001 || o <= 0.001) return null;
   return (
     <g opacity={o}>
@@ -55,7 +55,7 @@ const T_ = ({x, y, size, children, color = MK.ink, weight = 800, anchor = 'start
 );
 
 /** A generic banknote (not a real rupiah design): green paper, dashed border, an "Rp" seal, the amount. */
-const Bill = ({x, y, w, h, label, f, at, len = 12, rot = 0, o = 1, seed = 1, size}: {x: number; y: number; w: number; h: number; label: string; f: number; at: number; len?: number; rot?: number; o?: number; seed?: number; size?: number}) => {
+export const Bill = ({x, y, w, h, label, f, at, len = 12, rot = 0, o = 1, seed = 1, size}: {x: number; y: number; w: number; h: number; label: string; f: number; at: number; len?: number; rot?: number; o?: number; seed?: number; size?: number}) => {
   const t = draw(f, at, len);
   if (t <= 0.001 || o <= 0.001) return null;
   const fs = Math.min(size ?? h * 0.36, label.length ? (w - h * 1.0) / (label.length * 0.6) : 1e9);
@@ -119,7 +119,7 @@ const Sack = ({x, y, w = 112, h = 120, f, at}: {x: number; y: number; w?: number
 };
 
 /** A printing press, feet at (x, y). Rollers spin while `spin` > 0; `label` on its body; optional padlock. */
-const Press = ({x, y, w, h, f, at, label, spin, lockAt, lockSize = 1}: {x: number; y: number; w: number; h: number; f: number; at: number; label: string; spin: number; lockAt?: number; lockSize?: number}) => {
+export const Press = ({x, y, w, h, f, at, label, spin, lockAt, lockSize = 1}: {x: number; y: number; w: number; h: number; f: number; at: number; label: string; spin: number; lockAt?: number; lockSize?: number}) => {
   const t = draw(f, at, 14);
   if (t <= 0.001) return null;
   const rr = h * 0.17;
