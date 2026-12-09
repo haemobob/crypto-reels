@@ -1,0 +1,9 @@
+{
+  "id": "gaji-masuk",
+  "title": "Gaji Masuk (tanpa narasi)",
+  "minSeconds": 10,
+  "maxSeconds": 17,
+  "captions": "none",
+  "tailSeconds": 0,
+  "outro": true
+}

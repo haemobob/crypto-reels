@@ -1,0 +1,2 @@
+# Research — gaji-masuk
+A behavioural illustration, not a news story. The point (keep money you need soon out of volatile assets) is standard personal-finance guidance; the film makes no statistical claim. Every amount is a round ILUSTRASI: salary Rp6 jt, drop −30%, rent Rp2 jt. A −30% move in days is within BTC's history (e.g. the film's own earlier episodes: −27% in 3 days, Binance 2→5 Dec 2026, cetak-uang sources).
