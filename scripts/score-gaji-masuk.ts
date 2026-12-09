@@ -1,7 +1,7 @@
 /**
  * Original synthesized music for the wordless gaji-masuk (no samples): 120 BPM. A bright F major bounce for payday and
- * the buy; it drops out when the screens turn red into a tense D minor (Dm – Bb – Dm – A) with a clock tick under the
- * rent reminder; it stops dead on the sell/pay click; a calm F major bed under the end states and the message; one
+ * the choice; it drops out when BTC falls into a tense D minor (Dm – Bb – Dm – A) with a clock tick from the
+ * knock on the door (the knocks are synthesized here too); it stops dead on the sell click; a calm F major bed under the end states and the message; one
  * final hit that rings out under the logo. Picture effects play from Sound.tsx; nothing to duck (no narration).
  *
  *   npx tsx scripts/score-gaji-masuk.ts
@@ -22,9 +22,9 @@ mkdirSync(outDir, {recursive: true});
 const sceneEnd = SCENE_FRAMES / FPS;
 const total = sceneEnd + 2;
 const BEAT = 0.5;
-const red = EV.redScreen / FPS;
-const act = EV.act / FPS;
-const kos = EV.kos / FPS;
+const red = EV.dropA / FPS;
+const act = EV.sell / FPS;
+const kos = EV.knockA / FPS;
 const fin = EV.final / FPS;
 const layers: Array<{at: number; file: string; gain: number}> = [];
 const music = (name: string, at: number, dur: number, expr: string, lufs: number, filters = '', fin = 0.2, fout = 0.3) => {
@@ -53,6 +53,9 @@ const tick = `0.4*sin(2*PI*1760*t)*exp(-mod(t,${BEAT / 2})*60)`;
 music('tick', kos, act - kos, `${tick}|${tick}`, -37, 'highpass=f=900', 0.1, 0.02);
 // After the click: a calm F major bed (half-time kick from the message on).
 music('calm', act + 0.15, sceneEnd - act + 0.2, pad([87.31, 174.61, 220, 261.63, 349.23], 0.05), -28, 'aecho=0.8:0.6:180|260:0.2|0.15,lowpass=f=2800', 0.5, 0.3);
+// The knocks on both doors: two dull thuds each.
+const knock = `(sin(2*PI*(95+60*exp(-mod(t,0.24)*40))*mod(t,0.24))*0.9+(random(0)*2-1)*0.25)*exp(-mod(t,0.24)*22)*lt(t,0.46)`;
+[EV.knockA, EV.knockB].forEach((k, i) => music(`knock${i}`, k / FPS, 0.5, `${knock}|${knock}`, -20, 'lowpass=f=900', 0.002, 0.02));
 music('kick2', fin, sceneEnd - fin, `${kickAt(BEAT * 2)}|${kickAt(BEAT * 2)}`, -30, 'lowpass=f=400', 0.01, 0.1);
 {
   const notes = [43.65, 87.31, 130.81, 174.61, 220, 261.63];

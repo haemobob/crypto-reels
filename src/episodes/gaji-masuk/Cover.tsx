@@ -1,4 +1,5 @@
-/** Cover: both outcomes under the same salary (top locked his loss, bottom paid the rent and kept his BTC). */
+/** Cover: the hero frame of the drop, both desks side by side (A's envelope empty, B's holding Rp5 jt). */
 import {Film} from './Film';
+import {EV} from './schedule';
 
-export const Cover = () => <Film frame={215} />;
+export const Cover = () => <Film frame={EV.dropB + 7} />;
