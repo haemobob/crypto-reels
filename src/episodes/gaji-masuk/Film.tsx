@@ -511,7 +511,7 @@ const Tears = ({f}: {f: number}) => {
   );
 };
 
-const HouseWorld = ({f}: {f: number}) => {
+export const HouseWorld = ({f}: {f: number}) => {
   const end = f >= SH.end[0];
   return (
     <g>
@@ -548,7 +548,7 @@ const HouseWorld = ({f}: {f: number}) => {
     </g>
   );
 };
-const faceOf = (r: number, f: number) => {
+export const faceOf = (r: number, f: number) => {
   const j = joints(r === 0 ? aPose(f) : bPose(f));
   return [ROOM_X[r] + j.head[0] * RS, ROOM_Y + j.head[1] * RS] as P;
 };
