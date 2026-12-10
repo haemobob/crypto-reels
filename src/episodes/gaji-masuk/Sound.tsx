@@ -32,8 +32,16 @@ export const Sound = () => {
     ['paper-movement-2', EV.payB, 0.35],
     ['ni-sound-cute-interface-bubble-pop-synth-chord-positive-notification', EV.paid, 0.28],
     ['whoosh-deep-light', SH.end[0], 0.2],
-    ['whoosh-and-hit-2', EV.final + 4, 0.35],
-    ['impact-bass-echo', EV.line2, 0.35],
+    ['ui-reveal', EV.aFace + 2, 0.25],
+    ['ui-reveal', EV.bFace + 4, 0.25],
+    ['ui-clicks-notification-pop', EV.same + 2, 0.3],
+    ['whoosh-and-hit-2', EV.lesson, 0.3],
+    ['impact-bass-echo', EV.l2, 0.3],
+    ['whoosh-deep-light', SH.lesson[0], 0.3],
+    ['paper-movement-2', EV.l4 + 6, 0.35],
+    ['coins-money-drop', EV.l5 + 8, 0.2],
+    ['ni-sound-cute-interface-bubble-pop-synth-chord-positive-notification', EV.tick1, 0.3],
+    ['ni-sound-cute-interface-bubble-pop-synth-chord-positive-notification', EV.tick2, 0.3],
   ];
   return (
     <>

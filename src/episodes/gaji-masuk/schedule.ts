@@ -1,28 +1,33 @@
-/** Beat schedule for gaji-masuk v2 (wordless): 120 BPM, one beat = 15 frames. Picture and sound read the same numbers. */
+/**
+ * Beat schedule for gaji-masuk v3 (wordless): 120 BPM, one beat = 15 frames. Picture and sound read the same numbers.
+ * v3 (user, 10 Dec 2026: "too fast, no time to read the message, what is the takeaway"): every headline holds for at
+ * least 0.5 s + 0.3 s a word, the two tenants are named, and the film ends on a lesson card that builds line by line.
+ */
 export const FPS = 30;
 export const BEAT = 15;
 export const B = (n: number) => Math.round(n * BEAT);
-export const SCENE_FRAMES = B(33); // 16,5 s
+export const SCENE_FRAMES = B(90); // 45 s
 
 /** Shots. `desk` is the top-down view of both desks through the wall; `house` the side cross-section; `door` low angle. */
 export const SH = {
-  pay: [0, B(4)], // desk: both phones, the salary fans out as six stacks
-  cheer: [B(4), B(7)], // house: wide, then both faces
-  choice: [B(7), B(12)], // desk: push to A (all in), whip to B (one in, five kept)
-  drop: [B(12), B(16)], // desk: both, −30%
-  door: [B(16), B(20)], // door: TOK TOK, the rent note under the door, pan to B's door
-  act: [B(20), B(26)], // desk: A sells everything, B pays from the envelope
-  end: [B(26), B(33)], // house: B's coffee, A's head down, crane out; the message
+  pay: [0, B(8)], // desk: both phones, the salary fans out as six stacks
+  cheer: [B(8), B(13)], // house: Raka's fist pump, Bima's smile (names)
+  choice: [B(13), B(26)], // desk: Raka puts everything in; Bima sets aside money to live on, one stack in
+  drop: [B(26), B(35)], // desk: both, −30%; both lost the same on paper
+  door: [B(35), B(44)], // door: TOK TOK, the rent note under the door, pan to Bima's door
+  act: [B(44), B(62)], // desk: Raka has to sell at a loss; Bima pays from the envelope, his BTC can wait
+  end: [B(62), B(74)], // house: Bima's coffee, Raka's head down, crane out; the first two lesson lines
+  lesson: [B(74), B(90)], // the lesson frame: two rules, ticked
 } as const;
 
 export const EV = {
-  notif: 6, fan: 14,
-  aFist: B(5), aFace: B(4.8), bFace: B(5.9),
-  boxes: B(7) + 3, aSweep: B(7.5) + 4, bOne: B(9.5) + 6, bFive: B(10.6) + 2,
-  dropA: B(13) + 2, dropB: B(15) + 2,
-  knockA: B(16) + 8, noteA: B(16.8) + 4, panB: B(18), knockB: B(18.6), noteB: B(19),
-  shake: B(20) + 6, sell: B(21) + 2, sold: B(22) + 2, payA: B(22) + 6, whip: B(23) + 6, payB: B(24), paid: B(25),
-  sip: B(26) + 10, final: B(30) + 2, line2: B(31) + 1,
+  notif: 6, fan: 20,
+  aFace: B(9), aFist: B(9.4), bFace: B(10.8),
+  boxes: B(13) + 3, aSweep: B(15), bFive: B(19.5), bOne: B(22),
+  dropA: B(27) + 2, dropB: B(29) + 2, same: B(31),
+  knockA: B(35) + 8, noteA: B(36.5), panB: B(39.5), knockB: B(40.5), noteB: B(41.5),
+  shake: B(44) + 8, sell: B(47), sold: B(48.5), payA: B(50), whip: B(53), payB: B(55), paid: B(56.5), wide: B(57.5),
+  sip: B(62) + 10, lesson: B(67), l2: B(69.5), l3: B(74), l4: B(75.5), l5: B(78), tick1: B(81), tick2: B(83),
 };
 
 /** ILUSTRASI: the same Rp6 jt salary; −30% in three days; rent Rp2 jt due the next day. */

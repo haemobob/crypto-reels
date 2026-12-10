@@ -1,8 +1,8 @@
 {
   "id": "gaji-masuk",
   "title": "Gaji Masuk (tanpa narasi)",
-  "minSeconds": 10,
-  "maxSeconds": 17,
+  "minSeconds": 30,
+  "maxSeconds": 46,
   "captions": "none",
   "tailSeconds": 0,
   "outro": true

@@ -25,7 +25,7 @@ const BEAT = 0.5;
 const red = EV.dropA / FPS;
 const act = EV.sell / FPS;
 const kos = EV.knockA / FPS;
-const fin = EV.final / FPS;
+const fin = EV.lesson / FPS;
 const layers: Array<{at: number; file: string; gain: number}> = [];
 const music = (name: string, at: number, dur: number, expr: string, lufs: number, filters = '', fin = 0.2, fout = 0.3) => {
   const f = path.join(tmp, `${name}.wav`);

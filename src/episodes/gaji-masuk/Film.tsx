@@ -357,20 +357,6 @@ const DeskRoom = ({r, f}: {r: number; f: number}) => {
   );
 };
 
-const Pill = ({x, y, text, color, a}: {x: number; y: number; text: string; color: string; a: number}) => {
-  if (a <= 0.01) return null;
-  const s = a < 1 ? 0.6 + 0.4 * a + Math.sin(a * Math.PI) * 0.12 : 1;
-  const w = text.length * 21 + 44;
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={a}>
-      <rect x={-w / 2} y={-30} width={w} height={60} rx={30} fill={color} />
-      <text y={12} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={32} fill="#06101F">
-        {text}
-      </text>
-    </g>
-  );
-};
-
 const DeskWorld = ({f}: {f: number}) => (
   <g>
     {/* floors of the two rooms (tiles) and the wall between them */}
@@ -380,35 +366,37 @@ const DeskWorld = ({f}: {f: number}) => (
     ))}
     <rect x={526} y={-1200} width={28} height={4400} fill="#3A4A66" />
     <rect x={526} y={-1200} width={6} height={4400} fill="#55688C" />
-    <Pill x={CX[0]} y={502} text="SEMUA MASUK" color={RED} a={inShot(f, 'drop') ? 0 : ramp(f, EV.aSweep, EV.aSweep + 8)} />
-    <Pill x={CX[1]} y={502} text="SEBAGIAN AJA" color={GREEN} a={inShot(f, 'drop') ? 0 : ramp(f, EV.bOne, EV.bOne + 8)} />
     <DeskRoom r={0} f={f} />
     <DeskRoom r={1} f={f} />
   </g>
 );
 
+/** The desk top (world y 560) stays below screen y ~540 whenever a headline is up: y <= 560 + 420 / z. */
 const DESK_CAM: CK[] = [
   {f: 0, x: 540, y: 930, z: 1.32, r: -2},
-  {f: EV.fan + 2, x: 540, y: 940, z: 1.28, r: -1.5},
-  {f: EV.fan + 30, x: 540, y: 1010, z: 1.0, r: 0},
-  {f: SH.pay[1], x: 540, y: 1015, z: 1.0, r: 0},
-  // choice
-  {f: SH.choice[0], x: 540, y: 1010, z: 1.0},
-  {f: EV.aSweep - 6, x: 290, y: 930, z: 1.5, r: -3},
-  {f: EV.bOne - 10, x: 300, y: 950, z: 1.55, r: -2},
-  {f: EV.bOne - 2, x: 800, y: 930, z: 1.5, r: 3},
-  {f: EV.bFive + 22, x: 805, y: 950, z: 1.55, r: 2},
+  {f: EV.fan + 2, x: 540, y: 950, z: 1.26, r: -1.5},
+  {f: EV.fan + 46, x: 540, y: 975, z: 1.0, r: 0},
+  {f: SH.pay[1], x: 540, y: 980, z: 0.97, r: 0},
+  // choice: Raka, then a pan through the wall to Bima
+  {f: SH.choice[0], x: 540, y: 975, z: 1.0},
+  {f: EV.aSweep - 10, x: 290, y: 880, z: 1.3, r: -2.5},
+  {f: EV.bFive - 24, x: 300, y: 885, z: 1.34, r: -1.5},
+  {f: EV.bFive - 6, x: 800, y: 880, z: 1.3, r: 2.5},
+  {f: SH.choice[1], x: 805, y: 885, z: 1.34, r: 1.5},
+  // drop: both desks, a dutch push, then level for "both lost the same"
   {f: SH.drop[0] + 2, x: 540, y: 975, z: 0.98, r: 0},
-  // drop: a slow dutch push
   {f: EV.dropA, x: 540, y: 975, z: 0.98, r: 0},
-  {f: EV.dropB, x: 540, y: 930, z: 1.08, r: -6},
-  {f: SH.drop[1], x: 540, y: 925, z: 1.1, r: -7},
-  // act
-  {f: SH.act[0], x: 290, y: 1000, z: 1.45, r: -3},
-  {f: EV.whip, x: 300, y: 1040, z: 1.5, r: -2},
-  {f: EV.whip + 8, x: 800, y: 1040, z: 1.45, r: 3},
-  {f: EV.paid + 2, x: 805, y: 1050, z: 1.5, r: 2},
-  {f: SH.act[1], x: 540, y: 990, z: 1.0, r: 0},
+  {f: EV.dropB, x: 540, y: 925, z: 1.04, r: -4},
+  {f: EV.same, x: 540, y: 925, z: 1.04, r: -4},
+  {f: EV.same + 16, x: 540, y: 975, z: 1.0, r: 0},
+  {f: SH.drop[1], x: 540, y: 985, z: 0.97, r: 0},
+  // act: Raka, a pan to Bima, then both
+  {f: SH.act[0], x: 290, y: 880, z: 1.3, r: -2.5},
+  {f: EV.whip, x: 300, y: 885, z: 1.34, r: -1.5},
+  {f: EV.whip + 14, x: 800, y: 880, z: 1.3, r: 2.5},
+  {f: EV.wide - 6, x: 805, y: 885, z: 1.34, r: 1.5},
+  {f: EV.wide + 14, x: 540, y: 975, z: 1.0, r: 0},
+  {f: SH.act[1], x: 540, y: 985, z: 0.97, r: 0},
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -551,11 +539,11 @@ const houseCam = (f: number): CK[] => {
     {f: SH.cheer[1], x: fb[0] + 44, y: fb[1] + 32, z: 2.8, r: 3},
     // end: from B's coffee, across to A, then crane out over the building
     {f: SH.end[0], x: 760, y: 840, z: 2.7, r: 2},
-    {f: EV.sip + 26, x: 770, y: 842, z: 2.8, r: 2},
-    {f: EV.sip + 38, x: 230, y: 860, z: 2.4, r: -3},
-    {f: EV.final - 8, x: 236, y: 862, z: 2.45, r: -3},
-    {f: EV.final + 20, x: 540, y: 700, z: 0.92, r: 0},
-    {f: SCENE_FRAMES, x: 540, y: 690, z: 0.88, r: 0},
+    {f: EV.sip + 30, x: 770, y: 842, z: 2.8, r: 2},
+    {f: EV.sip + 46, x: 230, y: 860, z: 2.4, r: -3},
+    {f: EV.lesson - 12, x: 236, y: 864, z: 2.45, r: -3},
+    {f: EV.lesson + 24, x: 540, y: 820, z: 0.95, r: 0},
+    {f: SH.end[1], x: 540, y: 815, z: 0.9, r: 0},
   ];
 };
 
@@ -630,7 +618,7 @@ const DoorWorld = ({f}: {f: number}) => (
 const DOOR_CAM: CK[] = [
   {f: SH.door[0], x: 540, y: 980, z: 0.98, r: 2},
   {f: EV.panB - 2, x: 540, y: 1180, z: 1.12, r: 0},
-  {f: EV.panB + 8, x: 1620, y: 1170, z: 1.1, r: -2},
+  {f: EV.panB + 14, x: 1620, y: 1170, z: 1.1, r: -2},
   {f: SH.door[1], x: 1620, y: 1230, z: 1.18, r: -1},
 ];
 
@@ -638,28 +626,125 @@ const DOOR_CAM: CK[] = [
 // Words: the headline zone (top) and the message card
 
 const Head = ({f, a, b, children}: {f: number; a: number; b: number; children: ReactNode}) => {
-  const t = ramp(f, a, a + 8);
+  const t = ramp(f, a, a + 9);
   const o = t * (1 - ramp(f, b - 6, b, ease.in));
   if (o <= 0.01) return null;
-  return <div style={{position: 'absolute', left: 90, right: 90, top: 262, textAlign: 'center', opacity: o, transform: `translateY(${(1 - t) * 30}px)`}}>{children}</div>;
+  return <div style={{position: 'absolute', left: 90, right: 90, top: 262, textAlign: 'center', opacity: o, transform: `translateY(${(1 - t) * 30}px)`, filter: t < 1 ? `blur(${(1 - t) * 8}px)` : undefined}}>{children}</div>;
 };
-const small = {fontFamily: fonts.heading, fontWeight: 800, fontSize: 48, color: colors.text, textShadow: '0 4px 18px rgba(0,0,0,0.6)'} as const;
-const big = (color: string) => ({fontFamily: fonts.heading, fontWeight: 800, fontSize: 124, color, lineHeight: 1.02, letterSpacing: '-0.03em', textShadow: '0 6px 24px rgba(0,0,0,0.6)'}) as const;
-const ilus = {fontFamily: fonts.body, fontWeight: 600, fontSize: 22, color: colors.muted, marginTop: 4} as const;
+const shadow = '0 4px 18px rgba(0,0,0,0.7)';
+const small = {fontFamily: fonts.heading, fontWeight: 800, fontSize: 46, color: colors.text, textShadow: shadow, letterSpacing: '0.02em'} as const;
+const mid = (color: string = colors.text) => ({fontFamily: fonts.heading, fontWeight: 800, fontSize: 70, color, lineHeight: 1.08, letterSpacing: '-0.02em', textShadow: shadow}) as const;
+const big = (color: string) => ({fontFamily: fonts.heading, fontWeight: 800, fontSize: 124, color, lineHeight: 1.02, letterSpacing: '-0.03em', textShadow: shadow}) as const;
+const ilus = {fontFamily: fonts.body, fontWeight: 600, fontSize: 24, color: colors.muted, marginTop: 4} as const;
+const RAKA = '#FF7A6B';
+const BIMA = '#4FD8C4';
+/** A second line that lands later inside the same headline. */
+const Later = ({f, at, children}: {f: number; at: number; children: ReactNode}) => {
+  const t = ramp(f, at, at + 9);
+  return <div style={{opacity: t, transform: `translateY(${(1 - t) * 18}px)`}}>{children}</div>;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// LESSON: the two rules, with the envelope and the BTC box from the desks as icons
+
+const LESSON_PUSH = 14;
+const Rule = ({f, at, tick, y, n, lines, sub, icon}: {f: number; at: number; tick: number; y: number; n: number; lines: string[]; sub: string; icon: 'env' | 'box'}) => {
+  const t = ramp(f, at, at + 10);
+  const ok = ramp(f, tick, tick + 8);
+  const okS = ok < 1 ? 0.4 + 0.6 * ok + Math.sin(ok * Math.PI) * 0.25 : 1;
+  const bob = Math.sin((f - at) / 22) * 6;
+  return (
+    <div style={{position: 'absolute', left: 90, right: 90, top: y, height: 380, opacity: t, transform: `translateX(${(1 - t) * 60}px)`}}>
+      <svg width={330} height={400} style={{position: 'absolute', left: -10, top: 0}}>
+        <g transform={`translate(165 ${200 + bob}) scale(1.12)`}>
+          {icon === 'env' ? (
+            <g>
+              <rect x={-140} y={-80} width={280} height={160} rx={12} fill="#E9D3A8" stroke="#B89A66" strokeWidth={5} />
+              <path d="M -140 -80 L 0 -6 L 140 -80" fill="none" stroke="#B89A66" strokeWidth={5} />
+              {[0, 1, 2, 3, 4].map((k) => {
+                const s = stackIn(f, at + 6 + k * 3);
+                return s && <Stack key={k} x={-84 + (k % 3) * 84 + (k > 2 ? 42 : 0)} y={(k < 3 ? -22 : 34) - s.lift} rot={(k % 2 ? 4 : -4)} s={0.72} loss={0} />;
+              })}
+            </g>
+          ) : (
+            <g>
+              <rect x={-140} y={-90} width={280} height={180} rx={14} fill="#0A1222" stroke={colors.blue} strokeWidth={8} />
+              <g transform="translate(-140 -116)">
+                <rect width={104} height={38} rx={10} fill={colors.blue} />
+                <circle cx={22} cy={19} r={13} fill="#F7931A" />
+                <text x={22} y={26} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={18} fill="#FFFFFF">₿</text>
+                <text x={42} y={28} fontFamily={fonts.heading} fontWeight={800} fontSize={23} fill="#FFFFFF">BTC</text>
+              </g>
+              {(() => {
+                const s = stackIn(f, at + 8);
+                return s && <Stack x={0} y={4 - s.lift} rot={3} s={0.8} loss={0} />;
+              })()}
+            </g>
+          )}
+          <g transform={`translate(112 ${-86}) scale(${okS})`} opacity={ok}>
+            <circle r={34} fill={GREEN} />
+            <path d="M -15 1 L -4 13 L 17 -12" fill="none" stroke="#06101F" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </g>
+      </svg>
+      <div style={{position: 'absolute', left: 330, right: -20, top: 60}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16, marginBottom: 6}}>
+          <div style={{width: 52, height: 52, borderRadius: 26, background: colors.blue, color: '#FFFFFF', fontFamily: fonts.heading, fontWeight: 800, fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</div>
+        </div>
+        {lines.map((l, i) => (
+          <div key={i} style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 62, lineHeight: 1.08, color: colors.text, letterSpacing: '-0.02em', whiteSpace: 'nowrap'}}>{l}</div>
+        ))}
+        <div style={{fontFamily: fonts.body, fontWeight: 600, fontSize: 38, lineHeight: 1.2, color: colors.muted, marginTop: 14}}>{sub}</div>
+      </div>
+    </div>
+  );
+};
+/** A stack dropping into its icon: null before it starts, then a lift that settles to 0. */
+const stackIn = (f: number, at: number) => {
+  const t = ramp(f, at, at + 10, ease.out);
+  if (t <= 0) return null;
+  return {lift: (1 - t) * 140};
+};
+const Lesson = ({f}: {f: number}) => {
+  const head = ramp(f, SH.lesson[0] + 6, SH.lesson[0] + 15);
+  return (
+    <AbsoluteFill style={{background: colors.bg2}}>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <g transform={`translate(0 ${-((f - SH.lesson[0]) * 0.6) % 120})`}>
+          {Array.from({length: 18}, (_, i) => (
+            <path key={i} d={`M 0 ${i * 120} L 1080 ${i * 120}`} stroke="#13254A" strokeWidth={2} />
+          ))}
+        </g>
+        {Array.from({length: 10}, (_, i) => (
+          <path key={i} d={`M ${i * 120} 0 L ${i * 120} 1920`} stroke="#13254A" strokeWidth={2} />
+        ))}
+      </svg>
+      <div style={{position: 'absolute', left: 90, right: 90, top: 300, textAlign: 'center', opacity: head, transform: `translateY(${(1 - head) * 24}px)`}}>
+        <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 44, color: colors.light, letterSpacing: '0.08em'}}>PELAJARANNYA</div>
+        <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 88, color: colors.text, letterSpacing: '-0.02em', lineHeight: 1.05}}>Sebelum beli crypto:</div>
+      </div>
+      <Rule f={f} at={EV.l4} tick={EV.tick1} y={590} n={1} icon="env" lines={['Sisihin dulu', 'uang buat hidup.']} sub="Kos, makan, tagihan bulan ini." />
+      <Rule f={f} at={EV.l5} tick={EV.tick2} y={1050} n={2} icon="box" lines={['Yang masuk crypto', 'cuma uang yang', 'bisa nunggu.']} sub="Biar nggak terpaksa jual pas turun." />
+    </AbsoluteFill>
+  );
+};
 
 export const Film = ({frame}: {frame?: number}) => {
   const now = useCurrentFrame();
   const f = frame ?? now;
   const desk = inShot(f, 'pay') || inShot(f, 'choice') || inShot(f, 'drop') || inShot(f, 'act');
-  const house = inShot(f, 'cheer') || inShot(f, 'end');
+  const pushT = ramp(f, SH.lesson[0], SH.lesson[0] + LESSON_PUSH, ease.inOut);
+  const house = inShot(f, 'cheer') || inShot(f, 'end') || (inShot(f, 'lesson') && pushT < 1);
+  const lesson = inShot(f, 'lesson');
   const dropShake = inShot(f, 'drop') ? ramp(f, EV.dropA, EV.dropA + 4) * (1 - ramp(f, EV.dropA + 6, EV.dropA + 24)) * 7 : 0;
-  const card = ramp(f, EV.final + 6, EV.final + 14);
-  const line2 = ramp(f, EV.line2, EV.line2 + 8);
-  const cardS = card < 1 ? 0.7 + 0.3 * card + Math.sin(card * Math.PI) * 0.06 : 1;
+  const card = ramp(f, EV.lesson, EV.lesson + 9);
+  const line2 = ramp(f, EV.l2, EV.l2 + 9);
+  const cardS = card < 1 ? 0.8 + 0.2 * card + Math.sin(card * Math.PI) * 0.05 : 1;
   // a cut lands with a short blur-in on the incoming shot
   const cuts = [SH.cheer[0], SH.choice[0], SH.door[0], SH.act[0], SH.end[0]];
   const since = Math.min(...cuts.map((c) => (f >= c ? f - c : 99)));
   const cutBlur = since < 5 ? (5 - since) * 2.2 : 0;
+  const pushBlur = Math.sin(pushT * Math.PI) * 6;
   return (
     <AbsoluteFill style={{background: colors.bg, filter: cutBlur > 0 ? `blur(${cutBlur}px)` : undefined}}>
       {desk && (
@@ -668,39 +753,94 @@ export const Film = ({frame}: {frame?: number}) => {
         </World>
       )}
       {house && (
-        <World keys={houseCam(f)} f={f}>
-          <HouseWorld f={f} />
-        </World>
+        <AbsoluteFill style={{transform: `translateY(${-1920 * pushT}px)`, filter: pushBlur > 0.3 ? `blur(${pushBlur}px)` : undefined}}>
+          <World keys={houseCam(f)} f={f}>
+            <HouseWorld f={f} />
+          </World>
+          {card > 0.01 && (
+            <div style={{position: 'absolute', left: 90, width: 900, top: 262, opacity: card, transform: `scale(${cardS})`}}>
+              <div style={{background: '#FFFFFF', borderRadius: 24, padding: '30px 36px', textAlign: 'center', boxShadow: '0 12px 0 rgba(0,0,0,0.3)'}}>
+                <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 54, color: '#0B1220', letterSpacing: '-0.01em'}}>
+                  Dua-duanya kena <span style={{color: RED}}>−30%</span>.
+                </div>
+                <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 54, color: '#0B1220', letterSpacing: '-0.02em', lineHeight: 1.1, opacity: line2, transform: `translateY(${(1 - line2) * 16}px)`}}>
+                  Bedanya, Raka <span style={{color: RED}}>butuh uangnya besok.</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </AbsoluteFill>
       )}
       {inShot(f, 'door') && (
         <World keys={DOOR_CAM} f={f}>
           <DoorWorld f={f} />
         </World>
       )}
+      {lesson && (
+        <AbsoluteFill style={{transform: `translateY(${1920 * (1 - pushT)}px)`, filter: pushBlur > 0.3 ? `blur(${pushBlur}px)` : undefined}}>
+          <Lesson f={f} />
+        </AbsoluteFill>
+      )}
       {inShot(f, 'drop') && (
         <div style={{position: 'absolute', inset: 0, background: RED, opacity: ramp(f, EV.dropA, EV.dropA + 2) * (1 - ramp(f, EV.dropA + 3, EV.dropA + 12)) * 0.25}} />
       )}
 
-      <Head f={f} a={-8} b={SH.cheer[0] + 30}>
+      <Head f={f} a={-8} b={SH.cheer[0] + 12}>
         <div style={small}>GAJINYA SAMA</div>
         <div style={big(GREEN)}>Rp6 JUTA</div>
         <div style={ilus}>Ilustrasi</div>
       </Head>
-      <Head f={f} a={SH.drop[0] + 2} b={SH.drop[1]}>
+      <Head f={f} a={EV.aFace + 2} b={EV.bFace - 2}>
+        <div style={small}>KAMAR 3</div>
+        <div style={big(RAKA)}>RAKA</div>
+      </Head>
+      <Head f={f} a={EV.bFace + 4} b={SH.cheer[1]}>
+        <div style={small}>KAMAR 4</div>
+        <div style={big(BIMA)}>BIMA</div>
+      </Head>
+      <Head f={f} a={EV.aSweep - 12} b={EV.bFive - 22}>
+        <div style={{...small, color: RAKA}}>RAKA</div>
+        <div style={mid()}>Semua masuk BTC.</div>
+      </Head>
+      <Head f={f} a={EV.bFive - 18} b={SH.choice[1]}>
+        <div style={{...small, color: BIMA}}>BIMA</div>
+        <div style={{...mid(), fontSize: 62}}>Sisihin dulu</div>
+        <div style={{...mid(), fontSize: 62}}>uang buat hidup.</div>
+        <Later f={f} at={EV.bOne}>
+          <div style={{...mid(colors.light), fontSize: 50}}>Sisanya baru ke BTC.</div>
+        </Later>
+      </Head>
+      <Head f={f} a={SH.drop[0] + 2} b={EV.same - 2}>
         <div style={small}>3 HARI KEMUDIAN</div>
         <div style={big(RED)}>BTC −30%</div>
         <div style={ilus}>Ilustrasi</div>
       </Head>
-      {card > 0.01 && (
-        <div style={{position: 'absolute', left: 90, width: 900, top: 262, height: 220, opacity: card, transform: `scale(${cardS})`}}>
-          <div style={{width: '100%', height: '100%', background: '#FFFFFF', borderRadius: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 0 rgba(0,0,0,0.3)'}}>
-            <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 46, color: '#0B1220', letterSpacing: '-0.01em'}}>Yang bikin panik bukan turunnya.</div>
-            <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 52, color: '#0B1220', letterSpacing: '-0.02em', opacity: line2, transform: `translateY(${(1 - line2) * 16}px)`}}>
-              Tapi uang yang lo <span style={{color: RED}}>butuhin besok.</span>
-            </div>
-          </div>
+      <Head f={f} a={EV.same + 2} b={SH.drop[1]}>
+        <div style={small}>DI ATAS KERTAS,</div>
+        <div style={mid()}>dua-duanya rugi 30%.</div>
+      </Head>
+      <Head f={f} a={EV.shake + 2} b={EV.sold - 4}>
+        <div style={{...small, color: RAKA}}>RAKA</div>
+        <div style={mid()}>Amplopnya kosong.</div>
+      </Head>
+      <Head f={f} a={EV.sold} b={EV.whip + 4}>
+        <div style={{...small, color: RAKA}}>RAKA</div>
+        <div style={mid()}>
+          Terpaksa <span style={{color: RED}}>jual rugi.</span>
         </div>
-      )}
+      </Head>
+      <Head f={f} a={EV.whip + 12} b={EV.wide}>
+        <div style={{...small, color: BIMA}}>BIMA</div>
+        <div style={mid()}>Bayar dari amplop.</div>
+      </Head>
+      <Head f={f} a={EV.wide + 6} b={SH.act[1]}>
+        <div style={{...mid(), fontSize: 60}}>
+          Rugi Raka <span style={{color: RED}}>dikunci.</span>
+        </div>
+        <div style={{...mid(), fontSize: 60}}>
+          BTC Bima <span style={{color: GREEN}}>bisa nunggu.</span>
+        </div>
+      </Head>
     </AbsoluteFill>
   );
 };
