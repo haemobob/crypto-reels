@@ -598,14 +598,14 @@ const DoorWorld = ({f}: {f: number}) => (
           })}
           {t > 0.01 && (
             <g transform={`translate(${dx + 20 * t} ${mix(DOOR_FLOOR, DOOR_FLOOR + 300, t)}) rotate(${-7 * t}) scale(${mix(0.25, 1, t)} ${mix(0.06, 1, t)})`}>
-              <rect x={-290} y={-150} width={580} height={300} rx={8} fill="#FBFBF7" />
-              <text x={-250} y={-70} fontFamily={fonts.body} fontWeight={700} fontSize={40} fill="#5B6B86">
+              <rect x={-320} y={-150} width={640} height={300} rx={8} fill="#FBFBF7" />
+              <text x={-272} y={-70} fontFamily={fonts.body} fontWeight={700} fontSize={40} fill="#5B6B86">
                 Bayar kos besok ya
               </text>
-              <text x={-250} y={30} fontFamily={fonts.heading} fontWeight={800} fontSize={84} fill="#0B1220">
+              <text x={-272} y={30} fontFamily={fonts.heading} fontWeight={800} fontSize={76} fill="#0B1220">
                 {rp(RENT)}
               </text>
-              <text x={-250} y={100} fontFamily={fonts.body} fontWeight={600} fontSize={34} fill="#8A97B0">
+              <text x={-272} y={100} fontFamily={fonts.body} fontWeight={600} fontSize={34} fill="#8A97B0">
                 Ibu kos
               </text>
             </g>
