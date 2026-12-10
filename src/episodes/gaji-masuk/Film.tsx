@@ -81,7 +81,7 @@ type P = [number, number];
 const fanSlot = (r: number, k: number): P => [CX[r] + ((k % 3) - 1) * 130, 1340 + (k < 3 ? -52 : 52)];
 const boxSlot = (r: number, k: number): P => [CX[r] + ((k % 3) - 1) * 118, BOX_Y + (k < 3 ? -52 : 52)];
 const envSlot = (r: number, k: number): P => [CX[r] + ((k % 3) - 1) * 118, ENV_Y + (k < 3 ? -44 : 44)];
-const noteSlot = (r: number, k: number): P => [CX[r] - 100 + k * 100, NOTE_Y - 4];
+const noteSlot = (r: number, k: number): P => [CX[r] - 104 + k * 16, NOTE_Y + 2 - k * 7];
 const phonePos = (r: number): P => [CX[r], 900];
 
 /** Each stack's path: waypoints [frame, position, rotation]; it moves between consecutive waypoints. */
@@ -294,7 +294,6 @@ const Chip = ({x, y, text, color, a}: {x: number; y: number; text: string; color
 const Note = ({r, f}: {r: number; f: number}) => {
   const a = ramp(f, SH.act[0] - 2, SH.act[0] + 6);
   if (a <= 0.01) return null;
-  const paid = ramp(f, r === 0 ? EV.payA + 16 : EV.paid, (r === 0 ? EV.payA + 16 : EV.paid) + 8);
   return (
     <g>
       <g transform={`translate(${CX[r]} ${NOTE_Y}) rotate(3)`} opacity={a}>
@@ -306,14 +305,21 @@ const Note = ({r, f}: {r: number; f: number}) => {
           {rp(RENT)}
         </text>
       </g>
-      {paid > 0.01 && (
-        <g transform={`translate(${CX[r] + 60} ${NOTE_Y - 14}) rotate(-10) scale(${1.5 - 0.5 * paid})`} opacity={paid}>
-          <rect x={-120} y={-34} width={240} height={68} rx={12} fill="none" stroke={r === 0 ? '#8A97B0' : GREEN} strokeWidth={8} />
-          <text y={14} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={38} fill={r === 0 ? '#8A97B0' : GREEN}>
-            LUNAS
-          </text>
-        </g>
-      )}
+    </g>
+  );
+};
+/** The LUNAS stamp, drawn above the money so nothing covers it. */
+const NoteStamp = ({r, f}: {r: number; f: number}) => {
+  const at = r === 0 ? EV.payA + 16 : EV.paid;
+  const paid = ramp(f, at, at + 8);
+  if (paid <= 0.01) return null;
+  const c = r === 0 ? '#5B6B86' : '#0FA678';
+  return (
+    <g transform={`translate(${CX[r] + 78} ${NOTE_Y - 6}) rotate(-10) scale(${1.5 - 0.5 * paid})`} opacity={paid}>
+      <rect x={-112} y={-36} width={224} height={72} rx={12} fill="#FBFBF7" fillOpacity={0.88} stroke={c} strokeWidth={8} />
+      <text y={14} textAnchor="middle" fontFamily={fonts.heading} fontWeight={800} fontSize={42} fill={c}>
+        LUNAS
+      </text>
     </g>
   );
 };
@@ -344,6 +350,7 @@ const DeskRoom = ({r, f}: {r: number; f: number}) => {
         if (!st) return null;
         return <Stack key={k} x={st.p[0]} y={st.p[1]} rot={st.rot} s={st.s} loss={lossT(r, k, f)} />;
       })}
+      <NoteStamp r={r} f={f} />
       <Chip x={cx + 200} y={BOX_Y - 128} text={rp(inBox)} color={boxColor} a={chipA} />
       <Chip x={cx + 200} y={ENV_Y + 106} text={rp(inEnv)} color={inEnv > 0 ? GREEN : RED} a={chipA} />
       {r === 1 && f >= EV.payB && (
@@ -438,7 +445,7 @@ const Room = ({r, f, children}: {r: number; f: number; children: ReactNode}) => 
     <g transform={`translate(${DESK.x + 174} ${DESK.y - 10}) skewX(-10)`}>
       <rect x={0} y={-118} width={156} height={118} rx={8} fill="#0A1222" stroke="#6B7A96" strokeWidth={6} />
       <path
-        d={Array.from({length: 9}, (_, i) => `${i ? 'L' : 'M'} ${14 + i * 16} ${f < EV.dropA ? 80 - i * 6 + Math.sin((i + f / 4) * 1.9) * 4 : 20 + i * 8 + Math.sin((i + f / 4) * 1.9) * 4}`).join(' ')}
+        d={Array.from({length: 9}, (_, i) => `${i ? 'L' : 'M'} ${14 + i * 16} ${(f < EV.dropA ? -28 - i * 8 : -92 + i * 8) + Math.sin((i + f / 4) * 1.9) * 4}`).join(' ')}
         fill="none"
         stroke={f < EV.dropA ? GREEN : RED}
         strokeWidth={6}
@@ -469,14 +476,16 @@ const aPose = (f: number): Pose => {
     if (f > EV.aFist + 6) p.uN += Math.sin(f * 0.9) * 10;
     return p;
   }
-  const p = poseAt(f, [{f: 0, p: 'desk', x: SEAT_X + 30}], SEAT);
+  const p = poseAt(f, [{f: 0, p: 'cry', x: SEAT_X + 40}], SEAT);
+  // sobbing: the shoulders hitch in short bursts, the head bobs with them
   const sob = Math.max(0, Math.sin(f * 0.21)) * Math.abs(Math.sin(f * 1.3));
-  p.lean += sob * 2.2;
-  p.head += sob * 2.5;
+  p.lean += sob * 3;
+  p.head += sob * 3.5;
+  p.y += sob * 2;
   return p;
 };
 const aExpr = (f: number): Expr =>
-  f < SH.end[0] ? {brow: -0.3, eye: f < EV.aFist ? 'wide' : 'happy', mouth: f < EV.aFist ? 'o' : 'smile', glow: GREEN, glowA: 0.2} : {brow: -1, eye: 'closed', mouth: 'frown', glow: RED, glowA: 0.15};
+  f < SH.end[0] ? {brow: -0.3, eye: f < EV.aFist ? 'wide' : 'happy', mouth: f < EV.aFist ? 'o' : 'smile', glow: GREEN, glowA: 0.2} : {brow: -1, eye: 'closed', mouth: 'wobble', tear: 0.6 + 0.4 * Math.abs(Math.sin(f * 0.15)), glow: RED, glowA: 0.15};
 const bPose = (f: number): Pose => {
   if (f < SH.end[0]) return poseAt(f, [{f: SH.cheer[0], p: 'sit', x: SEAT_X}, {f: EV.bFace, p: 'sit', x: SEAT_X}, {f: EV.bFace + 10, p: 'calm', x: SEAT_X - 4}], SEAT);
   return poseAt(f, [{f: SH.end[0], p: 'mug', x: SEAT_X}, {f: EV.sip - 2, p: 'mug', x: SEAT_X}, {f: EV.sip + 8, p: 'sip', x: SEAT_X, e: ease.out}, {f: EV.sip + 24, p: 'sip', x: SEAT_X}, {f: EV.sip + 34, p: 'mug', x: SEAT_X}, {f: EV.sip + 70, p: 'mug', x: SEAT_X}, {f: EV.sip + 80, p: 'sip', x: SEAT_X, e: ease.out}, {f: EV.sip + 96, p: 'sip', x: SEAT_X}, {f: EV.sip + 106, p: 'mug', x: SEAT_X}], SEAT);
@@ -485,6 +494,21 @@ const bExpr = (f: number): Expr => {
   if (f < SH.end[0]) return {brow: -0.2, eye: 'happy', mouth: 'smile', glow: GREEN, glowA: 0.2};
   const sipping = (f >= EV.sip && f < EV.sip + 30) || (f >= EV.sip + 72 && f < EV.sip + 102);
   return sipping ? {brow: -0.2, eye: 'closed', mouth: 'sip'} : {brow: -0.2, eye: 'happy', mouth: 'smile'};
+};
+
+/** Tear drops falling from under Raka's hands onto the desk (room coordinates). */
+const Tears = ({f}: {f: number}) => {
+  const j = joints(aPose(f));
+  return (
+    <g>
+      {[0, 7, 13, 18].map((o, i) => {
+        const t = ((f + o * 3) % 24) / 24;
+        const x = j.head[0] + 16 + (i % 2) * 14;
+        const y = j.head[1] + 36 + t * 80;
+        return <path key={i} d={`M ${x} ${y - 15} Q ${x + 9} ${y} ${x} ${y + 8} Q ${x - 9} ${y} ${x} ${y - 15} Z`} fill="#8FD3FF" opacity={Math.min(1, (1 - t) * 1.4)} />;
+      })}
+    </g>
+  );
 };
 
 const HouseWorld = ({f}: {f: number}) => {
@@ -513,6 +537,7 @@ const HouseWorld = ({f}: {f: number}) => {
       <Room r={0} f={f}>
         <Pile n={end ? 2 : 6} />
         <Trader p={aPose(f)} e={aExpr(f)} look={A_LOOK} f={f} farOver={end} />
+        {end && <Tears f={f} />}
       </Room>
       <Room r={1} f={f}>
         <Pile n={end ? 3 : 6} />
@@ -530,6 +555,7 @@ const faceOf = (r: number, f: number) => {
 const houseCam = (f: number): CK[] => {
   const fa = faceOf(0, Math.min(f, SH.end[0] - 1));
   const fb = faceOf(1, Math.min(f, SH.end[0] - 1));
+  const cry = faceOf(0, SH.end[0] + 30);
   return [
     {f: SH.cheer[0], x: 540, y: 860, z: 0.95},
     {f: EV.aFace - 6, x: 540, y: 862, z: 1.0},
@@ -539,9 +565,10 @@ const houseCam = (f: number): CK[] => {
     {f: SH.cheer[1], x: fb[0] + 44, y: fb[1] + 32, z: 2.8, r: 3},
     // end: from B's coffee, across to A, then crane out over the building
     {f: SH.end[0], x: 760, y: 840, z: 2.7, r: 2},
-    {f: EV.sip + 30, x: 770, y: 842, z: 2.8, r: 2},
-    {f: EV.sip + 46, x: 230, y: 860, z: 2.4, r: -3},
-    {f: EV.lesson - 12, x: 236, y: 864, z: 2.45, r: -3},
+    {f: EV.sip + 24, x: 770, y: 842, z: 2.8, r: 2},
+    // Raka crying: hold on him with a slow push-in
+    {f: EV.sip + 40, x: cry[0] + 34, y: cry[1] + 44, z: 3.9, r: -3},
+    {f: EV.lesson - 10, x: cry[0] + 28, y: cry[1] + 36, z: 4.5, r: -2},
     {f: EV.lesson + 24, x: 540, y: 820, z: 0.95, r: 0},
     {f: SH.end[1], x: 540, y: 815, z: 0.9, r: 0},
   ];
