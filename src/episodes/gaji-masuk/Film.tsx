@@ -565,9 +565,9 @@ const houseCam = (f: number): CK[] => {
     {f: SH.cheer[1], x: fb[0] + 44, y: fb[1] + 32, z: 2.8, r: 3},
     // end: from B's coffee, across to A, then crane out over the building
     {f: SH.end[0], x: 760, y: 840, z: 2.7, r: 2},
-    {f: EV.sip + 24, x: 770, y: 842, z: 2.8, r: 2},
+    {f: EV.sip + 14, x: 770, y: 842, z: 2.8, r: 2},
     // Raka crying: hold on him with a slow push-in
-    {f: EV.sip + 40, x: cry[0] + 34, y: cry[1] + 44, z: 3.9, r: -3},
+    {f: EV.sip + 30, x: cry[0] + 34, y: cry[1] + 44, z: 3.9, r: -3},
     {f: EV.lesson - 10, x: cry[0] + 28, y: cry[1] + 36, z: 4.5, r: -2},
     {f: EV.lesson + 24, x: 540, y: 820, z: 0.95, r: 0},
     {f: SH.end[1], x: 540, y: 815, z: 0.9, r: 0},

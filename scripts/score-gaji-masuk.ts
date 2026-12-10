@@ -1,5 +1,5 @@
 /**
- * Original synthesized music for the wordless gaji-masuk (no samples): 120 BPM. A bright F major bounce for payday and
+ * Original synthesized music for the wordless gaji-masuk (no samples): ~133 BPM (the schedule's beat). A bright F major bounce for payday and
  * the choice; it drops out when BTC falls into a tense D minor (Dm – Bb – Dm – A) with a clock tick from the
  * knock on the door (the knocks are synthesized here too); it stops dead on the sell click; a calm F major bed under the end states and the message; one
  * final hit that rings out under the logo. Picture effects play from Sound.tsx; nothing to duck (no narration).
@@ -8,7 +8,7 @@
  */
 import {mkdirSync, rmSync} from 'node:fs';
 import path from 'node:path';
-import {EV, FPS, SCENE_FRAMES} from '../src/episodes/gaji-masuk/schedule';
+import {BEAT as BEAT_FRAMES, EV, FPS, SCENE_FRAMES} from '../src/episodes/gaji-masuk/schedule';
 import {ffmpegBin, p, run} from './lib';
 import {SR, atLufs, fades, harm, synth} from './score-lib';
 
@@ -21,7 +21,7 @@ mkdirSync(outDir, {recursive: true});
 
 const sceneEnd = SCENE_FRAMES / FPS;
 const total = sceneEnd + 2;
-const BEAT = 0.5;
+const BEAT = BEAT_FRAMES / FPS;
 const red = EV.dropA / FPS;
 const act = EV.sell / FPS;
 const kos = EV.knockA / FPS;
