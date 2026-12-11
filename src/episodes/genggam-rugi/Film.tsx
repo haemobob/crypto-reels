@@ -7,7 +7,7 @@
  * opens into the 100-coin well; the callback undoes the mirror and the hand opens.
  *
  * Seams (5 kinds): hard cut, reframe (camera pulls back), zoom through the hole or the phone, dip, morph.
- * Timing keys off captions.json via timeline.ts (an estimate until the voice take is aligned).
+ * Timing keys off captions.json via timeline.ts (aligned to the voice take).
  */
 import type {ReactNode} from 'react';
 import {AbsoluteFill, interpolate, staticFile, useCurrentFrame} from 'remotion';
@@ -42,19 +42,20 @@ const BLUE = colors.electric;
 // ---------------------------------------------------------------------------------------------------------------
 // Camera: world point (x, y) at the frame centre, zoom z, roll r. A key with `cut` jumps instead of easing.
 
-type CK = {f: number; x: number; y: number; z: number; r?: number; cut?: boolean};
+/** `e: 'out'` makes the move into this key start fast and settle (a move that lands on a word). */
+export type CK = {f: number; x: number; y: number; z: number; r?: number; cut?: boolean; e?: 'out'};
 const camAt = (keys: CK[], f: number) => {
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].f <= f) i++;
   const a = keys[i];
   const b = keys[i + 1];
   if (!b || f <= a.f || b.cut) return {x: a.x, y: a.y, z: a.z, r: a.r ?? 0, i};
-  const t = interpolate(f, [a.f, b.f], [0, 1], {...clampX, easing: ease.inOut});
+  const t = interpolate(f, [a.f, b.f], [0, 1], {...clampX, easing: b.e === 'out' ? ease.out : ease.inOut});
   // Zoom eases in log space so a dive into a hole doesn't rush the last frames.
   const z = Math.exp(mix(Math.log(a.z), Math.log(b.z), t));
   return {x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), z, r: mix(a.r ?? 0, b.r ?? 0, t), i};
 };
-const World = ({keys, f, shake = 0, opacity = 1, id, children}: {keys: CK[]; f: number; shake?: number; opacity?: number; id: string; children: ReactNode}) => {
+export const World = ({keys, f, shake = 0, opacity = 1, id, children}: {keys: CK[]; f: number; shake?: number; opacity?: number; id: string; children: ReactNode}) => {
   const c = camAt(keys, f);
   const p = camAt(keys, f - 1);
   const jumped = c.i !== p.i && keys[c.i].cut;
@@ -112,8 +113,8 @@ const fableVisible = (f: number) =>
 
 const FABLE_CAM: CK[] = [
   // 1 hook: wide, push to the monkey, pan along the rope, close on the arm in the hole
-  {f: 0, x: 560, y: 1090, z: 1.3},
-  {f: T.nggak0 - 2, x: 555, y: 1096, z: 1.34},
+  {f: 0, x: 562, y: 1086, z: 1.24},
+  {f: T.nggak0 - 2, x: 555, y: 1096, z: 1.36},
   {f: T.nggak0 + 12, x: 450, y: 1150, z: 1.7},
   {f: T.ngiket0 - 2, x: 455, y: 1155, z: 1.72},
   {f: T.ngiket0 + 12, x: 690, y: 1210, z: 1.75},
@@ -133,7 +134,7 @@ const FABLE_CAM: CK[] = [
   {f: T.menggenggam + 8, x: HOLE[0] + 4, y: HOLE[1], z: 9},
   // 4 dawn: the hunter comes; push in, then dive again
   {f: T.hunter, x: 650, y: 1110, z: 1.12, cut: true},
-  {f: T.tapi0, x: 640, y: 1120, z: 1.18},
+  {f: T.tapi0 + 6, x: 640, y: 1120, z: 1.18},
   {f: T.digenggam0 - 7, x: 600, y: 1240, z: 1.7},
   {f: T.digenggam0 + 6, x: HOLE[0] + 4, y: HOLE[1], z: 9},
   // 7 mirror: back to the first frame's framing
@@ -157,7 +158,14 @@ const FABLE_CAM: CK[] = [
   {f: LEAP0, x: 480, y: 1090, z: 1.24, cut: true},
   {f: T.question, x: 520, y: 1092, z: 1.27},
   {f: T.question + 54, x: 560, y: 1090, z: 1.3},
-  {f: T.end + 60, x: 560, y: 1094, z: 1.33},
+  // the empty trap: closer on "Tiap koin lo merah", closer on "kalau", into the hole as the bait lights on "lo mau beli"
+  {f: T.tiap - 2, x: 560, y: 1090, z: 1.3},
+  {f: T.tiap + 34, x: 600, y: 1180, z: 1.55, e: 'out'},
+  {f: T.kalau - 2, x: 604, y: 1186, z: 1.58},
+  {f: T.kalau + 34, x: 630, y: 1230, z: 1.95, e: 'out'},
+  {f: T.lo3 - 2, x: 632, y: 1234, z: 1.98},
+  {f: T.lo3 + 40, x: 645, y: 1258, z: 2.4, e: 'out'},
+  {f: T.end + 60, x: 646, y: 1260, z: 2.44},
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -307,7 +315,7 @@ const TrapHands = ({f, drop}: {f: number; drop: number}) => {
         </g>
       )}
       {knifeOn && (
-        <g transform={`translate(${knifePalm[0] + knifeExit * 260} ${knifePalm[1] - knifeExit * 160 - (1 - ramp(f, T.berlubang - 10, T.berlubang - 1)) * 240}) scale(${GLOVE_K})`}>
+        <g transform={`translate(${knifePalm[0] + knifeExit * 320 + (1 - ramp(f, T.berlubang - 10, T.berlubang - 1)) * 300} ${knifePalm[1] - knifeExit * 60}) scale(${GLOVE_K})`}>
           <Glove from={[420, -280]} at={[0, 0]} rot={140}>
             {KNIFE}
           </Glove>
@@ -322,7 +330,7 @@ const TrapHands = ({f, drop}: {f: number; drop: number}) => {
 
 const SPILL: P[] = Array.from({length: 16}, (_, i) => [536 + rnd(i + 600) * 70, GROUND_Y - 3 - rnd(i + 610) * 10]);
 
-const FableWorld = ({f}: {f: number}) => {
+export const FableWorld = ({f}: {f: number}) => {
   const m = MIRROR_M(f);
   const inTrap = win(f, T.trap, T.grab);
   // dawn: night through the grab, dawn while the hunter comes, night again for the mirror, dawn for the callback,
@@ -331,7 +339,7 @@ const FableWorld = ({f}: {f: number}) => {
     f < T.hunter ? 0 : f < T.mirror ? mix(0.12, 0.62, ramp(f, T.hunter, T.twist)) : f < T.callback ? 0 : f < T.question ? 0.62 * ramp(f, T.callback + 8, T.callback + 40) : 0.62 * (1 - ramp(f, T.question + 20, T.tanya + 30, ease.inOut));
 
   // coconut state
-  const drop = inTrap ? 300 * (1 - ramp(f, T.trap + 4, T.kelapa + 2, ease.inOut)) : 0;
+  const drop = inTrap ? 160 * (1 - ramp(f, T.trap + 4, T.kelapa + 2, ease.inOut)) : 0;
   const hole = inTrap ? ramp(f, T.berlubang, T.kecil + 8) : 1;
   const glow = inTrap ? ramp(f, T.beras, T.beras + 20) : 1;
 
@@ -342,11 +350,11 @@ const FableWorld = ({f}: {f: number}) => {
   let coconutDx = 0;
   if (f < T.trap || win(f, T.mirror, T.study + 20) || win(f, T.callback, LEAP0) || win(f, T.hunter, T.digenggam0 + 6)) {
     // caught: pulling, with tugs on the words
-    const tugs = f < T.trap ? [T.lepas - 2] : [];
+    const tugs = f < T.trap ? [T.ketangkep - 1, T.lepas - 2] : [];
     let tg = tugs.reduce((acc, t) => acc + (f >= t && f < t + 20 ? Math.sin(((f - t) / 20) * Math.PI) : 0), 0);
     let face: 'strain' | 'panic' | 'calm' = 'strain';
     if (win(f, T.hunter, T.digenggam0 + 6)) {
-      const frantic = ramp(f, T.monyetnya, T.monyetnya + 6);
+      const frantic = ramp(f, T.monyetnya, T.monyetnya + 6) * (1 - ramp(f, T.tapi0 - 6, T.tapi0));
       tg = frantic * (0.5 + 0.5 * Math.sin((f - T.monyetnya) / 2.4));
       face = f >= T.panik ? 'panic' : 'strain';
     }
@@ -382,8 +390,8 @@ const FableWorld = ({f}: {f: number}) => {
   const hs = mix(0.78, 0.94, hw);
 
   const person = m > 0.01 && (
-    <g opacity={clamp01(m * 1.6)}>
-      <Person j={placeJ(PERSON.crouch, [356, GROUND_Y], 1.3)} s={1.3} draw={clamp01(m * 1.3)} armTo={GRIP} fist={1 + 0.2 * hit(f, T.digenggam1, 10)} />
+    <g opacity={ramp(m, 0.3, 0.62)}>
+      <Person j={placeJ(PERSON.crouch, [356, GROUND_Y], 1.3)} s={1.3} draw={ramp(m, 0.3, 0.92)} armTo={GRIP} fist={1 + 0.2 * hit(f, T.digenggam1, 10)} />
     </g>
   );
 
@@ -403,7 +411,7 @@ const FableWorld = ({f}: {f: number}) => {
       <Rope sink={m} />
       {m <= 0.01 ? (
         <g transform={`translate(${coconutDx} ${-drop}) rotate(${leftRock} ${COCO.c[0]} ${COCO.c[1] + COCO.ry})`}>
-          <Coconut hole={hole} glow={glow} arm={armIn} rot={coconutRot} />
+          <Coconut hole={hole} glow={glow * (1 + 4 * ramp(f, T.lo3, T.lo3 + 16))} arm={armIn} rot={coconutRot} />
         </g>
       ) : (
         <PhoneMorph m={m} f={f} />
@@ -414,14 +422,17 @@ const FableWorld = ({f}: {f: number}) => {
           <path clipRule="evenodd" d={`M -3000 -3000 H 5000 V 5000 H -3000 Z ${ellipsePath(COCO.c[0], COCO.c[1], COCO.rx + 1, COCO.ry + 1)} ${ellipsePath(HOLE[0], HOLE[1], COCO.rx * 0.27, COCO.rx * 0.27 * 0.86, -28)}`} transform={`translate(${coconutDx} 0) rotate(${coconutRot} ${COCO.c[0]} ${COCO.c[1]})`} />
         </clipPath>
       </defs>
-      {m < 0.99 && <g opacity={1 - clamp01(m * 1.25)} clipPath={armIn && m <= 0.01 ? 'url(#armclip)' : undefined}>{monkey}</g>}
+      {m < 0.99 && <g opacity={1 - ramp(m, 0.02, 0.4)} clipPath={armIn && m <= 0.01 ? 'url(#armclip)' : undefined}>{monkey}</g>}
       {person}
       {inTrap && <TrapHands f={f} drop={drop} />}
       {f >= LEAP0 && SPILL.map((p, i) => <Grain key={i} p={p} a={rnd(i + 620) * 180} s={0.5} o={ramp(f, LEAP0, LEAP0 + 6)} />)}
       <Foreground sink={m} />
       {/* the study card hangs in the mirror's sky */}
       {win(f, T.study - 4, T.rugi2 + 20) && (
-        <g opacity={1 - ramp(f, T.rugi2 + 4, T.rugi2 + 16)}>
+        <g
+          opacity={ramp(f, T.study + 14, T.study + 22) * (1 - ramp(f, T.rugi2 - 6, T.rugi2 + 2))}
+          transform={`translate(${CARD.c[0]} ${CARD.c[1]}) scale(${0.96 + 0.04 * ramp(f, T.study + 14, T.study + 24)}) translate(${-CARD.c[0]} ${-CARD.c[1]})`}
+        >
           <StudyCard f={f} />
         </g>
       )}
@@ -541,13 +552,13 @@ const xState = (f: number): XState => {
     const hits = [T.digenggam0 + 4, T.digenggam0 + 15];
     s.palm = add(JAM, scl(back, hits.reduce((a, t) => a + hit(f, t, 6) * 12, 0)));
     s.flash = hits.reduce((a, t) => Math.max(a, hit(f, t, 9)), 0);
-    s.squeeze = hit(f, T.digenggam0 - 1, 14);
+    s.squeeze = hit(f, T.digenggam0 - 1, 14) + 0.9 * hit(f, T.loss + 10, 16); // the grip tightens as its name lands
     s.shellO = 1 - 0.65 * ramp(f, T.kelapanya0, T.kelapanya0 + 8) - 0.35 * ramp(f, T.name, T.name + 20);
     s.pileO = 1 - ramp(f, T.name, T.name + 20);
     s.upperO = 1 - ramp(f, T.name, T.name + 20);
     s.ring = ramp(f, T.genggamannya, T.genggamannya + 10) * (1 - ramp(f, T.name + 10, T.name + 24));
-    s.armO = 1 - ramp(f, T.rugi0 - 2, T.rugi0 + 10, ease.in);
-    s.dy = 80 * ramp(f, T.rugi0 - 2, T.rugi0 + 12, ease.in);
+    s.armO = 1 - ramp(f, T.rugi0 - 12, T.rugi0 - 1, ease.in);
+    s.dy = 80 * ramp(f, T.rugi0 - 12, T.rugi0, ease.in);
   } else {
     const open = ramp(f, T.buka, T.buka + 8);
     s.fist = 1 - open;
@@ -630,7 +641,8 @@ const XR_CAM: CK[] = [
   {f: T.genggamannya + 12, x: 390, y: 720, z: 1.7},
   {f: T.name, x: 386, y: 716, z: 1.76},
   {f: T.name + 28, x: JAM[0], y: JAM[1] - 127, z: 1.5},
-  {f: T.mirror, x: JAM[0], y: JAM[1] - 120, z: 1.52},
+  {f: T.rugi0, x: JAM[0], y: JAM[1] - 122, z: 1.64},
+  {f: T.mirror, x: JAM[0], y: JAM[1] - 120, z: 1.66},
   {f: XR3[0], x: 400, y: 880, z: 1.9, cut: true},
   {f: T.buka, x: 440, y: 935, z: 1.45},
   {f: XR3[1], x: 370, y: 850, z: 1.62},
@@ -644,7 +656,7 @@ const NameCard = ({f}: {f: number}) => {
   const tagO = 1 - ramp(f, T.rugi0 - 4, T.rugi0 + 6);
   const bars = ramp(f, T.rugi0, T.rugi0 + 10);
   const red = ramp(f, T.rugi0 + 2, T.rugi0 + 14) * 0.5 + ramp(f, T.dua, T.dua + 14, ease.inOut) * 0.5;
-  const blue = ramp(f, T.untung0, T.untung0 + 14);
+  const blue = ramp(f, T.untung0, T.untung0 + 26);
   const U = 330;
   const x0 = 130;
   const two = ramp(f, T.dua + 8, T.dua + 18);
@@ -689,8 +701,8 @@ const WellWorld = ({f}: {f: number}) => {
   const frame = ramp(f, T.deeper + 2, T.deeper + 16);
   const dig = mix(0.28, 1, ramp(f, T.kelapanya1, T.dalam + 10, ease.inOut));
   const wellH = DEPTH * dig;
-  const line90 = ramp(f, T.minus0, T.sembilan0 + 14, ease.inOut);
-  const red = ramp(f, T.sembilan0, T.sembilan0 + 16);
+  const line90 = ramp(f, T.minus0, T.minus0 + 10, ease.out);
+  const red = ramp(f, T.sembilan0, T.sembilan0 + 2);
   const peak = hit(f, T.puncak, 18);
   const dim = ramp(f, T.minus1 - 2, T.minus1 + 10);
   const col = ramp(f, T.minus1, T.minus1 + 10);
@@ -714,8 +726,9 @@ const WellWorld = ({f}: {f: number}) => {
       </g>
       <g opacity={1 - dim * 0.88}>
         {coins.map((c, i) => {
-          const s = Math.min(T.separuh, T.dalam + 10) + i * 0.4;
-          const g = ramp(f, s, s + 10, ease.out);
+          const deepHalf = i >= 53;
+          const s = deepHalf ? T.separuh + (i - 53) * 0.15 : T.dalam + 10 + i * 0.35;
+          const g = ramp(f, s, s + (deepHalf ? 7 : 10), ease.out);
           if (g <= 0) return null;
           const deep = c.dd < -90;
           const fill = deep ? lerpColor('#A8BDD8', RED, red) : '#A8BDD8';
@@ -744,10 +757,12 @@ const WellWorld = ({f}: {f: number}) => {
   );
 };
 const WELL_CAM: CK[] = [
-  {f: T.deeper, x: 560, y: 1000, z: 1.1},
-  {f: T.separuh, x: 552, y: 1010, z: 1.02},
-  {f: T.minus1, x: 548, y: 1020, z: 1.0},
-  {f: T.callback, x: 556, y: 1000, z: 1.04},
+  // the well's rim stays below the headline zone (screen y ≥ ~630) whenever a headline is up
+  {f: T.deeper, x: 560, y: 985, z: 1.16},
+  {f: T.separuh, x: 552, y: 965, z: 1.07},
+  {f: T.minus1, x: 548, y: 990, z: 1.0},
+  {f: T.butuh, x: 600, y: 975, z: 1.06},
+  {f: T.callback, x: 590, y: 980, z: 1.04},
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -757,10 +772,10 @@ export const Film = () => {
   const xr = win(f, XR1[0], XR1[1]) || win(f, XR2[0], XR2[1]) || win(f, XR3[0], XR3[1]);
   const xrIn = win(f, XR1[0], XR1[0] + 6) ? ramp(f, XR1[0], XR1[0] + 5) : win(f, XR2[0], XR2[0] + 6) ? ramp(f, XR2[0], XR2[0] + 5) : win(f, XR3[0], XR3[0] + 6) ? ramp(f, XR3[0], XR3[0] + 5) : 1;
   const wellOn = win(f, T.deeper + 1, T.callback + 10);
-  const wellO = f < T.callback ? ramp(f, T.deeper + 1, T.deeper + 7) : 1 - ramp(f, T.callback, T.callback + 9, ease.in);
-  const shakeF = f < T.trap ? hit(f, T.lepas - 2, 10) * 3 : 0;
+  const wellO = f < T.callback ? ramp(f, T.deeper + 1, T.deeper + 7) : 1 - ramp(f, T.callback, T.callback + 8, ease.out);
+  const shakeF = f < T.trap ? (hit(f, T.ketangkep - 1, 10) + hit(f, T.lepas - 2, 10)) * 3 : 0;
   const shakeX = xr ? [T.muat, T.keluar + 7, T.keluar + 17, T.keluar + 26, T.digenggam0 + 4, T.digenggam0 + 15].reduce((a, t) => a + hit(f, t, 8) * 5, 0) : 0;
-  const wellScale = f < T.callback ? 1.12 - 0.12 * ramp(f, T.deeper + 1, T.deeper + 12) : 1 - 0.5 * ramp(f, T.callback, T.callback + 9, ease.in);
+  const wellScale = f < T.callback ? 1.12 - 0.12 * ramp(f, T.deeper + 1, T.deeper + 12) : 1 - 0.5 * ramp(f, T.callback, T.callback + 8, ease.out);
 
   return (
     <AbsoluteFill style={{backgroundColor: C.night0}}>
@@ -810,7 +825,7 @@ export const Film = () => {
         </div>
         <div style={{...subType, marginTop: 6, fontSize: 32}}>masih minus lebih dari 90%</div>
       </Head>
-      <Head f={f} a={T.minus1 + 2} b={T.callback + 4} top={452}>
+      <Head f={f} a={T.minus1 + 2} b={T.callback} top={452}>
         <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 92, color: colors.text, lineHeight: 1, textShadow: shadow}}>
           <span style={{color: BLUE}}>×{f < T.butuh ? 1 : Math.min(10, 1 + Math.floor(((f - T.butuh) / Math.max(1, T.lipat - T.butuh)) * 9.999))}</span>
           <span style={{fontSize: 52}}> buat balik modal</span>

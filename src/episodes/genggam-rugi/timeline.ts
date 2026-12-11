@@ -19,7 +19,7 @@ const Cu = (k: string) => {
 
 export const T = {
   // 1 hook: the monkey already caught
-  hook: Cu('hook'), nggak0: W('nggak'), ngiket0: W('ngiket'), dia1: W('dia', 1), lepas: W('lepas'),
+  hook: Cu('hook'), ketangkep: W('ketangkep'), nggak0: W('nggak'), ngiket0: W('ngiket'), dia1: W('dia', 1), lepas: W('lepas'),
   // 2 trap: the hunter's hands, the hole, the rice
   trap: Cu('trap'), kelapa: W('kelapa'), berlubang: W('berlubang'), kecil: W('kecil'), segenggam: W('segenggam'), beras: W('beras'),
   // 3 grab: the monkey comes, the fist jams (x-ray)
@@ -42,6 +42,6 @@ export const T = {
   // 10 callback: the hand opens
   callback: Cu('callback'), cukup: W('cukup'), buka: W('buka'), tangannya: W('tangannya'),
   // 11 the question
-  question: Cu('question'), tanya: W('tanya'), kalau: W('kalau'), lo3: W('lo', 3), beli: W('beli'),
+  question: Cu('question'), tiap: W('tiap'), tanya: W('tanya'), kalau: W('kalau'), lo3: W('lo', 3), beli: W('beli'),
   end: fr(cap.durationSec),
 };

@@ -14,4 +14,13 @@ Order for this format: fable statement → the trap as a picture → the mechani
 
 Who/what: a monkey and a trap, a stand-in for the viewer's own grip on a losing coin (revealed at the mirror). Why it matters: the trap only works because the animal won't let go. Why keep watching: the "why won't it let go?" question, and (from ~22 s) "Lo kira ini soal monyet?"
 
-Approved to animate the rest: NO (waiting for Gate 1, then Gate 2 stills)
+## Re-measured on the take (11 Dec 2026, 1.1×)
+- 0.00 s "Monyet": the headline "MONYET INI KETANGKEP SENDIRI" and the caught monkey are both in frame 0.
+- 2.17 s "Nggak ada yang ngiket dia": the camera pans along the rope to the stake.
+- 3.64 s "Dia sendiri yang nggak mau lepas": close on the arm in the hole, with a tug on "lepas" (4.6 s).
+- 5.59 s "Pemburu…": hard cut to the trap being set (the coconut lands, the knife carves, the rice pours by 8.4 s).
+- 10.68 s "Monyet datang": pull back, the monkey walks in; the dive into the hole lands at 11.8 s ("menggenggam").
+- 14.23 s "muat": the fist jams against the hole, with four knocks. This is the first answer, about 2 s later than the 10 s estimate because the take reads slower than 150 wpm. The trap mechanism itself is fully shown by 9.9 s.
+- 15.60 s "Pemburu datang": a hard cut to dawn.
+
+Approved to animate the rest: YES. Gate 1 (11 Dec 2026) accepted the format exception (no real anchor before the mirror). Gate 2: the user moved on by supplying the voice take on 11 Dec 2026.

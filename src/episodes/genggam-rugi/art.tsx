@@ -193,7 +193,7 @@ export const COCO: {c: P; rx: number; ry: number} = {c: [652, GROUND_Y - 92], rx
 export const HOLE: P = [COCO.c[0] - COCO.rx * 0.62, COCO.c[1] - COCO.ry * 0.5];
 
 export const Stake = ({sink = 0}: {sink?: number}) => (
-  <g transform={`translate(0 ${sink * 700})`} opacity={1 - sink}>
+  <g transform={`translate(0 ${sink * 700})`} opacity={1 - clamp01(sink * 2)}>
     <path d={`M ${STAKE_X - 15} ${GROUND_Y + 30} L ${STAKE_X - 13} ${GROUND_Y - 220} L ${STAKE_X} ${GROUND_Y - 242} L ${STAKE_X + 13} ${GROUND_Y - 220} L ${STAKE_X + 15} ${GROUND_Y + 30} Z`} fill={C.bark} {...outline} />
     <path d={`M ${STAKE_X - 6} ${GROUND_Y - 190} L ${STAKE_X - 4} ${GROUND_Y - 130}`} {...outline} strokeOpacity={0.4} fill="none" />
   </g>
@@ -400,16 +400,28 @@ export const Hunter = ({x, y, s = 1, ph = 0, walk = 0}: {x: number; y: number; s
     const foot: P = [x + Math.sin(a) * r(150), y - r(8)];
     return <path d={taper(hip, r(16), foot, r(12))} fill={dark ? '#080D18' : C.hunter} {...outline} />;
   };
+  // He walks to the left: the staff is in his front hand, the sack hangs on his back (+x).
+  const front: P = [x - r(62) - sw * r(26), y - r(206)];
+  const staffTop: P = [front[0] - r(4), front[1] - r(150)];
+  const staffFoot: P = [front[0] - r(26) - sw * r(40), y - r(2)];
   return (
     <g>
+      {/* the sack on his back, behind the coat */}
+      <path d={`M ${x + r(26)} ${y - r(318)} C ${x + r(120)} ${y - r(316)} ${x + r(132)} ${y - r(226)} ${x + r(96)} ${y - r(196)} C ${x + r(70)} ${y - r(176)} ${x + r(40)} ${y - r(200)} ${x + r(34)} ${y - r(236)} Z`} fill="#3A3226" {...outline} />
       {leg(-sw, true)}
       {leg(sw, false)}
-      <path d={`M ${x - r(44)} ${y - r(330)} L ${x + r(44)} ${y - r(330)} L ${x + r(70)} ${y - r(120)} L ${x - r(64)} ${y - r(120)} Z`} fill={C.hunter} {...outline} />
-      <path d={`M ${x + r(2)} ${y - r(326)} L ${x + r(8)} ${y - r(124)}`} {...outline} strokeOpacity={0.35} fill="none" />
-      <path d={taper([x + r(30), y - r(318)], r(13), [x + r(46 + sw * 30), y - r(190)], r(11))} fill={C.hunter} {...outline} />
-      <circle cx={x + r(4)} cy={y - r(366)} r={r(30)} fill="#060A14" {...outline} />
-      <path d={`M ${x - r(26)} ${y - r(386)} Q ${x + r(4)} ${y - r(452)} ${x + r(34)} ${y - r(386)} Z`} fill={C.hunter} {...outline} />
-      <ellipse cx={x + r(4)} cy={y - r(386)} rx={r(72)} ry={r(12)} fill={C.hunter} {...outline} />
+      {/* a long coat, flared at the hem, belted */}
+      <path d={`M ${x - r(40)} ${y - r(332)} L ${x + r(42)} ${y - r(332)} Q ${x + r(58)} ${y - r(230)} ${x + r(78)} ${y - r(112)} L ${x - r(74)} ${y - r(112)} Q ${x - r(56)} ${y - r(230)} ${x - r(40)} ${y - r(332)} Z`} fill={C.hunter} {...outline} />
+      <path d={`M ${x - r(52)} ${y - r(236)} L ${x + r(54)} ${y - r(236)}`} {...outline} strokeOpacity={0.5} fill="none" />
+      <path d={`M ${x + r(26)} ${y - r(330)} L ${x - r(30)} ${y - r(238)}`} {...outline} strokeOpacity={0.45} fill="none" />
+      {/* the staff, then the front arm holding it */}
+      <path d={`M ${staffTop[0]} ${staffTop[1]} L ${staffFoot[0]} ${staffFoot[1]}`} stroke="#5B4A36" strokeWidth={r(9)} strokeLinecap="round" />
+      <path d={`M ${staffTop[0]} ${staffTop[1]} L ${staffFoot[0]} ${staffFoot[1]}`} {...outline} strokeOpacity={0.6} fill="none" />
+      <path d={taper([x - r(28), y - r(318)], r(14), front, r(11))} fill={C.hunter} {...outline} />
+      <circle cx={front[0]} cy={front[1]} r={r(11)} fill={C.glove} {...outline} />
+      <circle cx={x - r(2)} cy={y - r(364)} r={r(30)} fill="#060A14" {...outline} />
+      <path d={`M ${x - r(32)} ${y - r(384)} Q ${x - r(2)} ${y - r(452)} ${x + r(28)} ${y - r(384)} Z`} fill={C.hunter} {...outline} />
+      <ellipse cx={x - r(2)} cy={y - r(384)} rx={r(74)} ry={r(12)} fill={C.hunter} {...outline} />
     </g>
   );
 };

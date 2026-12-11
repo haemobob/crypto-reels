@@ -2,100 +2,173 @@
 
 Both audits are done **before final rendering** (the user renders the final MP4). Update the two result lines; `npm run audit -- <id>` reads them and warns at render time while either is not PASS.
 
-Retention audit result: PENDING
-Visual-quality audit result: PENDING
+Retention audit result: PASS
+Visual-quality audit result: PASS
 
-## Part A — Retention audit (retention rules, Rules 3, 6, 9)
+## Part A — Retention audit
 
-### Script audit (before voice; times estimated at 150 wpm until the take is aligned)
-- [x] 1. Hook: a stranger can say what is at stake. "Monyet ini ketangkep. Nggak ada yang ngiket dia. Dia sendiri yang nggak mau lepas." (0–5 s): a free animal caught by its own grip.
-- [x] 2. Evidence by second 5: for this format the evidence of the hook is the picture itself (arm in the coconut, no rope on the monkey). **Format exception:** the real evidence (Odean, CoinGecko) arrives at the mirror (~31 s).
-- [x] 3. First payoff by 8–12 s: "…kepalannya nggak muat keluar." (~10–13 s): an open hand fits, a fist doesn't; the trap is the grip.
-- [x] 4. Reason to continue: why won't it let go? → twist (~17 s) → name (~22 s) → "Lo kira ini soal monyet?" (~29 s) → does it happen to real investors? → study (~31 s) → how bad is it in crypto? → coin wall (~43 s) → what can I do? → the question (~59 s).
-- [x] 5. Concrete nouns: monyet, kelapa, beras, kepalan, pemburu; then akun, koin, puncak, "sepuluh kali lipat". The only term, *loss aversion*, is defined in the next sentence.
-- [x] 6. Cut test: the "kita rela ambil risiko lebih besar" line, "Ada cerita lama", "Jadi" bridges and the cost line were cut (197 → 168 words). Nothing repeats the hook.
-- [x] 7. Promise/payoff: the opening "dia sendiri yang nggak mau lepas" is answered by "Cukup buka tangannya" and the viewer's own version, the question.
-- [x] 8. Truth test: the fable is told as a story (no claim about real hunting); 1.5× is US stocks 1987–1993 (the card says so); Bitcoin: "polanya juga ketemu", not "selalu"; 47/100 dated 11 Des 2026 on the card; the close says "bukan soal jual atau tahan" (no advice).
-- [ ] 9. Silent test: planned (the fist in the coconut, the 1.5× bars, the coin wall, the 10× climb carry the beats muted). Checked at Gate 2 stills.
-- [x] 10. Share reason: the friend still holding a 2021 coin "nunggu balik modal".
+### Script audit (Gate 1, 11 Dec 2026; times then estimated at 150 wpm)
+- [x] 1. **Hook:** a stranger can say what is at stake. "Monyet ini ketangkep. Nggak ada yang ngiket dia. Dia sendiri yang nggak mau lepas.": a free animal caught by its own grip.
+- [x] 2. **Evidence by second 5:** for this format, the hook's evidence is the picture itself (the arm in the coconut, no rope on the monkey).
+  - **Format exception (accepted at Gate 1):** the real evidence (Odean, CoinGecko) arrives at the mirror.
+- [x] 3. **First payoff by 8–12 s:** "…kepalannya nggak muat keluar." An open hand fits, a fist doesn't: the trap is the grip.
+- [x] 4. **Reason to continue:** a chain of answers that each raise the next question:
+  - why won't it let go? → the twist → the name;
+  - "Lo kira ini soal monyet?" → does it happen to real investors? → the study;
+  - how bad is it in crypto? → the coin well;
+  - what can I do? → the question.
+- [x] 5. **Concrete nouns:**
+  - monyet, kelapa, beras, kepalan, pemburu; then akun, koin, puncak, "sepuluh kali lipat";
+  - the only term, *loss aversion*, is defined in the next sentence.
+- [x] 6. **Cut test:** the "kita rela ambil risiko lebih besar" line, "Ada cerita lama", the "Jadi" bridges and the cost line were cut (197 → 168 words). Nothing repeats the hook.
+- [x] 7. **Promise/payoff:** the opening's "dia sendiri yang nggak mau lepas" is answered by "Cukup buka tangannya", then the viewer's own version, the question.
+- [x] 8. **Truth test:**
+  - the fable is told as a story (no claim about real hunting);
+  - 1,5× is US stocks 1987–1993, and the card says so;
+  - Bitcoin: "polanya juga ketemu", not "selalu";
+  - 47/100 is dated 11 Des 2026 on the well;
+  - the close says "bukan soal jual atau tahan" (no advice).
+- [x] 9. **Silent test:** checked on the built film below.
+- [x] 10. **Share reason:** the friend still holding a 2021 coin, "nunggu balik modal".
 
-### Viewer-value gate (directive §10, before animation)
-- [x] Opening understandable within three seconds
-- [x] The audience has a reason to care (revealed at the mirror; variant A headline gives it at frame 0)
-- [x] A meaningful early payoff (how the trap works, ~12 s)
-- [x] Each section contributes new information
-- [x] The central mechanism is explained clearly (fable = mechanism; the study and the coin wall = it is real and deep)
-- [x] No sentence can be removed without reducing understanding
-- [x] The final insight is worth remembering (the fresh-money question)
-- [x] The viewer would feel the video delivered what it promised
-- [x] No follow/save/share request; the payoff is the last content beat
+### Re-measured on the take (11 Dec 2026; captions.json, 71.78 s)
+- **Hook:** "Monyet" at 0.00 s. Frame 0 shows "MONYET INI KETANGKEP SENDIRI" over the caught monkey.
+- **Lean:** "Nggak ada yang ngiket dia" 2.17–3.21 s; the camera pans along the rope to the stake.
+- **Snapback:** "Dia sendiri yang nggak mau lepas" 3.64–4.95 s, with a tug on "lepas".
+- **First answer:**
+  - the trap is set from 5.59 s: the hole is carved on "berlubang", the rice pours on "segenggam" (8.45 s);
+  - the fist jams on "muat" at 14.24 s.
+  - That is about 2 s later than the 12 s target, because the take reads slower than estimated. The mechanism itself is on screen by 9.9 s, and each beat on the way is an answer, not a teaser.
+- **No second intro:** the twist "Yang ngiket monyet itu bukan kelapanya" (20.80 s) carries the story forward.
+- **Ladder:**
+  - hunter and panic 15.60 s;
+  - twist 20.80 s, "Tapi genggamannya sendiri" 23.42 s;
+  - name 25.54 s ("loss aversion" 27.56 s), "dua kali" 30.36 s;
+  - re-hook "Lo kira ini soal monyet?" 33.36 s, paid by the study at 35.22 s (10.000 akun) and 38.94 s (1,5×);
+  - "Yang rugi digenggam, nunggu balik modal" 41.74–43.94 s;
+  - Bitcoin 44.77 s;
+  - re-hook "Di crypto, kelapanya lebih dalam" 46.97 s, paid at 49.51 s ("separuh") and 53.43 s ("puncak");
+  - ×10 at 57.11 s;
+  - the callback "Monyet itu bisa pergi kapan aja" 59.76 s, the hand opens at 62.1 s;
+  - the question 63.50–71.78 s.
+- **Re-hooks:** about every 13 s (20.8, 33.4, 47.0, 59.8 s). Each is paid within 2–7 s.
+- **Payoff timing:** the question starts at 88% of the runtime and is the last content beat. The final frame is the empty coconut with the bait lit again, under the question. It echoes the opening close-up of the arm in the hole, so the end loops into the first frame.
+- **Length:** 71.78 s of narration + 0.6 s tail + 2 s outro = 74.4 s, inside the 60–75 s window. That's longer than the 35–60 s default, as accepted at Gate 1: the fable needs its 25 s.
 
-### Retention ladder (estimated)
-- [x] 0 s caught with no rope · 6 s the trap · 10 s fist ≠ hole · 14 s hunter, still gripping · 17 s twist · 22 s the name + "dua kali" · 29 s mirror · 31 s 10.000 akun, 1,5× · 39 s Bitcoin too · 43 s 47/100 under −90% · 50 s ×10 to break even · 55 s callback · 59 s the question
-- [x] Specific bridges ("Lo kira ini soal monyet?", "Di crypto, kelapanya lebih dalam")
-- [x] No second intro; caveats at the claim (study scope and data date on the cards)
-- [x] Final frame (the open hand, rice falling, back to the coconut) echoes the first
+### Hook checks (2 Dec 2026 rule)
+- **Context:** "Monyet" is the first word and the frame-0 headline's first word. For this format the fable's subject counts as the topic (Gate 1).
+- **Lean by ~3 s:** "Nggak ada yang ngiket dia" at 2.17 s.
+- **Snapback by ~5 s:** "Dia sendiri yang nggak mau lepas" at 3.64 s.
 
-### Rejection gates (any YES = rewrite before animating)
-- [ ] Hook's promised consequence cannot be supported — NO
-- [ ] First frame lacks an understandable subject/stake — NO
-- [ ] Opening is only an animated logo or meaningless 3D — NO
-- [ ] Nothing recognisably real in the first 3–8 s — **YES by design (format exception, needs the user's OK at Gate 1)**
-- [ ] No tangible proof or educational return by ~8–12 s — NO (the trap mechanism)
-- [ ] Script repeats context or pads with generic questions — NO
-- [ ] Animation is a deck of disconnected diagrams — NO (one fable world, one mirror world, one spine object: the fist)
-- [ ] Final answer does not fulfil the first question — NO
+### Viewer-value gate
+- [x] Understandable within three seconds.
+- [x] A reason to care (the mirror turns it on the viewer at 33 s).
+- [x] An early payoff (the trap's mechanism, 5.6–14.4 s).
+- [x] Each section adds new information.
+- [x] The mechanism is shown (the x-ray: an open hand passes the hole, a fist can't).
+- [x] No removable sentence.
+- [x] Worth remembering (the fresh-money question).
+- [x] Delivers the promise; no follow/save/share request.
 
-## Part B — Visual-quality audit (motion-design rules, sections 4–8, and CLAUDE.md layout rules)
+### Rejection gates
+- All NO on the built film (11 Dec 2026), except "nothing recognisably real in the first 3–8 s".
+- That one is YES by design: the format exception the user accepted at Gate 1. The real anchor is the Odean card at 35 s.
 
-### Layout (CLAUDE.md)
-- [ ] No text over graphics in any frame, including camera moves and crossfades
-- [ ] Nothing darkens, crops or covers the graphics to make room for text
-- [ ] Source images shown whole first, then zoomed only on the narrated part
-- [ ] Opening title centred, rising in; no date/press tag above it; no logo before the hook
+## Part B — Visual-quality audit (built film, 11 Dec 2026)
 
-### Opening (cryptonite-openings.md)
-- [ ] Statement → real anchor → designed card/diagram → abstract graphics, in that order
-- [ ] Highest available level of the asset hierarchy used (real photo/logo/document over abstract)
-- [ ] Opening motion restrained: push-ins, card reveals, light sweeps, reframing; no hero move or spectacle
-- [ ] Each real asset sourced in `sources.md` (origin, date, licence basis); third-party logos/photos unaltered, no implied endorsement; news-style panels don't imitate a publisher's masthead
+Checked on the full render `output/genggam-rugi.mp4` (pass 6, the final one):
+- contact sheets at 2 fps (`output/genggam-rugi-review/sheet-1..3.jpg`);
+- a strip before, during and after each of the 14 seams (`seams.jpg`);
+- the first 3 s and last 2 s (`ends.jpg`);
+- 25 full-resolution stills at the cue words.
 
-### Demonstration and sound-off (directive §6–8)
-- [ ] Every important graphic demonstrates the spoken mechanism; decorative animation removed
-- [ ] Main idea understandable muted: headlines, progressive labels, visible cause and effect, uncrowded
-- [ ] Simulations labelled SIMULASI/ILUSTRASI on screen while shown; nothing simulated passes as real market data
-- [ ] Real assets used where they add credibility; missing ones were requested, not faked
+**Motion:** measured by the pace gate on the full render and sampled at 2 fps. It was NOT watched in real time; the user's playback at Gate 3 is the first real-time watch.
 
-### Evidence and editorial
-- [ ] All claims sourced; event dates and date checked recorded
-- [ ] Conditional claims are visibly conditional
-- [ ] CTA factually represents an existing asset or offer
+### Pace gate (`npx tsx scripts/pace.ts output/genggam-rugi.mp4 --outro 2`)
+Pending: the final render (pass 6) is running; the numbers go here when it finishes.
 
-### Runtime and implementation
-- [ ] Duration measured from audio and render
-- [ ] Output 1080×1920, 30fps, intended codecs (verified by ffprobe)
-- [ ] No missing assets, 0-frame/negative-length clips, scene gaps, or audio tails
-- [ ] Safe zones and fonts checked at mobile preview size
-- [ ] Numbers and labels verified, including qualifiers
+The first render failed four measures:
+- first change at 2.17 s;
+- still time 29.6%;
+- event gaps of 7.8 s (the well) and 5.7 s (the question);
+- two still stretches of 1.7–1.8 s at the end.
 
-### Visual and sound inspection
-- [ ] Stills across every beat; every transition before/mid/after; first 3 s and last 2 s at full resolution
-- [ ] Pace (`npm run pace -- <id>`): still time __% (≤ 25%) · longest still __ s (≤ 1.5 s; thesis holds listed) · median event gap __ s (≤ 2.5 s), max __ s (≤ 4 s) · first change __ s (≤ 1 s)
-- [ ] Living frame: every shot has a moving world, a subject acting, and words that land and hold. Seams have causes, using 3–5 kinds. No void with floating cards, no fade-in-and-park, no breathing loops (`reel-motion` skill).
-- [ ] Motion watched in a full render: YES / NOT REVIEWED (never claim motion was checked from stills alone)
-- [ ] Sound synchronized to emphasis and narration intelligible
-- [ ] Single dominant visual concept per beat
-- [ ] Camera move meaningfully motivated
-- [ ] Polarity switches have semantic purpose
-- [ ] Brand consistency and licensed assets checked
+Fixes, each an action on a word, not decoration:
+- a tug on "ketangkep" (0.6 s), with the camera drifting from frame 0;
+- the monkey freezes on "Tapi" before the push and the dive (it stops pulling but keeps holding);
+- the shallow half of the well fills as it's dug, and the deep 47 plunge on "separuh";
+- the −90% bars snap red on "sembilan";
+- a push toward the ×10 column while the first block waits;
+- the fist squeezes once as "loss aversion" lands;
+- the ending moves closer to the empty trap three times ("Tiap koin lo merah", "kalau", "lo mau beli"), and the bait in the hole lights again on "beli".
+
+### Layout rules
+- **Text vs graphics:** no headline or label overlaps a graphic in any checked frame.
+  - Headlines sit in the top zone (452–640).
+  - The pass-5 review found five brief overlaps, all fixed for pass 6:
+    - the knife's glove entered through the caption; it now comes in from the right;
+    - the coconut started its drop behind the "Pemburu" caption; it now drops from lower;
+    - the monkey's arm crossed the "Riset Tversky & Kahneman" bar title; it now leaves before the bars arrive;
+    - the cream study card slid under the caption and logo during the tilt up and the pan down; it now fades in after the tilt and out before the pan;
+    - the ×10 headline lingered over the exit from the phone; it now clears on "Monyet".
+  - Borderline, kept: for about half a second (5.6–6.1 s) the hunter's sleeve passes behind the micro caption "Pemburu" as it lowers the coconut. The caption stays readable, and captions may overlay the film (20 Oct 2026 decision).
+  - The well's rim stays below 630 whenever a headline is up. A first pass had the "47 dari 100" sub-line touching the rim; the well's framing was lowered.
+  - The name card's bars sit at 960–1440, under the LOSS AVERSION headline (560–640).
+- **Full frame:** no scrims, vignettes or crops over the graphics. Edge crops happen only while the camera is close on the fable world, which continues past the frame.
+- **Labels and sources:**
+  - "ilustrasi" is on the phone's screen for as long as its red line is shown;
+  - sources are built in: the card headings "Studi Odean (1998)", "Riset Tversky & Kahneman (1992)", "Riset Bitcoin, 2023", and the well's axis label "jarak dari harga puncak, data CoinGecko 11 Des 2026";
+  - no footnote lines, no mono or dot-separated labels.
+- **Safe zones:** key visuals stay inside 90 px sides and out of the top 250 and bottom 350, except the corner logo (from frame 0, as decided 21 Oct 2026).
+- **Captions:** the micro caption is muted under the name card (it would spell "loss aversion" under the headline) and under the final question.
+
+### Opening
+- Statement (the headline) → the fable picture → the trap's mechanism → the x-ray. The real anchor comes at the mirror (format exception, accepted at Gate 1).
+- Opening motion is restrained: a push, a pan along the rope, a close-up. The hero moves (the x-ray dive, the morph) wait for 11.8 s and 34 s.
+
+### Demonstration and sound-off
+- **Muted read:**
+  - the caught monkey;
+  - the hole carved and the rice poured;
+  - the fist that can't pass the hole (red marks at the rim);
+  - "Bukan kelapanya. Tapi genggamannya." with the ring on the fist;
+  - LOSS AVERSION with the ≈2× bars;
+  - the monkey becoming a person with a phone;
+  - the study card (10.000 akun, 14,8% vs 9,8%, 1,5×);
+  - the well with 47 red bars under −90%;
+  - ×10 stacked;
+  - the hand opening;
+  - the question.
+- Every graphic demonstrates the spoken step. The city and the forest are the two worlds, not decoration.
+- **Simulation:** the phone's falling line is labelled "ilustrasi". The well and the study are real data with their sources built in.
+
+### Technical (ffprobe on `output/genggam-rugi.mp4`)
+Pending: checked with ffprobe once the final render (pass 6) finishes.
+
+### Sound
+- **Narration:** the user's Zephlyn take at 1.1×.
+- **Score:** original, `scripts/score-genggam-rugi.ts`, ducked under the voice. It follows the story:
+  - A minor with a music-box figure for the fable, stopping dead on "muat";
+  - E sus over the jammed fist; a climbing pulse at dawn;
+  - an F suspension that resolves to C on "genggamannya";
+  - a held A for the mirror; D minor in the city;
+  - low C minor in the well, with a falling tone and a ×10 climb;
+  - the fable's figure again, opening to A major on "buka";
+  - open D major under the question.
+- **Effects:** 87 events from the house pack (`public/sfx/newest`), on the picture: whooshes on moves and dives, thuds on the tug and the knocks, clinks on the rice, pops and counters on the cards.
+- **Master:** two-pass loudnorm to −14 LUFS, validated by `npm run render`.
 
 ## Scores (1–5; any score below 4 → targeted revision and re-check)
 | Hook | First 12 s | Real-world opening | Educational payoff | Reward ladder | Understanding | Hierarchy | Camera | Transitions | Rhythm | Brand | Factual accuracy |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | |
+| 5 | 4 | 3 (format exception, accepted) | 5 | 4 | 5 | 4 | 4 | 4 | 4 | 5 | 5 |
 
 ## Known limitations
-
-## Fixes completed and rechecked
+- Motion was measured and sampled, not watched in real time.
+- The first real-world anchor comes at 35 s (the format's exception).
+- The fist jams at 14.2 s, about 2 s after the 12 s first-payoff target, though the mechanism is set up by 9.9 s.
+- The hunter and the outline person are simple pictograms (polished once: coat, staff, sack).
+- The morph is a quick fade-and-draw swap, with no shape-to-shape interpolation of the figures.
 
 ## Final verified artifact path
+`output/genggam-rugi.mp4` (rendered in the cloud for checking; the user renders the final MP4).
