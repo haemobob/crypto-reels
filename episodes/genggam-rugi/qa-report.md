@@ -85,17 +85,17 @@ Checked on the full render `output/genggam-rugi.mp4` (pass 10, the final one, af
 **Motion:** measured by the pace gate on the full render and sampled at 2 fps. It was NOT watched in real time; the user's playback at Gate 3 is the first real-time watch.
 
 ### Pace gate (`npx tsx scripts/pace.ts output/genggam-rugi.mp4 --outro 2`)
-Final render (pass 8), 72.4 s measured (outro excluded):
+Final render (pass 10), 72.4 s measured (outro excluded):
 
 | Measure | Result | Target |
 |---|---|---|
-| Longest still stretch | 1.27 s | ≤ 1.5 s |
+| Longest still stretch | 1.2 s | ≤ 1.5 s |
 | Still stretches over 1.5 s | none | none (≤ 2 marked thesis holds) |
-| Still time | 24.1% | ≤ 25% |
-| Visual events | 29.8/min, median gap 1.87 s, max 3.57 s | median ≤ 2.5 s, max ≤ 4 s |
+| Still time | 22.4% | ≤ 25% |
+| Visual events | 30.7/min, median gap 1.87 s, max 3.73 s | median ≤ 2.5 s, max ≤ 4 s |
 | First picture change | 0.6 s | ≤ 1 s |
-| Hard changes (info) | 77.9/min (the dives, morphs and blur swaps) | — |
-| Mean activity (info) | 1.98 | — |
+| Hard changes (info) | 100.3/min (the dives, morphs, blur swaps and the trap's hand actions) | — |
+| Mean activity (info) | 2.32 | — |
 
 No thesis holds were needed.
 
@@ -172,7 +172,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
 
 ### Technical (ffprobe on `output/genggam-rugi.mp4`)
 - 1080×1920, 30 fps, H.264 + AAC 48 kHz stereo, 74.40 s (71.78 s narration + 0.6 s tail + 2 s outro).
-- Integrated loudness −14.1 LUFS, true peak −1.2 dBFS, LRA 2.3 LU (two-pass loudnorm in `npm run render`, which also validated the file).
+- Integrated loudness −14.1 LUFS, true peak −1.2 dBFS, LRA 2.3 LU (two-pass loudnorm in `npm run render`, which also validated the file). Pass 9 peaked at −0.6 dBFS on the bounce under "lipat" (57.2 s); the bounce was lowered for pass 10.
 - `blackdetect` flags only 72.37–74.33 s: the outro (a small logo and the brand line on navy). There are no unintended black frames.
 
 ### Sound
