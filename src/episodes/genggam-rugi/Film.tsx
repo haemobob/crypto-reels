@@ -714,7 +714,7 @@ const WellWorld = ({f}: {f: number}) => {
       </g>
       <g opacity={1 - dim * 0.88}>
         {coins.map((c, i) => {
-          const s = T.separuh + i * 0.3;
+          const s = Math.min(T.separuh, T.dalam + 10) + i * 0.4;
           const g = ramp(f, s, s + 10, ease.out);
           if (g <= 0) return null;
           const deep = c.dd < -90;

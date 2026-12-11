@@ -1,4 +1,4 @@
-/** Narration-keyed frames for genggam-rugi (from captions.json: an estimate until the voice take is aligned). */
+/** Narration-keyed frames for genggam-rugi, from captions.json (aligned to the 11 Dec 2026 take, 1.1×). */
 import captionsJson from '../../../episodes/genggam-rugi/captions.json';
 import type {Captions} from '../../lib/types';
 
