@@ -76,7 +76,7 @@ Visual-quality audit result: PASS
 
 ## Part B — Visual-quality audit (built film, 11 Dec 2026)
 
-Checked on the full render `output/genggam-rugi.mp4` (pass 6, the final one):
+Checked on the full render `output/genggam-rugi.mp4` (pass 8, the final one):
 - contact sheets at 2 fps (`output/genggam-rugi-review/sheet-1..3.jpg`);
 - a strip before, during and after each of the 14 seams (`seams.jpg`);
 - the first 3 s and last 2 s (`ends.jpg`);
@@ -115,7 +115,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
     - the monkey's arm crossed the "Riset Tversky & Kahneman" bar title; it now leaves before the bars arrive;
     - the cream study card slid under the caption and logo during the tilt up and the pan down; it now fades in after the tilt and out before the pan;
     - the ×10 headline lingered over the exit from the phone; it now clears on "Monyet".
-  - Borderline, kept: for about half a second (5.6–6.1 s) the hunter's sleeve passes behind the micro caption "Pemburu" as it lowers the coconut. The caption stays readable, and captions may overlay the film (20 Oct 2026 decision).
+  - Borderline, kept: for about a second (5.6–6.6 s) the hunter's sleeve passes behind the micro captions "Pemburu … kelapa" as it lowers the coconut. The caption stays readable, and captions may overlay the film (20 Oct 2026 decision).
   - The well's rim stays below 630 whenever a headline is up. A first pass had the "47 dari 100" sub-line touching the rim; the well's framing was lowered.
   - The name card's bars sit at 960–1440, under the LOSS AVERSION headline (560–640).
 - **Full frame:** no scrims, vignettes or crops over the graphics. Edge crops happen only while the camera is close on the fable world, which continues past the frame.
@@ -124,7 +124,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
   - sources are built in: the card headings "Studi Odean (1998)", "Riset Tversky & Kahneman (1992)", "Riset Bitcoin, 2023", and the well's axis label "jarak dari harga puncak, data CoinGecko 11 Des 2026";
   - no footnote lines, no mono or dot-separated labels.
 - **Safe zones:** key visuals stay inside 90 px sides and out of the top 250 and bottom 350, except the corner logo (from frame 0, as decided 21 Oct 2026).
-- **Captions:** the micro caption is muted under the name card (it would spell "loss aversion" under the headline) and under the final question.
+- **Captions:** the micro caption is muted under the name card (it would spell "loss aversion" under the headline) and under the final question, from "Kalau". (Pass 7 muted it from "tanya", which left 1.4 s with no text on screen while "tanya satu hal" was spoken; fixed in pass 8.)
 
 ### Opening
 - Statement (the headline) → the fable picture → the trap's mechanism → the x-ray. The real anchor comes at the mirror (format exception, accepted at Gate 1).

@@ -19,10 +19,11 @@ const episode: EpisodeModule = {
   captions: captions as Captions,
   Scene,
   Cover,
-  // The name card reads alone (the caption would spell "loss aversion" under it), and so does the final question.
+  // The name card reads alone (the caption would spell "loss aversion" under it), and so does the final question
+  // (from "Kalau"; "tanya satu hal" still reads as captions before it).
   captionMute: [
     [T.loss - 4, T.rugi0],
-    [T.tanya, T.end + 60],
+    [T.kalau - 2, T.end + 60],
   ],
 };
 export default episode;
