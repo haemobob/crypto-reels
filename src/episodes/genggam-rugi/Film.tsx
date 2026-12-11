@@ -15,7 +15,7 @@ import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
 import {
-  add, C, clamp01, COCO, Coconut, ellipsePath, Forest, Foreground, Glove, Grain, Ground, GROUND_Y, Hand, HOLE, HORIZON_Y, Hunter, lerpColor, lerpJ,
+  add, C, clamp01, COCO, Coconut, ellipsePath, Forest, Foreground, Grain, Ground, GROUND_Y, Hand, HOLE, holeRim, HORIZON_Y, HS, Hunter, HunterHand, KNIFE_TIP, KnifeItem, lerpColor, lerpJ, SACK_MOUTH, SackItem,
   LINE, mix, mixP, Monkey, MONKEY, MS, outline, type P, Person, PERSON, placeJ, rnd, Rope, Sky, Stake, sub, taper as taperPath, unit,
 } from './art';
 import data from './data.json';
@@ -123,11 +123,11 @@ const FABLE_CAM: CK[] = [
   {f: T.trap - 1, x: 585, y: 1255, z: 2.62},
   // 2 trap: before the monkey came, close on the coconut
   {f: T.trap, x: 640, y: 1250, z: 2.5, cut: true},
-  {f: T.kelapa + 4, x: 645, y: 1256, z: 2.56},
-  {f: T.berlubang, x: 630, y: 1268, z: 2.72},
-  {f: T.segenggam, x: 610, y: 1262, z: 2.78},
+  {f: T.kelapa + 4, x: 642, y: 1240, z: 2.54},
+  {f: T.berlubang, x: 628, y: 1234, z: 2.64},
+  {f: T.segenggam, x: 585, y: 1224, z: 2.66},
   // "di dalamnya": a quick push into the hole, onto the rice
-  {f: T.beras + 8, x: 610, y: 1263, z: 2.8},
+  {f: T.beras + 8, x: 584, y: 1226, z: 2.68},
   {f: T.beras + 28, x: 592, y: 1276, z: 3.5, e: 'out'},
   {f: T.grab - 1, x: 593, y: 1277, z: 3.56},
   // 3 grab: pull back (reframe) as the monkey walks in, then dive into the hole
@@ -260,7 +260,8 @@ const PhoneMorph = ({m, f}: {m: number; f: number}) => {
   return (
     <g>
       <ellipse cx={cx} cy={PH.c[1] + PH.h / 2 + 4} rx={w * 0.5} ry={14} fill="#000" opacity={0.35} />
-      <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={r} ry={ry} fill={lerpColor(C.coco, '#0E1626', m)} {...outline} />
+      <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={r} ry={ry} fill={lerpColor(C.husk, '#0E1626', m)} {...outline} />
+      {m < 0.4 && <Coconut id="coco-m" hole={1} glow={1} arm detail={1 - ramp(m, 0.02, 0.4)} />}
       {so > 0 && <g opacity={so}><PhoneScreen f={f} /></g>}
     </g>
   );
@@ -269,61 +270,65 @@ const PhoneMorph = ({m, f}: {m: number; f: number}) => {
 // ---------------------------------------------------------------------------------------------------------------
 // Hunter's hands in the close-up (S2)
 
-const KNIFE = <path d="M 40 -9 L 150 -16 Q 172 -6 168 4 L 40 9 Z" fill={C.blade} stroke={LINE} strokeWidth={2.4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />;
-const POUCH = (
-  <g>
-    <path d="M 24 -62 Q 96 -92 128 -26 Q 140 30 76 52 Q 26 58 14 6 Z" fill="#6B5A44" stroke={LINE} strokeWidth={2.4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-    <path d="M 112 -46 Q 138 -30 136 -6" fill="none" stroke={LINE} strokeWidth={2.4} vectorEffect="non-scaling-stroke" />
-  </g>
-);
-const POUCH_MOUTH: P = [134, -24];
-const GLOVE_K = 0.6;
+// The cut: the knife's tip runs once round the hole (berlubang → kecil), levers, and the piece pops out.
+const carveAt = (f: number) => ramp(f, T.berlubang, T.kecil + 6, ease.inOut);
+const POP = T.kecil + 9;
+const TH0 = -Math.PI / 2;
+// The sack's fist stays put while it tips from upright (60°) to pouring (108°); its mouth then sits over the hole.
+const SACK_UP = 66;
+const SACK_POUR = 108;
+const SACK_W: P = sub(add(HOLE, [-26, -70]), rotP(scl(SACK_MOUTH, HS), SACK_POUR));
+const POUR = Array.from({length: 76}, (_, i) => ({s: T.segenggam + 6 + i * 0.58, j: [(rnd(i + 400) - 0.5) * 22, (rnd(i + 410) - 0.5) * 8] as P, to: [(rnd(i + 420) - 0.5) * 30, (rnd(i + 430) - 0.2) * 16] as P, a: rnd(i + 440) * 180}));
 
 const TrapHands = ({f, drop}: {f: number; drop: number}) => {
-  // A: holds the coconut down, lifts away, comes back with the knife and carves the hole
-  const hold = f < T.kelapa + 10;
-  const away = ramp(f, T.kelapa + 4, T.kelapa + 12, ease.in) * (1 - ramp(f, T.berlubang - 10, T.berlubang - 1));
-  const knifeOn = f >= T.berlubang - 10 && f < T.segenggam + 4;
-  const carve = ramp(f, T.berlubang, T.kecil + 8, ease.inOut);
-  const spin = carve * Math.PI * 4;
-  const top: P = [COCO.c[0] + 6, COCO.c[1] - COCO.ry - drop + 4];
-  const knifePalm: P = add(add(HOLE, scl(unit((-40 * Math.PI) / 180), 108)), [Math.cos(spin) * 7, Math.sin(spin) * 7]);
-  const knifeExit = ramp(f, T.segenggam - 6, T.segenggam + 4, ease.in);
-  // B: the pouch pours the rice
-  const bIn = ramp(f, T.segenggam - 14, T.segenggam - 2) * (1 - ramp(f, T.grab - 14, T.grab - 2, ease.in));
-  const tilt = mix(8, 64, ramp(f, T.segenggam - 2, T.segenggam + 10, ease.inOut));
-  const bPalm: P = add([HOLE[0] - 64, HOLE[1] - 112], [-260 * (1 - bIn), -200 * (1 - bIn)]);
-  const mouth = add(bPalm, scl(rotP(POUCH_MOUTH, tilt), GLOVE_K));
-  const grains = Array.from({length: 40}, (_, i) => {
-    const s = T.segenggam + 4 + i * 1.1;
-    const t = (f - s) / 9;
+  // A: an open hand lowers the coconut, fingers over its shoulder, lets go on landing and lifts away up right
+  const away = ramp(f, T.kelapa + 4, T.kelapa + 14, ease.in);
+  const shoulder: P = [COCO.c[0] + COCO.rx * 0.57, COCO.c[1] - COCO.ry * 0.82 - drop];
+  const pressW = add(sub(shoulder, rotP([78 * HS, 0], 135)), [170 * away, -240 * away]);
+
+  // B: the knife comes in from the right, cuts the circle, levers the piece out, leaves
+  const kIn = ramp(f, T.berlubang - 10, T.berlubang - 1);
+  const kOut = ramp(f, POP + 2, POP + 9, ease.in);
+  const th = TH0 + carveAt(f) * Math.PI * 2;
+  const dip = ramp(f, T.kecil + 5, T.kecil + 8) * (1 - ramp(f, POP - 1, POP + 2));
+  const lift = ramp(f, POP - 1, POP + 4, ease.out);
+  const tip = mixP(holeRim(th), HOLE, 0.45 * dip);
+  const kAng = 180 + 9 * Math.sin(th) - 22 * lift;
+  const knifeW = add(sub(tip, rotP(scl(KNIFE_TIP, HS), kAng)), [320 * (1 - kIn) + 360 * kOut, -40 * (1 - kIn) - 12 * lift - 50 * kOut]);
+
+  // the piece that pops out, tumbling off to the left
+  const pt = (f - POP) / 20;
+  const spin = pt * 9;
+  const piece = pt > 0 && pt < 1 ? (
+    <g transform={`translate(${(HOLE[0] - 270 * pt).toFixed(1)} ${(HOLE[1] - 120 * pt + 340 * pt * pt).toFixed(1)}) rotate(${-28 + pt * 420})`}>
+      <ellipse rx={COCO.rx * 0.27 * 1.3} ry={COCO.rx * 0.27 * 1.3 * 0.86 * Math.max(0.18, Math.abs(Math.cos(spin)))} fill={Math.cos(spin) > 0 ? C.husk : C.flesh} {...outline} />
+    </g>
+  ) : null;
+
+  // C: the sack comes in from the upper left, tips, and pours its handful into the hole
+  const sIn = ramp(f, T.segenggam - 9, T.segenggam + 1);
+  const sOut = ramp(f, T.grab - 14, T.grab - 2, ease.in);
+  const tilt = ramp(f, T.segenggam, T.segenggam + 10, ease.inOut);
+  const pouring = ramp(f, T.segenggam + 4, T.segenggam + 8) * (1 - ramp(f, T.segenggam + 44, T.segenggam + 52));
+  const sAng = mix(SACK_UP, SACK_POUR, tilt) - 26 * sOut + 2.5 * Math.sin(f * 0.9) * pouring;
+  const sackW = add(SACK_W, [-300 * (1 - sIn) - 260 * sOut, -50 * (1 - sIn) - 90 * sOut]);
+  const mouth = add(sackW, rotP(scl(SACK_MOUTH, HS), sAng));
+  const rice = 1 - ramp(f, T.segenggam + 6, T.segenggam + 50);
+  const grains = POUR.map((g, i) => {
+    const t = (f - g.s) / 12;
     if (t < 0 || t > 1) return null;
-    const to: P = [HOLE[0] + (rnd(i + 400) - 0.5) * 14, HOLE[1] + (rnd(i + 410) - 0.5) * 10];
-    const p: P = [mix(mouth[0], to[0], t), mix(mouth[1], to[1], t) - Math.sin(t * Math.PI) * 18];
-    return <Grain key={i} p={p} a={rnd(i) * 180} s={0.75} />;
+    const from = add(mouth, g.j);
+    const to = add(HOLE, g.to);
+    return <Grain key={i} p={[mix(from[0], to[0], t), from[1] + (to[1] - from[1]) * t * t - Math.sin(t * Math.PI) * 6]} a={g.a + t * 160} s={1.05} />;
   });
+
   return (
     <g>
+      {piece}
+      {f < T.kelapa + 14 && <HunterHand from={add(pressW, [190, -190])} w={pressW} ang={135} pose="open" />}
+      {f >= T.berlubang - 10 && f < POP + 10 && <HunterHand from={add(knifeW, [270, -60])} w={knifeW} ang={kAng} pose="fist" item={KnifeItem} />}
       {grains}
-      {bIn > 0.01 && (
-        <g transform={`translate(${bPalm[0]} ${bPalm[1]}) scale(${GLOVE_K})`}>
-          <Glove from={[-320, -260]} at={[0, 0]} rot={tilt}>
-            {POUCH}
-          </Glove>
-        </g>
-      )}
-      {hold && away < 0.99 && (
-        <g transform={`translate(${top[0]} ${top[1] - away * 260}) scale(${GLOVE_K})`}>
-          <Glove from={[120, -420]} at={[0, 0]} rot={92} />
-        </g>
-      )}
-      {knifeOn && (
-        <g transform={`translate(${knifePalm[0] + knifeExit * 320 + (1 - ramp(f, T.berlubang - 10, T.berlubang - 1)) * 300} ${knifePalm[1] - knifeExit * 60}) scale(${GLOVE_K})`}>
-          <Glove from={[420, -280]} at={[0, 0]} rot={140}>
-            {KNIFE}
-          </Glove>
-        </g>
-      )}
+      {sIn > 0.01 && sOut < 0.99 && <HunterHand from={add(sackW, [10, -250])} w={sackW} ang={sAng} pose="fist" item={<SackItem rice={rice} />} />}
     </g>
   );
 };
@@ -343,8 +348,9 @@ export const FableWorld = ({f}: {f: number}) => {
 
   // coconut state
   const drop = inTrap ? 160 * (1 - ramp(f, T.trap + 4, T.kelapa + 2, ease.inOut)) : 0;
-  const hole = inTrap ? ramp(f, T.berlubang, T.kecil + 8) : 1;
-  const glow = inTrap ? ramp(f, T.beras, T.beras + 20) : 1;
+  const hole = inTrap ? (f >= POP ? 1 : 0) : 1;
+  const cut = inTrap ? carveAt(f) : 0;
+  const glow = inTrap ? ramp(f, T.segenggam + 15, T.segenggam + 50, ease.inOut) : 1;
 
   // monkey state
   let monkey: ReactNode = null;
@@ -414,7 +420,7 @@ export const FableWorld = ({f}: {f: number}) => {
       <Rope sink={m} />
       {m <= 0.01 ? (
         <g transform={`translate(${coconutDx} ${-drop}) rotate(${leftRock} ${COCO.c[0]} ${COCO.c[1] + COCO.ry})`}>
-          <Coconut hole={hole} glow={glow * (1 + 4 * ramp(f, T.lo3, T.lo3 + 16))} arm={armIn} rot={coconutRot} />
+          <Coconut hole={hole} cut={cut} glow={glow * (1 + 4 * ramp(f, T.lo3, T.lo3 + 16))} arm={armIn} rot={coconutRot} />
         </g>
       ) : (
         <PhoneMorph m={m} f={f} />
@@ -536,6 +542,37 @@ const PILE = Array.from({length: 90}, (_, i) => {
   return {p: [x, base - h] as P, a: rnd(i + 720) * 180};
 });
 
+// the husk's fibres in the cut face, and the hairs on its outer edge (none across the hole)
+const offGap = (a: number, k: number) => Math.abs(Math.atan2(Math.sin(a - GAP_A), Math.cos(a - GAP_A))) > GAP_H * k;
+const HUSK = Array.from({length: 190}, (_, i) => ({a: rnd(i + 900) * Math.PI * 2, r: R_MID + 9 + rnd(i + 910) * (R_OUT - R_MID - 15), l: 9 + rnd(i + 920) * 15, t: (rnd(i + 930) - 0.5) * 0.9, dark: rnd(i + 940) > 0.5})).filter((b) => offGap(b.a, 1.25));
+const HUSK_HAIR = Array.from({length: 84}, (_, i) => ({a: (i / 84) * Math.PI * 2 + (rnd(i + 950) - 0.5) * 0.05, l: 7 + rnd(i + 960) * 13, t: (rnd(i + 970) - 0.5) * 0.06})).filter((b) => offGap(b.a, 1.6));
+const polar = (a: number, r: number): string => `${f1(O[0] + Math.cos(a) * r)} ${f1(O[1] + Math.sin(a) * r)}`;
+const XHusk = () => (
+  <g>
+    <defs>
+      <clipPath id="xhusk">
+        <path d={ringPath(R_OUT, R_MID)} />
+      </clipPath>
+    </defs>
+    <path d={ringPath(R_OUT, R_MID)} fill={C.husk} />
+    <g clipPath="url(#xhusk)">
+      {HUSK.map((b, i) => {
+        const tan = b.a + Math.PI / 2 + b.t;
+        const p0: P = [O[0] + Math.cos(b.a) * b.r, O[1] + Math.sin(b.a) * b.r];
+        const p1: P = [p0[0] + Math.cos(tan) * b.l, p0[1] + Math.sin(tan) * b.l];
+        return <path key={i} d={`M ${f1(p0[0])} ${f1(p0[1])} L ${f1(p1[0])} ${f1(p1[1])}`} stroke={b.dark ? C.fibreD : C.fibreL} strokeWidth={2.2} vectorEffect="non-scaling-stroke" strokeLinecap="round" opacity={0.75} />;
+      })}
+    </g>
+    {HUSK_HAIR.map((b, i) => (
+      <path key={i} d={`M ${polar(b.a, R_OUT - 3)} L ${polar(b.a + b.t, R_OUT + b.l)}`} stroke={C.huskL} strokeWidth={2.2} vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+    ))}
+    <path d={ringPath(R_OUT, R_MID)} fill="none" {...outline} />
+    <path d={ringPath(R_MID + 2, R_MID - 7)} fill={C.shell} {...outline} />
+    <path d={ringPath(R_MID - 7, R_IN)} fill={C.flesh} {...outline} />
+    <path d={ringPath(R_IN + 12, R_IN + 9)} fill="#DCCFB5" />
+  </g>
+);
+
 type XState = {palm: P; fist: number; shellO: number; pileO: number; upperO: number; flash: number; ring: number; squeeze: number; spill: number; armO: number; dy: number};
 const xState = (f: number): XState => {
   const s: XState = {palm: JAM, fist: 1, shellO: 1, pileO: 1, upperO: 1, flash: 0, ring: 0, squeeze: 0, spill: 0, armO: 1, dy: 0};
@@ -607,8 +644,7 @@ const XRayWorld = ({f}: {f: number}) => {
         {PILE.map((g, i) => <Grain key={i} p={g.p} a={g.a} s={HAND_S * 0.5} />)}
       </g>
       <g opacity={s.shellO}>
-        <path d={ringPath(R_OUT, R_MID)} fill={C.coco} {...outline} />
-        <path d={ringPath(R_MID, R_IN)} fill={C.cocoIn} {...outline} />
+        <XHusk />
       </g>
       {spillGrains}
       <g opacity={s.armO} transform={`translate(0 ${s.dy})`}>

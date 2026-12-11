@@ -58,10 +58,10 @@ Cold-open checkpoints:
     - low C minor in the well, with a falling tone on the −90% line and a climb under ×10;
     - the fable's figure again, opening to A major on "buka";
     - open D major under the question.
-- **Effects:** 88 events (`src/episodes/genggam-rugi/Sound.tsx`) from the house pack `public/sfx/newest` (licence basis in its `manifest.json`), each on a picture event:
+- **Effects:** 90 events (`src/episodes/genggam-rugi/Sound.tsx`) from the house pack `public/sfx/newest` (licence basis in its `manifest.json`), each on a picture event:
   - whooshes on camera moves, dives and seams;
   - bass thuds on the tug, the coconut landing and the knocks against the shell;
-  - the chalk slide for the knife carving, coin clinks for the rice;
+  - the chalk slide for the knife carving, a click and a short whoosh as the cut piece pops out, a sack rustle as the rice sack comes in, coin clinks for the pour;
   - counters, pops and the stamp on the cards;
   - a falling bass on the phone's red line and on "sembilan puluh";
   - nine rising pops for the ×10 ladder, a bounce on "lipat";

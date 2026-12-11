@@ -18,6 +18,8 @@ export const C = {
   ground: '#0E1829', groundFar: '#101D33',
   bark: '#3A2E26', barkD: '#2A211B', rope: '#8C7A5E',
   coco: '#5B4331', cocoD: '#45321F', cocoIn: '#D9CDB4', cavity: '#070C16',
+  husk: '#6E4A2C', huskD: '#4A2F1A', huskL: '#8C6342', fibreL: '#A47750', fibreD: '#36220F', shell: '#2B1A0D', flesh: '#F2EADA',
+  skin: '#C68B5B', cuff: '#1B2539', sack: '#B48C5C', sackD: '#8E6C44', sackRim: '#CDA672', sackIn: '#3A2A18',
   fur: '#7E6A57', furD: '#5F4F41', face: '#CFC3A8', eye: '#0B0F18',
   hunter: '#0D1424', glove: '#1E2738', blade: '#C9D3E0',
   rice: colors.electric, riceHi: colors.light,
@@ -208,24 +210,108 @@ export const Rope = ({sink = 0}: {sink?: number}) => (
   />
 );
 
-/** The coconut seen from outside, hole facing the monkey. `hole` 0..1 opens it; `glow` lights rice inside. */
-export const Coconut = ({c = COCO.c, rx = COCO.rx, ry = COCO.ry, hole = 1, glow = 0, holeAt = [-0.62, -0.5] as P, rot = 0, arm = false, detail = 1}: {c?: P; rx?: number; ry?: number; hole?: number; glow?: number; holeAt?: P; rot?: number; arm?: boolean; detail?: number}) => {
-  const h: P = [c[0] + rx * holeAt[0], c[1] + ry * holeAt[1]];
-  const hr = rx * 0.27 * hole;
+/**
+ * The coconut seen from outside: a brown husk of fibres that run out from its three "eyes" (upper right), a hairy
+ * edge, and, once it's cut, a hole rimmed by the dark shell and the white flesh. `cut` 0..1 draws the knife's cut
+ * around the hole before the piece pops out (`hole` 1 = open); `glow` lights the rice inside.
+ */
+const FIBRES = Array.from({length: 120}, (_, i) => {
+  const r = Math.sqrt(rnd(i + 1000)) * 0.93;
+  const a = rnd(i + 1100) * Math.PI * 2;
+  return {u: Math.cos(a) * r, v: Math.sin(a) * r, l: 0.08 + rnd(i + 1200) * 0.12, dark: rnd(i + 1300) > 0.45, bend: (rnd(i + 1400) - 0.5) * 0.05};
+});
+const HAIRS = Array.from({length: 46}, (_, i) => ({a: (i / 46) * Math.PI * 2 + (rnd(i + 1500) - 0.5) * 0.1, l: 0.035 + rnd(i + 1600) * 0.055, t: (rnd(i + 1700) - 0.5) * 0.22}));
+const EYES: P = [0.47, -0.58];
+const RICE_IN = Array.from({length: 13}, (_, i) => ({x: (rnd(i + 1800) - 0.5) * 1.5, y: 0.15 + rnd(i + 1810) * 0.62, a: rnd(i + 1820) * 180}));
+const HOLE_R = 0.27; // hole radius as a share of rx
+/** A point on the hole's rim (k = 1 the cavity edge, 1.25 the cut), angle th in the hole's own frame. */
+export const holeRim = (th: number, k = 1.25): P => {
+  const r = COCO.rx * HOLE_R * k;
+  const a = (-28 * Math.PI) / 180;
+  const x = Math.cos(th) * r;
+  const y = Math.sin(th) * r * 0.86;
+  return [HOLE[0] + x * Math.cos(a) - y * Math.sin(a), HOLE[1] + x * Math.sin(a) + y * Math.cos(a)];
+};
+const thin = (w: number) => ({strokeWidth: w, vectorEffect: 'non-scaling-stroke' as const, strokeLinecap: 'round' as const, fill: 'none'});
+
+export const Coconut = ({c = COCO.c, rx = COCO.rx, ry = COCO.ry, hole = 1, cut = 0, glow = 0, holeAt = [-0.62, -0.5] as P, rot = 0, arm = false, detail = 1, id = 'coco'}: {c?: P; rx?: number; ry?: number; hole?: number; cut?: number; glow?: number; holeAt?: P; rot?: number; arm?: boolean; detail?: number; id?: string}) => {
+  const W = (u: number, v: number): P => [c[0] + u * rx, c[1] + v * ry];
+  const h = W(holeAt[0], holeAt[1]);
+  const hr = rx * HOLE_R;
+  const hrot = `rotate(-28 ${h[0]} ${h[1]})`;
+  const holeA = Math.atan2(holeAt[1], holeAt[0]);
+  const open = hole > 0.5;
+  const nCut = Math.max(2, Math.round(48 * cut));
+  const cutPts: P[] = cut > 0 && !open ? Array.from({length: nCut}, (_, i): P => {
+    const th = -Math.PI / 2 + (i / (nCut - 1)) * cut * Math.PI * 2;
+    return [h[0] + Math.cos(th) * hr * 1.25, h[1] + Math.sin(th) * hr * 1.25 * 0.86];
+  }) : [];
   return (
     <g transform={`rotate(${rot} ${c[0]} ${c[1]})`} opacity={detail}>
+      <defs>
+        <clipPath id={`${id}-shell`}>
+          <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} />
+        </clipPath>
+        <clipPath id={`${id}-cav`}>
+          <ellipse cx={h[0]} cy={h[1]} rx={hr} ry={hr * 0.86} transform={hrot} />
+        </clipPath>
+      </defs>
       <ellipse cx={c[0]} cy={c[1] + ry * 0.92} rx={rx * 0.95} ry={ry * 0.16} fill="#000" opacity={0.35} />
-      <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill={C.coco} {...outline} />
-      {[0.25, 0.55, -0.2, -0.5].map((k, i) => (
-        <path key={i} d={`M ${c[0] + rx * k} ${c[1] - ry * 0.92} Q ${c[0] + rx * (k + 0.2)} ${c[1]} ${c[0] + rx * k * 0.9} ${c[1] + ry * 0.9}`} {...outline} strokeOpacity={0.22} fill="none" />
-      ))}
-      <ellipse cx={c[0] + rx * 0.3} cy={c[1] + ry * 0.35} rx={rx * 0.42} ry={ry * 0.3} fill={C.cocoD} opacity={0.55} />
-      {hole > 0.02 && (
+      <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill={C.huskD} />
+      <g clipPath={`url(#${id}-shell)`}>
+        <ellipse cx={c[0] - rx * 0.1} cy={c[1] - ry * 0.12} rx={rx * 0.9} ry={ry * 0.86} fill={C.husk} />
+        <ellipse cx={c[0] - rx * 0.38} cy={c[1] - ry * 0.42} rx={rx * 0.3} ry={ry * 0.2} fill={C.huskL} opacity={0.55} />
+        {FIBRES.map((b, i) => {
+          const du = b.u - EYES[0];
+          const dv = b.v - EYES[1];
+          const dl = Math.max(0.001, Math.hypot(du, dv));
+          const e: P = [b.u + (du / dl) * b.l, b.v + (dv / dl) * b.l];
+          const m: P = [(b.u + e[0]) / 2 - (dv / dl) * b.bend, (b.v + e[1]) / 2 + (du / dl) * b.bend];
+          const p0 = W(b.u, b.v);
+          const pm = W(m[0], m[1]);
+          const p1 = W(e[0], e[1]);
+          return <path key={i} d={`M ${p0[0].toFixed(1)} ${p0[1].toFixed(1)} Q ${pm[0].toFixed(1)} ${pm[1].toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`} stroke={b.dark ? C.fibreD : C.fibreL} {...thin(2)} opacity={b.dark ? 0.75 : 0.7} />;
+        })}
+        {[[-0.25, 0.15, -0.55, 0.8], [0.6, 0.15, 0.22, 0.95], [-0.1, -0.55, -0.8, -0.2]].map(([qx, qy, ex, ey], i) => {
+          const p0 = W(EYES[0], EYES[1]);
+          const q = W(qx, qy);
+          const e = W(ex, ey);
+          return <path key={i} d={`M ${p0[0]} ${p0[1]} Q ${q[0]} ${q[1]} ${e[0]} ${e[1]}`} stroke={C.shell} {...thin(2.4)} opacity={0.5} />;
+        })}
+      </g>
+      {[[-0.075, 0.0], [0.065, -0.055], [0.045, 0.085]].map(([du, dv], i) => {
+        const p = W(EYES[0] + du, EYES[1] + dv);
+        return <ellipse key={i} cx={p[0]} cy={p[1]} rx={rx * 0.052} ry={ry * 0.046} fill="#1A0F07" stroke={C.huskL} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />;
+      })}
+      <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="none" {...outline} />
+      {HAIRS.map((hh, i) => {
+        if (hh.a > Math.PI * 0.22 && hh.a < Math.PI * 0.78) return null; // resting on the ground
+        if (open || cut > 0) {
+          const d = Math.abs(Math.atan2(Math.sin(hh.a - holeA), Math.cos(hh.a - holeA)));
+          if (d < 0.32) return null;
+        }
+        const p0 = W(Math.cos(hh.a) * 0.95, Math.sin(hh.a) * 0.95);
+        const p1 = W(Math.cos(hh.a + hh.t) * (1 + hh.l), Math.sin(hh.a + hh.t) * (1 + hh.l));
+        return <path key={i} d={`M ${p0[0].toFixed(1)} ${p0[1].toFixed(1)} L ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`} stroke={C.huskL} {...thin(2.2)} />;
+      })}
+      {cutPts.length > 1 && (
+        <path d={`M ${cutPts.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L ')}`} transform={hrot} stroke={C.flesh} {...thin(4.6)} />
+      )}
+      {open && (
         <g>
-          {glow > 0 && !arm && <ellipse cx={h[0]} cy={h[1]} rx={hr * 1.45} ry={hr * 1.25} fill={C.rice} opacity={0.08 * glow} />}
-          <ellipse cx={h[0]} cy={h[1]} rx={hr} ry={hr * 0.86} transform={`rotate(-28 ${h[0]} ${h[1]})`} fill={C.cavity} {...outline} />
-          {glow > 0 && !arm && <ellipse cx={h[0] + hr * 0.15} cy={h[1] + hr * 0.2} rx={hr * 0.55} ry={hr * 0.35} fill={C.rice} opacity={0.55 * glow} />}
-          {arm && glow > 0 && <ellipse cx={h[0] + hr * 0.35} cy={h[1] + hr * 0.42} rx={hr * 0.42} ry={hr * 0.2} transform={`rotate(-28 ${h[0]} ${h[1]})`} fill={C.rice} opacity={0.75 * glow} />}
+          {glow > 0 && !arm && <ellipse cx={h[0]} cy={h[1]} rx={hr * 1.7} ry={hr * 1.45} fill={C.rice} opacity={Math.min(0.14, 0.07 * glow)} />}
+          <ellipse cx={h[0]} cy={h[1]} rx={hr * 1.34} ry={hr * 1.34 * 0.86} transform={hrot} fill={C.shell} {...outline} />
+          <ellipse cx={h[0]} cy={h[1]} rx={hr * 1.2} ry={hr * 1.2 * 0.86} transform={hrot} fill={C.flesh} />
+          <ellipse cx={h[0]} cy={h[1]} rx={hr} ry={hr * 0.86} transform={hrot} fill={C.cavity} {...outline} />
+          {glow > 0 && !arm && (
+            <g clipPath={`url(#${id}-cav)`}>
+              <ellipse cx={h[0] + hr * 0.1} cy={h[1] + hr * 0.55} rx={hr * 0.8} ry={hr * 0.45} fill={C.rice} opacity={Math.min(1, glow) * 0.35} />
+              {RICE_IN.map((g, i) => (
+                <Grain key={i} p={[h[0] + g.x * hr, h[1] + g.y * hr]} a={g.a} s={rx / 140} o={clamp01(glow * 1.6 - i * 0.06)} />
+              ))}
+            </g>
+          )}
+          {arm && glow > 0 && <ellipse cx={h[0] + hr * 0.35} cy={h[1] + hr * 0.42} rx={hr * 0.42} ry={hr * 0.2} transform={hrot} fill={C.rice} opacity={0.75 * Math.min(1, glow)} />}
         </g>
       )}
     </g>
@@ -263,22 +349,36 @@ export const ARM = {u: 72, f: 68};
 
 export type Face = 'calm' | 'look' | 'strain' | 'panic' | 'relief';
 
-/** Hand: open (0) to fist (1), at wrist w pointing along ang. */
+/** Hand: open (0) to fist (1), at wrist w pointing along ang. A fist shows its four curled fingers and the thumb. */
 export const Hand = ({w, ang, fist, s, dark = false}: {w: P; ang: number; fist: number; s: number; dark?: boolean}) => {
   const fill = dark ? C.furD : C.fur;
   const dir = unit(ang);
-  const palm: P = add(w, [dir[0] * 9 * s, dir[1] * 9 * s]);
+  const perp: P = [-dir[1], dir[0]];
+  const at = (a: number, b: number): P => [w[0] + dir[0] * a * s + perp[0] * b * s, w[1] + dir[1] * a * s + perp[1] * b * s];
+  const palm = at(9, 0);
   const fingers = [-0.5, -0.17, 0.17, 0.5].map((k, i) => {
     const a = ang + k * mix(0.9, 0.2, fist);
     const l = mix(17, 6, fist) * s;
     const base = add(palm, [unit(a)[0] * 8 * s, unit(a)[1] * 8 * s]);
     return <path key={i} d={taper(base, 3.4 * s, add(base, [unit(a)[0] * l, unit(a)[1] * l]), 2.8 * s)} fill={C.face} {...outline} />;
   });
+  if (fist <= 0.5) {
+    return (
+      <g>
+        {fingers}
+        <circle cx={palm[0]} cy={palm[1]} r={mix(9, 11.5, fist) * s} fill={C.face} {...outline} />
+      </g>
+    );
+  }
+  // the back of the fist, the four curled fingers across its front, the thumb folded over
   return (
     <g>
-      {fist < 0.95 && fingers}
-      <circle cx={palm[0]} cy={palm[1]} r={mix(9, 11.5, fist) * s} fill={fist > 0.5 ? fill : C.face} {...outline} />
-      {fist > 0.5 && <path d={`M ${palm[0] + dir[0] * 6 * s - dir[1] * 6 * s} ${palm[1] + dir[1] * 6 * s + dir[0] * 6 * s} q ${dir[0] * 4 * s} ${dir[1] * 4 * s} ${dir[1] * 12 * s} ${-dir[0] * 12 * s}`} {...outline} fill="none" strokeOpacity={0.7} />}
+      <ellipse cx={palm[0]} cy={palm[1]} rx={12.5 * s} ry={11.5 * s} transform={`rotate(${(ang * 180) / Math.PI} ${palm[0]} ${palm[1]})`} fill={fill} {...outline} />
+      {[-1.5, -0.5, 0.5, 1.5].map((k, i) => {
+        const b = at(17.5, k * 5.3);
+        return <ellipse key={i} cx={b[0]} cy={b[1]} rx={4.4 * s} ry={2.9 * s} transform={`rotate(${(ang * 180) / Math.PI} ${b[0]} ${b[1]})`} fill={C.face} {...outline} />;
+      })}
+      <path d={taper(at(5, -10), 3.6 * s, at(14, -3.5), 3.1 * s)} fill={C.face} {...outline} />
     </g>
   );
 };
@@ -418,7 +518,7 @@ export const Hunter = ({x, y, s = 1, ph = 0, walk = 0}: {x: number; y: number; s
       <path d={`M ${staffTop[0]} ${staffTop[1]} L ${staffFoot[0]} ${staffFoot[1]}`} stroke="#5B4A36" strokeWidth={r(9)} strokeLinecap="round" />
       <path d={`M ${staffTop[0]} ${staffTop[1]} L ${staffFoot[0]} ${staffFoot[1]}`} {...outline} strokeOpacity={0.6} fill="none" />
       <path d={taper([x - r(28), y - r(318)], r(14), front, r(11))} fill={C.hunter} {...outline} />
-      <circle cx={front[0]} cy={front[1]} r={r(11)} fill={C.glove} {...outline} />
+      <circle cx={front[0]} cy={front[1]} r={r(11)} fill={C.skin} {...outline} />
       <circle cx={x - r(2)} cy={y - r(364)} r={r(30)} fill="#060A14" {...outline} />
       <path d={`M ${x - r(32)} ${y - r(384)} Q ${x - r(2)} ${y - r(452)} ${x + r(28)} ${y - r(384)} Z`} fill={C.hunter} {...outline} />
       <ellipse cx={x - r(2)} cy={y - r(384)} rx={r(74)} ry={r(12)} fill={C.hunter} {...outline} />
@@ -426,17 +526,76 @@ export const Hunter = ({x, y, s = 1, ph = 0, walk = 0}: {x: number; y: number; s
   );
 };
 
-/** A gloved hand with a sleeve coming in from `from`, palm at `at`, rotated `rot` degrees. */
-export const Glove = ({from, at, rot, children}: {from: P; at: P; rot: number; children?: ReactNode}) => (
+// ---------------------------------------------------------------------------------------------------------------
+// The hunter's hands in the close-ups. Drawn in the hand's own frame: wrist at (0, 0), the hand pointing along +x,
+// the thumb on the +y side; things held in the fist (a knife, a sack) cross it at x = 56 and are drawn underneath.
+
+export const HS = 1.35; // hand scale in the fable world
+const FIST = (
   <g>
-    <path d={taper(from, 54, at, 40)} fill={C.hunter} {...outline} />
-    <g transform={`translate(${at[0]} ${at[1]}) rotate(${rot})`}>
-      {children}
-      <rect x={-44} y={-30} width={30} height={60} rx={10} fill="#141C2C" {...outline} />
-      <path d="M -18 -36 C 30 -44 64 -30 66 -6 C 68 14 50 30 16 34 L -18 34 Z" fill={C.glove} {...outline} />
-      <path d="M 6 -34 C 18 -58 40 -60 44 -44 C 46 -34 34 -28 24 -24" fill={C.glove} {...outline} />
-      <path d="M 26 -10 L 58 -10 M 24 8 L 56 10" {...outline} strokeOpacity={0.35} fill="none" />
+    <path d="M -2 -25 C 16 -31 38 -31 52 -26 C 62 -20 64 18 54 25 C 40 31 16 31 -2 25 Z" fill={C.skin} {...outline} />
+    {[-25, -12.5, 0, 12.5].map((y, i) => (
+      <rect key={i} x={45} y={y} width={22} height={12.5} rx={6} fill={C.skin} {...outline} />
+    ))}
+    <path d={taper([14, 21], 8, [50, 16], 7)} fill={C.skin} {...outline} />
+  </g>
+);
+const OPEN = (
+  <g>
+    {[[-19, -10, 34], [-6.5, -3, 42], [6.5, 3, 46], [19, 10, 41]].map(([y, a, l], i) => {
+      const r = (a * Math.PI) / 180;
+      return <path key={i} d={taper([50, y], 7.2, [50 + Math.cos(r) * l, y + Math.sin(r) * l], 6.2)} fill={C.skin} {...outline} />;
+    })}
+    <path d="M -2 -25 C 18 -30 44 -30 56 -24 L 58 24 C 44 30 18 30 -2 25 Z" fill={C.skin} {...outline} />
+    <path d={taper([16, 20], 8.4, [40, 44], 7)} fill={C.skin} {...outline} />
+  </g>
+);
+
+/** The hunter's sleeve (from the elbow `from`) and hand (wrist `w`, pointing along `ang` degrees). */
+export const HunterHand = ({from, w, ang, pose, item}: {from: P; w: P; ang: number; pose: 'open' | 'fist'; item?: ReactNode}) => (
+  <g>
+    <path d={taper(from, 34 * HS, w, 23 * HS)} fill={C.hunter} {...outline} />
+    <g transform={`translate(${w[0].toFixed(1)} ${w[1].toFixed(1)}) rotate(${ang.toFixed(2)}) scale(${HS})`}>
+      {item}
+      {pose === 'open' ? OPEN : FIST}
+      <rect x={-17} y={-28} width={19} height={56} rx={7} fill={C.cuff} {...outline} />
     </g>
+  </g>
+);
+
+/** A knife held point-down (in the hand's frame); its tip is at KNIFE_TIP. */
+export const KNIFE_TIP: P = [56, -104];
+export const KnifeItem = (
+  <g>
+    <rect x={49} y={-30} width={14} height={72} rx={5} fill="#6B4A2E" {...outline} />
+    <rect x={43} y={-39} width={26} height={9} rx={3} fill="#5D6878" {...outline} />
+    <path d="M 48 -39 L 64 -39 L 63 -78 Q 61 -94 56 -104 Q 50 -92 48 -80 Z" fill={C.blade} {...outline} />
+    <path d="M 53 -44 L 53 -86" stroke="#8C97A8" {...thin(1.6)} />
+  </g>
+);
+
+/** A small rice sack held by its lower half (in the hand's frame), its open mouth at SACK_MOUTH. `rice` 1..0. */
+export const SACK_MOUTH: P = [56, -100];
+export const SackItem = ({rice = 1}: {rice?: number}) => (
+  <g>
+    {/* a bulging burlap body, cinched at the neck */}
+    <path d="M 34 24 Q 30 47 56 48 Q 82 47 78 24 C 106 2 110 -52 88 -76 Q 82 -82 84 -88 L 28 -88 Q 30 -82 24 -76 C 2 -52 6 2 34 24 Z" fill={C.sack} {...outline} />
+    <path d="M 14 -50 Q 56 -42 98 -50 M 12 -20 Q 56 -12 100 -20 M 22 8 Q 56 15 90 8" stroke={C.sackD} {...thin(1.6)} />
+    <path d="M 40 -84 Q 34 -40 42 20 M 72 -84 Q 78 -40 70 20" stroke={C.sackD} {...thin(1.4)} opacity={0.6} />
+    {/* the tie round the neck, its end hanging */}
+    <path d="M 26 -82 Q 56 -74 86 -82" stroke={C.rope} strokeWidth={4} vectorEffect="non-scaling-stroke" fill="none" />
+    <path d="M 84 -80 Q 98 -70 94 -54" stroke={C.rope} strokeWidth={3} vectorEffect="non-scaling-stroke" strokeLinecap="round" fill="none" />
+    {/* the open mouth, rolled over, with the rice heaped in it */}
+    <ellipse cx={56} cy={-100} rx={40} ry={10} fill={C.sackIn} {...outline} />
+    {rice > 0.02 && (
+      <g>
+        <path d={`M 20 -100 Q 56 ${(-100 - 34 * rice).toFixed(1)} 92 -100 Z`} fill={C.rice} stroke={C.riceHi} strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
+        {[[38, -104], [50, -111], [63, -110], [75, -104], [57, -104]].map(([x, y], i) => (
+          <Grain key={i} p={[x, -100 + (y + 100) * rice]} a={i * 47} s={0.62} />
+        ))}
+      </g>
+    )}
+    <path d="M 15 -101 Q 56 -84 97 -101 L 95 -90 Q 56 -76 19 -90 Z" fill={C.sackRim} {...outline} />
   </g>
 );
 
