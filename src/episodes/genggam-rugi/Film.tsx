@@ -43,7 +43,8 @@ const BLUE = colors.electric;
 // Camera: world point (x, y) at the frame centre, zoom z, roll r. A key with `cut` jumps instead of easing.
 
 /** `e: 'out'` makes the move into this key start fast and settle (a move that lands on a word). */
-export type CK = {f: number; x: number; y: number; z: number; r?: number; cut?: boolean; e?: 'out'};
+// mb scales the motion blur of the move that ends on this key (1 = full).
+export type CK = {f: number; x: number; y: number; z: number; r?: number; cut?: boolean; e?: 'out'; mb?: number};
 const camAt = (keys: CK[], f: number) => {
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].f <= f) i++;
@@ -60,7 +61,7 @@ export const World = ({keys, f, shake = 0, opacity = 1, id, children}: {keys: CK
   const p = camAt(keys, f - 1);
   const jumped = c.i !== p.i && keys[c.i].cut;
   const v = jumped ? 0 : Math.hypot((c.x - p.x) * c.z, (c.y - p.y) * c.z) + (Math.abs(c.z - p.z) / c.z) * 400;
-  const blur = Math.min(14, v * 0.16);
+  const blur = Math.min(14, v * 0.16 * (keys[c.i + 1]?.mb ?? 1));
   const sx = Math.sin(f * 2.9) * shake;
   const sy = Math.cos(f * 3.3) * shake * 0.7;
   const fid = `mb-${id}-${Math.round(blur * 10)}`;
@@ -128,7 +129,8 @@ const FABLE_CAM: CK[] = [
   {f: T.segenggam, x: 585, y: 1224, z: 2.66},
   // "di dalamnya": a quick push into the hole, onto the rice
   {f: T.beras + 8, x: 584, y: 1226, z: 2.68},
-  {f: T.beras + 28, x: 592, y: 1276, z: 3.5, e: 'out'},
+  // little blur: the pour must stay readable through the push (Gate 3)
+  {f: T.beras + 28, x: 592, y: 1276, z: 3.5, e: 'out', mb: 0.15},
   {f: T.grab - 1, x: 593, y: 1277, z: 3.56},
   // 3 grab: pull back (reframe) as the monkey walks in, then dive into the hole
   {f: T.grab + 1, x: 593, y: 1277, z: 3.56},

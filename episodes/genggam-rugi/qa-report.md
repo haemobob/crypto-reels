@@ -76,7 +76,7 @@ Visual-quality audit result: PASS
 
 ## Part B — Visual-quality audit (built film, 11 Dec 2026)
 
-Checked on the full render `output/genggam-rugi.mp4` (pass 8, the final one):
+Checked on the full render `output/genggam-rugi.mp4` (pass 10, the final one, after the Gate 3 fixes below):
 - contact sheets at 2 fps (`output/genggam-rugi-review/sheet-1..3.jpg`);
 - a strip before, during and after each of the 14 seams (`seams.jpg`);
 - the first 3 s and last 2 s (`ends.jpg`);
@@ -114,6 +114,18 @@ Fixes, each an action on a word, not decoration:
 - the fist squeezes once as "loss aversion" lands;
 - the ending moves closer to the empty trap three times ("Tiap koin lo merah", "kalau", "lo mau beli"), and the bait in the hole lights again on "beli".
 
+### Gate 3 fixes (user feedback, 11 Dec 2026; passes 9–10)
+The user's notes on pass 8: the coconut didn't look like a coconut; the trap didn't show the coconut being cut or the rice being poured; the hand holding the rice looked off. Fixes:
+- **Coconut, redrawn everywhere** (the fable, the morph, the x-ray, the cover):
+  - a brown husk with fibre strokes running from the three dark "eyes", shading, shell ridges and edge hairs;
+  - the opened hole shows a dark shell rim, white flesh and the cavity;
+  - the x-ray cross-section now has husk, shell and white flesh.
+- **The cut:** a knife held in a fist cuts a circle around the top on "berlubang … kecil"; the cut line is drawn as it goes, then the plug pops out and tumbles away (a click and a short whoosh).
+- **The pour:** a burlap rice sack (tie, rolled rim, a heap of rice in its mouth) comes in, tips on "segenggam", and pours a stream of grains into the hole; the heap in the sack goes down while the rice in the cavity lights up.
+- **Hands:** the hunter's gloves are replaced by bare skin hands with a sleeve and cuff, drawn in two poses (open to press the coconut down, a fist around the knife and the sack). The monkey's fist now has knuckles and a thumb.
+- **Framing:** the trap camera sits lower, so the hands stay clear of the micro captions ("kelapa", "kecil") in every checked frame.
+- **Pass 10:** pass 9's push into the hole on "di dalamnya" blurred the pour for about half a second (the camera motion blur scales with speed). That one move now carries 15% of the blur; the push still happens, the grains stay sharp.
+
 Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s without a new event while the trap is set (5.60–10.77 s), because the knife's new entrance from the right eases in. Two more actions on words fixed it for pass 7:
 - the coconut lands with a thud on "kelapa" (a short camera jolt, on the bass hit already there);
 - a quick push into the hole, onto the rice, on "di dalamnya".
@@ -127,7 +139,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
     - the monkey's arm crossed the "Riset Tversky & Kahneman" bar title; it now leaves before the bars arrive;
     - the cream study card slid under the caption and logo during the tilt up and the pan down; it now fades in after the tilt and out before the pan;
     - the ×10 headline lingered over the exit from the phone; it now clears on "Monyet".
-  - Borderline, kept: for about a second (5.6–6.6 s) the hunter's sleeve passes behind the micro captions "Pemburu … kelapa" as it lowers the coconut. The caption stays readable, and captions may overlay the film (20 Oct 2026 decision).
+  - Pass 8 had the hunter's sleeve behind the caption "Pemburu … kelapa" for about a second; since the Gate 3 redraw the hand comes in from the upper right and clears it.
   - The well's rim stays below 630 whenever a headline is up. A first pass had the "47 dari 100" sub-line touching the rim; the well's framing was lowered.
   - The name card's bars sit at 960–1440, under the LOSS AVERSION headline (560–640).
 - **Full frame:** no scrims, vignettes or crops over the graphics. Edge crops happen only while the camera is close on the fable world, which continues past the frame.
@@ -145,7 +157,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
 ### Demonstration and sound-off
 - **Muted read:**
   - the caught monkey;
-  - the hole carved and the rice poured;
+  - the knife cutting the circle, the plug popping out, the sack pouring rice into the hole;
   - the fist that can't pass the hole (red marks at the rim);
   - "Bukan kelapanya. Tapi genggamannya." with the ring on the fist;
   - LOSS AVERSION with the ≈2× bars;
@@ -173,7 +185,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
   - low C minor in the well, with a falling tone and a ×10 climb;
   - the fable's figure again, opening to A major on "buka";
   - open D major under the question.
-- **Effects:** 88 events from the house pack (`public/sfx/newest`), on the picture: whooshes on moves and dives, thuds on the tug and the knocks, clinks on the rice, pops and counters on the cards.
+- **Effects:** 90 events from the house pack (`public/sfx/newest`), on the picture: whooshes on moves and dives, thuds on the tug and the knocks, a click as the cut piece pops out, clinks on the rice, pops and counters on the cards.
 - **Master:** two-pass loudnorm to −14 LUFS, validated by `npm run render`.
 
 ## Scores (1–5; any score below 4 → targeted revision and re-check)
@@ -185,7 +197,7 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
 - Motion was measured and sampled, not watched in real time.
 - The first real-world anchor comes at 35 s (the format's exception).
 - The fist jams at 14.2 s, about 2 s after the 12 s first-payoff target, though the mechanism is set up by 9.9 s.
-- The hunter and the outline person are simple pictograms (polished once: coat, staff, sack).
+- The hunter and the outline person are simple pictograms (polished once: coat, staff, sack; the hunter's hands redrawn at Gate 3).
 - The morph is a quick fade-and-draw swap, with no shape-to-shape interpolation of the figures.
 
 ## Final verified artifact path

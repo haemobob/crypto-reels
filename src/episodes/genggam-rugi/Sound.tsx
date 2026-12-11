@@ -95,7 +95,7 @@ export const Sound = () => {
     ['click-3', T.puncak, 0.16],
     ['ui-reveal', T.minus1 - 2, 0.18],
     ...LADDER.map((at, k): [SfxName, number, number] => ['ui-clicks-notification-pop', at, 0.1 + k * 0.012]),
-    ['digital-bounce', T.lipat, 0.2, 24],
+    ['digital-bounce', T.lipat, 0.14, 24],
     ['click-3', T.balik1, 0.18],
     // 10 callback: out of the phone, the mirror undone, the last dive, the hand opens and the rice spills, the leap.
     ['whoosh-deep-short', T.callback - 2, 0.28],
