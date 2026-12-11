@@ -85,7 +85,19 @@ Checked on the full render `output/genggam-rugi.mp4` (pass 8, the final one):
 **Motion:** measured by the pace gate on the full render and sampled at 2 fps. It was NOT watched in real time; the user's playback at Gate 3 is the first real-time watch.
 
 ### Pace gate (`npx tsx scripts/pace.ts output/genggam-rugi.mp4 --outro 2`)
-Pending: the final render (pass 6) is running; the numbers go here when it finishes.
+Final render (pass 8), 72.4 s measured (outro excluded):
+
+| Measure | Result | Target |
+|---|---|---|
+| Longest still stretch | 1.27 s | ≤ 1.5 s |
+| Still stretches over 1.5 s | none | none (≤ 2 marked thesis holds) |
+| Still time | 24.1% | ≤ 25% |
+| Visual events | 29.8/min, median gap 1.87 s, max 3.57 s | median ≤ 2.5 s, max ≤ 4 s |
+| First picture change | 0.6 s | ≤ 1 s |
+| Hard changes (info) | 77.9/min (the dives, morphs and blur swaps) | — |
+| Mean activity (info) | 1.98 | — |
+
+No thesis holds were needed.
 
 The first render failed four measures:
 - first change at 2.17 s;
@@ -147,7 +159,9 @@ Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s withou
 - **Simulation:** the phone's falling line is labelled "ilustrasi". The well and the study are real data with their sources built in.
 
 ### Technical (ffprobe on `output/genggam-rugi.mp4`)
-Pending: checked with ffprobe once the final render (pass 6) finishes.
+- 1080×1920, 30 fps, H.264 + AAC 48 kHz stereo, 74.40 s (71.78 s narration + 0.6 s tail + 2 s outro).
+- Integrated loudness −14.1 LUFS, true peak −1.2 dBFS, LRA 2.3 LU (two-pass loudnorm in `npm run render`, which also validated the file).
+- `blackdetect` flags only 72.37–74.33 s: the outro (a small logo and the brand line on navy). There are no unintended black frames.
 
 ### Sound
 - **Narration:** the user's Zephlyn take at 1.1×.
