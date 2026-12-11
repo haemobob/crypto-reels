@@ -1,4 +1,4 @@
-# DRAFT for Gate 1 (11 Dec 2026): not approved yet. Bahasa Indonesia.
+# Approved at Gate 1 (11 Dec 2026): headline B "MONYET INI KETANGKEP SENDIRI"; format exceptions OK (real data from the mirror on; ~69 s). Bahasa Indonesia.
 # Format: Project Analogy Storytelling (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> callback -> one question.
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every number: sources.md and evidence/.
 [[hook]] *Monyet* ini ketangkep. Nggak ada yang ngiket dia. Dia sendiri yang *nggak mau lepas*.

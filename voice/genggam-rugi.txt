@@ -1,0 +1,36 @@
+[hushed] Monyet ini ketangkep. Nggak ada yang ngiket dia. Dia sendiri yang nggak mau lepas.
+
+[calm] Pemburu cuma butuh kelapa berlubang kecil, dan segenggam beras di dalamnya.
+
+[slow] Monyet datang, menggenggam berasnya... dan kepalannya nggak muat keluar.
+
+[tense] Pemburu datang. Monyetnya panik. Tapi berasnya tetap digenggam.
+
+[quiet] Yang ngiket monyet itu bukan kelapanya. Tapi genggamannya sendiri.
+
+[matter-of-fact] Di psikologi, ini ada namanya: loss aversion. Rugi kerasa sekitar dua kali lebih sakit dari untung yang sama.
+
+[knowing] Lo kira ini soal monyet?
+
+[calm] Peneliti ngecek sepuluh ribu akun investor: yang untung dijual satu setengah kali lebih sering dari yang rugi. Yang rugi digenggam, nunggu balik modal. Di Bitcoin, polanya juga ketemu.
+
+[serious] Di crypto, kelapanya lebih dalam: hampir separuh koin top seratus masih minus lebih dari sembilan puluh persen dari puncak. Minus sembilan puluh persen butuh naik sepuluh kali lipat, cuma buat balik modal.
+
+[gentle] Monyet itu bisa pergi kapan aja. Cukup buka tangannya.
+
+[warm] Ini bukan soal jual atau tahan. Tiap koin lo merah, tanya satu hal: kalau hari ini lo belum punya... lo mau beli di harga ini?
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Cetak Uang, Candle Pertama, Lima Candle) · Stability: Natural · no CAPS · target ~76–78 s raw (≈ 69–71 s after 1.1×)
+- Pace: a storyteller, slower than Lima Candle. The fable (first five paragraphs) is quiet and close, like telling a story at night; leave a real breath after "genggamannya sendiri."
+- "Lo kira ini soal monyet?": the turn of the whole video. A small knowing smile, not a joke; a beat of silence after it.
+- From "Peneliti ngecek…" on: clear and plain, a friend who checked the numbers.
+- If the 1.1× version sounds rushed in the fable, send the 1.0× take instead; the timing follows the file either way.
+- ketangkep: "ke-tang-kep". ngiket: "ngi-ket".
+- loss aversion: English, "los e-ver-shen".
+- Bitcoin: "bit-koin". crypto: "krip-to".
+- "satu setengah kali": even, no stress on "kali".
+- "sembilan puluh persen" (both times): the second one a touch slower, it is the set-up for "sepuluh kali lipat".
+- lo: casual "you", short "lo".
+- Last line: the question is real; let "lo mau beli di harga ini?" rise and stop. No hype, no alarm.

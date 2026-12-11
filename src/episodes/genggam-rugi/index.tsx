@@ -1,18 +1,20 @@
-import {AbsoluteFill} from 'remotion';
 import captions from '../../../episodes/genggam-rugi/captions.json';
 import config from '../../../episodes/genggam-rugi/episode.json';
-import {Ground} from '../../components/Ground';
-import {Headline} from '../../components/Headline';
 import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
+import {Film} from './Film';
+import {T} from './timeline';
 
-const Scene = () => (
-  <Ground polarity="navy">
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: '0 90px'}}>
-      <Headline>genggam-rugi</Headline>
-    </AbsoluteFill>
-  </Ground>
-);
+const Scene = () => <Film />;
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene};
+const episode: EpisodeModule = {
+  config: config as EpisodeConfig,
+  captions: captions as Captions,
+  Scene,
+  // The name card reads alone (the caption would spell "loss aversion" under it), and so does the final question.
+  captionMute: [
+    [T.loss - 4, T.rugi0],
+    [T.tanya, T.end + 60],
+  ],
+};
 export default episode;

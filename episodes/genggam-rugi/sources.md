@@ -8,3 +8,10 @@
 | Almost half of the top 100 coins are >90% below their peak (47/100) | CoinGecko API /coins/markets, 11 Dec 2026 ~14:35 UTC; `evidence/coingecko-markets-p1/p2-2026-12-11.json`, `evidence/ath_drawdowns.py`, output `evidence/drawdowns-2026-12-11.txt` | 11 Dec 2026 | Excludes stablecoins, pegged, wrapped/staked/bridged and tokenized funds; survivorship makes it an understatement. On screen: "Data CoinGecko, 11 Des 2026" built into the coin-wall card |
 | −90% needs ×10 to break even | Arithmetic | — | 1 / 0.10 = 10 |
 | The monkey trap | Folk parable | — | Told as a story; no factual claim about hunting practice |
+
+## Assets
+| Asset | File | Origin | Basis |
+|---|---|---|---|
+| ₿ symbol on the Bitcoin study note | `public/episodes/genggam-rugi/bitcoin-symbol.svg` (copied from `public/episodes/jpmorgan-bitcoin/`) | Wikimedia Commons, File:Bitcoin.svg | Public domain |
+| Monkey, coconut, hunter, city, person, phone | drawn in code (`src/episodes/genggam-rugi/art.tsx`) | Cryptonite original | — |
+| Falling red line on the phone | drawn in code | Illustration, marked "ilustrasi" on the phone screen | Not market data |
