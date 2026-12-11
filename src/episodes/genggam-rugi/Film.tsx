@@ -126,9 +126,12 @@ const FABLE_CAM: CK[] = [
   {f: T.kelapa + 4, x: 645, y: 1256, z: 2.56},
   {f: T.berlubang, x: 630, y: 1268, z: 2.72},
   {f: T.segenggam, x: 610, y: 1262, z: 2.78},
-  {f: T.grab - 1, x: 615, y: 1270, z: 2.88},
+  // "di dalamnya": a quick push into the hole, onto the rice
+  {f: T.beras + 8, x: 610, y: 1263, z: 2.8},
+  {f: T.beras + 28, x: 592, y: 1276, z: 3.5, e: 'out'},
+  {f: T.grab - 1, x: 593, y: 1277, z: 3.56},
   // 3 grab: pull back (reframe) as the monkey walks in, then dive into the hole
-  {f: T.grab + 1, x: 615, y: 1270, z: 2.88},
+  {f: T.grab + 1, x: 593, y: 1277, z: 3.56},
   {f: T.grab + 17, x: 540, y: 1130, z: 1.36},
   {f: T.menggenggam - 3, x: 555, y: 1150, z: 1.46},
   {f: T.menggenggam + 8, x: HOLE[0] + 4, y: HOLE[1], z: 9},
@@ -773,7 +776,8 @@ export const Film = () => {
   const xrIn = win(f, XR1[0], XR1[0] + 6) ? ramp(f, XR1[0], XR1[0] + 5) : win(f, XR2[0], XR2[0] + 6) ? ramp(f, XR2[0], XR2[0] + 5) : win(f, XR3[0], XR3[0] + 6) ? ramp(f, XR3[0], XR3[0] + 5) : 1;
   const wellOn = win(f, T.deeper + 1, T.callback + 10);
   const wellO = f < T.callback ? ramp(f, T.deeper + 1, T.deeper + 7) : 1 - ramp(f, T.callback, T.callback + 8, ease.out);
-  const shakeF = f < T.trap ? (hit(f, T.ketangkep - 1, 10) + hit(f, T.lepas - 2, 10)) * 3 : 0;
+  // the tugs in the hook, and the thud of the coconut landing on "kelapa"
+  const shakeF = f < T.trap ? (hit(f, T.ketangkep - 1, 10) + hit(f, T.lepas - 2, 10)) * 3 : win(f, T.trap, T.grab) ? hit(f, T.kelapa + 2, 10) * 6 : 0;
   const shakeX = xr ? [T.muat, T.keluar + 7, T.keluar + 17, T.keluar + 26, T.digenggam0 + 4, T.digenggam0 + 15].reduce((a, t) => a + hit(f, t, 8) * 5, 0) : 0;
   const wellScale = f < T.callback ? 1.12 - 0.12 * ramp(f, T.deeper + 1, T.deeper + 12) : 1 - 0.5 * ramp(f, T.callback, T.callback + 8, ease.out);
 

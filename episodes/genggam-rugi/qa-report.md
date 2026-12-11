@@ -102,6 +102,10 @@ Fixes, each an action on a word, not decoration:
 - the fist squeezes once as "loss aversion" lands;
 - the ending moves closer to the empty trap three times ("Tiap koin lo merah", "kalau", "lo mau beli"), and the bait in the hole lights again on "beli".
 
+Pass 6 (after the overlap fixes) passed everything except one gap: 5.17 s without a new event while the trap is set (5.60–10.77 s), because the knife's new entrance from the right eases in. Two more actions on words fixed it for pass 7:
+- the coconut lands with a thud on "kelapa" (a short camera jolt, on the bass hit already there);
+- a quick push into the hole, onto the rice, on "di dalamnya".
+
 ### Layout rules
 - **Text vs graphics:** no headline or label overlaps a graphic in any checked frame.
   - Headlines sit in the top zone (452–640).
@@ -155,7 +159,7 @@ Pending: checked with ffprobe once the final render (pass 6) finishes.
   - low C minor in the well, with a falling tone and a ×10 climb;
   - the fable's figure again, opening to A major on "buka";
   - open D major under the question.
-- **Effects:** 87 events from the house pack (`public/sfx/newest`), on the picture: whooshes on moves and dives, thuds on the tug and the knocks, clinks on the rice, pops and counters on the cards.
+- **Effects:** 88 events from the house pack (`public/sfx/newest`), on the picture: whooshes on moves and dives, thuds on the tug and the knocks, clinks on the rice, pops and counters on the cards.
 - **Master:** two-pass loudnorm to −14 LUFS, validated by `npm run render`.
 
 ## Scores (1–5; any score below 4 → targeted revision and re-check)

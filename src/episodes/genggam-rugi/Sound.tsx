@@ -34,6 +34,7 @@ export const Sound = () => {
     ['coins-money-drop', T.segenggam + 20, 0.11],
     ['coins-money-drop', T.segenggam + 34, 0.1],
     ['ui-reveal', T.beras, 0.14],
+    ['whoosh-deep-light', T.beras + 7, 0.11, 24],
     // 3 grab: the pull-back, the dive into the hole, the fist closes, four knocks against the shell.
     ['whoosh-deep-light', T.grab, 0.18, 34],
     ['whoosh-deep-short', T.menggenggam - 4, 0.3],
