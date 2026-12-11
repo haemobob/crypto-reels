@@ -1,0 +1,9 @@
+{
+  "id": "genggam-rugi",
+  "title": "Genggam rugi",
+  "minSeconds": 60,
+  "maxSeconds": 75,
+  "captions": "micro",
+  "tailSeconds": 0.6,
+  "outro": true
+}

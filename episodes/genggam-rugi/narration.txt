@@ -1,0 +1,14 @@
+# DRAFT for Gate 1 (11 Dec 2026): not approved yet. Bahasa Indonesia.
+# Format: Project Analogy Storytelling (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> callback -> one question.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every number: sources.md and evidence/.
+[[hook]] *Monyet* ini ketangkep. Nggak ada yang ngiket dia. Dia sendiri yang *nggak mau lepas*.
+[[trap]] Pemburu cuma butuh *kelapa* berlubang kecil, dan segenggam *beras* di dalamnya.
+[[grab]] Monyet datang, menggenggam berasnya, dan kepalannya *nggak muat* keluar.
+[[hunter]] Pemburu datang. Monyetnya panik. Tapi berasnya *tetap digenggam*.
+[[twist]] Yang ngiket monyet itu bukan kelapanya. Tapi *genggamannya sendiri*. [[pause:0.6]]
+[[name]] Di psikologi, ini ada namanya: *loss aversion*. Rugi kerasa sekitar *dua kali* lebih sakit dari untung yang sama.
+[[mirror]] Lo kira ini soal monyet?
+[[study]] Peneliti ngecek *sepuluh ribu* akun investor: yang untung dijual *satu setengah kali* lebih sering dari yang rugi. Yang rugi *digenggam*, nunggu balik modal. Di Bitcoin, polanya juga ketemu.
+[[deeper]] Di crypto, kelapanya lebih dalam: hampir *separuh* koin top seratus masih minus lebih dari *sembilan puluh persen* dari puncak. Minus sembilan puluh persen butuh naik *sepuluh kali lipat*, cuma buat balik modal.
+[[callback]] Monyet itu bisa pergi kapan aja. Cukup *buka tangannya*.
+[[question]] Ini bukan soal jual atau tahan. Tiap koin lo merah, tanya satu hal: kalau hari ini lo *belum punya*, lo mau *beli* di harga ini?
