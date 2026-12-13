@@ -529,7 +529,7 @@ const PhotoWindow = ({f}: {f: number}) => {
 /** Fabre's portrait, held in the world beside the pot (projected through the camera). */
 const FabreCard = ({f, cam}: {f: number; cam: {x: number; y: number; z: number}}) => {
   if (!win(f, T.ilmuwan - 6, T.ring + 6)) return null;
-  const at: P = [1040, 740];
+  const at: P = [960, 720];
   const sx = 540 + (at[0] - cam.x) * cam.z;
   const sy = 960 + (at[1] - cam.y) * cam.z;
   const t = ramp(f, T.ilmuwan - 4, T.ilmuwan + 8);
@@ -538,12 +538,12 @@ const FabreCard = ({f, cam}: {f: number; cam: {x: number; y: number; z: number}}
   return (
     <div style={{position: 'absolute', left: sx, top: sy, transform: `translate(-50%, -50%) scale(${s}) rotate(${mix(4, 2, t)}deg)`, opacity: o, background: '#F2EEE6', padding: 12, paddingBottom: 70, width: 280, boxShadow: '0 24px 60px rgba(0,0,0,0.6)'}}>
       {has('fabre-nadar.jpg') ? (
-        <Img src={FABRE} style={{width: 256, height: 340, objectFit: 'cover', objectPosition: '50% 20%', display: 'block'}} />
+        <Img src={FABRE} style={{width: 256, height: 340, objectFit: 'cover', objectPosition: '50% 30%', display: 'block'}} />
       ) : (
         <Missing w={256} h={340} label="potret Fabre (Nadar, domain publik)" />
       )}
       <div style={{position: 'absolute', left: 0, right: 0, bottom: 34, textAlign: 'center', fontFamily: fonts.body, fontWeight: 700, fontSize: 22, color: D.ink}}>Jean-Henri Fabre</div>
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 10, textAlign: 'center', fontFamily: fonts.body, fontWeight: 500, fontSize: 19, color: '#4A5568'}}>30 Januari 1896</div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 10, textAlign: 'center', fontFamily: fonts.body, fontWeight: 500, fontSize: 19, color: '#4A5568'}}>percobaan 30 Januari 1896</div>
     </div>
   );
 };
