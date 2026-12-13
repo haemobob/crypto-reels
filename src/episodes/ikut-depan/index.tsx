@@ -3,9 +3,15 @@ import config from '../../../episodes/ikut-depan/episode.json';
 import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
 import {Film} from './Film';
+import {Sound} from './Sound';
 import {T} from './timeline';
 
-const Scene = () => <Film />;
+const Scene = () => (
+  <>
+    <Film />
+    <Sound />
+  </>
+);
 
 const episode: EpisodeModule = {
   config: config as EpisodeConfig,
