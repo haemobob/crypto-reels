@@ -1,17 +1,17 @@
 # Audio map — ikut-depan
 
-- **Voice:** the user's ElevenLabs take (Eleven v3, "Zephlyn – Calm Neutral and Measured", Stability Natural), supplied 13 Dec 2026.
-  - Raw take: `public/voice/ikut-depan.mp3`, 77,95 s, mono 44,1 kHz, −18,4 LUFS (in line with lampu-umpan at −18,6 and genggam-rugi at −18,2).
-  - Sped up 1.1× with ffmpeg `atempo=1.1` → `public/episodes/ikut-depan/narration.wav`, **70,84 s** (window 60–75 s: OK).
-  - The file name says the take was generated from the first voice text (the one that still had the `[hushed]` tag). Voiced share 0,77 against 0,81–0,83 for the last two takes: possibly a softer opening, not a whisper. The user decides whether to keep it.
-- **Alignment:** whisper.cpp (small) aligned to `narration.txt`: 151/154 words matched (98%). `scripts/refine-captions.ts` re-timed by chunk: 149/154 matched per chunk, across 36 chunks.
-  - Not matched: "Di" (heard "Dipot"), "Jean-Henri" (heard "Jen Henry": check the French reading by ear), "tiga-empat" (heard "3-4").
-  - Heard text: `episodes/ikut-depan/voice-cache/heard.txt`.
-- **Cue times (s):** hook 0,13 · thread 5,15 · rim 9,45 · ring 14,50 · laps 17,81 · twist 22,10 · name 27,00 · mirror 33,57 · queue 35,49 · info 40,01 · fragile 45,60 · proof 48,52 · callback 59,07 · question 65,59. Estimated cues were within 0,3 s of these.
-- **Key words (s):** sejengkal 3,71 · lingkaran 13,01 · putaran 19,06 · information 28,91 · ulat (mirror) 34,33 · sejuta 35,49 / 38,37 · bubar 47,24 · lipat 54,26 · anjlok 56,70 · keluar 62,05 · ada (last) 70,47.
+- **Voice:** the user's second ElevenLabs take, supplied 13 Dec 2026 and chosen by the user for the film. File `ElevenLabs_2026-12-13T16_31_16_bil_indo_ivc_s50_sim75_v4.mp3`: the name suggests a voice called "bil indo" (an instant voice clone), stability 50, similarity 75. That is a different voice from the Zephlyn take, at the user's choice. It was generated from the re-tagged voice text (no hushed/quiet tags).
+  - Raw take: `public/voice/ikut-depan.mp3`, 61,81 s, mono 44,1 kHz, −19,5 LUFS. Only three pauses longer than 0,35 s.
+  - **Not sped up** (unlike the earlier takes at 1.1×): at 1.1× it would run 56,2 s, under the 60–75 s window, and the read is already brisk. `public/episodes/ikut-depan/narration.wav` = the take at 1.0×, **61,81 s** (window 60–75 s: OK).
+  - The first take (Zephlyn, 77,95 s, "hushed" in its file name) was replaced; it stays in git history.
+- **Alignment:** whisper.cpp (small) aligned to `narration.txt`: 151/154 words matched (98%). `scripts/refine-captions.ts` re-timed by chunk: 145/154 matched per chunk, across 30 chunks.
+  - Not matched: "Di" (heard "Dipot"), "Jean-Henri" (heard "John Hong Kee", close to the French "zhang ong-ri"), "tiga-empat" (heard "3-4").
+  - Heard text: `episodes/ikut-depan/voice-cache/heard.txt`. "Lo kira ini soal ulat" was heard without a question mark: listen for whether the turn still reads as a question.
+- **Cue times (s):** hook 0,00 · thread 4,51 · rim 8,41 · ring 12,77 · laps 15,95 · twist 19,74 · name 23,94 · mirror 30,04 · queue 31,60 · info 35,80 · fragile 40,56 · proof 43,06 · callback 51,62 · question 56,96. Every scene keys off its words, so the film re-timed itself; the camera keys stay in order.
+- **Key words (s):** sejengkal 3,68 · lingkaran 11,88 · putaran 17,38 · information 26,05 · ulat (mirror) 30,97 · sejuta 31,60 / 34,55 · bubar 42,42 · lipat 48,04 · anjlok 50,02 · keluar 54,59 · ada (last) 61,21, ends 61,52.
 
 ## Music
-`public/episodes/ikut-depan/score.mp3` is an original synthesis made by `scripts/score-ikut-depan.ts`, with no samples. It is 22 layers, ducked under the voice (sidechain) and cut at 70,92 s.
+`public/episodes/ikut-depan/score.mp3` is an original synthesis made by `scripts/score-ikut-depan.ts`, with no samples. It is 22 layers, ducked under the voice (sidechain) and cut at 61,60 s.
 
 The idea is the ring: a four-note figure (A, C, E, D) that goes round and never resolves.
 - **Fable:** it enters on "lingkaran" and runs at time-lapse speed between "tiga" and "putaran".
