@@ -1,0 +1,9 @@
+{
+  "id": "ikut-depan",
+  "title": "Ikut depan",
+  "minSeconds": 60,
+  "maxSeconds": 75,
+  "captions": "micro",
+  "tailSeconds": 0.6,
+  "outro": true
+}

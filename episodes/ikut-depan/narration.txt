@@ -1,0 +1,17 @@
+# DRAFT for Gate 1 (13 Dec 2026). Bahasa Indonesia, exact wording once approved.
+# Format: Project Analogy Storytelling #3 (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> mechanism -> proof -> callback -> one question.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every fact and number: sources.md.
+[[hook]] *Ulat-ulat* ini muter tujuh hari. Padahal makanannya cuma *sejengkal*.
+[[thread]] Ulat pinus jalan berbaris, ngikutin *benang sutra* ulat di depannya.
+[[rim]] Di pot milik ilmuwan *Jean-Henri Fabre*, barisannya nyambung jadi *lingkaran*.
+[[ring]] Sekarang *nggak ada pemimpin*. Kepala ngikutin ekor.
+[[laps]] *Tiga ratus tiga puluh lima* putaran. Makanannya *nggak disentuh*.
+[[twist]] Nggak ada ulat yang salah. Justru karena *semua ngikutin*, mereka muter. [[pause:0.6]]
+[[name]] Di ekonomi, ini ada namanya: *information cascade*. Ikut yang di depan, *nggak pakai info sendiri*.
+[[mirror]] Lo kira ini soal ulat?
+[[queue]] Sejuta orang beli koin yang sama. Kelihatannya, *sejuta alasan*.
+[[info]] Padahal begitu orang mulai niru, isinya bisa cuma info *beberapa orang paling depan*.
+[[fragile]] Makanya antrian kayak gini *gampang bubar*.
+[[proof]] Dua ribu dua puluh satu, tahun Bitcoin cetak rekor, transaksi kripto Indonesia naik *tiga belas kali lipat*. Setahun kemudian, *anjlok enam puluh empat persen*.
+[[callback]] Ulat Fabre baru bisa turun waktu *tiga-empat ekor* keluar jalur. Sisanya ikut *pulang*.
+[[question]] Jadi sebelum beli, tanya satu hal: kalau antriannya bubar, *alasan lo masih ada?*
