@@ -109,7 +109,9 @@ const KEYS: CK[] = [
   {f: SNAP1 + 6, x: 700, y: 902, z: 1.9, e: 'out', mb: 0.2},
   {f: T.lure, x: 684, y: 906, z: 1.8},
   {f: T.lure + 46, x: 440, y: 1010, z: 1.06},
-  {f: T.bait, x: 452, y: 1004, z: 1.1},
+  {f: T.lampu - 3, x: 442, y: 1009, z: 1.07},
+  {f: T.lampu + 6, x: 476, y: 998, z: 1.14, e: 'out'},
+  {f: T.bait, x: 482, y: 996, z: 1.16},
   {f: T.bait + 20, x: E0[0] + 56, y: E0[1] - 40, z: 3.1, e: 'out'},
   {f: T.begitu0, x: E0[0] + 44, y: E0[1] - 42, z: 3.25},
   {f: T.disentuh + 6, x: 650, y: 930, z: 1.5, e: 'out'},
@@ -120,9 +122,11 @@ const KEYS: CK[] = [
   {f: T.twist - 1, x: 612, y: 982, z: 2.55},
   // the twist: medium, solid again
   {f: T.twist, x: 640, y: 930, z: 1.42, cut: true},
-  {f: T.bagian, x: 660, y: 925, z: 1.5},
-  {f: T.pemangsa + 12, x: 580, y: 935, z: 1.2, e: 'out'},
-  {f: T.name - 6, x: 590, y: 932, z: 1.22},
+  {f: T.bagian - 3, x: 652, y: 926, z: 1.47},
+  {f: T.bagian + 6, x: 700, y: 880, z: 1.7, e: 'out'},
+  {f: T.pemangsa + 2, x: 704, y: 878, z: 1.74},
+  {f: T.pemangsa + 14, x: 580, y: 935, z: 1.2, e: 'out'},
+  {f: T.name - 2, x: 588, y: 932, z: 1.23},
   // into the light (name card)
   {f: T.name + 12, x: E0[0], y: E0[1] + 2, z: 14, e: 'in', mb: 0.25},
   {f: T.mirror, x: E0[0], y: E0[1] + 2, z: 14, cut: true},
@@ -130,14 +134,20 @@ const KEYS: CK[] = [
   {f: T.light, x: 716, y: 958, z: 1.06},
   // the promise on the phone
   {f: T.light + 22, x: 846, y: 980, z: 2.15, e: 'out'},
-  {f: T.source, x: 856, y: 978, z: 2.2},
+  {f: T.awalnya - 1, x: 852, y: 979, z: 2.2},
+  {f: T.awalnya + 9, x: 872, y: 962, z: 1.8, e: 'out'},
+  {f: T.source, x: 878, y: 960, z: 1.86},
   // the machine: fish, phone, members
   {f: T.source + 22, x: 714, y: 1050, z: 1.08, e: 'out'},
-  {f: T.math, x: 720, y: 1046, z: 1.1},
+  {f: T.lampunya3 - 2, x: 718, y: 1047, z: 1.09},
+  {f: T.lampunya3 + 8, x: 690, y: 1028, z: 1.17, e: 'out'},
+  {f: T.math, x: 694, y: 1026, z: 1.19},
   // carry the members into the grid, then the grid outgrows the frame
   {f: T.math + 26, x: G0[0] + 260, y: G0[1] - 130, z: 1.35, mb: 0.4},
-  {f: T.nambah, x: G0[0] + 266, y: G0[1] - 134, z: 1.3},
-  {f: T.nambah + 22, x: G0[0] + 468, y: G0[1] - 300, z: 0.92},
+  {f: T.sepuluh0 - 2, x: G0[0] + 262, y: G0[1] - 128, z: 1.38},
+  {f: T.sepuluh0 + 8, x: G0[0] + 256, y: G0[1] - 100, z: 1.62, e: 'out'},
+  {f: T.nambah - 2, x: G0[0] + 250, y: G0[1] - 108, z: 1.8},
+  {f: T.nambah + 22, x: G0[0] + 468, y: G0[1] - 300, z: 0.92, e: 'out'},
   {f: T.tiga0, x: G0[0] + 468, y: G0[1] - 512, z: 0.86},
   {f: T.lipat, x: G0[0] + 468, y: G0[1] - 562, z: 0.8, e: 'in'},
   {f: GRID_OUT, x: G0[0] + 472, y: G0[1] - 566, z: 0.8},
@@ -147,7 +157,9 @@ const KEYS: CK[] = [
   {f: T.proof - 2, x: 592, y: 985, z: 1.34},
   // the stomach: the OJK figure
   {f: T.proof + 14, x: STOM[0] + 10, y: STOM[1] - 93, z: 1.5, e: 'out'},
-  {f: T.question - 1, x: STOM[0] + 20, y: STOM[1] - 97, z: 1.6},
+  {f: T.kerugian - 3, x: STOM[0] + 12, y: STOM[1] - 94, z: 1.52},
+  {f: T.kerugian + 7, x: STOM[0] + 14, y: STOM[1] - 122, z: 1.78, e: 'out'},
+  {f: T.question - 1, x: STOM[0] + 20, y: STOM[1] - 126, z: 1.86},
   // the ending: the fable again
   {f: T.question, x: 680, y: 925, z: 1.38, cut: true},
   {f: T.end, x: 700, y: 922, z: 1.48},
@@ -515,12 +527,16 @@ const NameCard = ({f}: {f: number}) => {
   const tout = ramp(f, T.mirror, T.mirror + 12, ease.in);
   const s = mix(0.86, 1, tin) * mix(1, 0.06, tout);
   const o = tin * (1 - ramp(f, T.mirror + 6, T.mirror + 12));
-  const kb = 1 + 0.07 * ramp(f, T.name, T.mirror, (t) => t);
+  const kb = 1 + 0.16 * ramp(f, T.name, T.mirror, (t) => t);
+  const drift = ramp(f, T.name + 6, T.mirror, (t) => t);
+  const flash = f >= T.namanya ? 0.9 * (1 - ramp(f, T.namanya, T.namanya + 9, ease.out)) : 0;
+  const expo = mix(0.72, 1, ramp(f, T.namanya, T.namanya + 2));
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: 540 - 230, top: 760, width: 460, transform: `scale(${s}) rotate(-1.5deg)`, transformOrigin: '50% 40%', background: '#F2EEE6', padding: 18, paddingBottom: 66, boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
-        <div style={{width: 424, height: 589, overflow: 'hidden'}}>
-          <Img src={staticFile('episodes/lampu-umpan/ponzi-1915.jpg')} style={{width: 424, height: 589, objectFit: 'cover', transform: `scale(${kb})`, transformOrigin: '50% 30%'}} />
+      <div style={{position: 'absolute', left: 540 - 230, top: 760, width: 460, transform: `translateY(${mix(16, -6, drift)}px) scale(${s}) rotate(${mix(-3, -0.8, drift)}deg)`, transformOrigin: '50% 40%', background: '#F2EEE6', padding: 18, paddingBottom: 66, boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
+        <div style={{position: 'relative', width: 424, height: 589, overflow: 'hidden'}}>
+          <Img src={staticFile('episodes/lampu-umpan/ponzi-1915.jpg')} style={{width: 424, height: 589, objectFit: 'cover', transform: `scale(${kb})`, transformOrigin: '50% 30%', filter: `brightness(${expo})`}} />
+          {flash > 0.01 && <div style={{position: 'absolute', inset: 0, background: '#FFFFFF', opacity: flash}} />}
         </div>
         <div style={{position: 'absolute', left: 0, right: 0, bottom: 18, textAlign: 'center', fontFamily: fonts.body, fontWeight: 600, fontSize: 26, color: D.ink}}>Charles Ponzi, 1915</div>
       </div>
@@ -555,7 +571,7 @@ export const Film = () => {
   const f = useCurrentFrame();
   const cam = camAt(KEYS, f);
   const cardOn = win(f, T.name + 4, T.mirror + 14);
-  const shake = (hit(f, SNAP1, 12) + hit(f, T.hap, 12)) * 7 + hit(f, T.masuk1 + 6, 14) * 5 + hit(f, T.usaha + 2, 8) * 2;
+  const shake = (hit(f, SNAP1, 12) + hit(f, T.hap, 12)) * 7 + hit(f, T.masuk1 + 6, 14) * 5 + hit(f, T.usaha + 2, 8) * 2 + [T.nggak1 + 2, T.nggak1 + 16, T.keluar0 + 6].reduce((a, b) => a + hit(f, b, 8), 0) * 4;
   // into the light: a flood of blue-white as the camera dives through the bulb, then out again
   const flood = 0.88 * Math.max(ramp(f, T.name + 3, T.name + 11, ease.in) * (1 - ramp(f, T.name + 11, T.name + 19)), win(f, T.mirror - 2, T.mirror + 12) ? hit(f, T.mirror, 10) : 0);
   const month = monthAt(f);

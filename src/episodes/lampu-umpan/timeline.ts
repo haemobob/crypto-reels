@@ -29,7 +29,7 @@ export const T = {
   // 5 the twist
   twist: Cu('twist'), lampunya0: W('lampunya'), makanan1: W('makanan', 1), lampunya1: W('lampunya', 1), bagian: W('bagian'), pemangsa: W('pemangsa'),
   // 6 the name
-  name: Cu('name'), keuangan: W('keuangan'), jebakan: W('jebakan'), skema0: W('skema'), ponzi: W('ponzi'),
+  name: Cu('name'), keuangan: W('keuangan'), jebakan: W('jebakan'), skema0: W('skema'), ponzi: W('ponzi'), namanya: W('namanya'),
   // 7 the mirror
   mirror: Cu('mirror'), kira: W('kira'), ikanQ: W('ikan', 2),
   // 8 the light: the promise, and the first payouts are real

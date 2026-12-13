@@ -52,7 +52,7 @@ export const Sound = () => {
     ['whoosh-deep-light', T.pemangsa + 10, 0.12, 24],
     // 6 the name: the dive through the light, the portrait, the hit, the date typed.
     ['transition-swoosh', T.name + 1, 0.24],
-    ['cameraman-crispy-camera-shutter', T.name + 9, 0.2],
+    ['cameraman-crispy-camera-shutter', T.namanya - 1, 0.22],
     ['whoosh-and-hit-2', T.skema0 - 5, 0.26],
     ['typewriter-2', T.ponzi + 4, 0.1, 16],
     // 7 the mirror: the flood back, the slow-motion morph, the phone appears.
