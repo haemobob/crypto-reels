@@ -1,10 +1,10 @@
 # Visual brief — ikut-depan
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework**: Remotion (frame-driven SVG world + HTML overlays), same stack as the analogy pilots.
+- **Visual subject** and why it is the most relevant: Fabre's pine processionary caterpillars on the rim of his palm-vase (30 Jan–6 Feb 1896). The story *is* the ring: each caterpillar follows the silk thread of the one in front, and once the head meets the tail nobody leads. No person is central; Fabre appears once, as the observer (portrait card), because his notebook is the evidence. The mirror uses ISOTYPE outline people, because the idea is a crowd, not a face.
+- **Visual concept**: **one ring**. The same ellipse carries the whole film: the pot's rim (caterpillars on a blue thread) → the coin's rim (people on the same track) → the queue that opens out of it → one person standing where the queue was. The blue silk thread is the only saturated colour in the fable: it is "the thing everyone follows".
+- **Different from recent episodes** (reference/episode-visual-log.md): lampu-umpan was a deep-sea abyss with a single lure; genggam-rugi a jungle and a coconut; gaji-masuk a split-screen duel. Here the world is a night garden seen from the ground (horizon, wall, far pines), the hero is a closed loop, not a single object, and the mirror is a crowd-as-data queue (300+ ISOTYPE figures) rather than one stand-in character. New seams: zoom through the pot's dark opening, a match morph on the rim (pot → coin, caterpillars → people), a whip to a cream data board.
+- **Opening asset hierarchy level**: level 1, a real photograph of a pine processionary procession (Commons, CC BY-SA 3.0, S9) in a fixed window under the headline, then the drawn world. Fabre's real portrait (Nadar, public domain, S10) on the name of the experiment. The proof uses Bappebti's published figures (S3, S5) rebuilt as a vector bar chart.
+- **Visual nouns**: caterpillar (9 hairy segments, dark head), blue silk thread, terracotta palm-vase, pine branch "sejengkal" away, Fabre's portrait card, loop arrow, the name card, coin, ISOTYPE people, information dots (filled = own info, hollow = copied), "kabar baru" card, Bappebti bar board, the pine with the silk nest.
+- **Polarity chapters** (by meaning): night garden (the fable, 0–30 s) → black thesis card (the name, 30–34 s) → navy plane (the mirror: coin, queue, information, 34–49 s) → cream board (the real data, 49–59 s) → the garden at dusk (the callback, 59–64 s) → navy plane, one person (the question).
+- **Hero move(s)**: the pull-back that turns the ring of people into a snaking queue of a million (37–41 s); the zoom through the pot's opening into the name card is the second.

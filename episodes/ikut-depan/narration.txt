@@ -1,4 +1,4 @@
-# DRAFT for Gate 1 (13 Dec 2026). Bahasa Indonesia, exact wording once approved.
+# Approved at Gate 1 (13 Dec 2026): headline A "BELI KARENA SEMUA BELI?"; analogy format (~70 s). Bahasa Indonesia.
 # Format: Project Analogy Storytelling #3 (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> mechanism -> proof -> callback -> one question.
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every fact and number: sources.md.
 [[hook]] *Ulat-ulat* ini muter tujuh hari. Padahal makanannya cuma *sejengkal*.

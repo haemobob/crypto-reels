@@ -35,4 +35,4 @@ To be filled at Gate 2.
 - Evidence object animating in the first 3 s:
 - Recognisably real by second 3–5:
 - Feels like premium financial editorial, not a generic animated explainer:
-- Approved to animate the rest: NO (waiting for Gate 1)
+- Approved to animate the rest: built on estimated cues for Gate 2 (13 Dec 2026); final approval at Gate 2. The real photo (S9) and Fabre portrait (S10) are still placeholders: Wikimedia refused automated downloads (robot policy, 429), the user supplies the files.
