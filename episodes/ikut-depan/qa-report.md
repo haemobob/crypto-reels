@@ -7,10 +7,10 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice; times estimated at the analogy pace of 2,3 words/s, re-measured at Stage 4)
+### Script audit (written before voice; times re-checked on the user's take, 70,84 s)
 - [x] 1. **Hook:** frame 0 shows the real procession photo with "BELI KARENA SEMUA BELI?", and the narration "Ulat-ulat ini muter tujuh hari. Padahal makanannya cuma sejengkal." (0–4 s). The stake is following the one in front until you go nowhere, with food in reach.
-- [x] 2. **Evidence by 5 s:** the real photo (0–2 s), then the drawn ring and the food a hand's breadth below (2–4 s). Fabre's portrait and the 1896 book page follow at ~8 s. Real money data comes later (the format's exception).
-- [x] 3. **First payoff by 8–12 s:** "ngikutin benang sutra ulat di depannya" (~4–8 s) explains the procession. "barisannya nyambung jadi lingkaran" → "nggak ada pemimpin" (~8–16 s) explains why they can't stop.
+- [x] 2. **Evidence by 5 s:** the real photo (0–2 s), then the drawn ring and the food a hand's breadth below (2–4 s). Fabre's portrait (card "percobaan 30 Januari 1896") follows at 11 s. Real money data comes later (the format's exception).
+- [x] 3. **First payoff by 8–12 s:** "ngikutin benang sutra ulat di depannya" (5,2–9 s) explains the procession. "barisannya nyambung jadi lingkaran" → "nggak ada pemimpin" (9,5–15,2 s) explains why they can't stop.
 - [x] 4. **Reason to continue:** each beat answers the last and opens the next:
   - laps (do they ever stop?) → the twist "Nggak ada ulat yang salah" (so what went wrong?);
   - → name (what is this called?) → mirror → "sejuta alasan" (isn't a crowd evidence?);
@@ -18,7 +18,7 @@ Visual-quality audit result: PENDING
   - → ×13 then −64% → how did the caterpillars get out? → the check.
 - [x] 5. **Concrete nouns:** caterpillar, thread, pot, ring, food, head, tail, queue, buyers, coin. There is only one term, "information cascade", defined on the spot ("Ikut yang di depan, nggak pakai info sendiri").
 - [x] 6. **Cut test:** trimmed from 209 to 154 words. Removed:
-  - the year spoken aloud (it's on the book page);
+  - the year spoken aloud (it's on Fabre's card);
   - Fabre brushing the threads (shown, not said);
   - "Daun pinus di kaki pot" (the hook already says sejengkal);
   - a second study (Kristoufek) and the investor counts (caption only);
@@ -50,45 +50,46 @@ Visual-quality audit result: PENDING
 - [x] The viewer would feel the video delivered what it promised
 - [x] No follow/save/share request; the payoff is the last content beat
 
-### Retention ladder (estimated; re-measured from captions.json at Stage 4)
-- [x] The beats and their estimated times:
+### Retention ladder (measured from captions.json on the user's take, 13 Dec 2026)
+- [x] The beats and their measured times:
 
   | Time | Beat |
   |---|---|
-  | 0 s | real procession + headline |
-  | 1.5 s | "tujuh hari" |
-  | 3 s | food a hand away |
-  | 4–8 s | the thread |
-  | 8–12 s | Fabre and the ring closing |
-  | ~13 s | "nggak ada pemimpin" |
-  | ~16 s | 335 laps |
-  | ~18 s | food untouched |
-  | ~20 s | twist "Nggak ada ulat yang salah" |
-  | ~25 s | INFORMATION CASCADE |
-  | ~31.6 s | mirror |
-  | ~34 s | "sejuta alasan" |
-  | ~38 s | "beberapa orang paling depan" |
-  | ~43 s | "gampang bubar" |
-  | ~46 s | 2021, ×13 |
-  | ~52 s | −64% |
-  | ~56 s | three or four step off |
-  | ~59 s | "ikut pulang" |
-  | ~62 s | the question |
+  | 0 s | real procession photo + "BELI KARENA SEMUA BELI?" |
+  | 1,3 s | "tujuh hari" |
+  | 2,3 s | hard cut into the drawn ring and the pine branch |
+  | 3,7 s | "sejengkal" (the span appears) |
+  | 5,2–7,4 s | the thread close-up ("benang sutra") |
+  | 9,5–13,0 s | the flashback: Fabre's portrait (11,1 s), the ring closes ("lingkaran") |
+  | 15,2 s | "nggak ada pemimpin" |
+  | 17,8–19,1 s | 335 laps (counter) |
+  | 20,2 s | food untouched |
+  | 22,9 s | twist "Nggak ada ulat yang salah" |
+  | 28,9 s | INFORMATION CASCADE |
+  | 33,6 s | mirror |
+  | 35,5–38,4 s | the queue, "sejuta alasan" |
+  | 43,6 s | "beberapa orang paling depan" |
+  | 47,2 s | "gampang bubar" |
+  | 54,3 s | ×13 |
+  | 56,7 s | −64% |
+  | 61,1 s | three or four step off |
+  | 64,2 s | "ikut pulang" |
+  | 65,6–70,8 s | the question |
 
-  The longest gap between reveals is ~6 s (the name card and its definition).
+  The longest gap between reveals is ~6 s: the name card and its definition (27,0–33,6 s), held for reading.
 - [x] Re-hooks:
-  - "Di ekonomi, ini ada namanya" at ~25 s, paid within 2 s;
-  - "Lo kira ini soal ulat?" at ~31.6 s, paid at ~34–43 s;
-  - "Makanya antrian kayak gini gampang bubar" at ~43 s, paid at ~52 s (−64%) and ~56–61 s (the callback).
+  - "Di ekonomi, ini ada namanya" at 27,0 s, paid at 28,9 s;
+  - "Lo kira ini soal ulat?" at 33,6 s, paid at 35,5–47 s;
+  - "Makanya antrian kayak gini gampang bubar" at 45,6 s, paid at 56,7 s (−64%) and 61–64 s (the callback).
 - [x] Specific bridges ("Padahal begitu orang mulai niru…", "Makanya…"); no generic ones
 - [x] No second intro; caveats at the claim (ILUSTRASI and "bisa" on the million; "cetak rekor", not "puncak")
-- [x] Final frame echoes the first (a line of followers, now one figure standing alone)
+- [x] Final frame echoes the first (a line of followers, now one figure standing alone with a "?")
 
 ### Rejection gates (any YES = rewrite before animating)
 - [ ] Hook's promised consequence cannot be supported — NO
 - [ ] First frame lacks an understandable subject/stake — NO
 - [ ] Opening is only an animated logo or meaningless 3D — NO
-- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s — NO. A real procession photo is on screen at 0–2 s, and Fabre's portrait and book page at ~8 s.
+- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s — NO. A real procession photo is on screen at 0–2,3 s, and Fabre's portrait at 11 s.
 - [ ] No tangible proof or educational return by ~8–12 s — NO
 - [ ] Script repeats context or pads with generic questions — NO. "Lo kira ini soal ulat?" is the format's mirror turn, not an empty question.
 - [ ] Animation is a deck of disconnected diagrams, not a causal story — NO. One ring runs from the first frame to the last.

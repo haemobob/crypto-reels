@@ -255,7 +255,7 @@ const LoopArrow = ({t, z}: {t: number; z: number}) => {
 // ---------------------------------------------------------------------------------------------------------------
 // The world
 
-const FableWorld = ({f, z}: {f: number; z: number}) => {
+export const FableWorld = ({f, z}: {f: number; z: number}) => {
   const m = mirrorM(f);
   const cb = win(f, T.callback, T.question);
   const lapsCycle = win(f, T.laps, T.twist) ? 7 * ramp(f, T.tiga0 - 4, T.putaran + 8, (t) => t) : 0;
