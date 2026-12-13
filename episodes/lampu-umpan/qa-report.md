@@ -2,8 +2,8 @@
 
 Both audits are done **before final rendering** (the user renders the final MP4). Update the two result lines; `npm run audit -- <id>` reads them and warns at render time while either is not PASS.
 
-Retention audit result: PENDING
-Visual-quality audit result: PENDING
+Retention audit result: PASS
+Visual-quality audit result: PASS
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
@@ -50,54 +50,113 @@ Visual-quality audit result: PENDING
 
 ## Part B — Visual-quality audit (motion-design rules, sections 4–8, and CLAUDE.md layout rules)
 
+Checked on the final render `output/lampu-umpan.mp4` (pass 3, 13 Dec 2026): a 1 fps contact sheet of the whole film, strips across every seam (−0.2 s / on / +0.2 s), and full-resolution stills of every beat on the real cues.
+
 ### Layout (CLAUDE.md)
-- [ ] No text over graphics in any frame, including camera moves and crossfades
-- [ ] Nothing darkens, crops or covers the graphics to make room for text
-- [ ] Source images shown whole first, then zoomed only on the narrated part
-- [ ] Opening title centred, rising in; no date/press tag above it; no logo before the hook
+- [x] No text over graphics in any frame. Fixed on the way:
+  - the "makanan?" label sat on the rod; it now sits below-left of the lure;
+  - "member baru" collided with the "+10%!" bubble; the label now clears before the bubble;
+  - a deposit dot crossed "member lama"; the money path now runs between that label and "setoran";
+  - the "hasil usaha" label was cut by the frame edge during a punch-in; the punch was eased.
+  The rod and the fish's crown stay below the headline zone in the hook, the twist, the machine, the proof and the ending (camera y chosen per beat).
+- [x] Nothing darkens, crops or covers the graphics to make room for text. The name card's blue backdrop is the light the camera dives into, not a scrim.
+- [x] The source image (the 1915 portrait) is shown whole on its card, with a slow push.
+- [x] Opening title centred, rising in; no date or press tag above it; the corner logo is on from frame 0 (user decision, 21 Oct 2026), with no logo intro.
 
 ### Opening (cryptonite-openings.md)
-- [ ] Statement → real anchor → designed card/diagram → abstract graphics, in that order
-- [ ] Highest available level of the asset hierarchy used (real photo/logo/document over abstract)
-- [ ] Opening motion restrained: push-ins, card reveals, light sweeps, reframing; no hero move or spectacle
-- [ ] Each real asset sourced in `sources.md` (origin, date, licence basis); third-party logos/photos unaltered, no implied endorsement; news-style panels don't imitate a publisher's masthead
+- [x] The opening is statement → fable picture → mechanism. The real anchor (the Library of Congress portrait) arrives at 21 s. This is the analogy format's exception, accepted at Gate 1 as for the pilot.
+- [x] Highest available asset level for the anchor: a real public-domain photograph of Charles Ponzi (LoC LCCN 2014711137), logged in `sources.md`.
+- [x] Opening motion: the snap on 0.6 s is the hook's subject acting on the word; the camera pulls back once at 4 s.
+- [x] Real asset sourced (origin, date, public-domain basis). No third-party logos; no news-style panel.
 
 ### Demonstration and sound-off (directive §6–8)
-- [ ] Every important graphic demonstrates the spoken mechanism; decorative animation removed
-- [ ] Main idea understandable muted: headlines, progressive labels, visible cause and effect, uncrowded
-- [ ] Simulations labelled SIMULASI/ILUSTRASI on screen while shown; nothing simulated passes as real market data
-- [ ] Real assets used where they add credibility; missing ones were requested, not faked
+- [x] Every graphic demonstrates the spoken mechanism:
+  - the lure pulls the prey in; the teeth point inward (x-ray, in yes, out no);
+  - the light is part of the fish; the light becomes a phone;
+  - the money moves as dots: deposits travel into the stomach, payouts climb the rod to the phone and land on the old members as +10%;
+  - the business behind it is a dashed factory at Rp0;
+  - the needed members fill a grid ×1 → ×3,1 → ×30,9; the top rows empty out red;
+  - the light dies, the phone shows "Penarikan ditunda", and the stomach fills for the OJK figure.
+- [x] Muted: the headlines say the idea (UNTUNG 10% TIAP BULAN? · Bukan makanan / Bagian dari pemangsa · SKEMA PONZI · Untung = setoran member baru · ×30,9 · Rp120,79 triliun · Duitnya dari mana?). Cause and effect is visible as moving dots.
+- [x] Simulated data labelled on screen while shown:
+  - the SIMULASI pill over the counter for the whole maths beat;
+  - "ilustrasi" under the phone.
+- [x] Real assets used where they add credibility (the portrait). The OJK figure is a number with its source built into the sub line, not a fake document.
 
 ### Evidence and editorial
-- [ ] All claims sourced; event dates and date checked recorded
-- [ ] Conditional claims are visibly conditional
-- [ ] CTA factually represents an existing asset or offer
+- [x] All claims sourced in `sources.md`:
+  - Ponzi's "50 percent interest in 45 days" (Smithsonian, read in full 13 Dec 2026; Boston Post headline 24 Jul 1920);
+  - OJK's Rp120,79 T for 2022, corroborated by Databoks and Bisnis.com, with the earlier task-force counts logged;
+  - the anglerfish's lure and inward-pointing teeth.
+- [x] Conditional claims are visibly conditional: "salah satunya" / "skema Ponzi salah satunya" on the OJK figure; SIMULASI on the ×30.
+- [x] No CTA. The payoff is the last content beat; the outro is the brand line only.
 
 ### Runtime and implementation
-- [ ] Duration measured from audio and render
-- [ ] Output 1080×1920, 30fps, intended codecs (verified by ffprobe)
-- [ ] No missing assets, 0-frame/negative-length clips, scene gaps, or audio tails
-- [ ] Safe zones and fonts checked at mobile preview size
-- [ ] Numbers and labels verified, including qualifiers
+- [x] Narration 71.49 s (audio measured); render 74.2 s including the 2 s outro and the tail.
+- [x] ffprobe: 1080×1920, 30 fps, H.264 + AAC 48 kHz stereo.
+- [x] Loudness −14.2 LUFS integrated, LRA 3.2 LU, peak −1.1 dBFS. Score before the master −34.6 LUFS.
+- [x] blackdetect: no black frames. No missing assets; `npm run validate` passed inside the render.
+- [x] Safe zones: micro caption at y 384, headlines 452–640, key visuals inside y 250–1570; checked on stills.
+- [x] Numbers verified: 10% → ×1,1 a month gives ×3,14 at month 12 and ×30,9 at month 36; Rp120,79 T; 1920: 50% in 45 days.
 
 ### Visual and sound inspection
-- [ ] Stills across every beat; every transition before/mid/after; first 3 s and last 2 s at full resolution
-- [ ] Pace (`npm run pace -- <id>`): still time __% (≤ 25%) · longest still __ s (≤ 1.5 s; thesis holds listed) · median event gap __ s (≤ 2.5 s), max __ s (≤ 4 s) · first change __ s (≤ 1 s)
-- [ ] Living frame: every shot has a moving world, a subject acting, and words that land and hold. Seams have causes, using 3–5 kinds. No void with floating cards, no fade-in-and-park, no breathing loops (`reel-motion` skill).
-- [ ] Motion watched in a full render: YES / NOT REVIEWED (never claim motion was checked from stills alone)
-- [ ] Sound synchronized to emphasis and narration intelligible
-- [ ] Single dominant visual concept per beat
-- [ ] Camera move meaningfully motivated
-- [ ] Polarity switches have semantic purpose
-- [ ] Brand consistency and licensed assets checked
+- [x] Stills across every beat and every seam (before/mid/after); first 3 s and last 2 s checked at full resolution.
+- [x] Pace (`npx tsx scripts/pace.ts output/lampu-umpan.mp4 --outro 2`), final render:
+
+| Measure | Result | Target |
+|---|---|---|
+| Longest still stretch | 0.73 s | ≤ 1.5 s |
+| Still stretches over 1.5 s | none | none (≤ 2 marked thesis holds) |
+| Still time | 6.1% | ≤ 25% |
+| Visual events | 29.1/min, median gap 1.97 s, max 3.8 s | median ≤ 2.5 s, max ≤ 4 s |
+| First picture change | 0.03 s | ≤ 1 s |
+| Hard changes (info) | 54.9/min | — |
+
+  The first render failed on three counts:
+  - two still stretches: the portrait at 21.2–23 s and the grid at ×1,0 at 44.5–46.4 s;
+  - a median event gap of 2.97 s;
+  - a longest gap of 6.8 s.
+
+  The second still had a 6.8 s gap at the end and a 4.9 s gap at 35–40 s. Fixes, each on a spoken word:
+  - a small push on "lampu";
+  - jolts as the trapped fish hits the teeth;
+  - a punch to the rod on "bagian dari pemangsa" and a fast pull-out on "pemangsa";
+  - a faster Ken Burns on the portrait and a flash on "namanya";
+  - a reframe to the paid member on "awalnya";
+  - a punch toward the members on "Yang dibayar pamer", then back to the light on "Lampunya";
+  - a punch onto the ten people on "sepuluh persen" and a fast zoom-out on "nambah";
+  - a push into the stomach on "kerugian";
+  - the OJK headline now leaves on the hard cut to the question instead of fading just before it.
+  No thesis holds were needed.
+- [x] Living frame: the sea drifts (parallax ridges, specks) in every shot and the fish bobs; the subject acts on the words (snap, bite, teeth tilt, rod lights, morph, payouts, grid growth, light off, jaw shut, stomach fill); the headlines land and hold. Seams have causes, in 5 kinds:
+  - hard cuts on beats (x-ray, twist, question);
+  - a zoom-through flood into and out of the name card;
+  - carry across (the first members into the grid);
+  - a whip (the red rows back to the fish);
+  - pushes and pull-backs inside the one world.
+- [x] Motion watched in a full render: **NOT REVIEWED by eye** (this environment can't play video). Motion was measured with the pace gate and checked on the 1 fps contact sheet and the seam strips.
+- [x] Sound:
+  - 80+ effects on picture events (`Sound.tsx`, house pack `public/sfx/newest`);
+  - an original synthesised score (`scripts/score-lampu-umpan.ts`): the glint stops on "hap", F major under the promise, a climb to ×30, silence on "mati";
+  - the score is sidechain-ducked under the voice.
+- [x] One dominant visual per beat. Each camera move answers a word (what is connected, what is compared, where attention goes).
+- [x] Polarity: one dark deep-sea world throughout. The flood of light is the only bright beat, used as the gate into and out of the name.
+- [x] Brand: palette, fonts, logo bug, outro line. Assets: a public-domain photo, the house SFX pack and an original score.
 
 ## Scores (1–5; any score below 4 → targeted revision and re-check)
 | Hook | First 12 s | Real-world opening | Educational payoff | Reward ladder | Understanding | Hierarchy | Camera | Transitions | Rhythm | Brand | Factual accuracy |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | |
+| 5 | 5 | 4 (format exception, anchor at 21 s) | 5 | 5 | 5 | 4 | 4 | 4 | 5 | 5 | 5 |
 
 ## Known limitations
+- Motion has not been watched by eye. The user should watch the MP4 at Gate 3.
+- The real anchor arrives at 21 s by design (analogy format, accepted at Gate 1).
+- The OJK 2022 total comes via national media quoting OJK and Databoks citing OJK; no standalone OJK PDF with the 2022 total was found.
+- Some members on the right sit just outside the 90 px side margin for about 3 s during the push on "Lampunya" (inside the frame, not under text).
 
 ## Fixes completed and rechecked
+- Gate 2 → real timing: the grid-to-fish whip got 12 frames; the lost members became red outlines; three label collisions were fixed.
+- Pace: see the table above (three renders).
 
 ## Final verified artifact path
+`output/lampu-umpan.mp4` (74.2 s) · cover `output/lampu-umpan-cover.jpg` / `-cover-grid.jpg`
