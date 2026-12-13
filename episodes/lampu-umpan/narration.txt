@@ -1,4 +1,4 @@
-# DRAFT for Gate 1 (13 Dec 2026). Bahasa Indonesia.
+# Approved at Gate 1 (13 Dec 2026): headline A "UNTUNG 10% TIAP BULAN?"; format exceptions as in the pilot (~70 s). Bahasa Indonesia.
 # Format: Project Analogy Storytelling #2 (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> mechanism -> proof -> one question.
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every number: sources.md.
 [[hook]] *Ikan* ini nggak ngejar mangsa. Mangsanya yang *datang sendiri*.

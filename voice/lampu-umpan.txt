@@ -1,0 +1,45 @@
+[hushed] Ikan ini nggak ngejar mangsa. Mangsanya yang datang sendiri.
+
+[calm] Di laut dalam yang gelap, dia gantung lampu kecil di depan mulutnya.
+
+[slow] Ikan lain ngira itu makanan. Begitu disentuh... hap.
+
+[quiet] Giginya miring ke dalam. Yang udah masuk, nggak bisa keluar.
+
+[serious] Lampunya bukan makanan. Lampunya bagian dari si pemangsa.
+
+[matter-of-fact] Di keuangan, jebakan ini ada namanya: skema Ponzi.
+
+[knowing] Lo kira ini soal ikan?
+
+[calm] Lampunya: janji untung tetap tiap bulan. Dan awalnya, untungnya beneran dibayar.
+
+[plain] Tapi bukan dari usaha. Untung member lama dibayar pakai setoran member baru.
+
+[calm] Yang dibayar pamer, member baru datang. Lampunya nyala pakai duit mangsanya sendiri.
+
+[serious] Masalahnya, buat bayar sepuluh persen sebulan, setorannya harus nambah sepuluh persen, tiap bulan. Tiga tahun: lebih dari tiga puluh kali lipat.
+
+[quiet] Begitu member baru berkurang, lampunya mati. Dan duit yang udah masuk... nggak bisa keluar.
+
+[serious] Tahun dua ribu dua puluh dua aja, kerugian dari investasi ilegal, salah satunya skema ini: seratus dua puluh triliun rupiah.
+
+[warm] Kalau ada yang janjiin untung tetap tiap bulan, tanya satu hal: duitnya dari mana?
+
+----------------------------------------------------------------
+PRONUNCIATION NOTES (not part of the text to paste)
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Genggam Rugi) · Stability: Natural · no CAPS · target ~76–78 s raw (≈ 69–71 s after 1.1×)
+- Pace: a storyteller at night, like Genggam Rugi. The fable (first five paragraphs) is quiet and close.
+- "hap": short and soft, almost a whisper, right after a small pause. Not a shout.
+- "Yang udah masuk, nggak bisa keluar.": slow; it comes back word for word in paragraph 12, where it should land heavier.
+- Leave a real breath after "bagian dari si pemangsa."
+- "Lo kira ini soal ikan?": the turn of the video. A small knowing smile, then a beat of silence.
+- From "Lampunya: janji untung tetap…" on: clear and plain, a friend explaining how it works. No alarm, no hype.
+- Ponzi: "pon-zi" (Italian name, short o).
+- member: "mem-ber", Indonesian style.
+- setoran: "se-to-ran".
+- "sepuluh persen" (both times): even; the second one ("nambah sepuluh persen, tiap bulan") a touch slower.
+- "lebih dari tiga puluh kali lipat": let "tiga puluh" land.
+- "seratus dua puluh triliun rupiah": slow and level, the biggest number in the video.
+- lo: casual "you", short "lo".
+- Last line: a real question; let "duitnya dari mana?" rise and stop.
