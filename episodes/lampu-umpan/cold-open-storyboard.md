@@ -31,4 +31,4 @@ Times are estimates at the pilot's pace (2.34 words/s); they are re-timed to the
 - **Is it real by second 3–5?** Format exception (as approved for the pilot): the fable is drawn from the real animal; the first real photo (Charles Ponzi, 1920) comes at ~21 s, the OJK data at ~56 s.
 - **Opening motion:** a sway, a snap and one slow pull-back; the hero moves (the light becoming a phone, the crowd growing) wait for the body.
 
-Approved to animate the rest: NO (awaiting Gate 1 and Gate 2)
+Approved to animate the rest: YES (Gate 1 approved 13 Dec 2026; Gate 2 previews answered with the voice take, 13 Dec 2026)

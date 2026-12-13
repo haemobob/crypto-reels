@@ -1,4 +1,4 @@
-/** Narration-keyed frames for lampu-umpan, from captions.json (ESTIMATE until the voice take is aligned). */
+/** Narration-keyed frames for lampu-umpan, from captions.json (aligned to the user's ElevenLabs take, 13 Dec 2026). */
 import captionsJson from '../../../episodes/lampu-umpan/captions.json';
 import type {Captions} from '../../lib/types';
 

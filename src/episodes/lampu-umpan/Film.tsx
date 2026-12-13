@@ -69,6 +69,8 @@ const gridAt = (k: number): P => [G0[0] + (k % GCOLS) * GP + GP / 2, G0[1] - Mat
 
 /** Months of the SIMULASI (0 -> 12 -> 36) and the deposit base it needs (10 people at the start, x1,1 a month). */
 const monthAt = (f: number) => (win(f, T.math, T.proof) ? (f < T.nambah ? 0 : f < T.tahun0 ? 12 * ramp(f, T.nambah, T.tiga0, (t) => t) : 12 + 24 * ramp(f, T.tahun0, T.lipat, ease.in)) : 0);
+/** The grid holds until here, then the camera whips back to the fish (12 frames before "lampunya"). */
+const GRID_OUT = Math.min(T.berkurang + 12, T.lampunya4 - 12);
 const needAt = (f: number) => Math.round(10 * Math.pow(1.1, monthAt(f)));
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -138,9 +140,9 @@ const KEYS: CK[] = [
   {f: T.nambah + 22, x: G0[0] + 468, y: G0[1] - 300, z: 0.92},
   {f: T.tiga0, x: G0[0] + 468, y: G0[1] - 512, z: 0.86},
   {f: T.lipat, x: G0[0] + 468, y: G0[1] - 562, z: 0.8, e: 'in'},
-  {f: T.berkurang + 14, x: G0[0] + 472, y: G0[1] - 566, z: 0.8},
+  {f: GRID_OUT, x: G0[0] + 472, y: G0[1] - 566, z: 0.8},
   // back to the fish: the light dies, the jaw shuts
-  {f: T.lampunya4 - 2, x: 620, y: 990, z: 1.2, mb: 0.4},
+  {f: T.lampunya4, x: 620, y: 990, z: 1.2, e: 'out', mb: 0.4},
   {f: T.masuk1, x: 600, y: 985, z: 1.3},
   {f: T.proof - 2, x: 592, y: 985, z: 1.34},
   // the stomach: the OJK figure
@@ -156,11 +158,15 @@ const KEYS: CK[] = [
 
 /** ISOTYPE person: the prey in the mirror. Ground point at the feet. */
 const Person = ({p, s = 1, paid = 0, o = 1, lost = 0}: {p: P; s?: number; paid?: number; o?: number; lost?: number}) => {
-  const fill = lost > 0 ? lerp(D.prey, '#5A6577', lost) : lerp(D.prey, BLUE, paid);
+  // lost: the member who never comes. The figure empties to a dashed red outline.
+  const fill = lerp(D.prey, BLUE, paid);
+  const st = lost > 0 ? lerp(LINE, RED, lost) : LINE;
+  const fo = 1 - 0.92 * clamp01(lost);
+  const dash = lost > 0.4 ? '5 4' : undefined;
   return (
     <g transform={`translate(${p[0]} ${p[1]}) scale(${s})`} opacity={o}>
-      <circle cx={0} cy={-58} r={14} fill={fill} stroke={LINE} strokeWidth={SW} vectorEffect="non-scaling-stroke" />
-      <path d="M -22 0 L -22 -26 Q -22 -40 -8 -40 L 8 -40 Q 22 -40 22 -26 L 22 0 Z" fill={fill} stroke={LINE} strokeWidth={SW} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+      <circle cx={0} cy={-58} r={14} fill={fill} fillOpacity={fo} stroke={st} strokeDasharray={dash} strokeWidth={SW} vectorEffect="non-scaling-stroke" />
+      <path d="M -22 0 L -22 -26 Q -22 -40 -8 -40 L 8 -40 Q 22 -40 22 -26 L 22 0 Z" fill={fill} fillOpacity={fo} stroke={st} strokeDasharray={dash} strokeWidth={SW} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
     </g>
   );
 };
@@ -354,7 +360,7 @@ const FableWorld = ({f, z}: {f: number; z: number}) => {
   // the grid of people (SIMULASI)
   const month = monthAt(f);
   const need = needAt(f);
-  const shrink = win(f, T.dark, T.proof) ? ramp(f, T.berkurang - 4, T.berkurang + 14) : 0;
+  const shrink = win(f, T.dark, T.proof) ? ramp(f, T.dark + 6, GRID_OUT - 4) : 0;
   const gridOn = win(f, T.math, T.lampunya4 + 10);
 
   return (
@@ -387,7 +393,7 @@ const FableWorld = ({f, z}: {f: number; z: number}) => {
       )}
       {/* what the prey thinks it sees */}
       {shrimpO > 0.01 && <Shrimp x={e[0] + 10} y={e[1] - 4} s={0.95} o={shrimpO * (1 - 0.6 * shrimpBreak)} wiggle={Math.sin(f * 0.4) * (1 - shrimpBreak)} broken={shrimpBreak} />}
-      {win(f, T.bait, T.teeth) && <Tag at={add(e, [0, -96])} z={z} size={40} o={ramp(f, T.makanan0 - 6, T.makanan0 + 4) * (1 - ramp(f, T.begitu0, T.begitu0 + 8))}>makanan?</Tag>}
+      {win(f, T.bait, T.teeth) && <Tag at={add(e, [-40, 96])} z={z} size={40} o={ramp(f, T.makanan0 - 6, T.makanan0 + 4) * (1 - ramp(f, T.begitu0, T.begitu0 + 8))}>makanan?</Tag>}
       {/* S2 labels */}
       {win(f, T.lure, T.bait) && (
         <g>
@@ -451,7 +457,7 @@ const FableWorld = ({f, z}: {f: number; z: number}) => {
       {win(f, T.source, T.math) && (
         <g>
           <Tag at={[936, 1250]} z={z} size={32} o={ramp(f, T.lama - 6, T.lama + 4)}>member lama</Tag>
-          <Tag at={[1040, 845]} z={z} size={32} o={ramp(f, T.baru0 - 6, T.baru0 + 4)}>member baru</Tag>
+          <Tag at={[1040, 845]} z={z} size={32} o={ramp(f, T.baru0 - 6, T.baru0 + 4) * (1 - ramp(f, T.pamer - 12, T.pamer - 5))}>member baru</Tag>
           <Tag at={[900, 1332]} z={z} size={34} color={colors.light} o={ramp(f, T.setoran + 4, T.setoran + 12)}>setoran</Tag>
         </g>
       )}
@@ -485,12 +491,13 @@ const FableWorld = ({f, z}: {f: number; z: number}) => {
             p = mixP(src, target, ramp(f, T.math + 2, T.math + 26, ease.inOut));
           }
           const s = isFirst ? mix(1, 0.62, ramp(f, T.math + 2, T.math + 26)) : 0.62;
-          const gone = k >= need - 36 && k >= 10 ? shrink : 0;
-          const pop = k >= 10 ? 1 : 1;
-          return <Person key={k} p={[p[0], p[1] + 22]} s={s * pop * born} o={1 - gone} lost={gone} paid={0} />;
+          // berkurang: the newest rows (the members still needed) stop coming, top row first
+          const rowsDown = Math.floor((need - 1) / GCOLS) - Math.floor(k / GCOLS);
+          const gone = k >= 10 && rowsDown < 5 ? clamp01(shrink * 1.6 - rowsDown * 0.15) : 0;
+          return <Person key={k} p={[p[0], p[1] + 22]} s={s * born} lost={gone} paid={0} />;
         })}
       {gridOn && (
-        <g opacity={ramp(f, T.nambah - 6, T.nambah + 4) * (1 - ramp(f, T.berkurang + 10, T.berkurang + 18))}>
+        <g opacity={ramp(f, T.nambah - 6, T.nambah + 4) * (1 - ramp(f, GRID_OUT - 8, GRID_OUT))}>
           <Txt x={G0[0] + (GCOLS * GP) / 2} y={G0[1] + 64} size={34 / z} color={colors.muted}>
             {`bulan ke-${Math.round(month)}`}
           </Txt>

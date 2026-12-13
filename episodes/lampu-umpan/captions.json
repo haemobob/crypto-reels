@@ -1,1006 +1,1006 @@
 {
-  "durationSec": 72.32,
+  "durationSec": 71.486854,
+  "timing": "supplied take take-1.1.wav; whisper.cpp 1.7.5 small, aligned to narration.txt (162/164 words matched, rest interpolated); refined by scripts/refine-captions.ts: chunk edges from pauses (-38 dB, ≥0.12 s), words spread by syllables inside each chunk",
   "words": [
     {
       "text": "Ikan",
-      "start": 0.15,
-      "end": 0.453,
+      "start": 0.144,
+      "end": 0.417,
       "highlight": true
     },
     {
       "text": "ini",
-      "start": 0.483,
-      "end": 0.786,
+      "start": 0.417,
+      "end": 0.689,
       "highlight": false
     },
     {
       "text": "nggak",
-      "start": 0.816,
-      "end": 0.968,
+      "start": 0.689,
+      "end": 0.825,
       "highlight": false
     },
     {
       "text": "ngejar",
-      "start": 0.998,
-      "end": 1.301,
+      "start": 0.825,
+      "end": 1.097,
       "highlight": false
     },
     {
       "text": "mangsa.",
-      "start": 1.331,
-      "end": 1.634,
+      "start": 1.097,
+      "end": 1.451,
       "highlight": false
     },
     {
       "text": "Mangsanya",
-      "start": 2.054,
-      "end": 2.508,
+      "start": 1.791,
+      "end": 2.161,
       "highlight": false
     },
     {
       "text": "yang",
-      "start": 2.538,
-      "end": 2.69,
+      "start": 2.161,
+      "end": 2.284,
       "highlight": false
     },
     {
       "text": "datang",
-      "start": 2.72,
-      "end": 3.023,
+      "start": 2.284,
+      "end": 2.53,
       "highlight": true
     },
     {
       "text": "sendiri.",
-      "start": 3.053,
-      "end": 3.507,
+      "start": 2.53,
+      "end": 3.011,
       "highlight": true
     },
     {
       "text": "Di",
-      "start": 4.277,
-      "end": 4.429,
+      "start": 4.067,
+      "end": 4.195,
       "highlight": false
     },
     {
       "text": "laut",
-      "start": 4.459,
-      "end": 4.61,
+      "start": 4.195,
+      "end": 4.323,
       "highlight": false
     },
     {
       "text": "dalam",
-      "start": 4.64,
-      "end": 4.943,
+      "start": 4.323,
+      "end": 4.58,
       "highlight": false
     },
     {
       "text": "yang",
-      "start": 4.973,
-      "end": 5.125,
+      "start": 4.58,
+      "end": 4.708,
       "highlight": false
     },
     {
       "text": "gelap,",
-      "start": 5.155,
-      "end": 5.458,
+      "start": 4.708,
+      "end": 5.042,
       "highlight": false
     },
     {
       "text": "dia",
-      "start": 5.658,
-      "end": 5.809,
+      "start": 5.47,
+      "end": 5.607,
       "highlight": false
     },
     {
       "text": "gantung",
-      "start": 5.839,
-      "end": 6.142,
+      "start": 5.607,
+      "end": 5.88,
       "highlight": false
     },
     {
       "text": "lampu",
-      "start": 6.172,
-      "end": 6.475,
+      "start": 5.88,
+      "end": 6.153,
       "highlight": true
     },
     {
       "text": "kecil",
-      "start": 6.505,
-      "end": 6.808,
+      "start": 6.153,
+      "end": 6.426,
       "highlight": false
     },
     {
       "text": "di",
-      "start": 6.838,
-      "end": 6.99,
+      "start": 6.426,
+      "end": 6.562,
       "highlight": false
     },
     {
       "text": "depan",
-      "start": 7.02,
-      "end": 7.323,
+      "start": 6.562,
+      "end": 6.835,
       "highlight": false
     },
     {
       "text": "mulutnya.",
-      "start": 7.353,
-      "end": 7.808,
+      "start": 6.835,
+      "end": 7.368,
       "highlight": false
     },
     {
       "text": "Ikan",
-      "start": 8.578,
-      "end": 8.881,
+      "start": 8.063,
+      "end": 8.31,
       "highlight": false
     },
     {
       "text": "lain",
-      "start": 8.911,
-      "end": 9.062,
+      "start": 8.31,
+      "end": 8.434,
       "highlight": false
     },
     {
       "text": "ngira",
-      "start": 9.092,
-      "end": 9.395,
+      "start": 8.434,
+      "end": 8.681,
       "highlight": false
     },
     {
       "text": "itu",
-      "start": 9.425,
-      "end": 9.728,
+      "start": 8.681,
+      "end": 8.929,
       "highlight": false
     },
     {
       "text": "makanan.",
-      "start": 9.758,
-      "end": 10.213,
+      "start": 8.929,
+      "end": 9.411,
       "highlight": false
     },
     {
       "text": "Begitu",
-      "start": 10.633,
-      "end": 11.087,
+      "start": 9.894,
+      "end": 10.248,
       "highlight": false
     },
     {
       "text": "disentuh,",
-      "start": 11.117,
-      "end": 11.572,
+      "start": 10.248,
+      "end": 10.707,
       "highlight": false
     },
     {
       "text": "hap.",
-      "start": 11.772,
-      "end": 11.923,
+      "start": 11.169,
+      "end": 11.278,
       "highlight": true
     },
     {
       "text": "Giginya",
-      "start": 12.693,
-      "end": 13.148,
+      "start": 12.155,
+      "end": 12.553,
       "highlight": false
     },
     {
       "text": "miring",
-      "start": 13.178,
-      "end": 13.481,
+      "start": 12.553,
+      "end": 12.819,
       "highlight": false
     },
     {
       "text": "ke",
-      "start": 13.511,
-      "end": 13.662,
+      "start": 12.819,
+      "end": 12.951,
       "highlight": false
     },
     {
       "text": "dalam.",
-      "start": 13.692,
-      "end": 13.995,
+      "start": 12.951,
+      "end": 13.296,
       "highlight": false
     },
     {
       "text": "Yang",
-      "start": 14.415,
-      "end": 14.567,
+      "start": 13.688,
+      "end": 13.801,
       "highlight": false
     },
     {
       "text": "udah",
-      "start": 14.597,
-      "end": 14.9,
+      "start": 13.801,
+      "end": 14.028,
       "highlight": false
     },
     {
       "text": "masuk,",
-      "start": 14.93,
-      "end": 15.233,
+      "start": 14.028,
+      "end": 14.322,
       "highlight": false
     },
     {
       "text": "nggak",
-      "start": 15.433,
-      "end": 15.585,
+      "start": 14.569,
+      "end": 14.713,
       "highlight": true
     },
     {
       "text": "bisa",
-      "start": 15.615,
-      "end": 15.918,
+      "start": 14.713,
+      "end": 15.002,
       "highlight": false
     },
     {
       "text": "keluar.",
-      "start": 15.948,
-      "end": 16.251,
+      "start": 15.002,
+      "end": 15.377,
       "highlight": true
     },
     {
       "text": "Lampunya",
-      "start": 17.021,
-      "end": 17.475,
+      "start": 16.294,
+      "end": 16.696,
       "highlight": false
     },
     {
       "text": "bukan",
-      "start": 17.505,
-      "end": 17.808,
+      "start": 16.696,
+      "end": 16.964,
       "highlight": false
     },
     {
       "text": "makanan.",
-      "start": 17.838,
-      "end": 18.293,
+      "start": 16.964,
+      "end": 17.487,
       "highlight": false
     },
     {
       "text": "Lampunya",
-      "start": 18.713,
-      "end": 19.167,
+      "start": 17.876,
+      "end": 18.346,
       "highlight": false
     },
     {
       "text": "bagian",
-      "start": 19.197,
-      "end": 19.5,
+      "start": 18.346,
+      "end": 18.659,
       "highlight": true
     },
     {
       "text": "dari",
-      "start": 19.53,
-      "end": 19.833,
+      "start": 18.659,
+      "end": 18.973,
       "highlight": false
     },
     {
       "text": "si",
-      "start": 19.863,
-      "end": 20.015,
+      "start": 18.973,
+      "end": 19.129,
       "highlight": false
     },
     {
       "text": "pemangsa.",
-      "start": 20.045,
-      "end": 20.499,
+      "start": 19.129,
+      "end": 19.74,
       "highlight": true
     },
     {
       "text": "Di",
-      "start": 21.269,
-      "end": 21.421,
+      "start": 20.539,
+      "end": 20.693,
       "highlight": false
     },
     {
       "text": "keuangan,",
-      "start": 21.451,
-      "end": 21.754,
+      "start": 20.693,
+      "end": 21.002,
       "highlight": false
     },
     {
       "text": "jebakan",
-      "start": 21.954,
-      "end": 22.408,
+      "start": 21.002,
+      "end": 21.465,
       "highlight": false
     },
     {
       "text": "ini",
-      "start": 22.438,
-      "end": 22.742,
+      "start": 21.465,
+      "end": 21.773,
       "highlight": false
     },
     {
       "text": "ada",
-      "start": 22.772,
-      "end": 23.075,
+      "start": 21.773,
+      "end": 22.082,
       "highlight": false
     },
     {
       "text": "namanya:",
-      "start": 23.105,
-      "end": 23.559,
+      "start": 22.082,
+      "end": 22.684,
       "highlight": false
     },
     {
       "text": "skema",
-      "start": 23.759,
-      "end": 24.062,
+      "start": 23.017,
+      "end": 23.475,
       "highlight": true
     },
     {
       "text": "Ponzi.",
-      "start": 24.092,
-      "end": 24.395,
+      "start": 23.475,
+      "end": 24.07,
       "highlight": true
     },
     {
       "text": "Lo",
-      "start": 25.165,
-      "end": 25.317,
+      "start": 24.849,
+      "end": 24.991,
       "highlight": false
     },
     {
       "text": "kira",
-      "start": 25.347,
-      "end": 25.65,
+      "start": 24.991,
+      "end": 25.274,
       "highlight": false
     },
     {
       "text": "ini",
-      "start": 25.68,
-      "end": 25.983,
+      "start": 25.274,
+      "end": 25.557,
       "highlight": false
     },
     {
       "text": "soal",
-      "start": 26.013,
-      "end": 26.164,
+      "start": 25.557,
+      "end": 25.698,
       "highlight": false
     },
     {
       "text": "ikan?",
-      "start": 26.194,
-      "end": 26.497,
+      "start": 25.698,
+      "end": 26.066,
       "highlight": false
     },
     {
       "text": "Lampunya:",
-      "start": 27.267,
-      "end": 27.722,
+      "start": 26.579,
+      "end": 27.157,
       "highlight": false
     },
     {
       "text": "janji",
-      "start": 27.922,
-      "end": 28.225,
+      "start": 27.405,
+      "end": 27.708,
       "highlight": false
     },
     {
       "text": "untung",
-      "start": 28.255,
-      "end": 28.558,
+      "start": 27.708,
+      "end": 28.011,
       "highlight": true
     },
     {
       "text": "tetap",
-      "start": 28.588,
-      "end": 28.891,
+      "start": 28.011,
+      "end": 28.404,
       "highlight": true
     },
     {
       "text": "tiap",
-      "start": 28.921,
-      "end": 29.072,
+      "start": 28.529,
+      "end": 28.681,
       "highlight": false
     },
     {
       "text": "bulan.",
-      "start": 29.102,
-      "end": 29.405,
+      "start": 28.681,
+      "end": 29.075,
       "highlight": false
     },
     {
       "text": "Dan",
-      "start": 29.825,
-      "end": 29.977,
+      "start": 29.544,
+      "end": 29.699,
       "highlight": false
     },
     {
       "text": "awalnya,",
-      "start": 30.007,
-      "end": 30.462,
+      "start": 29.699,
+      "end": 30.303,
       "highlight": false
     },
     {
       "text": "untungnya",
-      "start": 30.662,
-      "end": 31.116,
+      "start": 30.48,
+      "end": 30.846,
       "highlight": false
     },
     {
       "text": "beneran",
-      "start": 31.146,
-      "end": 31.601,
+      "start": 30.846,
+      "end": 31.212,
       "highlight": true
     },
     {
       "text": "dibayar.",
-      "start": 31.631,
-      "end": 31.934,
+      "start": 31.212,
+      "end": 31.687,
       "highlight": true
     },
     {
       "text": "Tapi",
-      "start": 32.704,
-      "end": 33.007,
+      "start": 32.223,
+      "end": 32.469,
       "highlight": false
     },
     {
       "text": "bukan",
-      "start": 33.037,
-      "end": 33.34,
+      "start": 32.469,
+      "end": 32.715,
       "highlight": false
     },
     {
       "text": "dari",
-      "start": 33.37,
-      "end": 33.673,
+      "start": 32.715,
+      "end": 32.961,
       "highlight": false
     },
     {
       "text": "usaha.",
-      "start": 33.703,
-      "end": 34.157,
+      "start": 32.961,
+      "end": 33.441,
       "highlight": false
     },
     {
       "text": "Untung",
-      "start": 34.577,
-      "end": 34.88,
+      "start": 34.014,
+      "end": 34.305,
       "highlight": false
     },
     {
       "text": "member",
-      "start": 34.91,
-      "end": 35.213,
+      "start": 34.305,
+      "end": 34.597,
       "highlight": false
     },
     {
       "text": "lama",
-      "start": 35.243,
-      "end": 35.546,
+      "start": 34.597,
+      "end": 34.888,
       "highlight": false
     },
     {
       "text": "dibayar",
-      "start": 35.576,
-      "end": 35.879,
+      "start": 34.888,
+      "end": 35.326,
       "highlight": false
     },
     {
       "text": "pakai",
-      "start": 35.909,
-      "end": 36.212,
+      "start": 35.326,
+      "end": 35.617,
       "highlight": false
     },
     {
       "text": "setoran",
-      "start": 36.242,
-      "end": 36.697,
+      "start": 35.617,
+      "end": 36.055,
       "highlight": true
     },
     {
       "text": "member",
-      "start": 36.727,
-      "end": 37.03,
+      "start": 36.055,
+      "end": 36.346,
       "highlight": false
     },
     {
       "text": "baru.",
-      "start": 37.06,
-      "end": 37.363,
+      "start": 36.346,
+      "end": 36.725,
       "highlight": true
     },
     {
       "text": "Yang",
-      "start": 38.133,
-      "end": 38.285,
+      "start": 37.224,
+      "end": 37.368,
       "highlight": false
     },
     {
       "text": "dibayar",
-      "start": 38.315,
-      "end": 38.618,
+      "start": 37.368,
+      "end": 37.801,
       "highlight": false
     },
     {
       "text": "pamer,",
-      "start": 38.648,
-      "end": 38.951,
+      "start": 37.801,
+      "end": 38.177,
       "highlight": false
     },
     {
       "text": "member",
-      "start": 39.151,
-      "end": 39.454,
+      "start": 38.379,
+      "end": 38.654,
       "highlight": false
     },
     {
       "text": "baru",
-      "start": 39.484,
-      "end": 39.787,
+      "start": 38.654,
+      "end": 38.929,
       "highlight": false
     },
     {
       "text": "datang.",
-      "start": 39.817,
-      "end": 40.12,
+      "start": 38.929,
+      "end": 39.287,
       "highlight": false
     },
     {
       "text": "Lampunya",
-      "start": 40.54,
-      "end": 40.994,
+      "start": 39.799,
+      "end": 40.266,
       "highlight": false
     },
     {
       "text": "nyala",
-      "start": 41.024,
-      "end": 41.327,
+      "start": 40.266,
+      "end": 40.578,
       "highlight": false
     },
     {
       "text": "pakai",
-      "start": 41.357,
-      "end": 41.66,
+      "start": 40.578,
+      "end": 40.89,
       "highlight": false
     },
     {
       "text": "duit",
-      "start": 41.69,
-      "end": 41.842,
+      "start": 40.89,
+      "end": 41.045,
       "highlight": false
     },
     {
       "text": "mangsanya",
-      "start": 41.872,
-      "end": 42.326,
+      "start": 41.045,
+      "end": 41.513,
       "highlight": true
     },
     {
       "text": "sendiri.",
-      "start": 42.356,
-      "end": 42.811,
+      "start": 41.513,
+      "end": 42.121,
       "highlight": true
     },
     {
       "text": "Masalahnya,",
-      "start": 43.581,
-      "end": 44.187,
+      "start": 42.988,
+      "end": 43.634,
       "highlight": false
     },
     {
       "text": "buat",
-      "start": 44.387,
-      "end": 44.538,
+      "start": 43.963,
+      "end": 44.092,
       "highlight": false
     },
     {
       "text": "bayar",
-      "start": 44.568,
-      "end": 44.72,
+      "start": 44.092,
+      "end": 44.349,
       "highlight": false
     },
     {
       "text": "sepuluh",
-      "start": 44.75,
-      "end": 45.205,
+      "start": 44.349,
+      "end": 44.735,
       "highlight": true
     },
     {
       "text": "persen",
-      "start": 45.235,
-      "end": 45.538,
+      "start": 44.735,
+      "end": 44.992,
       "highlight": true
     },
     {
       "text": "sebulan,",
-      "start": 45.568,
-      "end": 46.022,
+      "start": 44.992,
+      "end": 45.494,
       "highlight": false
     },
     {
       "text": "setorannya",
-      "start": 46.222,
-      "end": 46.828,
+      "start": 45.777,
+      "end": 46.293,
       "highlight": false
     },
     {
       "text": "harus",
-      "start": 46.858,
-      "end": 47.161,
+      "start": 46.293,
+      "end": 46.55,
       "highlight": false
     },
     {
       "text": "nambah",
-      "start": 47.191,
-      "end": 47.494,
+      "start": 46.55,
+      "end": 46.808,
       "highlight": false
     },
     {
       "text": "sepuluh",
-      "start": 47.524,
-      "end": 47.979,
+      "start": 46.808,
+      "end": 47.195,
       "highlight": false
     },
     {
       "text": "persen,",
-      "start": 48.009,
-      "end": 48.312,
+      "start": 47.195,
+      "end": 47.53,
       "highlight": false
     },
     {
       "text": "tiap",
-      "start": 48.512,
-      "end": 48.663,
+      "start": 47.718,
+      "end": 47.884,
       "highlight": false
     },
     {
       "text": "bulan.",
-      "start": 48.693,
-      "end": 48.996,
+      "start": 47.884,
+      "end": 48.315,
       "highlight": false
     },
     {
       "text": "Tiga",
-      "start": 49.416,
-      "end": 49.719,
+      "start": 49.085,
+      "end": 49.376,
       "highlight": false
     },
     {
       "text": "tahun:",
-      "start": 49.749,
-      "end": 50.052,
+      "start": 49.376,
+      "end": 49.754,
       "highlight": false
     },
     {
       "text": "lebih",
-      "start": 50.252,
-      "end": 50.555,
+      "start": 49.998,
+      "end": 50.268,
       "highlight": false
     },
     {
       "text": "dari",
-      "start": 50.585,
-      "end": 50.888,
+      "start": 50.268,
+      "end": 50.537,
       "highlight": false
     },
     {
       "text": "tiga",
-      "start": 50.918,
-      "end": 51.222,
+      "start": 50.537,
+      "end": 50.807,
       "highlight": true
     },
     {
       "text": "puluh",
-      "start": 51.252,
-      "end": 51.555,
+      "start": 50.807,
+      "end": 51.076,
       "highlight": false
     },
     {
       "text": "kali",
-      "start": 51.585,
-      "end": 51.888,
+      "start": 51.076,
+      "end": 51.346,
       "highlight": false
     },
     {
       "text": "lipat.",
-      "start": 51.918,
-      "end": 52.221,
+      "start": 51.346,
+      "end": 51.696,
       "highlight": true
     },
     {
       "text": "Begitu",
-      "start": 52.991,
-      "end": 53.445,
+      "start": 52.38,
+      "end": 52.757,
       "highlight": false
     },
     {
       "text": "member",
-      "start": 53.475,
-      "end": 53.778,
+      "start": 52.757,
+      "end": 53.008,
       "highlight": false
     },
     {
       "text": "baru",
-      "start": 53.808,
-      "end": 54.111,
+      "start": 53.008,
+      "end": 53.259,
       "highlight": false
     },
     {
       "text": "berkurang,",
-      "start": 54.141,
-      "end": 54.596,
+      "start": 53.259,
+      "end": 53.749,
       "highlight": false
     },
     {
       "text": "lampunya",
-      "start": 54.796,
-      "end": 55.25,
+      "start": 53.982,
+      "end": 54.406,
       "highlight": false
     },
     {
       "text": "mati.",
-      "start": 55.28,
-      "end": 55.583,
+      "start": 54.406,
+      "end": 54.774,
       "highlight": true
     },
     {
       "text": "Dan",
-      "start": 56.003,
-      "end": 56.155,
+      "start": 55.252,
+      "end": 55.387,
       "highlight": false
     },
     {
       "text": "duit",
-      "start": 56.185,
-      "end": 56.336,
+      "start": 55.387,
+      "end": 55.523,
       "highlight": false
     },
     {
       "text": "yang",
-      "start": 56.366,
-      "end": 56.518,
+      "start": 55.523,
+      "end": 55.659,
       "highlight": false
     },
     {
       "text": "udah",
-      "start": 56.548,
-      "end": 56.851,
+      "start": 55.659,
+      "end": 55.93,
       "highlight": false
     },
     {
       "text": "masuk,",
-      "start": 56.881,
-      "end": 57.184,
+      "start": 55.93,
+      "end": 56.283,
       "highlight": false
     },
     {
       "text": "nggak",
-      "start": 57.384,
-      "end": 57.535,
+      "start": 56.612,
+      "end": 56.759,
       "highlight": true
     },
     {
       "text": "bisa",
-      "start": 57.565,
-      "end": 57.868,
+      "start": 56.759,
+      "end": 57.052,
       "highlight": false
     },
     {
       "text": "keluar.",
-      "start": 57.898,
-      "end": 58.202,
+      "start": 57.052,
+      "end": 57.433,
       "highlight": true
     },
     {
       "text": "Tahun",
-      "start": 58.972,
-      "end": 59.275,
+      "start": 58.335,
+      "end": 58.606,
       "highlight": false
     },
     {
       "text": "dua",
-      "start": 59.305,
-      "end": 59.456,
+      "start": 58.606,
+      "end": 58.742,
       "highlight": false
     },
     {
       "text": "ribu",
-      "start": 59.486,
-      "end": 59.789,
+      "start": 58.742,
+      "end": 59.013,
       "highlight": false
     },
     {
       "text": "dua",
-      "start": 59.819,
-      "end": 59.971,
+      "start": 59.013,
+      "end": 59.148,
       "highlight": false
     },
     {
       "text": "puluh",
-      "start": 60.001,
-      "end": 60.304,
+      "start": 59.148,
+      "end": 59.419,
       "highlight": false
     },
     {
       "text": "dua",
-      "start": 60.334,
-      "end": 60.485,
+      "start": 59.419,
+      "end": 59.555,
       "highlight": false
     },
     {
       "text": "aja,",
-      "start": 60.515,
-      "end": 60.818,
+      "start": 59.555,
+      "end": 59.907,
       "highlight": false
     },
     {
       "text": "kerugian",
-      "start": 61.018,
-      "end": 61.473,
+      "start": 60.093,
+      "end": 60.475,
       "highlight": false
     },
     {
       "text": "dari",
-      "start": 61.503,
-      "end": 61.806,
+      "start": 60.475,
+      "end": 60.729,
       "highlight": false
     },
     {
       "text": "investasi",
-      "start": 61.836,
-      "end": 62.442,
+      "start": 60.729,
+      "end": 61.237,
       "highlight": false
     },
     {
       "text": "ilegal,",
-      "start": 62.472,
-      "end": 62.926,
+      "start": 61.237,
+      "end": 61.733,
       "highlight": false
     },
     {
       "text": "salah",
-      "start": 63.126,
-      "end": 63.429,
+      "start": 61.949,
+      "end": 62.2,
       "highlight": false
     },
     {
       "text": "satunya",
-      "start": 63.459,
-      "end": 63.914,
+      "start": 62.2,
+      "end": 62.577,
       "highlight": false
     },
     {
       "text": "skema",
-      "start": 63.944,
-      "end": 64.247,
+      "start": 62.577,
+      "end": 62.828,
       "highlight": false
     },
     {
       "text": "ini:",
-      "start": 64.277,
-      "end": 64.58,
+      "start": 62.828,
+      "end": 63.154,
       "highlight": false
     },
     {
       "text": "seratus",
-      "start": 64.78,
-      "end": 65.235,
+      "start": 63.53,
+      "end": 64.099,
       "highlight": true
     },
     {
       "text": "dua",
-      "start": 65.265,
-      "end": 65.416,
+      "start": 64.099,
+      "end": 64.289,
       "highlight": false
     },
     {
       "text": "puluh",
-      "start": 65.446,
-      "end": 65.749,
+      "start": 64.289,
+      "end": 64.669,
       "highlight": false
     },
     {
       "text": "triliun",
-      "start": 65.779,
-      "end": 66.082,
+      "start": 64.669,
+      "end": 65.049,
       "highlight": false
     },
     {
       "text": "rupiah.",
-      "start": 66.112,
-      "end": 66.415,
+      "start": 65.049,
+      "end": 65.543,
       "highlight": true
     },
     {
       "text": "Kalau",
-      "start": 67.185,
-      "end": 67.488,
+      "start": 66.472,
+      "end": 66.778,
       "highlight": false
     },
     {
       "text": "ada",
-      "start": 67.518,
-      "end": 67.821,
+      "start": 66.778,
+      "end": 67.083,
       "highlight": false
     },
     {
       "text": "yang",
-      "start": 67.851,
-      "end": 68.003,
+      "start": 67.083,
+      "end": 67.236,
       "highlight": false
     },
     {
       "text": "janjiin",
-      "start": 68.033,
-      "end": 68.336,
+      "start": 67.236,
+      "end": 67.541,
       "highlight": false
     },
     {
       "text": "untung",
-      "start": 68.366,
-      "end": 68.669,
+      "start": 67.541,
+      "end": 67.847,
       "highlight": false
     },
     {
       "text": "tetap",
-      "start": 68.699,
-      "end": 69.002,
+      "start": 67.847,
+      "end": 68.152,
       "highlight": false
     },
     {
       "text": "tiap",
-      "start": 69.032,
-      "end": 69.183,
+      "start": 68.152,
+      "end": 68.305,
       "highlight": false
     },
     {
       "text": "bulan,",
-      "start": 69.213,
-      "end": 69.516,
+      "start": 68.305,
+      "end": 68.702,
       "highlight": false
     },
     {
       "text": "tanya",
-      "start": 69.716,
-      "end": 70.019,
+      "start": 69.031,
+      "end": 69.335,
       "highlight": false
     },
     {
       "text": "satu",
-      "start": 70.049,
-      "end": 70.352,
+      "start": 69.335,
+      "end": 69.639,
       "highlight": false
     },
     {
       "text": "hal:",
-      "start": 70.382,
-      "end": 70.534,
+      "start": 69.639,
+      "end": 69.836,
       "highlight": false
     },
     {
       "text": "duitnya",
-      "start": 70.734,
-      "end": 71.037,
+      "start": 70.312,
+      "end": 70.616,
       "highlight": true
     },
     {
       "text": "dari",
-      "start": 71.067,
-      "end": 71.37,
+      "start": 70.616,
+      "end": 70.921,
       "highlight": false
     },
     {
       "text": "mana?",
-      "start": 71.4,
-      "end": 71.703,
+      "start": 70.921,
+      "end": 71.316,
       "highlight": true
     }
   ],
   "cues": {
-    "hook": 0.15,
-    "lure": 4.277,
-    "bait": 8.578,
-    "teeth": 12.693,
-    "twist": 17.021,
-    "name": 21.269,
-    "mirror": 25.165,
-    "light": 27.267,
-    "source": 32.704,
-    "feed": 38.133,
-    "math": 43.581,
-    "dark": 52.991,
-    "proof": 58.972,
-    "question": 67.185
-  },
-  "timing": "ESTIMATE (no voice yet): 6.6 syllables/s, not measured"
+    "hook": 0.144,
+    "lure": 4.067,
+    "bait": 8.063,
+    "teeth": 12.155,
+    "twist": 16.294,
+    "name": 20.539,
+    "mirror": 24.849,
+    "light": 26.579,
+    "source": 32.223,
+    "feed": 37.224,
+    "math": 42.988,
+    "dark": 52.38,
+    "proof": 58.335,
+    "question": 66.472
+  }
 }
