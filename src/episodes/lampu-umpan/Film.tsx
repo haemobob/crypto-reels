@@ -49,7 +49,7 @@ const along = (pts: P[], t: number): P => {
 // The world: where things are
 
 const FISH: P = [430, 1000];
-const SNAP1 = 18;
+export const SNAP1 = 18;
 const E0: P = add(FISH, escaLocal(0));
 const PHONE: P = [E0[0] + 2, E0[1] + 38];
 const PW = 84;
@@ -70,7 +70,7 @@ const gridAt = (k: number): P => [G0[0] + (k % GCOLS) * GP + GP / 2, G0[1] - Mat
 /** Months of the SIMULASI (0 -> 12 -> 36) and the deposit base it needs (10 people at the start, x1,1 a month). */
 const monthAt = (f: number) => (win(f, T.math, T.proof) ? (f < T.nambah ? 0 : f < T.tahun0 ? 12 * ramp(f, T.nambah, T.tiga0, (t) => t) : 12 + 24 * ramp(f, T.tahun0, T.lipat, ease.in)) : 0);
 /** The grid holds until here, then the camera whips back to the fish (12 frames before "lampunya"). */
-const GRID_OUT = Math.min(T.berkurang + 12, T.lampunya4 - 12);
+export const GRID_OUT = Math.min(T.berkurang + 12, T.lampunya4 - 12);
 const needAt = (f: number) => Math.round(10 * Math.pow(1.1, monthAt(f)));
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -243,23 +243,23 @@ const Arrow = ({a, b, color, z, o = 1, bar = 0}: {a: P; b: P; color: string; z: 
 
 type Dep = {at: number; from: number};
 type Pay = {at: number; to: P};
-const DEPOSITS: Dep[] = [
+export const DEPOSITS: Dep[] = [
   {at: T.setoran, from: 0},
   {at: T.datang1 - 4, from: 1},
   {at: T.datang1 + 10, from: 2},
   {at: T.lampunya3 + 2, from: 3},
   {at: T.nyala + 6, from: 4},
 ];
-const PAYOUTS: Pay[] = [
+export const PAYOUTS: Pay[] = [
   {at: T.baru0 + 4, to: OLD[1]},
   {at: T.pamer + 18, to: OLD[2]},
   {at: T.lampunya3 + 14, to: OLD[0]},
   {at: T.duit0 + 6, to: NEW[0]},
   {at: T.mangsanya1 + 14, to: OLD[1]},
 ];
-const DEP_DUR = 26;
-const PAY_DUR = 34;
-const arrive = (i: number) => (i === 0 ? T.untung1 : [T.member2 - 8, T.member2 + 2, T.member2 + 12, T.datang1 + 8][i - 1]);
+export const DEP_DUR = 26;
+export const PAY_DUR = 34;
+export const arrive = (i: number) => (i === 0 ? T.untung1 : [T.member2 - 8, T.member2 + 2, T.member2 + 12, T.datang1 + 8][i - 1]);
 const depPath = (from: P): P[] => [add(from, [0, -40]), [1000, 1290], [800, 1210], [730, 1066], MOUTH, STOM];
 const payPath = (to: P): P[] => [STOM, ROD_W[0], ...ROD_W.slice(1), PHONE, add(to, [0, -40])];
 const landed = (f: number) => PAYOUTS.filter((p) => f >= p.at + PAY_DUR).length;
@@ -273,7 +273,7 @@ const paidAt = (pos: P, f: number) => {
 // ---------------------------------------------------------------------------------------------------------------
 // The world
 
-const FableWorld = ({f, z}: {f: number; z: number}) => {
+export const FableWorld = ({f, z}: {f: number; z: number}) => {
   const pos = fishPos(f);
   const e = escaAt(f);
   const m = mirrorAt(f);

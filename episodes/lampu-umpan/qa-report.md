@@ -30,8 +30,10 @@ Visual-quality audit result: PENDING
 - [x] The viewer would feel the video delivered what it promised
 - [x] No follow/save/share request; the payoff is the last content beat
 
-### Retention ladder (estimated)
-- [x] 0.6 s snap · 4 s the lure revealed · 11 s "hap" · 14 s inward teeth · 18 s twist · 21 s name (Ponzi photo, 1920) · 24 s mirror · 27 s "beneran dibayar" · 31 s new members pay old · 36 s the payout is the light · 41 s "Masalahnya" + ×3 / ×31 · 50 s the light dies · 56 s Rp2,54 T → Rp120,79 T · 64 s the question. A reveal every 3–7 s.
+### Retention ladder (measured from captions.json, real take)
+- [x] 0.6 s the snap · 4.1 s the lure explained · 11.2 s "hap" · 12.2 s the inward teeth (x-ray) · 16.3 s the twist "Lampunya bukan makanan" · 20.5 s the dive into the light, 23.5 s "Skema Ponzi" (1915 portrait, 1920 promise) · 24.9 s the mirror (fish → people, bulb → phone) · 30.3 s "untungnya beneran dibayar" · 32.2 s "bukan dari usaha" (Rp0) · 34.9 s old members paid from new members' deposits · 37.2 s showing off brings more; 40.9 s the light runs on its prey's money · 43.0 s "Masalahnya" + ×1 → ×3,1 at 49.1 s → ×30,9 at 51.3 s · 54.4 s the light dies · 56.6 s "nggak bisa keluar" · 58.3 s 2022 → Rp120,79 T at 63.5–65.0 s · 66.5 s the question → 70.3 s "duitnya dari mana?". The longest gap between reveals is 5.4 s (24.9 → 30.3 s, which carries the morph and the push to the phone).
+- [x] Re-hooks: "Masalahnya, …" at 43.0 s (paid at 51.3 s, ×30) and "Di keuangan, jebakan ini ada namanya" at 20.5 s (paid at 23.5 s).
+- [x] Cold-open checkpoints on the real timing: headline and lit lure at frame 0, the snap at 0.6 s; the trap explained 4.1–11.2 s; the inward teeth answer at 12.2 s; the real anchor (1915 portrait) at 21 s, as accepted at Gate 1.
 - [x] Specific bridges ("Masalahnya, buat bayar sepuluh persen sebulan…"), no generic ones
 - [x] No second intro; caveats at the claim (SIMULASI on the maths, "salah satunya" on the OJK figure)
 - [x] Final frame echoes the first (the light in the dark, now refused)
@@ -40,7 +42,7 @@ Visual-quality audit result: PENDING
 - [ ] Hook's promised consequence cannot be supported — NO
 - [ ] First frame lacks an understandable subject/stake — NO
 - [ ] Opening is only an animated logo or meaningless 3D — NO
-- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s — **YES by design**: the format exception the user accepted for the pilot; the first real asset is the 1920 Ponzi photo at ~21 s
+- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s — **YES by design**: the format exception the user accepted for the pilot; the first real asset is the 1915 Ponzi portrait (Library of Congress) at 21 s
 - [ ] No tangible proof or educational return by ~8–12 s — NO
 - [ ] Script repeats context or pads with generic questions — NO
 - [ ] Animation is a deck of disconnected diagrams, not a causal story — NO (one light, one mouth, from the first frame to the last)
