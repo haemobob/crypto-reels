@@ -1,46 +1,39 @@
-[hushed] Ulat-ulat ini muter tujuh hari. Padahal makanannya cuma sejengkal.
+Ulat-ulat ini muter tujuh hari. Padahal makanannya cuma sejengkal.
 
-[calm] Ulat pinus jalan berbaris, ngikutin benang sutra ulat di depannya.
+Ulat pinus jalan berbaris, ngikutin benang sutra ulat di depannya.
 
-[calm] Di pot milik ilmuwan Jean-Henri Fabre, barisannya nyambung jadi lingkaran.
+Di pot milik ilmuwan Jean-Henri Fabre, barisannya nyambung jadi lingkaran.
 
-[quiet] Sekarang nggak ada pemimpin. Kepala... ngikutin ekor.
+Sekarang nggak ada pemimpin. Kepala ngikutin ekor.
 
-[slow] Tiga ratus tiga puluh lima putaran. Makanannya nggak disentuh.
+Tiga ratus tiga puluh lima putaran. Makanannya nggak disentuh.
 
-[serious] Nggak ada ulat yang salah. Justru karena semua ngikutin... mereka muter.
+Nggak ada ulat yang salah. Justru karena semua ngikutin, mereka muter.
 
-[matter-of-fact] Di ekonomi, ini ada namanya: information cascade. Ikut yang di depan, nggak pakai info sendiri.
+Di ekonomi, ini ada namanya: information cascade. Ikut yang di depan, nggak pakai info sendiri.
 
-[knowing] Lo kira ini soal ulat?
+Lo kira ini soal ulat?
 
-[calm] Sejuta orang beli koin yang sama. Kelihatannya, sejuta alasan.
+Sejuta orang beli koin yang sama. Kelihatannya, sejuta alasan.
 
-[plain] Padahal begitu orang mulai niru, isinya bisa cuma info beberapa orang paling depan.
+Padahal begitu orang mulai niru, isinya bisa cuma info beberapa orang paling depan.
 
-[serious] Makanya antrian kayak gini gampang bubar.
+Makanya antrian kayak gini gampang bubar.
 
-[calm] Dua ribu dua puluh satu, tahun Bitcoin cetak rekor, transaksi kripto Indonesia naik tiga belas kali lipat. Setahun kemudian, anjlok enam puluh empat persen.
+Dua ribu dua puluh satu, tahun Bitcoin cetak rekor, transaksi kripto Indonesia naik tiga belas kali lipat. Setahun kemudian, anjlok enam puluh empat persen.
 
-[warm] Ulat Fabre baru bisa turun waktu tiga-empat ekor keluar jalur. Sisanya ikut pulang.
+Ulat Fabre baru bisa turun waktu tiga-empat ekor keluar jalur. Sisanya ikut pulang.
 
-[warm] Jadi sebelum beli, tanya satu hal: kalau antriannya bubar, alasan lo masih ada?
+Jadi sebelum beli, tanya satu hal: kalau antriannya bubar, alasan lo masih ada?
 
 ----------------------------------------------------------------
 PRONUNCIATION NOTES (not part of the text to paste)
-Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured (same as Genggam Rugi and Lampu Umpan) · Stability: Natural · no CAPS · target ~74–76 s raw (≈ 67–69 s after 1.1×)
-- Pace: a storyteller at night, like the last two. The fable (first six paragraphs) is quiet and close; let each sentence be a picture.
-- "muter tujuh hari": even; "sejengkal" lands soft at the end, as a small surprise.
+Model: Eleven v3 · Voice: Zephlyn – Calm Neutral and Measured · Stability: Natural · no CAPS · no audio tags · target ~74–76 s raw (≈ 67–69 s after 1.1×)
+- Delivery: a normal speaking voice at full volume, clear and conversational, like explaining something to a friend. No whispering, no hushed or eerie storytelling. If a take comes out breathy or whispered, regenerate it.
 - Jean-Henri Fabre: French, "zhang ong-ri fa-bre" (soft "zh", short final "e"). If v3 says it the English way, regenerate that paragraph.
-- "Kepala... ngikutin ekor.": a small breath after "Kepala".
-- "Tiga ratus tiga puluh lima putaran": slow and counted, as if reading a number off a page.
-- "Justru karena semua ngikutin... mereka muter.": the twist; leave a real breath after "muter."
-- information cascade: English, "in-for-MEY-shen kes-KEYD". Clear, not rushed; it's the name card.
-- "Lo kira ini soal ulat?": the turn of the video. A small knowing smile, then a beat of silence.
-- From "Sejuta orang beli…" on: clear and plain, a friend explaining. No alarm, no hype.
-- "beberapa orang paling depan": let "paling depan" land.
-- "Makanya antrian kayak gini gampang bubar.": short and firm.
+- information cascade: English, "in-for-MEY-shen kes-KEYD". Clear, not rushed.
+- "Tiga ratus tiga puluh lima putaran": counted clearly.
 - "tiga belas kali lipat" and "enam puluh empat persen": level, let both numbers land.
-- "tiga-empat ekor": "tiga, empat ekor", one small step between the numbers.
+- "tiga-empat ekor": "tiga, empat ekor".
 - lo: casual "you", short "lo".
-- Last line: a real question; let "alasan lo masih ada?" rise and stop.
+- Last line: a real question; "alasan lo masih ada?" rises at the end.
