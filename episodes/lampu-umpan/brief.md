@@ -1,10 +1,10 @@
 # Visual brief — lampu-umpan
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework**: Remotion (house default; flat SVG world like the pilot `genggam-rugi`).
+- **Visual subject** and why it is the most relevant: the deep-sea anglerfish, drawn from the real animal (Wikipedia "Anglerfish"; UTMSI "Bright Lure"): a light that looks like food and is part of the predator. That is exactly the Ponzi mechanism (the "profit" that attracts new money is paid with the new money), so the fish carries the whole film; Charles Ponzi's real 1915 photo names it; OJK's figure proves the scale.
+- **Visual concept**: *the light is the bait and it runs on its prey*. One glowing blue bulb travels the whole film: lure → shrimp the prey imagines → light running down the rod into the head → (dive through it) name card → phone promising 10% → lit by the dots of new members' deposits → dies → the same light the last fish turns away from.
+- **Different from recent episodes** (reference/episode-visual-log.md): genggam-rugi was a night forest on land with a coconut and hands; this is an underwater world with no ground characters, an x-ray of a body, money drawn as dots travelling through an organism, and a crowd grid (ISOTYPE) for the maths. Kept from the pilot on purpose (series continuity, "Project Analogy Storytelling"): the flat outline look, the blue-only bait, the camera rig, the fable → name → mirror order.
+- **Opening asset hierarchy level**: level 5 (drawn) for 0–21 s, as approved at Gate 1 (format exception, same as the pilot): NOAA's public-domain anglerfish photos are dead specimens on a tray and no licensed footage of a lit lure was available. Real assets: Charles Ponzi, LoC 1915 (level 1, ~22 s); OJK figure (level 3, ~60 s).
+- **Visual nouns**: anglerfish (jaw, inward teeth, rod, bulb), small silver prey, imagined shrimp, phone with "Profit tetap 10% tiap bulan" (ILUSTRASI), ISOTYPE people (member lama / member baru), blue money dots, the stomach pool (x-ray), an empty "hasil usaha" factory with Rp0, a grid of people (SIMULASI ×30,9), "Penarikan ditunda".
+- **Polarity chapters** (by meaning): one dark world throughout (the deep sea is the argument: you only see what the light shows you). The name card is the one bright moment (inside the light). No off-white chapter.
+- **Hero move(s)**: the dive through the bulb into the name card and back out to the mirror (21–27 s); the crowd outgrowing the frame (44–52 s).
