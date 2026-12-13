@@ -139,8 +139,10 @@ const KEYS: CK[] = [
   {f: T.source, x: 878, y: 960, z: 1.86},
   // the machine: fish, phone, members
   {f: T.source + 22, x: 714, y: 1050, z: 1.08, e: 'out'},
-  {f: T.lampunya3 - 2, x: 718, y: 1047, z: 1.09},
-  {f: T.lampunya3 + 8, x: 690, y: 1028, z: 1.17, e: 'out'},
+  {f: T.feed - 1, x: 716, y: 1049, z: 1.085},
+  {f: T.feed + 10, x: 760, y: 1018, z: 1.2, e: 'out'},
+  {f: T.lampunya3 - 2, x: 764, y: 1016, z: 1.22},
+  {f: T.lampunya3 + 10, x: 690, y: 1028, z: 1.17, e: 'out'},
   {f: T.math, x: 694, y: 1026, z: 1.19},
   // carry the members into the grid, then the grid outgrows the frame
   {f: T.math + 26, x: G0[0] + 260, y: G0[1] - 130, z: 1.35, mb: 0.4},
@@ -272,7 +274,8 @@ export const PAYOUTS: Pay[] = [
 export const DEP_DUR = 26;
 export const PAY_DUR = 34;
 export const arrive = (i: number) => (i === 0 ? T.untung1 : [T.member2 - 8, T.member2 + 2, T.member2 + 12, T.datang1 + 8][i - 1]);
-const depPath = (from: P): P[] => [add(from, [0, -40]), [1000, 1290], [800, 1210], [730, 1066], MOUTH, STOM];
+// runs between the "member lama" and "setoran" labels, never across them
+const depPath = (from: P): P[] => [add(from, [0, -40]), [1012, 1281], [800, 1281], [730, 1066], MOUTH, STOM];
 const payPath = (to: P): P[] => [STOM, ROD_W[0], ...ROD_W.slice(1), PHONE, add(to, [0, -40])];
 const landed = (f: number) => PAYOUTS.filter((p) => f >= p.at + PAY_DUR).length;
 const paidAt = (pos: P, f: number) => {
@@ -468,7 +471,7 @@ export const FableWorld = ({f, z}: {f: number; z: number}) => {
         PAYOUTS.map((p, i) => (f >= p.at && f < p.at + PAY_DUR ? <Dot key={`p${i}`} p={along(payPath(p.to), ramp(f, p.at, p.at + PAY_DUR, ease.inOut))} /> : null))}
       {win(f, T.source, T.math) && (
         <g>
-          <Tag at={[936, 1250]} z={z} size={32} o={ramp(f, T.lama - 6, T.lama + 4)}>member lama</Tag>
+          <Tag at={[905, 1250]} z={z} size={32} o={ramp(f, T.lama - 6, T.lama + 4)}>member lama</Tag>
           <Tag at={[1040, 845]} z={z} size={32} o={ramp(f, T.baru0 - 6, T.baru0 + 4) * (1 - ramp(f, T.pamer - 12, T.pamer - 5))}>member baru</Tag>
           <Tag at={[900, 1332]} z={z} size={34} color={colors.light} o={ramp(f, T.setoran + 4, T.setoran + 12)}>setoran</Tag>
         </g>
@@ -548,9 +551,10 @@ const NameCard = ({f}: {f: number}) => {
 // Words: headline zone under the micro caption
 
 const shadow = '0 4px 18px rgba(0,0,0,0.75)';
-const Head = ({f, a, b, top = 470, children}: {f: number; a: number; b: number; top?: number; children: ReactNode}) => {
+const Head = ({f, a, b, top = 470, cutOut = false, children}: {f: number; a: number; b: number; top?: number; cutOut?: boolean; children: ReactNode}) => {
   const t = ramp(f, a, a + 10);
-  const o = t * (1 - ramp(f, b - 6, b, ease.in));
+  // cutOut: the line leaves on the picture's hard cut instead of fading just before it
+  const o = t * (cutOut ? (f < b ? 1 : 0) : 1 - ramp(f, b - 6, b, ease.in));
   if (o <= 0.01) return null;
   return <div style={{position: 'absolute', left: 90, right: 90, top, textAlign: 'center', opacity: o, transform: `translateY(${(1 - t) * 34}px)`, filter: t < 1 ? `blur(${(1 - t) * 8}px)` : undefined}}>{children}</div>;
 };
@@ -639,7 +643,7 @@ export const Film = () => {
         <div style={{...subType, fontSize: 32}}>{f < T.nambah ? 'bayar 10% tiap bulan, tanpa usaha' : 'setoran yang dibutuhkan'}</div>
       </Head>
       {/* 13 the proof (OJK) */}
-      <Head f={f} a={T.tahun1 - 2} b={T.question} top={452}>
+      <Head f={f} a={T.tahun1 - 2} b={T.question} top={452} cutOut>
         <div style={{fontFamily: fonts.heading, fontWeight: 800, fontSize: 96, color: colors.text, lineHeight: 1, textShadow: shadow}}>
           {f < T.seratus - 2 ? <span>2022</span> : <span style={{color: RED}}>Rp{comma(rupiah, 2)}<span style={{fontSize: 60}}> triliun</span></span>}
         </div>
