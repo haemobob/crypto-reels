@@ -33,10 +33,12 @@ import cetakUang from './cetak-uang';
 import limaCandle from './lima-candle';
 import gajiMasuk from './gaji-masuk';
 import genggamRugi from './genggam-rugi';
+import lampuUmpan from './lampu-umpan';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'lampu-umpan': lampuUmpan,
   'genggam-rugi': genggamRugi,
   'gaji-masuk': gajiMasuk,
   'lima-candle': limaCandle,

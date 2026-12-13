@@ -1,0 +1,17 @@
+# DRAFT for Gate 1 (13 Dec 2026). Bahasa Indonesia.
+# Format: Project Analogy Storytelling #2 (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> mechanism -> proof -> one question.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every number: sources.md.
+[[hook]] *Ikan* ini nggak ngejar mangsa. Mangsanya yang *datang sendiri*.
+[[lure]] Di laut dalam yang gelap, dia gantung *lampu* kecil di depan mulutnya.
+[[bait]] Ikan lain ngira itu makanan. Begitu disentuh, *hap*.
+[[teeth]] Giginya miring ke dalam. Yang udah masuk, *nggak bisa keluar*.
+[[twist]] Lampunya bukan makanan. Lampunya *bagian dari si pemangsa*. [[pause:0.6]]
+[[name]] Di keuangan, jebakan ini ada namanya: *skema Ponzi*.
+[[mirror]] Lo kira ini soal ikan?
+[[light]] Lampunya: janji *untung tetap* tiap bulan. Dan awalnya, untungnya *beneran dibayar*.
+[[source]] Tapi bukan dari usaha. Untung member lama dibayar pakai *setoran member baru*.
+[[feed]] Yang dibayar pamer, member baru datang. Lampunya nyala pakai duit *mangsanya sendiri*.
+[[math]] Masalahnya, buat bayar *sepuluh persen* sebulan, setorannya harus nambah sepuluh persen, tiap bulan. Tiga tahun: lebih dari *tiga puluh kali lipat*.
+[[dark]] Begitu member baru berkurang, lampunya *mati*. Dan duit yang udah masuk, *nggak bisa keluar*.
+[[proof]] Tahun dua ribu dua puluh dua aja, kerugian dari investasi ilegal, salah satunya skema ini: *seratus dua puluh triliun rupiah*.
+[[question]] Kalau ada yang janjiin untung tetap tiap bulan, tanya satu hal: *duitnya dari mana?*
