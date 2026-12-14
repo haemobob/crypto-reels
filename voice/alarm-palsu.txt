@@ -1,0 +1,49 @@
+[curious] Burung ini ngerebut makanan meerkat tanpa nyentuh. Cukup satu teriakan.
+
+[matter-of-fact] Di Kalahari, drongo ikut meerkat cari makan. Kalau elang datang, dia teriak, semua lari.
+
+[serious] Tapi kalau ada meerkat dapat kalajengking, drongo teriak juga. Padahal langitnya kosong.
+
+[matter-of-fact] Meerkatnya lari. Makanannya ditinggal. Drongo yang makan.
+
+[intrigued] Kalau suaranya nggak mempan, dia ganti suara. Kadang, suara alarm korbannya sendiri.
+
+[thoughtful] Bohongnya laku, karena teriakannya sering beneran. Lebih dari seperlima makanan drongo dari teriakan palsu.
+
+[confident] Di dunia investasi, ini ada namanya: FUD. Fear, uncertainty, doubt. Bikin takut, biar lo lepas barang lo.
+
+[playful] Lo kira ini soal meerkat?
+
+[matter-of-fact] Maret dua ribu empat belas, beredar kabar bank sentral China bakal stop transaksi Bitcoin. Setengah jam, harga di bursa China turun tujuh persen. Lalu beritanya ditarik.
+
+[emphatic] Suaranya juga bisa ganti: bukan "bahaya", tapi "buruan". Januari dua ribu dua puluh empat, kabar ETF Bitcoin disetujui keluar dari akun resmi SEC. Akunnya dibobol.
+
+[warm] Meerkat yang kebanyakan ditipu, lama-lama berhenti lari. Padahal, elangnya kadang beneran datang.
+
+[curious] Jadi tiap ada kabar yang bikin lo buru-buru jual atau beli, tanya satu hal: elangnya beneran ada, atau cuma suaranya?
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · use the same voice and settings as your last take (ikut-depan) · Stability: Natural · no CAPS · target ~68–72 s raw
+- Delivery: a normal speaking voice at full volume, clear and conversational, like a friend telling a true story. No whispering, no hushed or quiet reading. If a take comes out breathy or whispered, regenerate it.
+- Intonation, paragraph by paragraph:
+  - hook: curious and a little amazed; "tanpa nyentuh" lands, then a short stop before "Cukup satu teriakan."
+  - the guard: plain and easy, telling a fact.
+  - the fake call: serious; a short stop before "Padahal langitnya kosong."
+  - the theft: three short sentences, each with its own beat.
+  - the switch: intrigued, as if revealing a trick; "korbannya sendiri" stressed.
+  - the twist: thoughtful; "sering beneran" stressed; "seperlima" clear.
+  - the name: confident; "FUD" is the key word, then the three English words spelled out slowly.
+  - "Lo kira ini soal meerkat?": light, a small smile; a beat of silence after it.
+  - the 2014 case: level and clear; "tujuh persen" and "ditarik" land.
+  - the 2024 case: emphatic on "buruan" and "akun resmi"; "dibobol" lands at the end.
+  - the callback: warm, slower.
+  - the last line: a real question; "atau cuma suaranya?" rises at the end.
+- meerkat: "mir-ket".
+- drongo: "drong-go".
+- Kalahari: "ka-la-ha-ri".
+- FUD: one word, "fad" (rhymes with "mad"), not spelled out.
+- fear, uncertainty, doubt: English, "fir, an-SER-ten-ti, daut".
+- ETF: "e-te-ef".
+- SEC: "es-i-si".
+- lo: casual "you", short "lo".
