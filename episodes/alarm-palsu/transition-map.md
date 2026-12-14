@@ -1,6 +1,6 @@
 # Transition map — alarm-palsu
 
-Every seam has a cause on screen. Kinds used: match cut, hard cut, tilt, zoom through, morph in place, whip (5 kinds plus camera moves inside shots). Hard cuts between beats: 7 of 18 seams.
+Every seam has a cause on screen. Kinds used: match cut, hard cut, tilt, zoom through, morph in place, whip (5 kinds plus camera moves inside shots). Hard cuts between beats: 7 of 18 seams (plus two cuts inside the question beat: the cut-in to the meerkat and back).
 
 | Boundary | Outgoing composition | Incoming composition | Why they connect | Transition type | Trigger word/frame | Sound cue | QA midframe |
 |---|---|---|---|---|---|---|---|
@@ -24,6 +24,8 @@ Every seam has a cause on screen. Kinds used: match cut, hard cut, tilt, zoom th
 | 16 → 17 | "BURUAN!" bubble | SEC card | The real case of "buruan" | Whip right | "ETF" | whip | 16 |
 | 17 → 18 | SEC card | Dusk desert | Back to the meerkats, later | Hard cut | "Meerkat" | — | 17 |
 | 18 → 19 | Dusk, the real hawk | The question tableau | The check | Hard cut | "Jadi" | — | 18 |
+| 19 (inside) | Wide, the dashed hawk | Close on the meerkat holding its food | The one who decides | Hard cut in | "tanya" | — | f2060 |
+| 19 (inside) | Close on the meerkat | Wide: sky and sand | Where to look for the proof | Hard cut out | "ada" | — | f2118 |
 
 ## Test
-Review last 3 frames of outgoing shot, transition midpoint, first 3 frames of incoming shot after the real take is aligned. Motion NOT REVIEWED at Gate 2 (stills only).
+Review last 3 frames of outgoing shot, transition midpoint, first 3 frames of incoming shot Checked on the final render: 52 seam frames (before/mid/after) from the MP4, 14 Dec 2026. Motion NOT REVIEWED by eye (pace gate and stills only).

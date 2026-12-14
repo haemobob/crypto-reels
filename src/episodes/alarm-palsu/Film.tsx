@@ -270,7 +270,7 @@ const KEYS: CK[] = [
   // the drawn drongo, close; on "teriakan" pull back to the meerkats below
   {f: T.cukup, x: 640, y: 1060, z: 2.4, cut: true},
   {f: T.teriakan0 - 2, x: 632, y: 1068, z: 2.3},
-  {f: Math.min(T.teriakan0 + 26, T.guard - 4), x: 520, y: 1270, z: 1.35, e: 'out'},
+  {f: Math.min(T.teriakan0 + 26, T.guard - 4), x: 520, y: 1270, z: 1.35, e: 'out', mb: 0.3},
   {f: T.guard - 1, x: 516, y: 1276, z: 1.33},
   // the guard: wide, a real hawk, the shadow, everyone dives
   {f: T.guard, x: 450, y: 1250, z: 1.0, cut: true},
@@ -279,7 +279,9 @@ const KEYS: CK[] = [
   {f: T.fake - 1, x: 446, y: 1252, z: 0.98},
   // the fake: the scorpion, then the drongo and the sky, then the empty sand
   {f: T.fake, x: 500, y: 1360, z: 2.2, cut: true},
-  {f: T.teriak1 - 1, x: 506, y: 1356, z: 2.35},
+  {f: T.kalajengking - 3, x: 502, y: 1358, z: 2.24},
+  {f: T.kalajengking + 9, x: 520, y: 1330, z: 2.7, e: 'out', mb: 0.4},
+  {f: T.teriak1 - 1, x: 522, y: 1328, z: 2.76},
   {f: T.teriak1, x: 640, y: 1000, z: 1.35, cut: true},
   {f: T.padahal0, x: 620, y: 990, z: 1.32},
   {f: T.kosong + 2, x: 612, y: 986, z: 1.3},
@@ -299,10 +301,10 @@ const KEYS: CK[] = [
   {f: T.twist - 1, x: CLOSE_D[0] - 10, y: CLOSE_D[1], z: 2.62},
   // the twist: wide, hawks with shadows, again and again
   {f: T.twist, x: 500, y: 1160, z: 0.74, cut: true},
-  {f: T.lebih - 1, x: 510, y: 1170, z: 0.78},
+  {f: T.lebih - 1, x: 530, y: 1176, z: 0.83},
   // the notebook (off to the left of the desert)
   {f: T.lebih, x: -1400, y: 1240, z: 1.0, cut: true},
-  {f: T.name - 1, x: -1400, y: 1236, z: 1.04},
+  {f: T.name - 1, x: -1392, y: 1226, z: 1.1},
   // into the beak: the name card
   {f: T.name, x: CLOSE_D[0], y: CLOSE_D[1], z: 2.4, cut: true},
   {f: T.namanya - 2, x: CLOSE_D[0] + 6, y: CLOSE_D[1] - 4, z: 2.9},
@@ -311,23 +313,36 @@ const KEYS: CK[] = [
   {f: T.mirror, x: 450, y: 1230, z: 0.9, cut: true},
   {f: T.meerkatQ + 18, x: 430, y: 1236, z: 1.05, e: 'out', mb: 0.3},
   {f: T.china, x: 410, y: 1240, z: 1.1},
-  {f: T.harga - 8, x: 404, y: 1244, z: 1.14},
+  {f: T.beredar - 2, x: 408, y: 1241, z: 1.11},
+  // the rumour spreads: to the bubble, then down to the crowd on "stop"
+  {f: T.beredar + 10, x: 440, y: 1180, z: 1.2, e: 'out', mb: 0.4},
+  {f: T.stop - 2, x: 436, y: 1190, z: 1.21},
+  {f: T.stop + 10, x: 416, y: 1276, z: 1.24, e: 'out', mb: 0.4},
+  {f: T.harga - 8, x: 418, y: 1280, z: 1.27},
   {f: T.harga + 2, x: CHART[0], y: CHART[1], z: 1.0, e: 'out', mb: 1},
-  {f: T.sec - 1, x: CHART[0] + 10, y: CHART[1], z: 1.04},
+  {f: T.sec - 1, x: CHART[0] + 16, y: CHART[1] - 6, z: 1.1},
   {f: T.sec, x: 410, y: 1240, z: 1.1, cut: true},
-  {f: T.etf - 14, x: 400, y: 1250, z: 1.18},
+  {f: T.etf - 14, x: 396, y: 1254, z: 1.24},
   {f: T.etf - 4, x: SECC[0], y: SECC[1], z: 1.0, e: 'out', mb: 1},
-  {f: T.callback - 1, x: SECC[0] + 10, y: SECC[1], z: 1.04},
+  {f: T.resmi - 2, x: SECC[0] - 6, y: SECC[1], z: 1.02},
+  {f: T.resmi + 10, x: 4130, y: 1110, z: 1.32, e: 'out', mb: 0.4},
+  {f: T.dibobol - 8, x: 4140, y: 1112, z: 1.34},
+  {f: T.dibobol + 2, x: SECC[0], y: SECC[1], z: 1.04, mb: 0.4},
+  {f: T.callback - 1, x: SECC[0] + 8, y: SECC[1] - 4, z: 1.08},
   // the callback: dusk, they stopped running; a real shadow
   {f: T.callback, x: 470, y: 1300, z: 1.0, cut: true},
-  {f: T.padahal1, x: 490, y: 1296, z: 1.04},
+  {f: T.padahal1, x: 494, y: 1292, z: 1.09},
   {f: T.datang1 + 12, x: 500, y: 1230, z: 0.86, e: 'out'},
   {f: T.question - 1, x: 500, y: 1232, z: 0.86},
   // the question: the meerkat with its scorpion, the dashed hawk, the sand
   {f: T.question, x: 360, y: 1140, z: 1.0, cut: true},
-  {f: T.elangnya1 + 6, x: 364, y: 1142, z: 1.03},
-  {f: T.ada3 + 8, x: 372, y: 1150, z: 1.06, e: 'out'},
-  {f: T.end + 60, x: 376, y: 1152, z: 1.07},
+  {f: T.tanya - 1, x: 363, y: 1141, z: 1.03},
+  // "tanya satu hal": close on the one who decides, still holding its food
+  {f: T.tanya, x: 440, y: 1440, z: 2.3, cut: true},
+  {f: T.ada3 - 1, x: 438, y: 1438, z: 2.4},
+  // "ada": wide again, the dashed hawk, the empty sand
+  {f: T.ada3, x: 366, y: 1144, z: 1.04, cut: true},
+  {f: T.end + 60, x: 374, y: 1150, z: 1.08},
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -390,9 +405,9 @@ const FableWorld = ({f}: {f: number}) => {
   const paw: P = [mk0.p[0] + 28 * MS, mk0.p[1] - 104 * MS];
   // the dashed (fake) hawk
   const born = ramp(f, T.teriak1 + 2, T.teriak1 + 18, ease.out);
-  const fakeO = win(f, T.teriak1 + 2, T.kosong + 4) ? ramp(f, T.teriak1 + 2, T.teriak1 + 8) * (1 - ramp(f, T.langitnya - 4, T.kosong - 2)) : inMirror ? ramp(f, T.beredar - 6, T.beredar + 8) * (1 - ramp(f, T.sec - 6, T.sec)) : f >= T.question ? ramp(f, T.question + 8, T.question + 18) : 0;
-  const fakeS = win(f, T.teriak1 + 2, T.kosong + 4) ? mix(0.35, 1.25, born) * (1 + 0.14 * ramp(f, T.langitnya - 4, T.kosong - 2)) : 1.25;
-  const fakeP: P = f >= T.question ? [170, 1030] : inMirror ? [120, 960] : mixP(beakAt(PERCH, DS), [470, 880], born);
+  const fakeO = win(f, T.teriak1 + 2, T.kosong + 4) ? ramp(f, T.teriak1 + 2, T.teriak1 + 8) * (1 - ramp(f, T.langitnya - 4, T.kosong - 2)) : inMirror ? ramp(f, T.beredar - 6, T.beredar + 8) * (1 - ramp(f, T.sec - 6, T.sec)) : f >= T.question ? ramp(f, T.question + 8, T.question + 18) * (1 - ramp(f, T.cuma - 2, T.suaranya2 + 6)) * (win(f, T.tanya, T.ada3) ? 0 : 1) : 0;
+  const fakeS = win(f, T.teriak1 + 2, T.kosong + 4) ? mix(0.35, 1.25, born) * (1 + 0.14 * ramp(f, T.langitnya - 4, T.kosong - 2)) : f >= T.question ? 1.25 * (1 + 0.14 * ramp(f, T.cuma - 2, T.suaranya2 + 6)) : 1.25;
+  const fakeP: P = f >= T.question ? [180, 1060] : inMirror ? [120, 960] : mixP(beakAt(PERCH, DS), [470, 880], born);
   return (
     <g>
       <Sky id="w" line={line} dusk={dusk} />
@@ -468,7 +483,8 @@ const FableWorld = ({f}: {f: number}) => {
 const PhotoWindow = ({f}: {f: number}) => {
   const out = T.cukup;
   if (f >= out) return null;
-  const kb = 1 + 0.07 * ramp(f, 0, out, (t) => t);
+  // a push toward the beak on "ngerebut", settling back to the match-cut framing by "Cukup"
+  const kb = 1 + 0.07 * ramp(f, 0, out, (t) => t) + 0.14 * ramp(f, 16, 28) * (1 - ramp(f, 44, out - 4, ease.inOut));
   return (
     <AbsoluteFill style={{backgroundColor: K.night0}}>
       <div style={{position: 'absolute', left: 150, top: 700, width: 780, height: 780, overflow: 'hidden', borderRadius: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
@@ -570,11 +586,11 @@ export const Film = () => {
       <MeerkatCard f={f} cam={cam} />
       <PhotoWindow f={f} />
 
-      <Head f={f} a={-8} b={T.cukup + 4}>
+      <Head f={f} a={-8} b={T.cukup}>
         <div style={hookType()}>JUAL GARA-GARA</div>
         <div style={hookType(BLUE)}>KABAR SERAM?</div>
       </Head>
-      <Head f={f} a={T.bohongnya - 2} b={T.lebih}>
+      <Head f={f} a={Math.max(T.bohongnya - 2, T.twist + 1)} b={T.lebih}>
         <div style={lineType()}>Bohongnya laku,</div>
         <Later f={f} at={T.sering - 2}>
           <div style={lineType(BLUE)}>karena sering jujur.</div>
