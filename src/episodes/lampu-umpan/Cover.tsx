@@ -19,12 +19,14 @@ const KEYS: CK[] = [{f: 0, x: 690, y: 860, z: 1.62}];
 const blue = (t: string) => <span style={{color: colors.electric}}>{t}</span>;
 
 /** Title options (user, 14 Dec 2026: the cover should name Ponzi and teach, not repeat the 10% hook). */
-const TITLES: Record<'A' | 'B' | 'C', ReactNode[]> = {
+const TITLES: Record<'A' | 'B' | 'C' | 'D' | 'E', ReactNode[]> = {
   A: [<>Cara skema {blue('Ponzi')}</>, <>mancing korbannya</>],
   B: [<>Skema {blue('Ponzi')}:</>, <>untungnya dibayar</>, <>pakai duit {blue('siapa?')}</>],
   C: [<>Kenapa skema {blue('Ponzi')}</>, <>pasti {blue('runtuh?')}</>],
+  D: [<>Untung {blue('10%')} tiap bulan?</>, <>Bisa jadi umpan</>, <>skema {blue('Ponzi')}</>],
+  E: [<>Skema {blue('Ponzi')},</>, <>dijelasin seekor ikan</>],
 };
-const PICK: keyof typeof TITLES = 'A';
+const PICK: keyof typeof TITLES = 'D';
 
 export const Cover = () => {
   const cam = camAt(KEYS, F);
