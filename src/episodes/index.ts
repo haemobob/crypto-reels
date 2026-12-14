@@ -35,10 +35,12 @@ import gajiMasuk from './gaji-masuk';
 import genggamRugi from './genggam-rugi';
 import lampuUmpan from './lampu-umpan';
 import ikutDepan from './ikut-depan';
+import alarmPalsu from './alarm-palsu';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'alarm-palsu': alarmPalsu,
   'ikut-depan': ikutDepan,
   'lampu-umpan': lampuUmpan,
   'genggam-rugi': genggamRugi,
