@@ -26,7 +26,7 @@ const TITLES: Record<'A' | 'B' | 'C' | 'D' | 'E', ReactNode[]> = {
   D: [<>Untung {blue('10%')} tiap bulan?</>, <>Bisa jadi umpan</>, <>skema {blue('Ponzi')}</>],
   E: [<>Skema {blue('Ponzi')},</>, <>dijelasin seekor ikan</>],
 };
-const PICK: keyof typeof TITLES = 'D';
+const PICK: keyof typeof TITLES = 'A';
 
 export const Cover = () => {
   const cam = camAt(KEYS, F);
