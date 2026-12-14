@@ -270,12 +270,12 @@ const KEYS: CK[] = [
   // the drawn drongo, close; on "teriakan" pull back to the meerkats below
   {f: T.cukup, x: 640, y: 1060, z: 2.4, cut: true},
   {f: T.teriakan0 - 2, x: 632, y: 1068, z: 2.3},
-  {f: T.teriakan0 + 26, x: 520, y: 1270, z: 1.35, e: 'out'},
+  {f: Math.min(T.teriakan0 + 26, T.guard - 4), x: 520, y: 1270, z: 1.35, e: 'out'},
   {f: T.guard - 1, x: 516, y: 1276, z: 1.33},
   // the guard: wide, a real hawk, the shadow, everyone dives
   {f: T.guard, x: 450, y: 1250, z: 1.0, cut: true},
   {f: T.elang0 - 4, x: 470, y: 1240, z: 1.04},
-  {f: T.lari0 + 36, x: 450, y: 1250, z: 0.98, e: 'out'},
+  {f: Math.min(T.lari0 + 36, T.fake - 4), x: 450, y: 1250, z: 0.98, e: 'out'},
   {f: T.fake - 1, x: 446, y: 1252, z: 0.98},
   // the fake: the scorpion, then the drongo and the sky, then the empty sand
   {f: T.fake, x: 500, y: 1360, z: 2.2, cut: true},
