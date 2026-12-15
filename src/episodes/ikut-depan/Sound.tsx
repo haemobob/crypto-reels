@@ -1,9 +1,10 @@
 import {Audio, staticFile} from 'remotion';
 import {Sfx, type SfxName} from '../../components/Sfx';
+import {BUBBLE_POPS} from './Film';
 import {T} from './timeline';
 
 /**
- * Sound on events: a soft boom under the real photo, the cut into the drawn garden and the span appearing; a click
+ * Sound on events: a tick per day in the hook's time-lapse and a hit on "tujuh", the cut into the drawn garden and the span appearing; a click
  * into the thread close-up and its tag; the swoosh into the flashback, a camera shutter for Fabre's portrait and a hit
  * as the ring closes; the push to the head and a pop per tag; the counter running under the 335 laps; the green checks
  * bouncing in, the loop arrow drawn and a hit on "muter"; the dive into the pot and a boom on the name; the slow-motion
@@ -13,13 +14,9 @@ import {T} from './timeline';
  */
 export const Sound = () => {
   const s: Array<[SfxName, number, number, number?]> = [
-    // 1 hook: the notifications flooding in, the buyers turning into caterpillars, the cut into the garden, the span.
-    ['ui-clicks-notification-pop', 0, 0.2],
-    ['ni-sound-cute-interface-bubble-pop-synth-chord-positive-notification', 10, 0.16],
-    ['ui-clicks-notification-pop', 18, 0.2],
-    ['ui-glitchy-counter', 26, 0.16, 14],
-    ['ese-fight-pack-whoosh-slowmo-01', T.tujuh - 6, 0.16, 40],
-    ['cinematic-boom-soft', T.hari - 2, 0.12, 50],
+    // 1 hook: the ring's time-lapse with a tick per day, a hit as the counter lands on 7, the cut into the garden, the span.
+    ...Array.from({length: 6}, (_, d): [SfxName, number, number] => ['tick', Math.round(((d + 1) / 6) * T.tujuh), 0.16]),
+    ['cinematic-boom-soft', T.tujuh, 0.14, 50],
     ['whoosh-deep-short', T.padahal0 - 7, 0.18],
     ['ui-reveal', T.sejengkal - 4, 0.14],
     // 2 the real procession, then the thread close-up and its tag.
@@ -58,6 +55,8 @@ export const Sound = () => {
     // 9 the queue: the pull back, the counter, "sejuta alasan".
     ['whoosh-deep-light', T.queue + 2, 0.16, 30],
     ['mountain-audio-computer-data-readout-and-counter-bundle-sound-3', T.sejuta0 - 2, 0.09, 40],
+    // the chat bubbles popping above the buyers, the hot one last; they shrink into dots on "sejuta alasan"
+    ...BUBBLE_POPS.map((at, i): [SfxName, number, number] => [i === BUBBLE_POPS.length - 1 ? 'ui-glitchy-counter' : i % 2 ? 'ni-sound-cute-interface-bubble-pop-synth-chord-positive-notification' : 'ui-clicks-notification-pop', at, i === BUBBLE_POPS.length - 1 ? 0.14 : 0.13]),
     ['ui-clicks-notification-pop', T.sejuta1 - 2, 0.14],
     // 10 the information: the push to the front, the copies spreading back, the front three.
     ['whoosh-deep-light', T.info, 0.12, 24],

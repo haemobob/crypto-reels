@@ -64,10 +64,12 @@ const CUM: number[] = (() => {
 })();
 /** The head's path coordinate. */
 const sHead = (f: number) => {
-  if (f < T.rim) return L + PER + 30 + 0.7 * f;
+  if (f < T.rim) return L + PER + 30 + 0.7 * f + HOOK_RUN * ease.out(ramp(f, 0, T.hari + 10, (t) => t));
   if (f < T.lingkaran) return L + mix(0.4, 1, ramp(f, T.rim + 4, T.lingkaran, ease.inOut)) * PER;
   return L + PER + CUM[Math.max(0, Math.min(CUM.length - 1, f))];
 };
+/** The hook's time-lapse: the ring runs fast while the days count up, then settles to walking pace. */
+const HOOK_RUN = 380;
 const flashback = (f: number) => win(f, T.rim, T.lingkaran + 2);
 /** In the callback, caterpillar i leaves the rim at its first pass of the exit after t_i. */
 const leaveAt = (i: number) => (i < 4 ? T.keluar - 8 : T.sisanya);
@@ -115,13 +117,11 @@ const NQ = 320;
 const LONE: P = [540, 1330];
 const QSP = 44;
 const qSlot = (k: number) => onTrack(QPATH, 26 + k * QSP);
-/** The opening: buyers on a coin, morphing into the caterpillars on the pot on "ini … hari". */
-const OPEN_M0 = T.tujuh - 2;
-const OPEN_M1 = T.hari + 6;
+/** Negative frames are the cover's buyers panel (the ring of buyers with the green arrow). */
+export const COVER_BUYERS_F = -60;
 const mirrorM = (f: number) =>
-  f < OPEN_M1 + 1 ? 1 - ramp(f, OPEN_M0, OPEN_M1, ease.inOut) : win(f, T.mirror, T.callback) ? ramp(f, T.ulatQ - 3, T.ulatQ + 10, ease.inOut) : win(f, T.question, T.end + 999) ? 1 : 0;
-// in the opening the buyers hurry round the coin
-const ringPerson = (k: number, f: number): P => rimAtArc(A_IN + (k * PER) / NP + (f < OPEN_M1 + 1 ? 3.2 * f : 0.7 * f));
+  f < 0 ? 1 : win(f, T.mirror, T.callback) ? ramp(f, T.ulatQ - 3, T.ulatQ + 10, ease.inOut) : win(f, T.question, T.end + 999) ? 1 : 0;
+const ringPerson = (k: number, f: number): P => rimAtArc(A_IN + (k * PER) / NP + 0.7 * f);
 const queueT = (f: number) => ramp(f, T.queue + 2, T.queue + 34, ease.inOut);
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -129,7 +129,7 @@ const queueT = (f: number) => ramp(f, T.queue + 2, T.queue + 34, ease.inOut);
 
 const BOARD: P = [2400, 1150];
 
-/** The opening's rush: a green arrow shooting up behind the buyers (a symbol of "naik terus", not data). */
+/** The cover's rush: a green arrow shooting up behind the buyers (a symbol of "naik terus", not data). */
 const RUSH: P[] = [[200, 1000], [320, 955], [390, 975], [510, 900], [580, 918], [700, 840], [800, 812]];
 const RushArrow = ({f, o}: {f: number; o: number}) => {
   const t = ramp(f, -8, T.tujuh, (x) => x);
@@ -169,10 +169,9 @@ const boardY = (z: number) => BOARD[1] - 140 / z;
 const HK = headAt(T.kepala);
 const TK = pathPt(sHead(T.ekor0 + 7) - (NC - 1) * GAP - DSEG * 6);
 const KEYS: CK[] = [
-  // the opening: buyers rushing round a coin, the notifications; push in as they become caterpillars
-  {f: 0, x: 540, y: 1000, z: 1.25},
-  {f: OPEN_M0, x: 546, y: 996, z: 1.34},
-  {f: OPEN_M1 + 6, x: 640, y: 1064, z: 1.1, e: 'out', mb: 0.25},
+  // the opening: the ring running as a time-lapse while the days count up; a push in that settles on "hari"
+  {f: 0, x: 540, y: 1046, z: 1.3},
+  {f: T.hari + 6, x: 566, y: 1052, z: 1.42, e: 'out'},
   {f: T.padahal0 - 5, x: 652, y: 1062, z: 1.13},
   // the drawn garden: close on the rim and the branch, then the span between them
   {f: T.padahal0 - 4, x: 880, y: 1036, z: 2.4, cut: true},
@@ -397,7 +396,7 @@ export const FableWorld = ({f, z}: {f: number; z: number}) => {
         </g>
       )}
       {cb && <NestPine />}
-      {f < OPEN_M1 + 1 && <RushArrow f={f} o={m} />}
+      {f < 0 && <RushArrow f={T.tujuh + 30} o={1} />}
       {/* the pot (or the coin) */}
       <Pot m={m} part="body" />
       <PineBranch o={1 - m} />
@@ -646,35 +645,58 @@ const CascadeRow = ({f}: {f: number}) => {
   );
 };
 
-/** The opening's phone: notifications flooding in while everyone buys (a dramatisation, no data). */
-const NOTIFS: Array<{at: number; from: string; msg: string; hot?: boolean}> = [
-  {at: -12, from: 'Grup Crypto', msg: 'Bitcoin cetak rekor lagi!!'},
-  {at: 7, from: 'Teman kantor', msg: 'Semua udah beli. Lo kapan?'},
-  {at: 15, from: 'Grup Keluarga', msg: 'Om juga udah masuk'},
-  {at: 23, from: 'Grup Crypto', msg: 'BURUAN, sebelum telat!!', hot: true},
+/** The hook's day counter: HARI 1 → 7 while the ring runs, landing on "tujuh". */
+const DAY_TICKS = Array.from({length: 6}, (_, d) => Math.round(((d + 1) / 6) * T.tujuh));
+const DayCounter = ({f}: {f: number}) => {
+  if (f >= T.padahal0 - 4) return null;
+  const day = 1 + DAY_TICKS.filter((t) => f >= t).length;
+  const last = [0, ...DAY_TICKS].filter((t) => f >= t).pop() ?? 0;
+  const pop = 1 + 0.12 * hit(f, last + 1, 6) + (day === 7 ? 0.1 * hit(f, T.tujuh + 1, 10) : 0);
+  const o = ramp(f, -6, 2);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 660, display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 18, opacity: o}}>
+      <span style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 40, letterSpacing: '0.12em', color: colors.muted, textShadow: shadow}}>HARI</span>
+      <span style={{display: 'inline-block', fontFamily: fonts.mono, fontWeight: 700, fontSize: 84, lineHeight: 1, color: day === 7 ? BLUE : colors.text, transform: `scale(${pop})`, textShadow: shadow}}>{day}</span>
+    </div>
+  );
+};
+
+/**
+ * The mirror's hype: as the queue fills on "Sejuta orang beli koin yang sama", chat bubbles pop above a few buyers
+ * (the group chats a viewer knows); on "sejuta alasan" each shrinks into the reason dot over its buyer's head.
+ * A dramatisation: generic chats, no real names, prices or figures.
+ */
+const BUBBLES: Array<{k: number; from: string; msg: string; hot?: boolean}> = [
+  {k: 24, from: 'G', msg: 'Bitcoin rekor lagi!!'},
+  {k: 50, from: 'T', msg: 'Semua udah beli'},
+  {k: 80, from: 'K', msg: 'Om juga udah masuk'},
+  {k: 112, from: 'T', msg: 'Lo kapan?'},
+  {k: 150, from: 'G', msg: 'BURUAN, sebelum telat!!', hot: true},
 ];
-const NOTIF_POPS = NOTIFS.map((n) => n.at).filter((a) => a > 0);
-const Notifs = ({f}: {f: number}) => {
-  const gone = ramp(f, OPEN_M0 - 8, OPEN_M0 + 4, ease.in);
-  if (gone >= 0.999) return null;
-  const shown = NOTIFS.filter((n) => f >= n.at);
+const bornAt = (k: number) => T.queue + 8 + (k - NP) * 0.35;
+export const BUBBLE_POPS = BUBBLES.map((b) => Math.round(bornAt(b.k) + 6));
+const Bubbles = ({f}: {f: number}) => {
+  if (!win(f, T.queue, T.alasan0 + 4)) return null;
+  const cam = camAt(KEYS, f);
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      {shown.map((n, i) => {
-        // newest on top: the older ones slide down one slot when a new one lands
-        const slot = shown.length - 1 - i;
-        const land = ramp(f, n.at, n.at + 7, ease.out);
-        const y = 1176 + slot * 104 + gone * (300 + slot * 40);
-        const pop = n.at > 0 ? mix(0.86, 1, land) + 0.04 * hit(f, n.at + 5, 6) : 1;
-        const o = (n.at > 0 ? land : 1) * (1 - gone) * (slot > 3 ? 0 : 1);
+      {BUBBLES.map((b, i) => {
+        const at = BUBBLE_POPS[i];
+        const land = ramp(f, at, at + 7, ease.out);
+        const shrink = ramp(f, T.alasan0 - 10, T.alasan0 + 2, ease.in);
+        if (land <= 0.01 || shrink >= 0.999) return null;
+        const p = qSlot(b.k);
+        const half = (70 + b.msg.length * 16) / 2;
+        const sx = Math.max(90 + half, Math.min(990 - half, 540 + (p[0] - cam.x) * cam.z));
+        const sy = 960 + (p[1] - 72 * PS - cam.y) * cam.z;
+        const sc = mix(0.7, 1, land) * (1 - shrink) + 0.05 * hit(f, at + 5, 6);
         return (
-          <div key={n.at} style={{position: 'absolute', left: 90, right: 90, top: y, height: 90, transform: `scale(${pop})`, opacity: o, display: 'flex', alignItems: 'center', gap: 20, padding: '0 26px', borderRadius: 26, background: n.hot ? 'rgba(58,16,24,0.96)' : 'rgba(22,34,56,0.96)', border: `2px solid ${n.hot ? RED : 'rgba(168,189,216,0.35)'}`, boxShadow: '0 16px 40px rgba(0,0,0,0.5)', boxSizing: 'border-box'}}>
-            <div style={{width: 54, height: 54, borderRadius: 14, background: n.hot ? RED : colors.blue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: fonts.heading, fontWeight: 800, fontSize: 30, color: '#fff', flexShrink: 0}}>{n.from[0]}</div>
-            <div style={{minWidth: 0}}>
-              <div style={{fontFamily: fonts.body, fontWeight: 700, fontSize: 26, color: colors.muted}}>{n.from}</div>
-              <div style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 36, color: n.hot ? '#FFD5DA' : colors.text, whiteSpace: 'nowrap'}}>{n.msg}</div>
+          <div key={b.k} style={{position: 'absolute', left: sx, top: sy - 12, transform: `translate(-50%, -100%) scale(${sc})`, transformOrigin: '50% 100%', opacity: land * (1 - shrink * 0.6)}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 12, padding: '10px 18px 10px 10px', borderRadius: 20, background: b.hot ? 'rgba(58,16,24,0.97)' : 'rgba(22,34,56,0.97)', border: `2px solid ${b.hot ? RED : 'rgba(168,189,216,0.4)'}`, boxShadow: '0 12px 30px rgba(0,0,0,0.5)', whiteSpace: 'nowrap'}}>
+              <div style={{width: 38, height: 38, borderRadius: 10, background: b.hot ? RED : colors.blue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: fonts.heading, fontWeight: 800, fontSize: 22, color: '#fff'}}>{b.from}</div>
+              <div style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 30, color: b.hot ? '#FFD5DA' : colors.text}}>{b.msg}</div>
             </div>
-            <div style={{marginLeft: 'auto', fontFamily: fonts.body, fontWeight: 600, fontSize: 24, color: colors.muted}}>baru saja</div>
+            <div style={{width: 0, height: 0, margin: '0 auto', borderLeft: '10px solid transparent', borderRight: '10px solid transparent', borderTop: `12px solid ${b.hot ? RED : 'rgba(168,189,216,0.6)'}`}} />
           </div>
         );
       })}
@@ -710,7 +732,7 @@ export const Film = () => {
   const worldOn = !win(f, T.name + 18, T.mirror);
   const laps = Math.round(335 * ramp(f, T.tiga0 - 4, T.putaran + 6, ease.out));
   const count = Math.round(1000000 * ramp(f, T.sejuta0 - 2, T.koin + 10, (t) => t * t));
-  const shake = NOTIF_POPS.reduce((a, at) => a + hit(f, at + 4, 7) * 6, 0) + hit(f, T.lingkaran, 10) * 3 + hit(f, T.bubar0, 12) * 5 + hit(f, T.anjlok + 10, 10) * 4;
+  const shake = hit(f, T.tujuh + 1, 10) * 4 + hit(f, T.lingkaran, 10) * 3 + hit(f, T.bubar0, 12) * 5 + hit(f, T.anjlok + 10, 10) * 4;
 
   return (
     <AbsoluteFill style={{backgroundColor: D.night0}}>
@@ -724,7 +746,8 @@ export const Film = () => {
       <NameCard f={f} />
       <PhotoWindow f={f} />
 
-      <Notifs f={f} />
+      <DayCounter f={f} />
+      <Bubbles f={f} />
       {/* 1 hook */}
       <Head f={f} a={-7} b={T.thread} top={462} cutOut>
         <div style={hookType()}>BELI KARENA</div>

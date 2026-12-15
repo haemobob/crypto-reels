@@ -4,7 +4,6 @@ Five kinds: hard cut on a beat, zoom through, match morph, pull-back reveal (con
 
 | Boundary | Outgoing composition | Incoming composition | Why they connect | Transition type | Trigger word/frame | Sound cue | QA midframe |
 |---|---|---|---|---|---|---|---|
-| S01 (inside) | buyers rushing round a coin, notifications | the same rim, now caterpillars | the buyers *are* the caterpillars | match morph on the same ring, slow-mo pull-back | "tujuh" → "hari" (f37–55) | slow-mo whoosh, soft boom | f37–56 |
 | S01 → S02 | wide rim of caterpillars | close rim + pine branch | the food was right there | hard cut | "Padahal" (−4 f) | whoosh | f69–71 |
 | S02 → S02b | rim and span | real procession photo | these caterpillars are real | hard cut | cue thread ("Ulat") | shutter | f134–136 |
 | S02b → S03 | real photo | close-up of the thread | from the real line to what it walks on | hard cut | "ngikutin" (−2 f) | click | f175–177 |

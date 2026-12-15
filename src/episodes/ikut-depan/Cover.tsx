@@ -1,6 +1,6 @@
 /**
- * Reel cover (1080×1920): the film's comparison in one picture. Top: buyers rushing round a coin under a green arrow,
- * with the "BURUAN" notification (the opening). Bottom: Fabre's caterpillars circling the pot's rim. A blue "="
+ * Reel cover (1080×1920): the film's comparison in one picture. Top: buyers circling a coin under a green arrow,
+ * with a "BURUAN" chat (the mirror's hype). Bottom: Fabre's caterpillars circling the pot's rim. A blue "="
  * between them. The title names the topic and asks or teaches (user, 15 Dec 2026: the old cover was too weak).
  * Everything that matters sits inside the centre 3:4 band (y 240–1680); the bottom of that band stays clear for
  * Instagram's view count.
@@ -12,7 +12,7 @@ import {colors} from '../../theme/colors';
 import {fonts} from '../../theme/typography';
 import {D} from './art';
 import {camAt, type CK, World} from './cam';
-import {FableWorld} from './Film';
+import {COVER_BUYERS_F, FableWorld} from './Film';
 import {T} from './timeline';
 
 const abs = {position: 'absolute'} as const;
@@ -28,7 +28,7 @@ const TITLES: Record<'A' | 'B' | 'C' | 'D' | 'E', ReactNode[]> = {
 };
 export const PICK: keyof typeof TITLES = 'C';
 
-const BUYERS_F = 30; // the opening: the ring of buyers, the arrow, the notifications
+const BUYERS_F = COVER_BUYERS_F; // the ring of buyers under the green arrow (cover only)
 const CATS_F = T.muter1 + 10; // the ring of caterpillars and the loop arrow
 const Panel = ({top, h, f, cam, id}: {top: number; h: number; f: number; cam: CK; id: string}) => {
   const keys = [{...cam, f: 0}];

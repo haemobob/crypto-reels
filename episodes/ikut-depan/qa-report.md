@@ -8,7 +8,7 @@ Visual-quality audit result: PASS
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
 ### Script audit (written before voice; times re-checked on the user's second take, 61,81 s)
-- [x] 1. **Hook:** (opening rebuilt 15 Dec 2026 after Gate 3) frame 0 shows a ring of buyers rushing round a coin under "BELI KARENA SEMUA BELI?", a green arrow climbing and phone notifications flooding in ("Semua udah beli. Lo kapan?", "BURUAN, sebelum telat!!"); on "tujuh hari" the buyers become the caterpillars on the same rim. The narration "Ulat-ulat ini muter tujuh hari. Padahal makanannya cuma sejengkal." (0–3,7 s). The stake is following the one in front until you go nowhere, with food in reach.
+- [x] 1. **Hook:** (opening rebuilt 15 Dec 2026 after Gate 3) frame 0 shows the caterpillar ring on the pot under "BELI KARENA SEMUA BELI?", running as a time-lapse while "HARI 1 → 7" counts up. The narration "Ulat-ulat ini muter tujuh hari. Padahal makanannya cuma sejengkal." (0–3,7 s). The stake is following the one in front until you go nowhere, with food in reach.
 - [x] 2. **Evidence by 5 s:** the drawn ring and the food a hand's breadth below (1,8–4,5 s), then the real procession photo at 4,5 s. Fabre's portrait (card "percobaan 30 Januari 1896") follows at 10,1 s. Real money data comes later (the format's exception).
 - [x] 3. **First payoff by 8–12 s:** "ngikutin benang sutra ulat di depannya" (4,5–8 s) explains the procession. "barisannya nyambung jadi lingkaran" → "nggak ada pemimpin" (8,4–13,6 s) explains why they can't stop.
 - [x] 4. **Reason to continue:** each beat answers the last and opens the next:
@@ -34,13 +34,13 @@ Visual-quality audit result: PASS
   - "Tujuh hari" and "335 putaran" are Fabre's own figures.
   - Nobody is said to have died.
 - [x] 9. **Silent test:** each beat reads muted, in this order:
-  - buyers and notifications become caterpillars → ring and food → real photo → blue thread mouth-to-tail → the circle closes on Fabre's pot → no head → counter to 335 and untouched food;
+  - the ring runs while the days count to 7 → ring and food → real photo → blue thread mouth-to-tail → the circle closes on Fabre's pot → no head → counter to 335 and untouched food;
   - → term card → caterpillars become people → a million dots, only the first few blue → the queue thins → ×13 then −64% bars;
   - → three or four step off on a new blue thread and the ring follows → one person, no queue.
 - [x] 10. **Share reason:** the friend who bought a coin because every group was talking about it; the group chat itself.
 
 ### Viewer-value gate (directive §10, before animation)
-- [x] Opening understandable within three seconds (everyone buying, the phone pushing "buruan", the headline's question; then the same ring as caterpillars with food in reach)
+- [x] Opening understandable within three seconds (caterpillars circling for 7 days, the headline's question, then the food in reach)
 - [x] The audience has a reason to care (their own way of choosing coins; Indonesia's 2021 crowd)
 - [x] A meaningful early payoff (the thread, and why the ring can't stop, by ~16 s)
 - [x] Each section contributes new information
@@ -55,8 +55,8 @@ Visual-quality audit result: PASS
 
   | Time | Reveal |
   |---|---|
-  | 0–1,2 s | buyers round a coin, the arrow climbs, four notifications pop in + "BELI KARENA SEMUA BELI?" |
-  | 1,2–1,8 s | "tujuh hari": the buyers morph into caterpillars on the same rim |
+  | 0–1,3 s | the caterpillar ring as a time-lapse, HARI 1 → 7 + "BELI KARENA SEMUA BELI?" |
+  | 1,3 s | "tujuh": the counter lands on 7 |
   | 2,3 s | hard cut into the rim and the pine branch |
   | 3,7 s | "sejengkal" (the span appears) |
   | 4,5 s | the real procession photo |
@@ -68,7 +68,7 @@ Visual-quality audit result: PASS
   | 20,6 s | twist "Nggak ada ulat yang salah" |
   | 26,1 s | INFORMATION CASCADE |
   | 30,0 s | mirror |
-  | 31,6–34,6 s | the queue, "sejuta alasan" |
+  | 31,6–34,6 s | the queue with the group-chat bubbles; on "sejuta alasan" they shrink into the reason dots |
   | 38,9 s | "beberapa orang paling depan" |
   | 42,4 s | "gampang bubar" |
   | 48,0 s | ×13 |
@@ -90,7 +90,7 @@ Visual-quality audit result: PASS
 - [ ] Hook's promised consequence cannot be supported — NO
 - [ ] First frame lacks an understandable subject/stake — NO
 - [ ] Opening is only an animated logo or meaningless 3D — NO
-- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s — NO. The real procession photo is on screen at 4,5–5,9 s, and Fabre's portrait at 10,1 s. (Deviation, by the user's Gate 3 brief: the first 4,5 s are a designed FOMO scene rather than the real photo, because the photo-first open read as static and unrelatable.)
+- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s — NO. The real procession photo is on screen at 4,5–5,9 s, and Fabre's portrait at 10,1 s. The first 4,5 s are the drawn caterpillar ring, true to Fabre's account.
 - [ ] No tangible proof or educational return by ~8–12 s — NO
 - [ ] Script repeats context or pads with generic questions — NO. "Lo kira ini soal ulat?" is the format's mirror turn, not an empty question.
 - [ ] Animation is a deck of disconnected diagrams, not a causal story — NO. One ring runs from the first frame to the last.
@@ -101,21 +101,21 @@ Visual-quality audit result: PASS
 Checked on the render of 15 Dec 2026 (`output/ikut-depan.mp4`): a 2 fps contact sheet of the whole film, frames pulled from the MP4 at 0–6 s and at every new seam, and stills (`npm run still`) across the changed beats.
 
 ### Layout (CLAUDE.md)
-- [x] No text over graphics in any frame, including camera moves and crossfades. The notifications sit below the coin (y 1176+) and clear before the morph; the moon was moved low-left in the hook and the time-lapse (it had sat beside the micro caption and the lap counter).
+- [x] No text over graphics in any frame, including camera moves and crossfades. The day counter sits between the headline and the rim; the chat bubbles are in-world labels above buyers, clamped inside the side margins; the moon was moved low-left in the hook and the time-lapse (it had sat beside the micro caption and the lap counter).
 - [x] Nothing darkens, crops or covers the graphics to make room for text
 - [x] Source images shown whole first: the procession photo in a fixed window with a 10% Ken Burns
 - [x] Opening title centred, rising in; no date/press tag above it; no logo before the hook (corner bug only)
 
 ### Opening (cryptonite-openings.md)
-- [x] Statement → real anchor → designed diagram → abstract graphics. Deviation noted: the statement now sits on a designed FOMO scene (user's Gate 3 brief), and the real photo lands at 4,5 s, inside the 3–5 s window.
+- [x] Statement → real anchor → designed diagram → abstract graphics. The real photo lands at 4,5 s, inside the 3–5 s window.
 - [x] Highest available level of the asset hierarchy: real photo of the procession, Fabre's real portrait
-- [x] Opening motion: a small push, card pops, one slow-motion morph; no hero move
-- [x] Real assets in `sources.md` (S9 photo CC BY-SA 3.0, S10 portrait public domain). The notifications are generic fictional chats with no real names, prices or figures.
+- [x] Opening motion: a small push, the ring's time-lapse, a ticking counter; no hero move
+- [x] Real assets in `sources.md` (S9 photo CC BY-SA 3.0, S10 portrait public domain). The chat bubbles in the mirror are generic fictional chats with no real names, prices or figures.
 
 ### Demonstration and sound-off (directive §6–8)
-- [x] Every graphic demonstrates the spoken mechanism: the buyers becoming caterpillars, the thread, the ring with no head, the cascade row copying the front dot, the queue scattering
+- [x] Every graphic demonstrates the spoken mechanism: the ring's seven days, the thread, the ring with no head, the cascade row copying the front dot, the queue scattering
 - [x] Main idea understandable muted
-- [x] The million and the queue are labelled ILUSTRASI; the arrow in the hook is a symbol with no axis or values
+- [x] The million and the queue are labelled ILUSTRASI; the green arrow on the cover is a symbol with no axis or values
 - [x] Real assets used where they add credibility
 
 ### Evidence and editorial
@@ -132,11 +132,11 @@ Checked on the render of 15 Dec 2026 (`output/ikut-depan.mp4`): a 2 fps contact 
 - [x] Numbers and labels verified
 
 ### Visual and sound inspection
-- [x] Stills across every beat; frames before/mid/after the new seams (morph f37–56, cut f70, photo in/out f135/f176); first 3 s and the outro checked at full resolution
-- [x] Pace (`npm run pace`): still time 19,6% · longest still 1,47 s · median event gap 1,8 s, max 3,5 s (checked by hand from eventTimes) · first change 0,03 s. Fixes for this pass: a punch and a carry on "Kepala ngikutin ekor" (the 5,2 s gap at 12–17 s), the cascade row and the title carry on the name card (4,1 s at 26–30 s), and a hold before the question cut (3,5 s).
+- [x] Stills across every beat; frames before/mid/after the new seams (cut f70, photo in/out f135/f176) and the bubbles (31–35 s); first 3 s and the outro checked at full resolution
+- [x] Pace (`npm run pace`): still time 19,6% · longest still 1,47 s · median event gap 1,73 s, max 3,5 s (checked by hand from eventTimes) · first change 0,03 s. Fixes for this pass: a punch and a carry on "Kepala ngikutin ekor" (the 5,2 s gap at 12–17 s), the cascade row and the title carry on the name card (4,1 s at 26–30 s), and a hold before the question cut (3,5 s).
 - [x] Living frame: the world moves in every shot; seams use hard cut, match morph, zoom through, pull-back and whip
 - [ ] Motion watched in a full render: NOT REVIEWED. Measured by the pace tool and checked on frames from the MP4, not watched in real time.
-- [x] Sound: notification pops on each card, a glitch on the red card, a slow-motion whoosh into the morph, a shutter on the photo; the score has a bright pulse that cuts out into the night pad at the morph
+- [x] Sound: a tick per day and a soft hit on 7 in the hook, a shutter on the photo, a pop on each chat bubble (a glitch on the red one); the score has a bright pulse that cuts into the night pad on "tujuh"
 - [x] Single dominant visual per beat
 - [x] Camera moves motivated (each lands on a spoken word)
 - [x] Polarity: the name card is the only dark void, at the argument turn
@@ -148,12 +148,11 @@ Checked on the render of 15 Dec 2026 (`output/ikut-depan.mp4`): a 2 fps contact 
 | 4 | 4 | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 4 | 5 | 5 |
 
 ## Known limitations
-- The voice take is fixed, so "Ulat-ulat ini" is heard over the buyers for about 1,2 s before they become caterpillars.
 - Motion is measured and checked on frames, not watched in real time.
 - Motion blur now starts only on fast camera moves (threshold in `cam.tsx`, as in alarm-palsu).
 
 ## Fixes completed and rechecked
-- 15 Dec 2026 (Gate 3: "start off with just that image… no relatable scene… no emergency effect"; "thumbnail is so weak"): the FOMO cold open, the notification flood, the morph, new opening SFX and score pulse; the cascade row on the name card; the moon moved clear of text; a new two-panel cover with five title options.
+- 15 Dec 2026 (Gate 3: "start off with just that image… no relatable scene… no emergency effect"; "thumbnail is so weak"): the opening is now the caterpillar ring as a time-lapse with a HARI 1 → 7 counter (a first version opened on buyers and notifications, but the voice says "Ulat-ulat ini" over them; the user chose to keep the voice and open on the caterpillars); the buying pressure moved to the mirror as chat bubbles over the queue; new opening SFX and score pulse; the cascade row on the name card; the moon moved clear of text; a new two-panel cover with five title options.
 
 ## Final verified artifact path
 `output/ikut-depan.mp4` (rendered 15 Dec 2026), covers `output/ikut-depan-cover.png/.jpg`.

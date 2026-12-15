@@ -58,8 +58,8 @@ const endAt = score.lastWordEnd + 0.08;
 
 const Am = [110, 220, 261.63, 329.63];
 // 1–2 The garden at night: soft A minor.
-// the opening rush (15 Dec 2026): everyone buying, notifications flooding; a fast bright pulse and a rising glide
-// that cut off as the buyers turn into caterpillars ("tujuh hari"), where the night pad takes over
+// the opening time-lapse (15 Dec 2026): the ring running while the days count up; a fast bright pulse and a rising
+// glide that cut off as the counter lands on 7 ("tujuh"), where the night pad takes over
 const tujuh = word('tujuh');
 layer('rush', c.hook, tujuh + 0.1, st(ring4([659.25, 783.99, 880, 987.77], beat / 4, 12, 0.09)), -38, 'lowpass=f=4200', 0.01, 0.12);
 layer('rushRise', c.hook, tujuh + 0.1, st(glide(220, 660, tujuh + 0.1, 0.05)), -40, 'lowpass=f=3000', 0.05, 0.12);
