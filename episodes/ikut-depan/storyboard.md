@@ -2,11 +2,12 @@
 
 `shot_id | in/out | narrator phrase | new fact | visual noun | camera | transition | polarity | audio | source/qualifier`
 
-Frames are ESTIMATED (30 fps) until Stage 4.
+Frames for S01–S03 are measured on the user's take (30 fps); later rows as built.
 
-- S01 | 0–65 | "Ulat-ulat ini muter tujuh hari." | a real procession | real photo in a fixed window (960×720 at y 700) under the headline, Ken Burns 8% | locked frame, photo pushes | — | night navy | — | S9 photo (Père Igor, CC BY-SA 3.0)
-- S02 | 65–151 | "Padahal makanannya cuma sejengkal." | food a hand's breadth away | drawn rim with the caterpillar ring, pine branch; blue "sejengkal" span | close z 2.4 on rim + branch → settle z 1.55 | hard cut on "Padahal" | night garden | — | S1
-- S03 | 151–283 | "Ulat pinus jalan berbaris, ngikutin benang sutra…" | the thread | close-up z 3.5→4.2 on 3–4 caterpillars walking on the blue thread; tag "benang sutra" | slow push | hard cut | night garden | — | S1
+- S01 | 0–70 | "Ulat-ulat ini muter tujuh hari." | the relatable trigger: everyone is buying | (rebuilt 15 Dec 2026 after Gate 3) a ring of buyers rushing round a coin, a green arrow drawing up behind them, four phone notifications stacking in ("Bitcoin cetak rekor lagi!!", "Semua udah beli. Lo kapan?", "Om juga udah masuk", red "BURUAN, sebelum telat!!"), a shake on each pop; the notifications clear on "tujuh" and the buyers morph into caterpillars on the same rim by "hari" (f37–55) | z 1.25 → 1.34 push, slow-mo pull-back to z 1.1 during the morph | — | night navy | notification pops, glitch on the red card, slow-mo whoosh, soft boom | arrow is a symbol (no axis, no values); notifications are generic fictional chats (scene props, no real names, numbers or prices)
+- S02 | 70–135 | "Padahal makanannya cuma sejengkal." | food a hand's breadth away | drawn rim with the caterpillar ring, pine branch; blue "sejengkal" span | close z 2.4 on rim + branch → settle z 1.55 | hard cut on "Padahal" | night garden | whoosh, reveal | S1
+- S02b | 135–176 | "Ulat pinus jalan berbaris…" | they're real | the real procession photo (S9) in a fixed window, "Ulat pinus jalan berbaris", Ken Burns 10% | photo pushes | hard cut on "Ulat" | night navy | shutter | S9 photo (Père Igor, CC BY-SA 3.0)
+- S03 | 176–283 | "…ngikutin benang sutra…" | the thread | close-up z 3.5→4.2 on 3–4 caterpillars walking on the blue thread; tag "benang sutra" | slow push | hard cut | night garden | — | S1
 - S04 | 283–419 | "Di pot milik ilmuwan Jean-Henri Fabre, barisannya nyambung jadi lingkaran." | the ring closes | flashback: the line climbs the pot's right front, head goes round to the tail; Fabre portrait card held in-world | wide z .86→1.1, punch on "lingkaran" | hard cut | night garden | — | S1, S10
 - S05 | 419–533 | "Sekarang nggak ada pemimpin. Kepala ngikutin ekor." | no leader | push to the head (glow ring); tags pemimpin? → kepala / ekor | push z 2.6→2.9 | continuous | night garden | — | S1
 - S06 | 533–667 | "Tiga ratus tiga puluh lima putaran. Makanannya nggak disentuh." | scale | ring time-lapse (head speed ramps to 46 u/f), sky cycles day/night ×7; counter 0→335; push to the branch, tag "makanan" | wide z .86 → push z 1.8 | hard cut | night garden | — | S1

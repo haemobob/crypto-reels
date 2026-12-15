@@ -23,7 +23,7 @@ export const World = ({keys, f, shake = 0, opacity = 1, id, children}: {keys: CK
   const p = camAt(keys, f - 1);
   const jumped = c.i !== p.i && keys[c.i].cut;
   const v = jumped ? 0 : Math.hypot((c.x - p.x) * c.z, (c.y - p.y) * c.z) + (Math.abs(c.z - p.z) / c.z) * 400;
-  const blur = Math.min(14, v * 0.16 * (keys[c.i + 1]?.mb ?? 1));
+  const blur = Math.min(14, Math.max(0, v - 10) * 0.16 * (keys[c.i + 1]?.mb ?? 1));
   const sx = Math.sin(f * 2.9) * shake;
   const sy = Math.cos(f * 3.3) * shake * 0.7;
   const fid = `mb-${id}-${Math.round(blur * 10)}`;

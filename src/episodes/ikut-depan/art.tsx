@@ -141,9 +141,9 @@ export const DESCENT = track(descentPts());
 // ---------------------------------------------------------------------------------------------------------------
 // Garden at night
 
-export const Garden = ({dusk = 0, id}: {dusk?: number; id: string}) => (
+export const Garden = ({dusk = 0, id, moon}: {dusk?: number; id: string; moon?: P}) => (
   <g>
-    <Sky dawn={dusk} id={id} />
+    <Sky dawn={dusk} id={id} moon={moon} />
     {/* far pines */}
     {Array.from({length: 9}, (_, i) => {
       const x = -520 + i * 260 + rnd(i + 3) * 90;
@@ -249,7 +249,7 @@ export const Pot = ({m = 0, part}: {m?: number; part: 'body' | 'rimBack' | 'rimF
     return (
       <g>
         <defs>
-          <linearGradient id="potShade" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id={`potShade${Math.round(m * 100)}`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor={bodyD} />
             <stop offset="0.38" stopColor={body} />
             <stop offset="0.7" stopColor={lerpColor(D.potL, D.coinEdge, m)} />
@@ -257,7 +257,7 @@ export const Pot = ({m = 0, part}: {m?: number; part: 'body' | 'rimBack' | 'rimF
           </linearGradient>
         </defs>
         <ellipse cx={RIM[0]} cy={base + 6} rx={rAt(base) * 1.15} ry={rAt(base) * 0.2} fill="#000000" opacity={0.35 * (1 - m)} />
-        <path d={`M ${right.map(pt).join(' L ')} L ${bottom.map(pt).join(' L ')} L ${left.map(pt).join(' L ')} Z`} fill="url(#potShade)" stroke={LINE} strokeWidth={SW} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <path d={`M ${right.map(pt).join(' L ')} L ${bottom.map(pt).join(' L ')} L ${left.map(pt).join(' L ')} Z`} fill={`url(#potShade${Math.round(m * 100)})`} stroke={LINE} strokeWidth={SW} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         {/* two moulded bands on the belly */}
         {m < 0.95 &&
           [1150, 1290].map((y) => {

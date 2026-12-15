@@ -115,14 +115,44 @@ const NQ = 320;
 const LONE: P = [540, 1330];
 const QSP = 44;
 const qSlot = (k: number) => onTrack(QPATH, 26 + k * QSP);
-const mirrorM = (f: number) => (win(f, T.mirror, T.callback) ? ramp(f, T.ulatQ - 3, T.ulatQ + 10, ease.inOut) : win(f, T.question, T.end + 999) ? 1 : 0);
-const ringPerson = (k: number, f: number): P => rimAtArc(A_IN + (k * PER) / NP + 0.7 * f);
+/** The opening: buyers on a coin, morphing into the caterpillars on the pot on "ini … hari". */
+const OPEN_M0 = T.tujuh - 2;
+const OPEN_M1 = T.hari + 6;
+const mirrorM = (f: number) =>
+  f < OPEN_M1 + 1 ? 1 - ramp(f, OPEN_M0, OPEN_M1, ease.inOut) : win(f, T.mirror, T.callback) ? ramp(f, T.ulatQ - 3, T.ulatQ + 10, ease.inOut) : win(f, T.question, T.end + 999) ? 1 : 0;
+// in the opening the buyers hurry round the coin
+const ringPerson = (k: number, f: number): P => rimAtArc(A_IN + (k * PER) / NP + (f < OPEN_M1 + 1 ? 3.2 * f : 0.7 * f));
 const queueT = (f: number) => ramp(f, T.queue + 2, T.queue + 34, ease.inOut);
 
 // ---------------------------------------------------------------------------------------------------------------
 // The board (Bappebti), to the right of the plane
 
 const BOARD: P = [2400, 1150];
+
+/** The opening's rush: a green arrow shooting up behind the buyers (a symbol of "naik terus", not data). */
+const RUSH: P[] = [[200, 1000], [320, 955], [390, 975], [510, 900], [580, 918], [700, 840], [800, 812]];
+const RushArrow = ({f, o}: {f: number; o: number}) => {
+  const t = ramp(f, -8, T.tujuh, (x) => x);
+  const n = RUSH.length - 1;
+  const upto = t * n;
+  const pts: P[] = [];
+  for (let i = 0; i <= Math.floor(upto); i++) pts.push(RUSH[i]);
+  if (upto < n) pts.push(mixP(RUSH[Math.floor(upto)], RUSH[Math.floor(upto) + 1], upto - Math.floor(upto)));
+  const tip = pts[pts.length - 1];
+  const prev = pts[pts.length - 2] ?? RUSH[0];
+  const ang = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+  const flash = 0.55 + 0.45 * Math.max(...[2, 9, 16, 24].map((a) => hit(f, a, 8)));
+  return (
+    <g opacity={o}>
+      <path d={d} fill="none" stroke={colors.positive} strokeOpacity={0.25 * flash} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={colors.positive} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" />
+      <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${(ang * 180) / Math.PI})`}>
+        <path d="M 8 0 L -30 -24 L -30 24 Z" fill={colors.positive} />
+      </g>
+    </g>
+  );
+};
 const BARS = [
   {y: '2020', v: 64.9, x: -250},
   {y: '2021', v: 859.4, x: 0},
@@ -137,15 +167,20 @@ const boardY = (z: number) => BOARD[1] - 140 / z;
 // Camera
 
 const HK = headAt(T.kepala);
+const TK = pathPt(sHead(T.ekor0 + 7) - (NC - 1) * GAP - DSEG * 6);
 const KEYS: CK[] = [
-  {f: 0, x: 690, y: 1060, z: 1.0},
+  // the opening: buyers rushing round a coin, the notifications; push in as they become caterpillars
+  {f: 0, x: 540, y: 1000, z: 1.25},
+  {f: OPEN_M0, x: 546, y: 996, z: 1.34},
+  {f: OPEN_M1 + 6, x: 640, y: 1064, z: 1.1, e: 'out', mb: 0.25},
+  {f: T.padahal0 - 5, x: 652, y: 1062, z: 1.13},
   // the drawn garden: close on the rim and the branch, then the span between them
   {f: T.padahal0 - 4, x: 880, y: 1036, z: 2.4, cut: true},
   {f: T.makanannya0 + 4, x: 860, y: 1040, z: 2.2},
   {f: T.sejengkal - 4, x: 790, y: 1060, z: 1.55, e: 'out'},
   {f: T.thread - 1, x: 780, y: 1062, z: 1.6},
   // the thread, close: a few caterpillars walking on it
-  {f: T.thread, x: 640, y: RIM[1] + RY - 50, z: 3.5, cut: true},
+  {f: T.ngikutin0 - 2, x: 640, y: RIM[1] + RY - 50, z: 3.5, cut: true},
   {f: T.benang - 2, x: 612, y: RIM[1] + RY - 50, z: 3.7},
   {f: T.benang + 8, x: 594, y: RIM[1] + RY - 50, z: 4.1, e: 'out'},
   {f: T.rim - 1, x: 576, y: RIM[1] + RY - 50, z: 4.2},
@@ -156,7 +191,12 @@ const KEYS: CK[] = [
   {f: T.lingkaran + 8, x: 640, y: 1072, z: 1.1, e: 'out'},
   // no leader: the head, then the tail it follows
   {f: T.ring + 18, x: HK[0] - 10, y: HK[1] - 40, z: 2.6, e: 'out'},
-  {f: T.ekor0 + 16, x: HK[0] - 20, y: HK[1] - 40, z: 2.9},
+  // "Kepala" punches in on the head; "ekor" carries along the thread to the tail it follows
+  {f: T.kepala - 2, x: HK[0] - 12, y: HK[1] - 40, z: 2.64},
+  {f: T.kepala + 6, x: HK[0] - 8, y: HK[1] - 36, z: 2.92, e: 'out', mb: 0.25},
+  {f: T.ekor0 - 3, x: HK[0] - 10, y: HK[1] - 37, z: 2.95},
+  {f: T.ekor0 + 7, x: (HK[0] + TK[0]) / 2, y: (HK[1] + TK[1]) / 2 - 30, z: 2.8, e: 'out', mb: 0.25},
+  {f: T.laps - 1, x: (HK[0] + TK[0]) / 2 - 4, y: (HK[1] + TK[1]) / 2 - 30, z: 2.84},
   // the laps: wide, the days pass; then the food
   {f: T.laps, x: 600, y: 1060, z: 0.86, cut: true},
   {f: T.putaran, x: 620, y: 1060, z: 0.92},
@@ -197,7 +237,7 @@ const KEYS: CK[] = [
   {f: T.callback, x: 600, y: 1080, z: 1.0, cut: true},
   {f: T.tigaempat - 4, x: 400, y: 1110, z: 1.5, e: 'out'},
   {f: T.sisanya, x: 320, y: 1200, z: 1.15},
-  {f: T.pulang + 12, x: -120, y: 1180, z: 0.78, e: 'out'},
+  {f: T.pulang + 4, x: -120, y: 1180, z: 0.78, e: 'out'},
   {f: T.question - 1, x: -140, y: 1176, z: 0.76},
   // the question: one person where the queue was
   {f: T.question, x: 540, y: 1150, z: 1.2, cut: true},
@@ -344,7 +384,8 @@ export const FableWorld = ({f, z}: {f: number; z: number}) => {
       {/* ground: the garden, or the plane of the mirror */}
       {plane < 0.99 && (
         <g opacity={1 - plane}>
-          <Garden dusk={dusk} id="g" />
+          {/* in the hook and the time-lapse the moon sits low and left, clear of the lap counter and out of frame on the push to the food */}
+          <Garden dusk={dusk} id="g" moon={f < T.thread || win(f, T.laps, T.twist) ? [190, 820] : undefined} />
         </g>
       )}
       {plane > 0.01 && (
@@ -356,6 +397,7 @@ export const FableWorld = ({f, z}: {f: number; z: number}) => {
         </g>
       )}
       {cb && <NestPine />}
+      {f < OPEN_M1 + 1 && <RushArrow f={f} o={m} />}
       {/* the pot (or the coin) */}
       <Pot m={m} part="body" />
       <PineBranch o={1 - m} />
@@ -509,15 +551,16 @@ const Missing = ({w, h, label}: {w: number; h: number; label: string}) => (
 );
 
 const PhotoWindow = ({f}: {f: number}) => {
-  const out = T.padahal0 - 4;
-  if (f >= out) return null;
-  const kb = 1 + 0.08 * ramp(f, 0, out, (t) => t);
-  const t = ramp(f, -6, 6);
+  const a = T.thread;
+  const out = T.ngikutin0 - 2;
+  if (f < a || f >= out) return null;
+  const kb = 1.04 + 0.1 * ramp(f, a, out, (t) => t);
+  const t = 1;
   return (
     <AbsoluteFill style={{backgroundColor: D.night0}}>
       <div style={{position: 'absolute', left: 60, top: 700, width: 960, height: 720, overflow: 'hidden', borderRadius: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.6)', opacity: t}}>
         {has('procession.jpg') ? (
-          <Img src={PHOTO} style={{width: 960, height: 720, objectFit: 'cover', transform: `scale(${kb}) translateX(${-14 * ramp(f, 0, out, (x) => x)}px)`, transformOrigin: '60% 55%'}} />
+          <Img src={PHOTO} style={{width: 960, height: 720, objectFit: 'cover', transform: `scale(${kb}) translateX(${-30 * ramp(f, a, out, (x) => x)}px)`, transformOrigin: '60% 55%'}} />
         ) : (
           <Missing w={960} h={720} label="FOTO ASLI (belum ada): Chenilles processionnaires (14), Père Igor, CC BY-SA 3.0" />
         )}
@@ -552,12 +595,12 @@ const NameCard = ({f}: {f: number}) => {
   const tin = ramp(f, T.information - 6, T.information + 8);
   const o = tin * (1 - ramp(f, T.mirror - 2, T.mirror + 6));
   if (o <= 0.01) return null;
-  const def = ramp(f, T.ikut0 - 4, T.ikut0 + 8);
+  const def = ramp(f, T.ikut0 - 4, T.ikut0 + 8, ease.out);
   const src = ramp(f, T.sendiri + 2, T.sendiri + 14);
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: 90, right: 90, top: 780, textAlign: 'center'}}>
-        <div style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 104, color: colors.text, letterSpacing: '0.1em', lineHeight: 1.02, transform: `scale(${mix(1.06, 1, tin)})`, filter: tin < 1 ? `blur(${(1 - tin) * 10}px)` : undefined}}>
+      <div style={{position: 'absolute', left: 90, right: 90, top: 780, textAlign: 'center', transform: `translateY(${-90 * def}px)`}}>
+        <div style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 104, color: colors.text, letterSpacing: '0.1em', lineHeight: 1.02, transform: `scale(${mix(1.06, 1, tin) * mix(1, 0.86, def)})`, filter: tin < 1 ? `blur(${(1 - tin) * 10}px)` : undefined}}>
           INFORMATION
           <br />
           CASCADE
@@ -569,6 +612,72 @@ const NameCard = ({f}: {f: number}) => {
         </div>
         <div style={{marginTop: 30, fontFamily: fonts.body, fontWeight: 600, fontSize: 28, color: '#DCE8F7', opacity: src}}>Bikhchandani, Hirshleifer &amp; Welch, 1992</div>
       </div>
+      <CascadeRow f={f} />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * The definition, demonstrated: a row of buyers. On "Ikut yang di depan" the front one's blue info dot is copied down
+ * the line, one buyer after another; on "nggak pakai info sendiri" each follower's own grey dot shrinks away.
+ */
+const CASC_N = 6;
+const CascadeRow = ({f}: {f: number}) => {
+  const rowIn = ramp(f, T.ikut0 - 4, T.ikut0 + 6, ease.out);
+  if (rowIn <= 0.01) return null;
+  const xs = Array.from({length: CASC_N}, (_, i) => 190 + i * 140);
+  const y = 1420;
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      {xs.map((x, i) => {
+        const copy = i === 0 ? rowIn : ramp(f, T.ikut0 + 2 + i * 4, T.ikut0 + 8 + i * 4, ease.out);
+        const own = i === 0 ? 0 : rowIn * (1 - ramp(f, T.info0 - 2 + i * 2, T.info0 + 6 + i * 2, ease.in));
+        const arrow = i > 0 ? ramp(f, T.ikut0 + i * 4, T.ikut0 + 6 + i * 4) : 0;
+        return (
+          <g key={i} opacity={rowIn} transform={`translate(0 ${(1 - rowIn) * 16})`}>
+            <Person p={[x, y]} s={1.35} line={i === 0 ? colors.light : D.personLine} />
+            {own > 0.01 && <circle cx={x + 26} cy={y - 128} r={12 * own} fill="#5B6B82" />}
+            <circle cx={x} cy={y - 128} r={15 * copy} fill={BLUE} />
+            {arrow > 0.01 && <path d={`M ${x - 118} ${y - 128} L ${x - 118 + 86 * arrow} ${y - 128}`} stroke={colors.light} strokeWidth={3} strokeLinecap="round" strokeDasharray="2 9" opacity={0.8 * (1 - copy * 0.6)} />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+/** The opening's phone: notifications flooding in while everyone buys (a dramatisation, no data). */
+const NOTIFS: Array<{at: number; from: string; msg: string; hot?: boolean}> = [
+  {at: -12, from: 'Grup Crypto', msg: 'Bitcoin cetak rekor lagi!!'},
+  {at: 7, from: 'Teman kantor', msg: 'Semua udah beli. Lo kapan?'},
+  {at: 15, from: 'Grup Keluarga', msg: 'Om juga udah masuk'},
+  {at: 23, from: 'Grup Crypto', msg: 'BURUAN, sebelum telat!!', hot: true},
+];
+const NOTIF_POPS = NOTIFS.map((n) => n.at).filter((a) => a > 0);
+const Notifs = ({f}: {f: number}) => {
+  const gone = ramp(f, OPEN_M0 - 8, OPEN_M0 + 4, ease.in);
+  if (gone >= 0.999) return null;
+  const shown = NOTIFS.filter((n) => f >= n.at);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {shown.map((n, i) => {
+        // newest on top: the older ones slide down one slot when a new one lands
+        const slot = shown.length - 1 - i;
+        const land = ramp(f, n.at, n.at + 7, ease.out);
+        const y = 1176 + slot * 104 + gone * (300 + slot * 40);
+        const pop = n.at > 0 ? mix(0.86, 1, land) + 0.04 * hit(f, n.at + 5, 6) : 1;
+        const o = (n.at > 0 ? land : 1) * (1 - gone) * (slot > 3 ? 0 : 1);
+        return (
+          <div key={n.at} style={{position: 'absolute', left: 90, right: 90, top: y, height: 90, transform: `scale(${pop})`, opacity: o, display: 'flex', alignItems: 'center', gap: 20, padding: '0 26px', borderRadius: 26, background: n.hot ? 'rgba(58,16,24,0.96)' : 'rgba(22,34,56,0.96)', border: `2px solid ${n.hot ? RED : 'rgba(168,189,216,0.35)'}`, boxShadow: '0 16px 40px rgba(0,0,0,0.5)', boxSizing: 'border-box'}}>
+            <div style={{width: 54, height: 54, borderRadius: 14, background: n.hot ? RED : colors.blue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: fonts.heading, fontWeight: 800, fontSize: 30, color: '#fff', flexShrink: 0}}>{n.from[0]}</div>
+            <div style={{minWidth: 0}}>
+              <div style={{fontFamily: fonts.body, fontWeight: 700, fontSize: 26, color: colors.muted}}>{n.from}</div>
+              <div style={{fontFamily: fonts.heading, fontWeight: 700, fontSize: 36, color: n.hot ? '#FFD5DA' : colors.text, whiteSpace: 'nowrap'}}>{n.msg}</div>
+            </div>
+            <div style={{marginLeft: 'auto', fontFamily: fonts.body, fontWeight: 600, fontSize: 24, color: colors.muted}}>baru saja</div>
+          </div>
+        );
+      })}
     </AbsoluteFill>
   );
 };
@@ -601,7 +710,7 @@ export const Film = () => {
   const worldOn = !win(f, T.name + 18, T.mirror);
   const laps = Math.round(335 * ramp(f, T.tiga0 - 4, T.putaran + 6, ease.out));
   const count = Math.round(1000000 * ramp(f, T.sejuta0 - 2, T.koin + 10, (t) => t * t));
-  const shake = hit(f, T.lingkaran, 10) * 3 + hit(f, T.bubar0, 12) * 5 + hit(f, T.anjlok + 10, 10) * 4;
+  const shake = NOTIF_POPS.reduce((a, at) => a + hit(f, at + 4, 7) * 6, 0) + hit(f, T.lingkaran, 10) * 3 + hit(f, T.bubar0, 12) * 5 + hit(f, T.anjlok + 10, 10) * 4;
 
   return (
     <AbsoluteFill style={{backgroundColor: D.night0}}>
@@ -615,13 +724,14 @@ export const Film = () => {
       <NameCard f={f} />
       <PhotoWindow f={f} />
 
+      <Notifs f={f} />
       {/* 1 hook */}
-      <Head f={f} a={-7} b={T.thread + 4} top={462}>
+      <Head f={f} a={-7} b={T.thread} top={462} cutOut>
         <div style={hookType()}>BELI KARENA</div>
         <div style={hookType(BLUE)}>SEMUA BELI?</div>
       </Head>
       {/* 5 laps */}
-      <Head f={f} a={T.tiga0 - 6} b={T.makanannya1 + 8} top={456}>
+      <Head f={f} a={Math.max(T.tiga0 - 6, T.laps)} b={T.makanannya1 + 8} top={456}>
         <div style={numType()}>{laps}</div>
         <div style={subType}>putaran dalam 7 hari</div>
       </Head>

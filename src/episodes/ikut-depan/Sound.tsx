@@ -13,12 +13,19 @@ import {T} from './timeline';
  */
 export const Sound = () => {
   const s: Array<[SfxName, number, number, number?]> = [
-    // 1 hook: the photo, the cut into the garden, the span.
-    ['cinematic-boom-soft', 0, 0.14, 50],
+    // 1 hook: the notifications flooding in, the buyers turning into caterpillars, the cut into the garden, the span.
+    ['ui-clicks-notification-pop', 0, 0.2],
+    ['ni-sound-cute-interface-bubble-pop-synth-chord-positive-notification', 10, 0.16],
+    ['ui-clicks-notification-pop', 18, 0.2],
+    ['ui-glitchy-counter', 26, 0.16, 14],
+    ['ese-fight-pack-whoosh-slowmo-01', T.tujuh - 6, 0.16, 40],
+    ['cinematic-boom-soft', T.hari - 2, 0.12, 50],
     ['whoosh-deep-short', T.padahal0 - 7, 0.18],
     ['ui-reveal', T.sejengkal - 4, 0.14],
-    // 2 the thread close-up and its tag.
+    // 2 the real procession, then the thread close-up and its tag.
     ['click-3', T.thread - 1, 0.14],
+    ['cameraman-crispy-camera-shutter', T.thread, 0.12],
+    ['click-3', T.ngikutin0 - 3, 0.14],
     ['ui-clicks-notification-pop', T.benang - 2, 0.14],
     // 3 the flashback: the swoosh, Fabre's portrait, the ring closing.
     ['transition-swoosh', T.rim - 3, 0.2],

@@ -1,11 +1,13 @@
 # Transition map — ikut-depan
 
-Five kinds: hard cut on a beat, zoom through, match morph, pull-back reveal (continuous), whip. Hard cuts: 6 of 14 seams (several are the fable's own scene changes inside one world).
+Five kinds: hard cut on a beat, zoom through, match morph, pull-back reveal (continuous), whip. Hard cuts: 7 of 16 seams (several are the fable's own scene changes inside one world).
 
 | Boundary | Outgoing composition | Incoming composition | Why they connect | Transition type | Trigger word/frame | Sound cue | QA midframe |
 |---|---|---|---|---|---|---|---|
-| S01 → S02 | real photo under the headline | drawn rim + pine branch, same headline | the real thing becomes the explained thing | hard cut | "Padahal" (−4 f) | soft hit | f64–70 |
-| S02 → S03 | rim and branch, span | close-up of the thread | from where they walk to what they walk on | hard cut | cue thread | tick | f150–152 |
+| S01 (inside) | buyers rushing round a coin, notifications | the same rim, now caterpillars | the buyers *are* the caterpillars | match morph on the same ring, slow-mo pull-back | "tujuh" → "hari" (f37–55) | slow-mo whoosh, soft boom | f37–56 |
+| S01 → S02 | wide rim of caterpillars | close rim + pine branch | the food was right there | hard cut | "Padahal" (−4 f) | whoosh | f69–71 |
+| S02 → S02b | rim and span | real procession photo | these caterpillars are real | hard cut | cue thread ("Ulat") | shutter | f134–136 |
+| S02b → S03 | real photo | close-up of the thread | from the real line to what it walks on | hard cut | "ngikutin" (−2 f) | click | f175–177 |
 | S03 → S04 | thread close-up | wide flashback, line climbing | how the ring began | hard cut | cue rim | whoosh | f282–284 |
 | S04 → S05 | ring closes (punch) | push to the head | the closed ring has no front | continuous push | "lingkaran" → cue ring | — | f400–440 |
 | S05 → S06 | head close | wide time-lapse | what no leader produces: laps | hard cut | cue laps | riser under the counter | f532–534 |

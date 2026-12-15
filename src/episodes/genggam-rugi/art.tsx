@@ -106,7 +106,7 @@ export const GROUND_Y = 1420;
 export const HORIZON_Y = 1150;
 export const MOON: P = [826, 540];
 
-export const Sky = ({dawn = 0, id}: {dawn?: number; id: string}) => {
+export const Sky = ({dawn = 0, id, moon = MOON}: {dawn?: number; id: string; moon?: P}) => {
   const top = dawn > 0 ? lerpColor(C.night0, '#13213C', dawn) : C.night0;
   const midc = dawn > 0 ? lerpColor(C.night1, C.dawn1, dawn) : C.night1;
   const low = dawn > 0 ? lerpColor(C.night2, C.dawn2, dawn) : C.night2;
@@ -127,8 +127,8 @@ export const Sky = ({dawn = 0, id}: {dawn?: number; id: string}) => {
       {Array.from({length: 26}, (_, i) => (
         <circle key={i} cx={-200 + rnd(i) * 1480} cy={120 + rnd(i + 50) * 860} r={1.2 + rnd(i + 9) * 1.4} fill={C.moon} opacity={(0.25 + rnd(i + 3) * 0.4) * (1 - dawn)} />
       ))}
-      <circle cx={MOON[0]} cy={MOON[1]} r={150} fill={`url(#moon${id})`} opacity={1 - dawn * 0.7} />
-      <circle cx={MOON[0]} cy={MOON[1]} r={46} fill={C.moon} opacity={1 - dawn * 0.55} />
+      <circle cx={moon[0]} cy={moon[1]} r={150} fill={`url(#moon${id})`} opacity={1 - dawn * 0.7} />
+      <circle cx={moon[0]} cy={moon[1]} r={46} fill={C.moon} opacity={1 - dawn * 0.55} />
     </g>
   );
 };
