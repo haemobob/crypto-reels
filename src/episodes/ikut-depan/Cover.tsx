@@ -48,8 +48,11 @@ export const Cover = () => {
   const lines = TITLES[PICK];
   return (
     <AbsoluteFill style={{backgroundColor: D.night0}}>
-      <Panel top={640} h={520} f={BUYERS_F} cam={{f: 0, x: 530, y: 962, z: 1.15}} id="cover-buyers" />
-      <Panel top={1170} h={500} f={CATS_F} cam={{f: 0, x: 540, y: 1100, z: 1.02}} id="cover-cats" />
+      {/* both worlds run full bleed (user, 16 Dec 2026): the buyers' plane up behind the title, the garden down to the
+          bottom edge; the coin and the pot stay where they were (camera y shifted by the change of panel centre) */}
+      <Panel top={0} h={1165} f={BUYERS_F} cam={{f: 0, x: 530, y: 962 - (900 - 582.5) / 1.15, z: 1.15}} id="cover-buyers" />
+      <Panel top={1165} h={755} f={CATS_F} cam={{f: 0, x: 540, y: 1100 + (1542.5 - 1420) / 1.02, z: 1.02}} id="cover-cats" />
+      <div style={{...abs, left: 0, right: 0, top: 1163, height: 3, background: 'rgba(117,199,255,0.35)'}} />
       {/* the notification, in its own space at the top-left of the buyers' panel */}
       <div style={{...abs, left: 70, width: 600, top: 664, height: 78, display: 'flex', alignItems: 'center', gap: 14, padding: '0 20px', borderRadius: 22, background: 'rgba(58,16,24,0.97)', border: `2px solid ${colors.negative}`, boxShadow: '0 14px 34px rgba(0,0,0,0.55)', boxSizing: 'border-box'}}>
         <div style={{width: 44, height: 44, borderRadius: 12, background: colors.negative, color: '#fff', fontFamily: fonts.heading, fontWeight: 800, fontSize: 26, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>G</div>
