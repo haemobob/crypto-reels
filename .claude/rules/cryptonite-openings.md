@@ -1,5 +1,7 @@
 # Cryptonite opening rules: 0x100x-style openings (17 Oct 2026)
 
+> **Superseded on the real anchor (user decision, 17 Dec 2026).** Every Reel opens on the motion graphics: the story's drawn subject acting from frame 0, never a photo. Real images (charts, documents, posts) are used only where necessary as proof, at that claim in the body. Wherever this file asks for a real photo, logo, screenshot or document in the first 3–8 s, read "a concrete fact, number or causal step shown in the designed world" instead. The rest (statement first, the three questions, restrained opening motion, sourcing and honesty for any real asset) still holds. See CLAUDE.md, "Motion graphics first".
+
 Applies to the first 3–12 seconds of every Reel. Works inside the retention rules (`cryptonite-retention.md`, Hook Lab and 0–12 s cold open) and the visual rules (`cryptonite-reels.md`). Where those files are less specific about the opening, this file decides.
 
 ## Goal

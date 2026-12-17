@@ -38,7 +38,7 @@ Five rule files load automatically and work together:
 - **Graphics stay full frame and uncovered**: no dark gradients, scrims, vignettes, crops or letterbox windows over graphics to make room for text. If a piece of text can only sit on top of the graphics, drop it and let the narration, micro captions and in-world labels carry the beat; use a full-screen thesis card when a statement really needs to be on screen. Required qualifiers ("Usulan", "Ilustrasi", dates, sources) still go on screen at the moment of the claim, placed in clear space beside the graphic or built into it, never on top of it.
 - **Source images** (press releases, screenshots, charts): show the whole picture first, readable, inside a fixed window; then zoom only into the part the narration is talking about. Low-resolution charts may be rebuilt as vector with identical values (note it in `sources.md`).
 - **Opening title**: centred in the frame, rising in from below; it gets its own beat before the source image. No date or "Siaran pers" tag above it.
-- **Opening anchor (17 Oct 2026)**: never open on pure abstract 3D or generic motion graphics. The first 3–8 s show something recognisably real, then convert it into the designed system (`cryptonite-openings.md`). Credibility over spectacle.
+- **Opening (17 Dec 2026, replaces the 17 Oct real-anchor rule)**: open on the motion graphics: the story's own drawn subject acting from frame 0 (the bird, the ulat, the chart), never a photo. See "Motion graphics first" under the decisions below.
 - **Rendering**: the user renders the final MP4 on their PC (`make-video.bat`, `make-msci-video.bat`). Check work with stills (`npm run still`) unless a full render is asked for.
 
 ## Non-negotiables
@@ -137,6 +137,11 @@ ElevenLabs setup the user generates with (recorded 17 Nov 2026): model **Eleven 
 
 ### Logo from the first frame (user decision, 21 Oct 2026)
 The corner logo bug is on screen from frame 0 in every Reel (`LOGO_AFTER_SEC = 0` in `CryptoReel.tsx`), alongside the opening headline. This replaces "no Cryptonite logo first" / "logo bug from 12 s" for the corner bug only: the headline is still the first frame's focal point, there is no logo intro before the hook, and the logo stays hidden on off-white grounds (`logoHide`).
+
+### Motion graphics first (user decision, 17 Dec 2026)
+- Every Reel opens on the motion graphics. Frame 0 is the story's own subject, drawn and already acting (alarm-palsu: the drongo on its perch over the meerkats), under the focal headline. No photo, screenshot or document card in the opening.
+- Use a real image only when it is necessary: as proof of a claim that a drawing can't carry (a real chart, a document, a post or headline that the story is about), and only at that claim in the body. Never as decoration or as a stand-in for something the motion graphics can show.
+- This replaces the opening rules' "real-world anchor in the first 3–8 s" (`cryptonite-openings.md`, the layout rule and V3's "substantiate" window): the substantiate beat is now a concrete fact, number or causal step shown in the designed world. The truthfulness rules still bind: sourced facts, SIMULASI/ILUSTRASI labels, no faked evidence.
 
 ### Currency follows context (user decision, 22 Oct 2026)
 - Wealth, net worth, assets under management, company or fund size, GDP and other "how rich / how big" figures: **rupiah** (spoken "… triliun rupiah"; on screen `Rp…`), converted at a dated rate logged in `sources.md`; the USD original may sit beside it on screen.
