@@ -1,10 +1,11 @@
 # Transition map — alarm-palsu
 
-Every seam has a cause on screen. Kinds used: match cut, hard cut, tilt, zoom through, morph in place, whip (5 kinds plus camera moves inside shots). Hard cuts between beats: 7 of 18 seams (plus two cuts inside the question beat: the cut-in to the meerkat and back).
+Every seam has a cause on screen. Kinds used: hard cut, tilt, zoom through, morph in place, whip (5 kinds plus camera moves inside shots). Hard cuts between beats: 8 of 18 seams (plus two cuts inside the hook, to the meerkat's food and back, and two inside the question beat: the cut-in to the meerkat and back). The opening has no photos (user decision, 17 Dec 2026).
 
 | Boundary | Outgoing composition | Incoming composition | Why they connect | Transition type | Trigger word/frame | Sound cue | QA midframe |
 |---|---|---|---|---|---|---|---|
-| 1 → 2 | Real drongo photo | Drawn drongo, same size and place | The drawing *is* that bird | Match cut | "Cukup" | soft hit | still 02/03 |
+| 1 (inside) | Drongo on its perch over the meerkats | Close on a meerkat holding its scorpion | The food it steals | Hard cut | "makanan" | click | still 02 |
+| 1 → 2 | Close on the meerkat's food | Close on the drongo | Who takes it, and how | Hard cut | "Cukup" | click | still 03 |
 | 2 → 3 | Drongo over the meerkats | Wide desert | Who it lives with | Hard cut on the sentence | "Di Kalahari" | whoosh | — |
 | 3 → 4 | Empty burrows after the dive | One meerkat with a scorpion | They come back out; the next case | Hard cut | "Tapi" | pop | — |
 | 4 → 5 | Close on the scorpion | Low on the drongo and the sky | The call comes from above | Hard cut | "teriak" | call | 05 |

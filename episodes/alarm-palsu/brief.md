@@ -22,10 +22,10 @@ The **fork-tailed drongo** and the **meerkats** it guards, in the southern Kalah
 ## Camera and seams (as built)
 A new framing per sentence on a keyed 2D camera (`cam.tsx`): close on the drawn drongo, pulling back on "teriakan" to show the meerkats under it; wide for the guard; close on the scorpion; low on the drongo and the sky for the fake call, then a tilt down to the empty sand; close on the dropped scorpion and the swoop; a two-shot for the switch and a close-up for the victim's own call; wide for the twist; the notebook lying in the dunes; a push into the beak for the name; the mirror wide and closer; whips to the cards; dusk for the callback; the question wide with the dashed hawk in clear sky on the left.
 
-Seams (5 kinds): match cut (photo → drawing), hard cuts on sentences, tilt (sky → sand), zoom through the beak (→ dark → FUD), fill → line morph in place (the mirror), whips (→ chart, → SEC card). Details in `transition-map.md`.
+Seams (5 kinds): hard cuts on sentences, tilt (sky → sand), zoom through the beak (→ dark → FUD), fill → line morph in place (the mirror), whips (→ chart, → SEC card). Details in `transition-map.md`.
 
 ## Rule checks at Gate 2
-- Headlines only where the picture leaves the top clear: the hook (0–3 s, over the photo), the twist ("Bohongnya laku, / karena sering jujur."), the question. The SEC beat has no headline; its bubble says "BAHAYA!" → "BURUAN!".
-- Frame 0: the headline "JUAL GARA-GARA / KABAR SERAM?" and the real drongo photo, logo bug in the corner.
-- Real anchor: the drongo photo (0–3 s) and the meerkat photo pinned in the sky on "meerkat" (6–8 s); both chosen by the user, licence details pending (S7).
+- Headlines only where the picture leaves the top clear: the hook (0–3 s, over the sky above the tree), the twist ("Bohongnya laku, / karena sering jujur."), the question. The SEC beat has no headline; its bubble says "BAHAYA!" → "BURUAN!".
+- Frame 0: the headline "JUAL GARA-GARA / KABAR SERAM?" over the drawn drongo on its perch with the meerkats below, logo bug in the corner.
+- No photos (user decision, 17 Dec 2026): the opening starts on the motion graphics. The two photos the user supplied were dropped; the drawn animals follow the field study (S1).
 - Motion is NOT REVIEWED: these are stills on estimated cues. The pace gate runs on the render after the real voice.

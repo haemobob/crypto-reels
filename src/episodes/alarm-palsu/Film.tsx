@@ -2,7 +2,8 @@
  * alarm-palsu: the fork-tailed drongo's fake alarm, then the mirror into FUD (Project Analogy Storytelling #4).
  *
  * The test the film teaches: a real hawk casts a shadow on the sand; a fake alarm draws only a dashed hawk in the sky
- * and leaves the sand empty. A real drongo photo, then the drawn bird on its dead branch calling (blue rings). The
+ * and leaves the sand empty. The drawn bird on its dead branch, the meerkat holding its food below, then the bird
+ * calling (blue rings); no photos (user, 16 Dec 2026). The
  * guard: a real hawk crosses the sun, its shadow slides over the sand, the call, everyone dives into the burrows. The
  * fake: a meerkat lifts a scorpion, the call, a dashed hawk, the camera tilts down to empty sand. The theft: the
  * scorpion dropped, the swoop. The switch: a call that doesn't work, a different one that does, the victim's own.
@@ -12,12 +13,12 @@
  * "buruan"). Back in the desert at dusk: meerkats that stopped running, a real shadow. The question over a meerkat
  * holding its scorpion, looking from the dashed hawk down to the empty sand.
  *
- * Seams (5 kinds): match cut (photo → drawing), hard cuts on sentences, tilt (sky → sand), zoom through the beak (name
+ * Seams (5 kinds): hard cuts on sentences, tilt (sky → sand), zoom through the beak (name
  * card), fill → line morph in place (the mirror), whips (to the cards).
  * Timing keys off captions.json via timeline.ts.
  */
 import type {ReactNode} from 'react';
-import {AbsoluteFill, getStaticFiles, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
@@ -32,10 +33,6 @@ const hit = (f: number, at: number, dur = 8) => (f >= at && f < at + dur ? 1 - (
 const BLUE = colors.electric;
 const RED = colors.negative;
 
-const files = new Set(getStaticFiles().map((x) => x.name));
-const has = (name: string) => files.has(`episodes/alarm-palsu/${name}`);
-const DRONGO_PHOTO = staticFile('episodes/alarm-palsu/drongo.jpg');
-const MEERKAT_PHOTO = staticFile('episodes/alarm-palsu/meerkat.jpg');
 
 // ---------------------------------------------------------------------------------------------------------------
 // The cast
@@ -63,6 +60,8 @@ const FLEES: Array<{at: number; back: number; who: number[]}> = [
 const RUN = 12;
 const DIVE = 9;
 
+/** The hook's cut-in to the meerkat holding its food ("makanan meerkat"). */
+const HOOK_MK = T.makanan0 - 1;
 const meerkatAt = (i: number, f: number) => {
   const h = HOME[i];
   let pose: MJ = MPOSE[h.pose];
@@ -81,7 +80,7 @@ const meerkatAt = (i: number, f: number) => {
     sink = 90 * ramp(f, e.at + RUN, e.at + RUN + DIVE, ease.in);
   }
   // the scorpion meerkat: upright, holding its catch
-  if (i === 0 && (win(f, T.fake, T.lari1 - 2) || win(f, T.question, T.end + 999))) {
+  if (i === 0 && (win(f, T.fake, T.lari1 - 2) || win(f, T.question, T.end + 999) || win(f, HOOK_MK, T.cukup))) {
     pose = MPOSE.hold;
     flip = f >= T.question ? -1 : 1;
     if (f >= T.question) {
@@ -266,7 +265,13 @@ const Bubble = ({f, p, text, o, warn}: {f: number; p: P; text: string; o: number
 
 const CLOSE_D: P = [PERCH[0] - 50, PERCH[1] - 44];
 const KEYS: CK[] = [
-  {f: 0, x: 640, y: 1060, z: 2.4},
+  // the hook (16 Dec 2026: no photo, the drawn world from frame 0): the drongo close, a slow push; a cut down to
+  // the meerkat holding its scorpion on "makanan meerkat"; a cut back up to the drongo on "Cukup"
+  // (the crown stays below the headline; the drongo stays out of the meerkat shot)
+  {f: 0, x: 700, y: 990, z: 1.55},
+  {f: HOOK_MK - 1, x: 696, y: 996, z: 1.66},
+  {f: HOOK_MK, x: 384, y: 1440, z: 2.05, cut: true},
+  {f: T.cukup - 1, x: 404, y: 1434, z: 2.25},
   // the drawn drongo, close; on "teriakan" pull back to the meerkats below
   {f: T.cukup, x: 640, y: 1060, z: 2.4, cut: true},
   {f: T.teriakan0 - 2, x: 632, y: 1068, z: 2.3},
@@ -397,7 +402,7 @@ const FableWorld = ({f}: {f: number}) => {
   const inMirror = win(f, T.mirror, T.callback);
   const people = inMirror ? ramp(f, T.meerkatQ - 2, T.meerkatQ + 16, ease.inOut) : 0;
   // the scorpion's state
-  const holdS = win(f, T.fake, T.lari1 - 2) || f >= T.question;
+  const holdS = win(f, T.fake, T.lari1 - 2) || f >= T.question || win(f, HOOK_MK, T.cukup);
   const onSand = win(f, T.lari1 - 2, SWOOP_B + 6);
   const inBeak = win(f, SWOOP_B + 6, T.switch);
   const dropT = ramp(f, T.lari1 - 2, T.lari1 + 8, ease.in);
@@ -480,40 +485,6 @@ const FableWorld = ({f}: {f: number}) => {
 // ---------------------------------------------------------------------------------------------------------------
 // Overlays
 
-const PhotoWindow = ({f}: {f: number}) => {
-  const out = T.cukup;
-  if (f >= out) return null;
-  // a push toward the beak on "ngerebut", settling back to the match-cut framing by "Cukup"
-  const kb = 1 + 0.07 * ramp(f, 0, out, (t) => t) + 0.14 * ramp(f, 16, 28) * (1 - ramp(f, 44, out - 4, ease.inOut));
-  return (
-    <AbsoluteFill style={{backgroundColor: K.night0}}>
-      <div style={{position: 'absolute', left: 150, top: 700, width: 780, height: 780, overflow: 'hidden', borderRadius: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.6)'}}>
-        {has('drongo.jpg') ? (
-          <Img src={DRONGO_PHOTO} style={{width: 780, height: 780, objectFit: 'cover', transform: `scale(${kb})`, transformOrigin: '62% 22%'}} />
-        ) : (
-          <div style={{width: 780, height: 780, background: '#22304A'}} />
-        )}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-/** The real meerkat photo, pinned in the sky over the group while the narration names them. */
-const MeerkatCard = ({f, cam}: {f: number; cam: {x: number; y: number; z: number}}) => {
-  if (!win(f, T.guard, T.elang0 + 4)) return null;
-  const at: P = [210, 960];
-  const sx = 540 + (at[0] - cam.x) * cam.z;
-  const sy = 960 + (at[1] - cam.y) * cam.z;
-  const t = ramp(f, T.meerkat1 - 6, T.meerkat1 + 6);
-  const o = t * (1 - ramp(f, T.elang0 - 6, T.elang0 + 2));
-  return (
-    <div style={{position: 'absolute', left: sx, top: sy, transform: `translate(-50%, -50%) scale(${mix(0.92, 1, t)}) rotate(-3deg)`, opacity: o, background: '#F2EEE6', padding: 12, paddingBottom: 54, width: 420, boxShadow: '0 24px 60px rgba(0,0,0,0.6)'}}>
-      {has('meerkat.jpg') ? <Img src={MEERKAT_PHOTO} style={{width: 396, height: 297, objectFit: 'cover', display: 'block'}} /> : <div style={{width: 396, height: 297, background: '#887'}} />}
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 12, textAlign: 'center', fontFamily: fonts.body, fontWeight: 700, fontSize: 24, color: K.ink}}>meerkat</div>
-    </div>
-  );
-};
-
 const NameCard = ({f}: {f: number}) => {
   const tin = ramp(f, T.fud - 6, T.fud + 8);
   const o = tin * (1 - ramp(f, T.mirror - 2, T.mirror + 4));
@@ -569,7 +540,6 @@ const lineType = (color: string = colors.text) => ({fontFamily: fonts.heading, f
 
 export const Film = () => {
   const f = useCurrentFrame();
-  const cam = camAt(KEYS, f);
   const darkIn = ramp(f, T.namanya + 4, T.namanya + 14, ease.in) * (1 - ramp(f, T.mirror, T.mirror + 10));
   const worldOn = !win(f, T.namanya + 14, T.mirror);
   const shake = hit(f, T.lari0, 10) * 3 + hit(f, T.ditinggal, 8) * 2 + hit(f, T.dibobol, 10) * 3 + hit(f, T.ditarik, 10) * 3;
@@ -583,8 +553,6 @@ export const Film = () => {
       )}
       <AbsoluteFill style={{backgroundColor: '#000', opacity: darkIn}} />
       <NameCard f={f} />
-      <MeerkatCard f={f} cam={cam} />
-      <PhotoWindow f={f} />
 
       <Head f={f} a={-8} b={T.cukup}>
         <div style={hookType()}>JUAL GARA-GARA</div>

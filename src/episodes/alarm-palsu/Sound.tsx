@@ -3,7 +3,7 @@ import {Sfx, type SfxName} from '../../components/Sfx';
 import {T} from './timeline';
 
 /**
- * Sound on events: a soft boom under the real photo and a click on the match cut; the drongo's calls come from
+ * Sound on events: a soft boom under the opening and a click on each hook cut; the drongo's calls come from
  * calls.mp3 (scripts/score-alarm-palsu.ts), one per blue ring. A whoosh for each real hawk, scurry-clicks for the dives,
  * a pop for the scorpion, the swoop's wing whoosh; a page for the notebook and a pop on 22%; the zoom into the beak and
  * a boom on FUD, three ticks for its words; the slow-motion morph into the line world; notification pops for the
@@ -13,12 +13,12 @@ import {T} from './timeline';
  */
 export const Sound = () => {
   const s: Array<[SfxName, number, number, number?]> = [
-    // 1 hook: the photo, the match cut.
+    // 1 hook: the drongo, the cut down to the meerkat and its food, the cut back up.
     ['cinematic-boom-soft', 0, 0.14, 50],
+    ['click-3', T.makanan0 - 2, 0.14],
     ['click-3', T.cukup - 1, 0.14],
-    // 2 the guard: the cut, the photo card, the real hawk, the dive.
+    // 2 the guard: the cut, the real hawk, the dive.
     ['whoosh-deep-short', T.guard - 3, 0.16],
-    ['ui-reveal', T.meerkat1 - 6, 0.12],
     ['whoosh-deep-light', T.elang0 - 8, 0.18, 40],
     ['switch-click', T.lari0 - 6, 0.12],
     ['switch-click', T.lari0 + 2, 0.1],
