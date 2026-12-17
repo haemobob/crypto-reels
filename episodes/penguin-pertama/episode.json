@@ -1,0 +1,9 @@
+{
+  "id": "penguin-pertama",
+  "title": "penguin-pertama",
+  "minSeconds": 50,
+  "maxSeconds": 68,
+  "captions": "micro",
+  "tailSeconds": 0.6,
+  "outro": true
+}
