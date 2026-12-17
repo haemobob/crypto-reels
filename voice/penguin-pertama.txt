@@ -1,0 +1,33 @@
+[curious] Penguin-penguin ini nggak ada yang mau nyebur duluan. Itu bukan penakut. Itu strategi.
+
+[matter-of-fact] Di bawah es, bisa ada anjing laut. Jadi mereka ngumpul di pinggir. Nunggu. Kadang ada yang kepeleset, atau kedorong.
+
+[warm] Kalau penguin pertama berenang dengan selamat, baru semuanya ikut lompat. Biarin yang lain ngetes airnya dulu.
+
+[playful] Di crypto, penguin pertama itu lo. Pas lo beli koin yang baru lahir lima menit lalu.
+
+[serious] Dari tujuh juta lebih token di Pump.fun, kurang dari seratus ribu yang likuiditasnya masih di atas seribu dolar.
+
+[intrigued] Tapi bagian paling liciknya bukan itu.
+
+[matter-of-fact] Di laut, penguin yang berenang selamat itu bukti airnya aman. Di koin baru, yang kelihatan untung duluan bisa dibiayai pembuatnya sendiri. Beli di detik pertama, jual ke lo.
+
+[confident] Namanya exit liquidity. Lo yang nyebur, biar mereka bisa keluar.
+
+[curious] Jadi sebelum lompat ke koin baru, tanya satu hal: penguin di depan lo beneran berenang, atau lagi nunggu lo nyebur?
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~58–64 s raw
+- Delivery: a normal speaking voice at full volume, clear and conversational, like a friend telling a true story. No whispering, no hushed or quiet reading. If a take comes out breathy or whispered, regenerate it.
+- Pronunciation: "crypto" as "kripto"; "Pump.fun" as "pam fan" (English); "exit liquidity" in English, "eksit likuiditi"; "likuiditasnya" in Indonesian.
+- Intonation, paragraph by paragraph:
+  - hook: amused curiosity; a short stop after "duluan", then "Itu bukan penakut." light, and "Itu strategi." lands.
+  - edge: plain storytelling; "Nunggu." on its own; "atau kedorong" with a small smile.
+  - rule: warm; "Biarin yang lain ngetes airnya dulu." as the lesson.
+  - mirror: a playful turn on "itu lo"; "lima menit" stressed.
+  - data: serious, slower on "kurang dari seratus ribu".
+  - re-hook: lower, a short stop before it.
+  - decoy: the contrast "Di laut… Di koin baru…"; "Beli di detik pertama, jual ke lo." short and dry.
+  - name: confident; "Lo yang nyebur, biar mereka bisa keluar." lands.
+  - question: curious, a stop after "tanya satu hal:", the last words "nunggu lo nyebur" slow.
