@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit",
     "cover": "tsx scripts/cover.ts",
     "pace": "tsx scripts/pace.ts",
-    "estimate": "tsx scripts/estimate-captions.ts"
+    "estimate": "tsx scripts/estimate-captions.ts",
+    "eleven-voices": "tsx scripts/eleven-voices.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

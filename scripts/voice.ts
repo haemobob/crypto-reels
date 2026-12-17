@@ -1,5 +1,9 @@
 /**
- * npm run voice -- <id>                       synthesise narration.txt with the house voice (voice.json)
+ * npm run voice -- <id>                       synthesise the take with the house voice (voice.json)
+ *   engine "elevenlabs": sends voice/<id>.txt (the v3 text with [tags], everything above the "----" line) to the
+ *   ElevenLabs API as one take; key from ELEVENLABS_API_KEY or elevenlabs-key.txt. Takes are cached by text and settings;
+ *   change "seed" in voice.json (or pass --seed N) for a new take.
+ *   engine "google": synthesises narration.txt with Chirp 3 HD.
  * npm run voice -- <id> --audio <file>        use a recorded/generated take instead (e.g. an ElevenLabs MP3)
  * Writes public/episodes/<id>/narration.wav, then aligns every script word to the audio (whisper.cpp)
  * and writes episodes/<id>/captions.json. A supplied take must read narration.txt word for word.
@@ -14,8 +18,9 @@ import {episodeDir, fail, ffmpegBin, flag, p, probeDuration, publicEpisodeDir, r
 import {parseNarration} from './narration';
 
 type VoiceConfig = {
-  engine: 'google';
+  engine: 'google' | 'elevenlabs';
   google: {voice: string; languageCode: string; speakingRate: number};
+  elevenlabs?: {voiceId: string; voiceName: string; model: string; stability: number; seed: number; outputFormat: string};
   alignment: {model: WhisperModel; whisperCppVersion: string};
 };
 
@@ -29,8 +34,8 @@ const pronunciations = existsSync(p('pronunciations.json')) ? readJson<Record<st
 const source = readFileSync(path.join(dir, 'narration.txt'), 'utf8');
 const {words, segments, ignored} = parseNarration(source, pronunciations);
 if (words.length === 0) fail(`episodes/${id}/narration.txt has no words yet`);
-if (ignored.length) console.log(`ℹ Ignoring [[${ignored.join(']], [[')}:...]] markers: Google Chirp 3 HD has no emotion or prosody tags.`);
-if (voice.engine !== 'google') fail(`voice.json engine "${voice.engine}" is not supported (only "google")`);
+if (ignored.length && voice.engine === 'google') console.log(`ℹ Ignoring [[${ignored.join(']], [[')}:...]] markers: Google Chirp 3 HD has no emotion or prosody tags.`);
+if (voice.engine !== 'google' && voice.engine !== 'elevenlabs') fail(`voice.json engine "${voice.engine}" is not supported ("google" or "elevenlabs")`);
 
 const cacheDir = path.join(dir, 'voice-cache');
 const outDir = publicEpisodeDir(id);
@@ -58,11 +63,40 @@ const synthesise = async (text: string, rate?: number) => {
   return file;
 };
 
+/** One ElevenLabs take of voice/<id>.txt (the text above the "----" notes line), cached by text and settings. */
+const elevenTake = async () => {
+  const e = voice.elevenlabs;
+  if (!e?.voiceId) fail('voice.json elevenlabs.voiceId is empty: run npm run eleven-voices -- "<name>" to find it');
+  const vfile = p('voice', `${id}.txt`);
+  if (!existsSync(vfile)) fail(`voice/${id}.txt not found: write the ElevenLabs v3 voice text first`);
+  const text = readFileSync(vfile, 'utf8').split(/^-{4,}\s*$/m)[0].trim();
+  if (text.length > 5000) fail(`voice/${id}.txt is ${text.length} characters; one v3 request takes at most 5000`);
+  const seedFlag = flag('seed');
+  const settings = {...e!, seed: seedFlag ? Number(seedFlag) : e!.seed};
+  const hash = createHash('sha1').update(JSON.stringify({settings, text})).digest('hex').slice(0, 16);
+  const file = path.join(cacheDir, `eleven-${hash}.mp3`);
+  if (existsSync(file)) {
+    console.log(`▶ Voice: cached ElevenLabs take ${path.basename(file)}`);
+    return file;
+  }
+  const key = readSecret('ELEVENLABS_API_KEY', 'elevenlabs-key.txt');
+  console.log(`▶ Voice: ElevenLabs ${settings.model}, "${settings.voiceName}", stability ${settings.stability}, seed ${settings.seed}, ${text.length} characters`);
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${settings.voiceId}?output_format=${settings.outputFormat}`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'xi-api-key': key, Accept: 'audio/mpeg'},
+    body: JSON.stringify({text, model_id: settings.model, seed: settings.seed, voice_settings: {stability: settings.stability}}),
+  });
+  if (!res.ok) fail(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 400)}`);
+  writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+  writeFileSync(path.join(cacheDir, 'eleven-last.json'), JSON.stringify({file: path.basename(file), ...settings, characters: text.length, at: new Date().toISOString()}, null, 2));
+  return file;
+};
+
 const narration = path.join(outDir, 'narration.wav');
-const suppliedAudio = flag('audio');
+const suppliedAudio = flag('audio') ?? (voice.engine === 'elevenlabs' ? await elevenTake() : undefined);
 if (suppliedAudio) {
   if (!existsSync(suppliedAudio)) fail(`--audio file not found: ${suppliedAudio}`);
-  console.log(`▶ Voice: supplied take ${path.basename(suppliedAudio)}, ${words.length} script words`);
+  console.log(`▶ Voice: take ${path.basename(suppliedAudio)}, ${words.length} script words`);
   run(ffmpegBin(), ['-v', 'error', '-y', '-i', suppliedAudio, '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', narration]);
 } else {
 console.log(`▶ Voice: ${voice.google.voice} (rate ${voice.google.speakingRate}), ${segments.length} segment(s), ${words.length} words`);

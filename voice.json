@@ -1,5 +1,13 @@
 {
-  "engine": "google",
+  "engine": "elevenlabs",
+  "elevenlabs": {
+    "voiceId": "",
+    "voiceName": "Ongky Himawan – Calm, Deep",
+    "model": "eleven_v3",
+    "stability": 0.5,
+    "seed": 1,
+    "outputFormat": "mp3_44100_128"
+  },
   "google": {
     "voice": "id-ID-Chirp3-HD-Orus",
     "languageCode": "id-ID",
