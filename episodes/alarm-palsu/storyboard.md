@@ -6,7 +6,7 @@ World coordinates: ground y 1500, horizon y 1190, the camelthorn at x 900 with t
 |---|---|---|---|---|---|
 | 1 | 0,0–2,9 | Burung ini ngerebut makanan meerkat tanpa nyentuh. | Frame 0: the drawn drongo on its camelthorn perch, the meerkats below, headline above; on "makanan" (1,0 s) a hard cut in to the meerkat holding its scorpion, close (no photos: user decision, 17 Dec 2026) | z 1,55 → 1,66; cut-in z 2,05 → 2,25 | 01, 02 |
 | 2 | 2,9–4,3 | Cukup satu teriakan. | Hard cut back to the drongo, close; on "teriakan" the beak opens, blue rings, pull back to the meerkats below | z 2,4 → 1,35 | 03 |
-| 3 | 4,3–10,2 | Di Kalahari… semua lari. | Wide desert; a grey hawk glides in from the right, its shadow slides over the sand; the call; all five run and dive | wide z 1,0, small drift | 04 |
+| 3 | 4,3–10,2 | Di Kalahari… semua lari. | Wide desert; a grey hawk glides in from the right, its shadow slides over the sand; the call; all five freeze, sprint and go head first down the burrows one at a time (a puff of sand each); two heads pop back out to watch | wide z 1,0, small drift | 04 |
 | 4 | 10,2–12,9 | Tapi kalau ada meerkat dapat kalajengking | Close: one meerkat stands up holding a scorpion; the drongo watches from the top right | z 2,2 | — |
 | 5 | 12,9–15,5 | drongo teriak juga. Padahal langitnya kosong. | Low on the drongo and the sky: the call draws a dashed hawk out of the rings; on "langitnya" it dissolves; on "kosong" tilt down to sand with no shadow | z 1,35, tilt | 05, 06 |
 | 6 | 15,5–18,9 | Meerkatnya lari. Makanannya ditinggal. Drongo yang makan. | They run; the scorpion drops on the sand; the drongo swoops down, takes it, flies back to the perch with it in its beak | z 1,5 → 2,1 → 1,5 | 07, 08 |

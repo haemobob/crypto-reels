@@ -22,7 +22,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
-import {beakAt, Burrow, BURROWS, Call, type CallKind, clamp01, Coin, Drongo, Dunes, GROUND, Hawk, HawkShadow, K, lerpM, Meerkat, mix, mixP, MPOSE, type MJ, type P, PERCH, Person, Scorpion, Sky, Tree, Txt} from './art';
+import {beakAt, Burrow, BURROWS, Call, MOUTH_RX, MOUTH_RY, SandPuff, type CallKind, clamp01, Coin, Drongo, Dunes, GROUND, Hawk, HawkShadow, K, lerpM, Meerkat, mix, mixP, MPOSE, type MJ, type P, PERCH, Person, Scorpion, Sky, Tree, Txt} from './art';
 import {camAt, type CK, World} from './cam';
 import {T} from './timeline';
 
@@ -49,16 +49,49 @@ const HOME: Home[] = [
   {x: 660, y: GROUND + 12, flip: -1, pose: 'crouch', burrow: 1},
 ];
 
-/** Moments the meerkats run for their burrows, and the cut after which they are back out. */
-const FLEES: Array<{at: number; back: number; who: number[]}> = [
-  {at: T.teriak0 + 4, back: T.fake, who: [0, 1, 2, 3, 4]},
-  {at: T.lari1 - 2, back: T.switch, who: [0, 1, 2, 3, 4]},
-  {at: T.ganti0 + 10, back: T.twist, who: [0, 1, 2, 3, 4]},
-  {at: T.sering - 2, back: T.sering + 26, who: [0, 1, 2, 3, 4]},
-  {at: T.beneran0 + 8, back: T.beneran0 + 34, who: [0, 1, 2, 3, 4]},
+/** Moments the meerkats run for their burrows, the cut after which they are back out, and an optional peek: the last one
+ * down each hole pushes its head back out to watch (real meerkats do this before they come back up). */
+const FLEES: Array<{at: number; back: number; peek?: number}> = [
+  {at: T.teriak0 + 4, back: T.fake, peek: T.lari0 + 4},
+  {at: T.lari1 - 2, back: T.switch, peek: T.makan1 - 4},
+  {at: T.ganti0 + 10, back: T.twist},
+  // the twist: two real hawks in a row; the group dives on the first and stays down while the second passes
+  {at: T.sering - 2, back: T.beneran0 + 34},
 ];
-const RUN = 12;
-const DIVE = 9;
+
+// The dive, step by step: a startled freeze (stand up), a bounding sprint to the edge of the hole, then head first down
+// the hole, rump and tail last, one meerkat at a time per hole, with a puff of sand as each one goes in.
+const REACT = [0, 2, 1, 3, 2]; // reaction delay per meerkat
+const ALERT = 3; // the freeze
+const DIVE = 9; // edge of the hole → gone
+const SINK = 205; // deep enough for the tail tip to clear the mouth
+const EDGE = 34; // where the sprint ends, short of the mouth centre
+/** The mouth of burrow k: the dark opening the meerkats go into (art.tsx `Burrow`). */
+const mouthOf = (k: number): P => [BURROWS[k][0], BURROWS[k][1] - 6];
+type Plan = {run0: number; dive0: number; from: P; edge: P; mouth: P; dir: number; burrow: number; lastIn: boolean};
+const plans: Plan[][] = FLEES.map((e) => {
+  const base = HOME.map((h, i) => {
+    const mouth = mouthOf(h.burrow);
+    const dir = Math.sign(mouth[0] - h.x) || 1;
+    const edge: P = [mouth[0] - dir * EDGE, mouth[1]];
+    const run0 = e.at + REACT[i] + ALERT;
+    const arrive = run0 + Math.max(5, Math.round(Math.abs(edge[0] - h.x) / 16));
+    return {i, run0, arrive, from: [h.x, h.y] as P, edge, mouth, dir, burrow: h.burrow};
+  });
+  const out: Plan[] = [];
+  for (const k of [0, 1]) {
+    const q = base.filter((p) => p.burrow === k).sort((a, b) => a.arrive - b.arrive);
+    let last = -999;
+    q.forEach((p, n) => {
+      const dive0 = Math.max(p.arrive, last + 4); // one at a time down each hole
+      last = dive0;
+      out[p.i] = {run0: p.run0, dive0, from: p.from, edge: p.edge, mouth: p.mouth, dir: p.dir, burrow: p.burrow, lastIn: n === q.length - 1};
+    });
+  }
+  return out;
+});
+/** Sand puffs at the mouths: one as each meerkat goes in. */
+const PUFFS = plans.flatMap((pl) => pl.map((p) => ({at: p.dive0 + 3, p: p.mouth, dir: p.dir})));
 
 /** The hook's cut-in to the meerkat holding its food ("makanan meerkat"). */
 const HOOK_MK = T.makanan0 - 1;
@@ -66,19 +99,44 @@ const meerkatAt = (i: number, f: number) => {
   const h = HOME[i];
   let pose: MJ = MPOSE[h.pose];
   let x = h.x;
+  let y = h.y;
   let flip = h.flip;
   let sink = 0;
   let step = 0;
-  for (const e of FLEES) {
-    if (!e.who.includes(i) || f < e.at || f >= e.back) continue;
-    const b = BURROWS[h.burrow];
-    const t = clamp01((f - e.at) / RUN);
-    flip = b[0] < h.x ? -1 : 1;
-    x = mix(h.x, b[0], ease.inOut(t));
-    pose = MPOSE.run;
-    step = (f - e.at) * 1.4;
-    sink = 90 * ramp(f, e.at + RUN, e.at + RUN + DIVE, ease.in);
-  }
+  let hole = -1; // while going down (or peeking), clipped to the burrow's mouth
+  FLEES.forEach((e, ei) => {
+    if (f < e.at || f >= e.back) return;
+    const pl = plans[ei][i];
+    if (f < pl.run0) {
+      // the freeze: stand up and look
+      pose = lerpM(MPOSE[h.pose], MPOSE.up, ease.out(clamp01((f - e.at - REACT[i]) / ALERT)));
+    } else if (f < pl.dive0) {
+      // the sprint: low and bounding
+      const t = clamp01((f - pl.run0) / (pl.dive0 - pl.run0));
+      flip = pl.dir;
+      pose = MPOSE.run;
+      x = mix(pl.from[0], pl.edge[0], ease.inOut(t));
+      step = (f - pl.run0) * 1.9;
+      y = mix(pl.from[1], pl.edge[1], t) - Math.abs(Math.sin(step)) * 9;
+    } else {
+      // head first down the hole, rump and tail last
+      const t = (f - pl.dive0) / DIVE;
+      const pitch = ease.out(clamp01(t / 0.4));
+      flip = pl.dir;
+      hole = pl.burrow;
+      pose = lerpM(MPOSE.run, MPOSE.dive, pitch);
+      x = mix(pl.edge[0], pl.mouth[0], pitch);
+      y = pl.mouth[1];
+      step = pitch * 2;
+      sink = SINK * ease.in(clamp01((t - 0.12) / 0.88));
+      // the peek: head and shoulders back out, watching
+      if (e.peek !== undefined && pl.lastIn && f >= e.peek) {
+        pose = MPOSE.look;
+        flip = -pl.dir;
+        sink = SINK - 135 * ease.out(ramp(f, e.peek, e.peek + 6, (v) => v));
+      }
+    }
+  });
   // the scorpion meerkat: upright, holding its catch
   if (i === 0 && (win(f, T.fake, T.lari1 - 2) || win(f, T.question, T.end + 999) || win(f, HOOK_MK, T.cukup))) {
     pose = MPOSE.hold;
@@ -94,7 +152,7 @@ const meerkatAt = (i: number, f: number) => {
   if (win(f, T.callback, T.question)) pose = lerpM(MPOSE[h.pose], MPOSE.look, ramp(f, T.datang1 + 4 + i * 3, T.datang1 + 14 + i * 3));
   // gentle work while home (digging bob)
   const bob = pose === MPOSE.dig ? Math.sin(f * 0.5 + i * 2) * 2 : 0;
-  return {p: [x, h.y + bob] as P, j: pose, flip, sink, step};
+  return {p: [x, y + bob] as P, j: pose, flip, sink, step, hole};
 };
 
 /** The scorpion: in the meerkat's paws, dropped on the sand, in the drongo's beak. */
@@ -442,13 +500,46 @@ const FableWorld = ({f}: {f: number}) => {
           <rect x={-3000} y={-3000} width={9000} height={3000 + GROUND + 18} />
         </clipPath>
       </defs>
+      <defs>
+        {/* above the ground at the hole, plus the opening itself: a meerkat going down shows only through the mouth */}
+        {[0, 1].map((k) => {
+          const m = mouthOf(k);
+          return (
+            <clipPath key={k} id={`hole${k}`}>
+              <rect x={-3000} y={-3000} width={9000} height={3000 + m[1]} />
+              <ellipse cx={m[0]} cy={m[1]} rx={MOUTH_RX - 2} ry={MOUTH_RY - 2} />
+            </clipPath>
+          );
+        })}
+      </defs>
       <g clipPath="url(#above)" opacity={1 - people}>
         {HOME.map((_, i) => {
           const m = meerkatAt(i, f);
           const holding = i === 0 && holdS ? <Scorpion p={[m.j.fore[0] + 6, m.j.fore[1] - 4]} s={0.95} rot={-30} /> : undefined;
-          return <Meerkat key={i} p={m.p} j={m.j} s={MS} flip={m.flip} sink={m.sink} step={m.step} line={line} holding={holding} />;
+          const mk = <Meerkat key={i} p={m.p} j={m.j} s={MS} flip={m.flip} sink={m.sink} step={m.step} line={line} holding={holding} />;
+          return m.hole >= 0 ? (
+            <g key={i} clipPath={`url(#hole${m.hole})`}>
+              {mk}
+            </g>
+          ) : (
+            mk
+          );
         })}
       </g>
+      {/* inside the hole: what goes below the rim is in shadow, under the hole's front lip */}
+      {[0, 1].map((k) => {
+        const m = mouthOf(k);
+        const d = `M ${m[0] - MOUTH_RX + 1} ${m[1]} A ${MOUTH_RX - 1} ${MOUTH_RY - 1} 0 0 0 ${m[0] + MOUTH_RX - 1} ${m[1]}`;
+        return (
+          <g key={k} opacity={1 - people}>
+            <path d={`${d} Z`} fill={K.burrow} opacity={0.6 * (1 - line)} />
+            <path d={d} fill="none" stroke={K.mound} strokeWidth={5} strokeLinecap="round" opacity={1 - line} />
+          </g>
+        );
+      })}
+      {PUFFS.map((q, i) => (
+        <SandPuff key={i} p={q.p} age={f - q.at} dir={q.dir} line={line} />
+      ))}
       {/* the people of the mirror, where the meerkats were */}
       {people > 0.01 &&
         HOME.map((h, i) => {

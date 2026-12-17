@@ -121,10 +121,12 @@ export const Tuft = ({p, s = 1, line = 0}: {p: P; s?: number; line?: number}) =>
 
 /** Burrow mounds and their dark mouths. */
 export const BURROWS: P[] = [[300, GROUND + 6], [560, GROUND + 12]];
+export const MOUTH_RX = 46;
+export const MOUTH_RY = 15;
 export const Burrow = ({p, line = 0}: {p: P; line?: number}) => (
   <g>
     <path d={`M ${p[0] - 110} ${p[1] + 4} Q ${p[0] - 60} ${p[1] - 34} ${p[0]} ${p[1] - 30} Q ${p[0] + 60} ${p[1] - 34} ${p[0] + 110} ${p[1] + 4} Z`} fill={lerpColor(K.mound, K.night1, line)} {...ol(0.5 + line * 0.5)} />
-    <ellipse cx={p[0]} cy={p[1] - 6} rx={40} ry={14} fill={lerpColor(K.burrow, K.night0, line)} {...ol(0.6)} />
+    <ellipse cx={p[0]} cy={p[1] - 6} rx={MOUTH_RX} ry={MOUTH_RY} fill={lerpColor(K.burrow, K.night0, line)} {...ol(0.6)} />
   </g>
 );
 
@@ -276,7 +278,7 @@ export const Scorpion = ({p, s = 1, rot = 0, o = 1}: {p: P; s?: number; rot?: nu
 // The meerkat: a small joint rig (ground point (0, 0), facing +x, ~150 units tall upright)
 
 export type MJ = {hip: P; chest: P; head: P; snout: P; tailM: P; tailE: P; fore: P; hind: P};
-export const MPOSE: Record<'up' | 'hold' | 'look' | 'down' | 'dig' | 'run' | 'crouch', MJ> = {
+export const MPOSE: Record<'up' | 'hold' | 'look' | 'down' | 'dig' | 'run' | 'crouch' | 'dive', MJ> = {
   up: {hip: [0, -34], chest: [4, -104], head: [9, -128], snout: [36, -122], tailM: [-30, -6], tailE: [-66, 0], fore: [20, -80], hind: [16, 0]},
   hold: {hip: [0, -34], chest: [4, -104], head: [10, -126], snout: [34, -114], tailM: [-30, -6], tailE: [-66, 0], fore: [28, -100], hind: [16, 0]},
   look: {hip: [0, -34], chest: [3, -104], head: [6, -130], snout: [22, -154], tailM: [-30, -6], tailE: [-66, 0], fore: [20, -82], hind: [16, 0]},
@@ -284,6 +286,8 @@ export const MPOSE: Record<'up' | 'hold' | 'look' | 'down' | 'dig' | 'run' | 'cr
   dig: {hip: [-36, -46], chest: [26, -44], head: [50, -28], snout: [70, -8], tailM: [-66, -60], tailE: [-86, -80], fore: [48, -2], hind: [-26, 0]},
   run: {hip: [-40, -42], chest: [34, -48], head: [60, -56], snout: [88, -50], tailM: [-80, -42], tailE: [-114, -36], fore: [62, -6], hind: [-62, -6]},
   crouch: {hip: [-14, -30], chest: [18, -70], head: [36, -84], snout: [62, -80], tailM: [-46, -8], tailE: [-80, 0], fore: [30, -10], hind: [8, 0]},
+  // head first down a hole (origin at the mouth): rump up, hind legs kicking back, tail last
+  dive: {hip: [-12, -78], chest: [4, -18], head: [10, 6], snout: [14, 32], tailM: [-28, -112], tailE: [-36, -150], fore: [18, 8], hind: [-36, -66]},
 };
 export const lerpM = (a: MJ, b: MJ, t: number): MJ => Object.fromEntries((Object.keys(a) as (keyof MJ)[]).map((k) => [k, mixP(a[k], b[k], t)])) as MJ;
 
@@ -411,3 +415,21 @@ export const Txt = ({x, y, size = 30, color = colors.text, weight = 600, anchor 
 );
 
 export {ellipsePath};
+
+/** A puff of sand kicked out of a burrow mouth as a meerkat goes in. `age` in frames since the kick. */
+export const SandPuff = ({p, age, dir = 1, line = 0}: {p: P; age: number; dir?: number; line?: number}) => {
+  if (age < 0 || age > 14) return null;
+  const t = age / 14;
+  const o = (1 - t) * (1 - line);
+  const c = lerpColor(K.sandL, K.night1, line);
+  return (
+    <g opacity={o}>
+      {[-0.9, -0.3, 0.35, 0.95].map((a, i) => {
+        const r = (8 + 10 * t) * (i % 2 ? 0.8 : 1);
+        const dx = (Math.sin(a) * 40 + 10 * a) * (0.4 + t) * -dir;
+        const dy = -(10 + 26 * (1 - Math.abs(a) * 0.5)) * Math.sin(Math.min(1, t * 2.2) * Math.PI * 0.5) + 14 * t * t;
+        return <ellipse key={i} cx={f1(p[0] + dx)} cy={f1(p[1] + dy)} rx={f1(r * 1.3)} ry={f1(r)} fill={c} {...ol(0.35)} />;
+      })}
+    </g>
+  );
+};

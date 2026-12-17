@@ -114,12 +114,12 @@ Visual-quality audit result: PASS
 
 | Measure | Result | Target |
 |---|---|---|
-| Longest still stretch | 0,87 s | ≤ 1,5 s |
+| Longest still stretch | 0,83 s | ≤ 1,5 s |
 | Still stretches over 1,5 s | none | none (≤ 2 marked thesis holds) |
-| Still time | 22,3% | ≤ 25% |
-| Visual events | 29,6/min, median gap 1,97 s, max 3,8 s | median ≤ 2,5 s, max ≤ 4 s |
+| Still time | 22,1% | ≤ 25% |
+| Visual events | 31,2/min, median gap 1,83 s, max 3,8 s | median ≤ 2,5 s, max ≤ 4 s |
 | First picture change | 0,40 s | ≤ 1 s |
-| Hard changes (info) | 57,6/min | — |
+| Hard changes (info) | 59,2/min | — |
 
   The first render failed: still time 26,8%, first change 2,9 s, gaps of 4,2 s (8,7–12,9) and 4,9 s (65,1–70,0). Fixes, each on a spoken word:
   - a push toward the beak on "ngerebut" (since 17 Dec: the cut-in to the scorpion on "makanan", with no photos);
@@ -129,6 +129,7 @@ Visual-quality audit result: PASS
   - a push to the account line on "resmi", back to the whole card for DIBOBOL;
   - a cut-in to the meerkat holding its food on "tanya satu hal", back wide on "ada"; the dashed hawk dissolves on "cuma suaranya".
   Motion blur on the new pushes was lowered after the seam check (the pull-back at 3,4 s had 5 frames of heavy blur). No thesis holds were needed.
+- [x] The dive (user request, 17 Dec 2026): each meerkat freezes upright for 3 frames, sprints low and bounding to the edge of its burrow, then goes in head first, rump and tail last, one at a time per hole, clipped to the hole's mouth with a puff of sand; on the guard and the theft the last one in pushes its head back out to watch. In the twist the group dives on the first hawk and stays down while the second passes (it used to pop out between the two).
 - [x] Living frame: the desert drifts in every shot; the subject acts on the words (calls, dives, the drop, the swoop, the switch, the pie, the coins, the stamps); the headlines land and hold. Seams have causes, in 5 kinds: hard cuts on sentences, tilt (sky → sand), zoom through the beak into the name card, morph in place (desert → line world), whips to the cards.
 - [x] Motion watched in a full render: **NOT REVIEWED by eye** (this environment can't play video). Motion was measured with the pace gate and checked on the 1 fps contact sheet and the seam strips.
 - [x] Sound: an original synthesised score (`scripts/score-alarm-palsu.ts`), 13 synthesised drongo calls, about 45 effects from the house pack on picture events (`Sound.tsx`). Narration intelligible in the mix (ducked bed).
