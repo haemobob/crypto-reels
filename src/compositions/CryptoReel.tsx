@@ -14,7 +14,7 @@ export const CryptoReel = ({episodeId}: {episodeId: string}) => {
   const {fps} = useVideoConfig();
   const ep = episodes[episodeId];
   if (!ep) throw new Error(`Episode "${episodeId}" is not registered in src/episodes/index.ts`);
-  const {config, captions, Scene, captionMute, logoHide, logoPlate, Soundtrack} = ep;
+  const {config, captions, Scene, captionMute, captionHalo, logoHide, logoPlate, Soundtrack} = ep;
   const outroFrom = Math.round((captions.durationSec + (config.tailSeconds ?? 0.6)) * fps);
   // estimated timings (no take yet) have no narration file: a silent draft can still render
   const hasVoice = captions.words.length > 0 && !captions.timing.startsWith("ESTIMATE");
@@ -24,7 +24,7 @@ export const CryptoReel = ({episodeId}: {episodeId: string}) => {
         <Sequence durationInFrames={outroFrom} name="Episode">
           <Scene />
           <CornerLogo from={LOGO_AFTER_SEC * fps} hide={logoHide} plate={logoPlate} />
-          {config.captions === 'micro' && <MicroCaptions words={captions.words} mute={captionMute} />}
+          {config.captions === 'micro' && <MicroCaptions words={captions.words} mute={captionMute} halo={captionHalo} />}
         </Sequence>
         {config.outro !== false && (
           <Sequence from={outroFrom} durationInFrames={Math.round(brand.outroSeconds * fps)} name="Outro">

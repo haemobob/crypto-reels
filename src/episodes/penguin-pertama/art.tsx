@@ -7,7 +7,7 @@
  * falls or is pushed in, and the others follow once it is seen swimming away safely. The leopard seal is the reason
  * given for the waiting ("thought to be"). The only saturated colour in the fable is the safe swimmer's wake (blue).
  */
-import type {ReactNode} from 'react';
+import {type ReactNode, useId} from 'react';
 import {colors} from '../../theme/colors';
 import {clamp01, lerpColor, LINE, mix, mixP, outline, type P, rnd, SW} from '../genggam-rugi/art';
 
@@ -124,14 +124,16 @@ export const Shelf = ({line = 0}: {line?: number}) => {
 
 // ---------------------------------------------------------------------------------------------------------------
 // The Adélie penguin: feet at (0, 0), facing +x, ~150 units tall. Black back and head, white belly, the white eye ring.
-// `tilt` rotates the whole bird about its middle (a lean, a hop, a dive); `swim` lays it flat with the flippers back.
+// `tilt` rotates the whole bird about its middle (a lean, a hop, a tumble). With `swim` ≥ 0.5 it is drawn as a
+// swimmer instead (SwimPenguin): `p` is then the body's centre and `tilt` its heading.
 
 export const Penguin = ({p, s = 1, flip = 1, tilt = 0, flap = 0, o = 1, line = 0, swim = 0, look = 0, tag}: {p: P; s?: number; flip?: number; tilt?: number; flap?: number; o?: number; line?: number; swim?: number; look?: number; tag?: ReactNode}) => {
   if (o <= 0.01) return null;
+  if (swim >= 0.5) return <SwimPenguin p={p} s={s} flip={flip} heading={tilt} stroke={flap} o={o} line={line} tag={tag} />;
   const c = (x: string) => lerpColor(x, K.night1, line);
   const back = c(K.peng);
   const belly = lerpColor(K.belly, K.night2, line);
-  const rot = tilt + swim * 84;
+  const rot = tilt;
   const fa = mix(-8 + flap * 34, 60, swim); // flipper angle
   return (
     <g transform={`translate(${f1(p[0])} ${f1(p[1])}) scale(${s * flip} ${s}) rotate(${f1(rot)} 0 -62)`} opacity={o}>
@@ -159,31 +161,91 @@ export const Penguin = ({p, s = 1, flip = 1, tilt = 0, flap = 0, o = 1, line = 0
   );
 };
 
-// ---------------------------------------------------------------------------------------------------------------
-// The leopard seal: long, sinuous, spotted, a big head. Nose at (0, 0) facing +x; ~560 units long.
-
-export const Seal = ({p, s = 1, flip = 1, o = 1, line = 0, bend = 0, jaw = 0, dashed = false}: {p: P; s?: number; flip?: number; o?: number; line?: number; bend?: number; jaw?: number; dashed?: boolean}) => {
+/**
+ * A swimming Adélie: streamlined and level, head forward (+x), black back over a white belly, the flipper sweeping
+ * back on each stroke, feet trailed behind the tail. Centre at (0, 0), ~180 units nose to feet; `heading` in degrees
+ * (positive = nose down), `stroke` −1…1 moves the flipper.
+ */
+export const SwimPenguin = ({p, s = 1, flip = 1, heading = 0, stroke = 0, o = 1, line = 0, tag}: {p: P; s?: number; flip?: number; heading?: number; stroke?: number; o?: number; line?: number; tag?: ReactNode}) => {
   if (o <= 0.01) return null;
   const c = (x: string) => lerpColor(x, K.night1, line);
-  const b = bend * 30;
-  const body = `M 0 -6 C -20 -40 -90 -52 -170 -46 C -260 -40 -360 ${-34 + b} -440 ${-18 + b * 1.4} C -490 ${-10 + b * 1.6} -530 ${-2 + b * 1.8} -560 ${b * 2} L -590 ${-18 + b * 2} L -578 ${8 + b * 2} L -600 ${30 + b * 2} L -552 ${18 + b * 1.8} C -510 ${26 + b * 1.5} -440 ${34 + b} -350 ${40 + b * 0.6} C -250 46 -150 46 -80 36 C -40 30 -10 20 0 6 Z`;
+  const back = c(K.peng);
+  const belly = lerpColor(K.belly, K.night2, line);
+  const fa = 26 * stroke;
+  return (
+    <g transform={`translate(${f1(p[0])} ${f1(p[1])}) scale(${s * flip} ${s}) rotate(${f1(heading)})`} opacity={o}>
+      {/* feet, trailed */}
+      <path d="M -80 4 L -104 -2 L -100 6 Z" fill={c(K.foot)} {...ol(0.6)} />
+      <path d="M -80 8 L -102 10 L -96 16 Z" fill={c(K.foot)} {...ol(0.6)} />
+      {/* tail */}
+      <path d="M -78 -4 L -98 -10 L -84 2 Z" fill={back} {...ol(0.7)} />
+      {/* body: a torpedo, head end forward */}
+      <path d="M 62 -8 C 44 -28 -6 -30 -48 -20 C -66 -15 -80 -7 -86 0 C -80 8 -66 15 -48 20 C -6 30 44 26 62 8 Z" fill={back} {...ol()} />
+      <path d="M 56 4 C 40 22 -6 26 -48 18 C -64 14 -76 8 -84 2 C -64 6 -30 8 6 8 C 30 8 46 6 56 4 Z" fill={belly} />
+      {/* head */}
+      <ellipse cx={58} cy={-6} rx={22} ry={18} fill={back} {...ol()} />
+      <circle cx={66} cy={-12} r={5.6} fill={lerpColor(K.eye, LINE, line)} />
+      <circle cx={67.4} cy={-12} r={2.3} fill={K.peng} />
+      <path d="M 76 -10 L 98 -6 L 76 0 Z" fill={c(K.beak)} {...ol(0.6)} />
+      {/* flipper, sweeping back */}
+      <path d="M 22 -6 C 2 -2 -24 8 -44 18 C -22 16 4 8 24 2 Z" transform={`rotate(${f1(fa)} 22 -2)`} fill={c(K.pengHi)} {...ol(0.85)} />
+      {tag}
+    </g>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// The leopard seal: a big reptile-like head with a long gape, a thick chest, long fore flippers, two fanned hind
+// flippers; grey back, pale spotted throat and belly. Nose at (0, 0) facing +x; ~580 units long.
+
+export const Seal = ({p, s = 1, flip = 1, o = 1, line = 0, bend = 0, jaw = 0, dashed = false}: {p: P; s?: number; flip?: number; o?: number; line?: number; bend?: number; jaw?: number; dashed?: boolean}) => {
+  const clip = `seal-${useId().replace(/:/g, '')}`;
+  if (o <= 0.01) return null;
+  const c = (x: string) => lerpColor(x, K.night1, line);
+  const b = bend * 26;
+  // the outline: long snout, a domed forehead, a thick neck and chest, then a long taper to the hind flippers
+  const body = `M 0 0 C 0 -12 -14 -22 -38 -27 C -62 -32 -86 -40 -108 -38 C -128 -36 -142 -42 -168 -52 C -226 -70 -300 -64 -378 ${-44 + b * 0.5} C -428 ${-30 + b} -462 ${-16 + b * 1.4} -486 ${-8 + b * 1.8} L -486 ${12 + b * 1.8} C -452 ${28 + b * 1.4} -400 ${48 + b} -320 ${60 + b * 0.5} C -236 70 -176 62 -136 42 C -116 32 -96 26 -70 22 C -44 18 -18 12 0 0 Z`;
+  const hind = (up: number) => `M -484 ${2 + b * 1.8} C -506 ${2 + up * 18 + b * 2} -532 ${up * 40 + b * 2.1} -570 ${up * 52 + b * 2.2} L -560 ${up * 40 + b * 2.2} L -578 ${up * 34 + b * 2.2} L -562 ${up * 26 + b * 2.2} L -578 ${up * 18 + b * 2.2} C -540 ${up * 10 + b * 2.1} -508 ${up * 6 + b * 2} -486 ${4 + b * 1.8} Z`;
   return (
     <g transform={`translate(${f1(p[0])} ${f1(p[1])}) scale(${s * flip} ${s})`} opacity={o}>
       {dashed ? (
-        <path d={body} fill="none" stroke={LINE} strokeWidth={3.5} strokeDasharray="12 9" vectorEffect="non-scaling-stroke" />
+        <g fill="none" stroke={LINE} strokeWidth={3.5} strokeDasharray="12 9" strokeLinejoin="round">
+          <path d={body} vectorEffect="non-scaling-stroke" />
+          <path d={hind(-1)} vectorEffect="non-scaling-stroke" />
+          <path d={hind(1)} vectorEffect="non-scaling-stroke" />
+          <path d="M -150 46 C -170 84 -204 108 -256 116 C -230 96 -208 74 -196 50" vectorEffect="non-scaling-stroke" />
+        </g>
       ) : (
         <>
+          <path d={hind(-1)} fill={c(K.sealD)} {...ol(0.8)} />
           <path d={body} fill={c(K.seal)} {...ol()} />
-          <path d="M -40 26 C -120 40 -240 42 -330 34 C -250 30 -130 26 -50 16 Z" fill={c(K.sealL)} opacity={0.8 * (1 - line)} />
-          {Array.from({length: 11}, (_, i) => (
-            <circle key={i} cx={-140 - i * 34 + rnd(i) * 12} cy={-26 + rnd(i + 4) * 30 + (i > 6 ? b * 0.6 : 0)} r={4 + rnd(i + 2) * 4} fill={c(K.spot)} opacity={0.75 * (1 - line)} />
+          {/* pale throat and belly (countershading) */}
+          <path d={`M -6 6 C -40 18 -90 24 -136 34 C -200 44 -300 42 -380 ${34 + b * 0.8} C -430 ${26 + b * 1.2} -466 ${16 + b * 1.6} -486 ${10 + b * 1.8} C -452 ${28 + b * 1.4} -400 ${48 + b} -320 ${60 + b * 0.5} C -236 70 -176 62 -136 42 C -116 32 -96 26 -70 22 C -44 18 -18 12 0 0 Z`} fill={c(K.sealL)} opacity={1 - line * 0.7} />
+          {/* spots: dark on the pale throat and belly, pale flecks on the back (kept inside the body) */}
+          <clipPath id={clip}>
+            <path d={body} />
+          </clipPath>
+          <g clipPath={`url(#${clip})`}>
+          {Array.from({length: 14}, (_, i) => (
+            <ellipse key={`d${i}`} cx={-60 - i * 26 + rnd(i) * 14} cy={26 + rnd(i + 5) * 16 + (i > 9 ? b * 0.8 : 0)} rx={3 + rnd(i + 2) * 4} ry={2 + rnd(i + 3) * 2.5} fill={c(K.spot)} opacity={0.8 * (1 - line)} />
           ))}
-          {/* fore flipper */}
-          <path d="M -150 24 C -170 50 -200 70 -236 76 C -210 56 -196 40 -186 26 Z" fill={c(K.sealD)} {...ol(0.8)} />
-          {/* the jaw line and the eye */}
-          <path d={`M -2 2 L -70 ${8 + jaw * 26}`} stroke={c(K.sealD)} strokeWidth={4} strokeLinecap="round" />
-          <circle cx={-48} cy={-24} r={6} fill={c(K.spot)} />
-          <circle cx={-46} cy={-25} r={1.8} fill={LINE} opacity={0.8} />
+          {Array.from({length: 10}, (_, i) => (
+            <ellipse key={`l${i}`} cx={-180 - i * 28 + rnd(i + 7) * 14} cy={-40 + rnd(i + 11) * 26 + (i > 6 ? b * 0.6 : 0)} rx={3 + rnd(i + 1) * 3} ry={2 + rnd(i + 6) * 2} fill={c(K.sealL)} opacity={0.55 * (1 - line)} />
+          ))}
+          </g>
+          <path d={hind(1)} fill={c(K.sealD)} {...ol(0.8)} />
+          {/* fore flipper: long, from the chest */}
+          <path d="M -150 46 C -170 84 -204 108 -256 116 C -230 96 -208 74 -196 50 Z" fill={c(K.sealD)} {...ol(0.85)} />
+          {/* the long gape (the leopard seal's "smile"), opening on `jaw` */}
+          {jaw > 0.02 && <path d={`M -2 2 L -84 2 L -4 ${4 + jaw * 30} Z`} fill={c('#2A1F22')} />}
+          <path d={`M -2 2 C -30 6 -60 6 -84 0 C -88 -2 -90 -6 -88 -10`} fill="none" stroke={c(K.sealD)} strokeWidth={4} strokeLinecap="round" />
+          {/* nostril, eye, whiskers */}
+          <ellipse cx={-14} cy={-14} rx={4} ry={2.4} fill={c(K.spot)} />
+          <circle cx={-74} cy={-20} r={7.5} fill={c('#101318')} />
+          <circle cx={-72} cy={-22} r={2.2} fill={LINE} opacity={0.85} />
+          {[0, 1, 2].map((k) => (
+            <path key={k} d={`M -26 ${2 + k * 3} q 14 ${4 + k * 5} 28 ${8 + k * 8}`} fill="none" stroke={c(K.sealL)} strokeWidth={1.6} opacity={0.7 * (1 - line)} />
+          ))}
         </>
       )}
     </g>

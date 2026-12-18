@@ -20,6 +20,7 @@ const episode: EpisodeModule = {
   Scene,
   Cover,
   // the name card and the final question read alone
+  captionHalo: true,
   captionMute: [
     [T.exit - 4, T.question],
     [T.tanya - 2, T.end + 60],

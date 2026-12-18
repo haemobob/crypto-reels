@@ -7,6 +7,8 @@ export type EpisodeModule = {
   Scene: FC;
   /** Frame ranges where the micro caption is hidden (thesis interruptions). */
   captionMute?: Array<[number, number]>;
+  /** Micro captions in solid white with a dark outline (for mid-tone grounds where difference blending turns brown). */
+  captionHalo?: boolean;
   /** Frame ranges where the corner logo is hidden (light grounds). */
   logoHide?: Array<[number, number]>;
   /** Put the corner logo on a navy plate (bright or blue grounds). */

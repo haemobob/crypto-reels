@@ -105,6 +105,11 @@ Script audit on estimated timings (2,4 words/s, 146 words ≈ 61 s); re-measured
 ## Fixes completed and rechecked
 - Gate 2: the seal brought into frame on "anjing laut"; the crowd kept out of the caption zone; the rule beat filled with the school diving in; the coin no longer shows a Bitcoin symbol; the board, the decoy's seal and the final swimmer moved into frame.
 - After the take: pace (median gap 2,97 → 1,8 s; max 8 → 3,1 s; first change 2,0 → 0,3 s) by cuts on the words; the board heading hidden in the close-up; the Pine Analytics marker added beside the decoy claim (sources.md S6).
+- Gate 3 (user, 18 Dec 2026: "the seal looks so odd", "the penguin flies… doesn't look like swimming", "brown subtitle barely visible"):
+  - Seal redrawn as a leopard seal: long snout and gape, domed head, whiskers, long fore flipper, fanned hind flippers, pale spotted belly (spots clipped to the body).
+  - Swimming penguins now use a separate swim pose (SwimPenguin): a level torpedo with a sweeping flipper and trailing feet, sitting in the water, nose along the direction of travel. The ones at the back hop to the edge and plunge, instead of sailing flat over the ice; the first swimmer porpoises in low arcs.
+  - Micro captions: solid white with a navy outline (`captionHalo`), instead of the difference blend that turned brown on the blue sky. Headlines got the same navy outline; their highlight is light blue (#75C7FF) on the sky.
+  - Rechecked: stills f30–f2060 and a 6 fps strip of the dive (20.4–22.8 s) from the render. Pace after the fix: still 7.7%, longest 0.6 s, median gap 1.8 s, max 3.1 s, first change 0.3 s. Audits PASS.
 
 ## Final verified artifact path
 output/penguin-pertama.mp4 (rendered in this session; the user may re-render with `npm run render -- penguin-pertama`)

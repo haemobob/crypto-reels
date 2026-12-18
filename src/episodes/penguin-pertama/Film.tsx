@@ -54,6 +54,8 @@ const SWIM_TO: P = [1500, WATER_Y + 10];
 /** Everyone follows: one hop every few frames from "lompat". */
 const JUMP0 = T.lompat0 - 18;
 const JUMP_GAP = 5;
+/** Where the ones at the back dive from (they hop up to here first). */
+const DIVE_X = EDGE_X - 40;
 /** Where jumper i lands (spread a little along the edge). */
 const LAND = (i: number) => EDGE_X + 110 - ((i * 47) % 90);
 
@@ -104,23 +106,45 @@ const crowdAt = (i: number, f: number) => {
   if (f >= T.safe && f < T.mirror) {
     if (i === 0) o = 0;
     const j0 = JUMP0 + (i - 1) * JUMP_GAP;
+    // the ones further back hop up to the edge first (standing, quick waddle-hops), then dive from it
+    const start = Math.max(h.x, DIVE_X);
+    if (i > 0 && f >= JUMP0 - 4 && f < j0 && start > h.x) {
+      const run = ease.inOut(clamp01((f - (JUMP0 - 4)) / Math.max(1, j0 - (JUMP0 - 4))));
+      x = mix(h.x, start, run);
+      y = ICE_Y - 16 * Math.abs(Math.sin((f - JUMP0) * 0.45 + i));
+      flip = 1;
+      tilt = 10;
+      flap = 0.6 + 0.4 * Math.sin(f * 0.9 + i);
+    }
     if (i > 0 && f >= j0) {
       const t = clamp01((f - j0) / 14);
-      x = mix(h.x, LAND(i), t);
+      x = mix(start, LAND(i), t);
       y = ICE_Y - 60 * Math.sin(t * Math.PI) + (WATER_Y + 40 - ICE_Y) * t * t;
-      tilt = mix(0, 120, t) * flip;
       flip = 1;
       flap = 1;
+      if (t < 0.22) {
+        // the crouch and spring: still standing, leaning into the jump
+        tilt = 40 * (t / 0.22);
+      } else {
+        // in the air: a torpedo following its own arc (swim pose: p is the body centre, tilt the heading)
+        const dx = LAND(i) - start;
+        const dy = -60 * Math.PI * Math.cos(t * Math.PI) + 2 * (WATER_Y + 40 - ICE_Y) * t;
+        tilt = (Math.atan2(dy, dx) * 180) / Math.PI;
+        y -= 46;
+        swim = 1;
+        flap = 0;
+      }
       if (t >= 1) {
         // in: porpoise out to sea, a head and back on the surface
         const g = f - j0 - 14;
         // a loose school: one lane at the surface, two under it
         const lane = i % 3;
         const dive = clamp01(g / 16);
+        // body centres: lane 0 just under the surface, lanes 1–2 deeper; nose down while diving, then level with a small pitch
         x = LAND(i) + g * (2.2 + 0.6 * lane) + 24 * Math.sin(g * 0.05 + i);
-        y = WATER_Y + 70 + dive * (lane * 95 + 10 * Math.sin(g * 0.12 + i)) - (lane === 0 ? 18 * Math.abs(Math.sin(g * 0.16 + i)) : 0);
+        y = WATER_Y + 40 - 30 * dive + dive * (lane * 95 + 10 * Math.sin(g * 0.12 + i));
         sc = 0.78;
-        tilt = -20 + 30 * Math.sin(g * 0.16 + i);
+        tilt = 38 * (1 - dive) + (lane > 0 ? 16 * (1 - clamp01((g - 16) / 20)) : 0) + 6 * Math.sin(g * 0.12 + i);
         swim = 1;
         flap = Math.sin(g * 0.5);
       }
@@ -133,7 +157,7 @@ const crowdAt = (i: number, f: number) => {
 // The mirror's actors (line world, same edge): LO at the front, the decoy swimmer, the seal (the coin's maker)
 
 const LO_HOME: P = [EDGE_X - 44, ICE_Y];
-const DECOY_SURF: P = [1080, WATER_Y - 6];
+const DECOY_SURF: P = [1080, WATER_Y + 10];
 const SEAL_UNDER: P = [1060, WATER_Y + 330];
 const SEAL_NOSE: P = [SEAL_UNDER[0] - 130, SEAL_UNDER[1] + 40];
 const LO_JUMP = T.lo2 + 4; // LO goes in on "jual ke lo"
@@ -267,8 +291,15 @@ export const IceWorld = ({f}: {f: number}) => {
       {win(f, SWIM_A, T.mirror) && (
         <g>
           <Wake from={SWIM_FROM} to={mixP(SWIM_FROM, SWIM_TO, swimT)} f={f} o={ramp(f, SWIM_A + 6, SWIM_A + 16)} />
-          <Penguin p={mixP(SWIM_FROM, SWIM_TO, swimT)} s={1.0} swim={1} tilt={-12 * Math.sin(swimT * Math.PI) - 10} flap={Math.sin(f * 0.6)} />
-          {f >= SWIM_B && <Penguin p={[SWIM_TO[0] + (f - SWIM_B) * 5, WATER_Y - 30 * Math.abs(Math.sin((f - SWIM_B) * 0.18))]} s={1.0} swim={1} tilt={-30 + 40 * Math.sin((f - SWIM_B) * 0.18)} />}
+          {f < SWIM_B + 2 && <Penguin p={mixP(SWIM_FROM, SWIM_TO, swimT)} s={1.0} swim={1} tilt={-6 - 10 * Math.sin(swimT * Math.PI)} flap={Math.sin(f * 0.6)} />}
+          {f >= SWIM_B + 2 && (() => {
+            // porpoising: arcs out of the water and back in, the body following its path
+            const g = f - SWIM_B - 2;
+            const ph = g * 0.11;
+            const y = WATER_Y + 14 - 46 * Math.abs(Math.sin(ph));
+            const dy = -46 * 0.11 * Math.cos(ph) * Math.sign(Math.sin(ph) || 1);
+            return <Penguin p={[SWIM_TO[0] + g * 8, y]} s={1.0} swim={1} tilt={(Math.atan2(dy, 8) * 180) / Math.PI} flap={Math.sin(f * 0.6)} />;
+          })()}
         </g>
       )}
 
@@ -287,7 +318,7 @@ export const IceWorld = ({f}: {f: number}) => {
       {/* the question: one swimmer out front, and on "nunggu" the outline of what might be under it */}
       {f >= T.question && (
         <g>
-          <Penguin p={[860 + Math.sin(f * 0.05) * 24, WATER_Y - 4]} s={1.0} swim={1} tilt={-6} flap={Math.sin(f * 0.3)} />
+          <Penguin p={[860 + Math.sin(f * 0.05) * 24, WATER_Y + 10]} s={1.0} swim={1} tilt={-4 + 3 * Math.sin(f * 0.07)} flap={Math.sin(f * 0.3)} />
           <Seal p={[1000, WATER_Y + 260]} s={0.85} flip={1} dashed o={ramp(f, T.nunggu1 - 4, T.nunggu1 + 10) * (1 - ramp(f, T.nyebur2 + 16, T.nyebur2 + 40))} />
         </g>
       )}
@@ -414,8 +445,10 @@ const Head = ({f, a, b, top = 470, children}: {f: number; a: number; b: number; 
   if (o <= 0.01) return null;
   return <div style={{position: 'absolute', left: 90, right: 90, top, textAlign: 'center', opacity: o, transform: `translateY(${(1 - t) * 34}px)`, filter: t < 1 ? `blur(${(1 - t) * 8}px)` : undefined}}>{children}</div>;
 };
-const hookType = (color: string = colors.text) => ({fontFamily: fonts.heading, fontWeight: 800, fontSize: 86, color, lineHeight: 1.04, letterSpacing: '-0.01em', textShadow: shadow}) as const;
-const lineType = (color: string = colors.text) => ({fontFamily: fonts.heading, fontWeight: 700, fontSize: 60, color, lineHeight: 1.1, letterSpacing: '-0.01em', textShadow: shadow}) as const;
+// A navy outline under every headline: the fable's sky is mid-blue, where white thins out and brand blue disappears.
+const outline = (w: number) => ({WebkitTextStroke: `${w}px rgba(5,11,24,0.85)`, paintOrder: 'stroke fill'}) as const;
+const hookType = (color: string = colors.text) => ({fontFamily: fonts.heading, fontWeight: 800, fontSize: 86, color, lineHeight: 1.04, letterSpacing: '-0.01em', textShadow: shadow, ...outline(12)}) as const;
+const lineType = (color: string = colors.text) => ({fontFamily: fonts.heading, fontWeight: 700, fontSize: 60, color, lineHeight: 1.1, letterSpacing: '-0.01em', textShadow: shadow, ...outline(10)}) as const;
 
 export const Film = () => {
   const f = useCurrentFrame();
@@ -429,12 +462,12 @@ export const Film = () => {
       {/* hook */}
       <Head f={f} a={-10} b={T.bawah}>
         <div style={hookType()}>BELI KOIN YANG</div>
-        <div style={hookType(colors.electric)}>BARU LAHIR?</div>
+        <div style={hookType(colors.light)}>BARU LAHIR?</div>
       </Head>
       {/* the rule */}
       <Head f={f} a={T.biarin - 2} b={T.mirror}>
         <div style={lineType()}>Biarin yang lain</div>
-        <div style={lineType(colors.electric)}>ngetes airnya dulu.</div>
+        <div style={lineType(colors.light)}>ngetes airnya dulu.</div>
       </Head>
       {/* the name */}
       <Head f={f} a={T.exit - 4} b={T.question}>
@@ -444,7 +477,7 @@ export const Film = () => {
       {/* the question */}
       <Head f={f} a={T.tanya - 2} b={T.end + 120}>
         <div style={lineType()}>Beneran berenang,</div>
-        <div style={lineType(colors.electric)}>atau nunggu lo nyebur?</div>
+        <div style={lineType(colors.light)}>atau nunggu lo nyebur?</div>
       </Head>
     </AbsoluteFill>
   );

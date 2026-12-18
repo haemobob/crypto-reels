@@ -12,10 +12,13 @@ export const MicroCaptions = ({
   words,
   mute = [],
   color = colors.text,
+  halo = false,
 }: {
   words: CaptionWord[];
   mute?: Array<[number, number]>;
   color?: string;
+  /** Solid white with a dark outline instead of difference blending: for mid-tone grounds (a blue sky) where difference turns brown. */
+  halo?: boolean;
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -44,8 +47,15 @@ export const MicroCaptions = ({
           letterSpacing: '0.01em',
           // White in difference mode reads on every ground (white on dark, near-black on off-white);
           // highlighted words use the brand blue, which reads on both.
-          color: w.highlight ? colors.blue : color,
-          mixBlendMode: w.highlight ? 'normal' : 'difference',
+          color: w.highlight ? (halo ? colors.light : colors.blue) : color,
+          mixBlendMode: w.highlight || halo ? 'normal' : 'difference',
+          ...(halo
+            ? {
+                WebkitTextStroke: '9px rgba(5,11,24,0.82)',
+                paintOrder: 'stroke fill',
+                textShadow: '0 3px 14px rgba(5,11,24,0.55)',
+              }
+            : {}),
         }}
       >
         {w.text.replace(/[.,!?;:]+$/u, '')}
