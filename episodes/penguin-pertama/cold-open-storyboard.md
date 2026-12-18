@@ -31,4 +31,4 @@ Reject the cold open if it gives zero educational value by 8 s, or if it re-intr
 - Evidence object animating in the first 3 s (counter, document, marker, ID card) where the subject warrants it:
 - Recognisably real by second 3–5; no pure abstract 3D or generic motion graphics before second 8:
 - Feels like premium financial editorial, not a generic animated explainer:
-- Approved to animate the rest: YES / NO (why)
+- Approved to animate the rest: YES (user approved the Gate 2 stills, 17 Dec 2026)

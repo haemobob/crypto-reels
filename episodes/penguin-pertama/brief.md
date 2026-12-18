@@ -1,10 +1,10 @@
 # Visual brief — penguin-pertama
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework**: Remotion (2D SVG world with a keyed camera, as the earlier analogy Reels).
+- **Visual subject** and why it is the most relevant: the Adélie penguin crowd at the ice edge. The story is their behaviour (nobody goes first; the others follow once one swims away safe), so the drawn birds act it out from frame 0. In the mirror the same edge turns to line drawing and the penguins become people; the front one is "LO".
+- **Visual concept**: one ice edge, two readings. The safe swimmer is the proof in the fable; in crypto the "safe swimmer" can be fed from below by the coin's maker (the seal). The seal is under the ice in both worlds: solid in the fable, solid again as "pembuat koin", dashed under the last swimmer.
+- **Different from recent episodes**: a cold polar world (ice, water, dusk) after the Kalahari (alarm-palsu), the garden at night (ikut-depan) and the deep sea (lampu-umpan); the camera works above and below a waterline (cuts under the ice) instead of across one ground; the data is a dot board (1 dot = 10.000 token) rather than a chart; the decoy beat is a funding line with coins travelling up.
+- **Opening asset hierarchy level**: motion graphics first (user decision, 17 Dec 2026): the drawn crowd at frame 0. No photo is needed; the numbers are shown on the designed board with their source.
+- **Visual nouns**: ice edge, crowd, seal under the ice, the push and splash, the blue wake of the safe swimmer, the school diving in; the line-world people, LO, a new coin (plain spark, no real token's symbol); the dot board; the decoy with "+untung", the dashed funding line and coins, "00:01"; EXIT LIQUIDITY; the dashed seal at dusk.
+- **Polarity chapters** (by meaning): daylight ice (fable, 0–24,5 s) → navy line world (crypto, 24,5–59,9 s) → dusk ice (the question, 59,9 s–end).
+- **Hero move(s)**: the morph on "crypto" (the same edge turns to line, the penguins to people); the cut wide on "dibiayai" that reveals the seal feeding the swimmer.

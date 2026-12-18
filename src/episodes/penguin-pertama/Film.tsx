@@ -76,6 +76,11 @@ const crowdAt = (i: number, f: number) => {
   flap = 0.3 * Math.max(0, Math.sin(f * 0.11 + h.phase * 2));
   // the hook: the front ones lean out on "duluan" and back off
   if (i < 3) tilt += 16 * hit(f, T.duluan - 4 + i * 3, 22);
+  if (i < 2) {
+    const h0 = clamp01((f - 8 - i * 5) / 14);
+    y -= 34 * Math.sin(h0 * Math.PI);
+    x -= 18 * h0 * (1 - clamp01((f - 40) / 20));
+  }
   if (f >= T.edge && f < T.safe) {
     if (i === 0) {
       // slip, then the shove, then the drop into the water
@@ -148,54 +153,87 @@ const KEEP = new Set([3, 57, 118, 190, 251, 333, 402, 471, 560, 644]); // the <1
 const KEYS: CK[] = [
   // hook: the crowd at the edge, a slow push
   {f: 0, x: 520, y: 980, z: 1.5},
-  {f: T.strategi + 6, x: 540, y: 990, z: 1.62},
+  {f: T.penakut - 1, x: 528, y: 985, z: 1.56},
+  {f: T.penakut, x: 470, y: 1040, z: 2.05, cut: true},
+  {f: T.strategi - 1, x: 478, y: 1044, z: 2.12},
+  {f: T.strategi, x: 540, y: 990, z: 1.55, cut: true},
+  {f: T.strategi + 20, x: 548, y: 995, z: 1.6},
   // edge: tilt down under the ice, the seal
-  {f: T.bawah - 2, x: 560, y: 1010, z: 1.6, e: 'in'},
-  {f: T.anjing + 4, x: 760, y: 1560, z: 0.9, mb: 0.4},
+  {f: T.bawah - 1, x: 556, y: 1005, z: 1.64},
+  {f: T.bawah, x: 760, y: 1540, z: 0.95, cut: true},
+  {f: T.anjing - 1, x: 762, y: 1548, z: 0.93},
+  {f: T.anjing, x: 1000, y: 1820, z: 1.3, cut: true},
+  {f: T.anjing + 30, x: 880, y: 1600, z: 0.95},
   {f: T.pinggir - 8, x: 740, y: 1550, z: 0.93},
   // back up: the wait, the slip, the push
   {f: T.pinggir - 7, x: 470, y: 1020, z: 1.85, cut: true},
-  {f: T.kepeleset, x: 500, y: 1030, z: 1.95},
+  {f: T.nunggu0 - 1, x: 480, y: 1024, z: 1.9},
+  {f: T.nunggu0, x: 430, y: 1050, z: 2.25, cut: true},
+  {f: T.kepeleset, x: 470, y: 1050, z: 2.15, e: 'out'},
   {f: PUSH + 10, x: 600, y: 1110, z: 1.7, e: 'out', mb: 0.5},
   // the swim under water, surfacing far out
   {f: SWIM_A, x: 820, y: 1420, z: 1.25, cut: true},
-  {f: SWIM_B, x: 1220, y: 1300, z: 1.1, mb: 0.4},
+  {f: T.berenang0 - 1, x: 1000, y: 1360, z: 1.18},
+  {f: T.berenang0, x: 1180, y: 1300, z: 1.45, cut: true},
+  {f: SWIM_B, x: 1300, y: 1260, z: 1.35},
   // everyone jumps
   {f: JUMP0 - 1, x: 1240, y: 1290, z: 1.1},
   {f: JUMP0, x: 560, y: 1060, z: 1.45, cut: true},
   {f: T.biarin, x: 680, y: 1080, z: 1.36},
-  {f: T.mirror - 1, x: 780, y: 1084, z: 1.34},
+  {f: T.ngetes - 1, x: 720, y: 1082, z: 1.35},
+  {f: T.ngetes, x: 860, y: 1150, z: 1.6, cut: true},
+  {f: T.mirror - 1, x: 900, y: 1160, z: 1.62},
   // mirror: the same edge, closer, turning to line
   {f: T.mirror, x: 600, y: 1080, z: 1.5, cut: true},
-  {f: T.koin0, x: 640, y: 1110, z: 1.62},
-  {f: T.data - 6, x: 690, y: 1140, z: 1.7},
+  {f: T.lo0 - 1, x: 615, y: 1090, z: 1.55},
+  {f: T.lo0, x: 560, y: 1060, z: 2.0, cut: true},
+  {f: T.koin0 - 1, x: 570, y: 1064, z: 2.04},
+  {f: T.koin0, x: 760, y: 1130, z: 1.8, cut: true},
+  {f: T.data - 6, x: 780, y: 1140, z: 1.86},
   // whip to the board
   {f: T.data + 2, x: BOARD[0], y: BOARD[1] + 200, z: 0.86, mb: 0.9},
-  {f: T.kurang, x: BOARD[0], y: BOARD[1] + 200, z: 0.9},
+  {f: T.kurang - 1, x: BOARD[0], y: BOARD[1] + 200, z: 0.9},
+  {f: T.kurang, x: BOARD[0], y: 1083, z: 1.1, cut: true},
+  {f: T.likuiditasnya - 1, x: BOARD[0], y: 1083, z: 1.12},
+  {f: T.likuiditasnya, x: BOARD[0], y: BOARD[1] + 200, z: 0.9, cut: true},
   {f: T.rehook - 2, x: BOARD[0], y: BOARD[1] + 205, z: 0.92},
   // re-hook: whip back and dive through the waterline
   {f: T.rehook + 6, x: 900, y: 1150, z: 1.2, mb: 0.9},
-  {f: T.decoy - 2, x: 940, y: 1420, z: 1.0, e: 'in', mb: 0.6},
+  {f: T.liciknya - 1, x: 910, y: 1160, z: 1.24},
+  {f: T.liciknya, x: 1040, y: 1200, z: 1.6, cut: true},
+  {f: T.decoy - 2, x: 980, y: 1440, z: 1.05, e: 'in', mb: 0.6},
   // decoy: the swimmer from above, then down to who is feeding it
   {f: T.decoy, x: 900, y: 1130, z: 1.3, cut: true},
-  {f: T.aman, x: 920, y: 1150, z: 1.25},
-  {f: T.dibiayai - 4, x: 960, y: 1250, z: 1.0, e: 'out'},
-  {f: T.beli1, x: 940, y: 1270, z: 0.96},
-  {f: T.lo2 + 10, x: 860, y: 1230, z: 1.02},
+  {f: T.berenang1 - 1, x: 905, y: 1135, z: 1.28},
+  {f: T.berenang1, x: 1060, y: 1150, z: 1.75, cut: true},
+  {f: T.koin1 - 1, x: 1070, y: 1150, z: 1.78},
+  {f: T.koin1, x: 900, y: 1130, z: 1.3, cut: true},
+  {f: T.dibiayai - 5, x: 920, y: 1140, z: 1.36},
+  {f: T.dibiayai - 4, x: 960, y: 1250, z: 1.0, cut: true},
+  {f: T.beli1 - 1, x: 940, y: 1270, z: 0.96},
+  {f: T.beli1, x: 1060, y: 1080, z: 1.55, cut: true},
+  {f: T.jual - 4, x: 1050, y: 1090, z: 1.58},
+  {f: T.lo2 + 10, x: 860, y: 1230, z: 1.02, mb: 0.5},
   // name: wider, LO under, the decoy out
   {f: T.name, x: 860, y: 1300, z: 0.92, cut: true},
   {f: T.keluar + 10, x: 880, y: 1300, z: 0.98},
   // the question: back in the fable at dusk
   {f: T.question, x: 600, y: 1080, z: 1.25, cut: true},
-  {f: T.nunggu1, x: 640, y: 1120, z: 1.32},
-  {f: T.end + 60, x: 650, y: 1130, z: 1.36},
+  {f: T.tanya - 1, x: 610, y: 1088, z: 1.29},
+  {f: T.tanya, x: 560, y: 1095, z: 1.45, cut: true},
+  {f: T.penguin3 - 1, x: 565, y: 1097, z: 1.48},
+  {f: T.penguin3, x: 520, y: 1100, z: 1.6, cut: true},
+  {f: T.berenang2 - 1, x: 530, y: 1100, z: 1.64},
+  {f: T.berenang2, x: 860, y: 1150, z: 1.6, cut: true},
+  {f: T.nunggu1 + 2, x: 800, y: 1300, z: 1.15, e: 'out', mb: 0.4},
+  {f: T.end + 60, x: 810, y: 1300, z: 1.2},
 ];
 
 // ---------------------------------------------------------------------------------------------------------------
 
 const lineAt = (f: number) => (win(f, T.mirror, T.question) ? ramp(f, T.crypto + 2, T.crypto + 18, ease.inOut) : 0);
 
-const IceWorld = ({f}: {f: number}) => {
+export const IceWorld = ({f}: {f: number}) => {
   const line = lineAt(f);
   const inMirror = win(f, T.mirror, T.question);
   const dusk = f >= T.question ? 1 : 0;
@@ -204,7 +242,7 @@ const IceWorld = ({f}: {f: number}) => {
   const swimT = ramp(f, SWIM_A, SWIM_B, ease.inOut);
 
   // the seal under the ice: glides in on "anjing laut"; gone (out of shot) once the first one swims away
-  const sealFable = win(f, T.bawah - 10, T.pinggir) ? mixP([1320, WATER_Y + 380], [520, WATER_Y + 350], ramp(f, T.bawah - 10, T.pinggir, (v) => v)) : null;
+  const sealFable = win(f, T.bawah - 10, T.pinggir) ? (f < T.anjing - 2 ? null : mixP([1600, WATER_Y + 380], [520, WATER_Y + 350], 0.45 * ramp(f, T.anjing - 2, T.anjing + 10, ease.out) + 0.55 * ramp(f, T.anjing + 10, T.pinggir, (v) => v))) : null;
 
   // mirror actors
   const decoyIn = inMirror ? ramp(f, T.rehook + 4, T.rehook + 14) : 0;
@@ -286,6 +324,9 @@ const IceWorld = ({f}: {f: number}) => {
             <Txt x={SEAL_NOSE[0] + 230} y={SEAL_NOSE[1] + 130} size={34} weight={700} color={LINE}>
               pembuat koin
             </Txt>
+            <Txt x={SEAL_NOSE[0] + 180} y={SEAL_NOSE[1] + 178} size={30} weight={600} color={LINE} opacity={ramp(f, T.pembuatnya, T.pembuatnya + 10)}>
+              15.000+ token begini (Pine Analytics)
+            </Txt>
             {/* the funding line: coins travel from the maker up to the swimmer */}
             <path d={`M ${SEAL_NOSE[0] + 10} ${SEAL_NOSE[1] - 30} Q ${SEAL_UNDER[0] + 80} ${(SEAL_UNDER[1] + DECOY_SURF[1]) / 2} ${decoyP[0] + 10} ${decoyP[1] + 20}`} fill="none" stroke={colors.electric} strokeWidth={4} strokeDasharray="10 12" opacity={fed * (1 - decoyOut)} />
             {[0, 1, 2].map((k) => {
@@ -328,12 +369,15 @@ const Board = ({f}: {f: number}) => {
   const y0 = BOARD[1] - 120;
   return (
     <g opacity={1 - ramp(f, T.rehook + 4, T.rehook + 12)}>
+      {/* the heading steps out of the close-up on the dots (it would sit under the caption) */}
+      <g opacity={win(f, T.kurang, T.likuiditasnya) ? 0 : 1}>
       <Txt x={BOARD[0]} y={BOARD[1] - 330} size={40} weight={700} color={LINE}>
         Token baru di Pump.fun
       </Txt>
       <Txt x={BOARD[0]} y={BOARD[1] - 286} size={26} weight={500} color={colors.muted}>
         Solidus Labs, Jan 2024 – Mar 2025
       </Txt>
+      </g>
       <Txt x={BOARD[0]} y={BOARD[1] - 186} size={78} weight={800} color={LINE} family={fonts.mono}>
         {count.toLocaleString('id-ID')}+
       </Txt>

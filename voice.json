@@ -1,7 +1,7 @@
 {
   "engine": "elevenlabs",
   "elevenlabs": {
-    "voiceId": "",
+    "voiceId": "5YVVTVlHuEcIu0JBLbEF",
     "voiceName": "Ongky Himawan – Calm, Deep",
     "model": "eleven_v3",
     "stability": 0.5,
