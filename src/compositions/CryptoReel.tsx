@@ -24,7 +24,7 @@ export const CryptoReel = ({episodeId}: {episodeId: string}) => {
         <Sequence durationInFrames={outroFrom} name="Episode">
           <Scene />
           <CornerLogo from={LOGO_AFTER_SEC * fps} hide={logoHide} plate={logoPlate} />
-          {config.captions === 'micro' && <MicroCaptions words={captions.words} mute={captionMute} halo={captionHalo} />}
+          {config.captions === 'micro' && <MicroCaptions words={captions.words} mute={captionMute} halo={captionHalo ?? true} />}
         </Sequence>
         {config.outro !== false && (
           <Sequence from={outroFrom} durationInFrames={Math.round(brand.outroSeconds * fps)} name="Outro">
