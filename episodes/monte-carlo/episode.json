@@ -1,0 +1,9 @@
+{
+  "id": "monte-carlo",
+  "title": "Monte Carlo",
+  "minSeconds": 55,
+  "maxSeconds": 72,
+  "captions": "micro",
+  "tailSeconds": 0.6,
+  "outro": true
+}
