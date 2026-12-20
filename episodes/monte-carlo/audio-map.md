@@ -1,6 +1,7 @@
 # Audio map — monte-carlo
 
-- Voice: see voice.json; take measured by npm run voice
-- Duration (measured):
-- Cue times: captions.json
-- Music / SFX cue points and licences:
+- Voice: ElevenLabs Eleven v3, "Ongky Himawan – Calm, Deep" (voice.json), generated through the API from `voice/monte-carlo.txt` (the trimmed script, user's choice of ~68 s). Raw take 74,24 s (`voice-cache/eleven-8f576313e2dea952.mp3`), pauses tightened to 0,48 s (silencedetect −40 dB, d 0,55) → `voice-cache/monte-tight.wav` 65,17 s.
+- Duration (measured): narration.wav 65,14 s; window 55–72 s OK. Alignment: whisper.cpp, 139 of 141 words matched (unmatched: "fallacy.", "sejak"; whisper heard "kedua berutuju" for "kedua puluh tujuh" — listen check).
+- Cue times (s): hook 0,08 · place 7,65 · twist 15,11 · name 21,85 · mirror 27,23 · data 32,97 · next 38,94 · rehook 44,17 · month 46,44 · oct 50,62 · question 58,85.
+- Music: original synthesized score (`scripts/score-monte-carlo.ts` → `public/episodes/monte-carlo/score.mp3`, no samples), ducked under the voice: a D minor casino waltz that stops dead on "Masalahnya"; F major on the green next day; a descending line for the month; a long glide down on "turun"; the waltz back, sparse, for the question, cut after the last word.
+- SFX (`src/episodes/monte-carlo/Sound.tsx`, all from `public/sfx/newest`, licence basis in its manifest): wheel-spin (hook, spin 27, the question), switch-click (the ball drops), coins-money-drop (chips), whoosh-deep-short (the rake), transition-swoosh (whips), deep-whoosh (the door), notification pops (bubbles), whoosh-and-hit-2 ("Masalahnya"), chalk-slide-medium (the memory greys), data readout and glitchy counter (18 dari 37, the history line, the counters), cinematic-boom-soft (the name), slow-mo whoosh (the morphs), data-whoosh (the fly-in, the lines), click-3 (the five red days), bass-drop-descend ("turun").

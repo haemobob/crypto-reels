@@ -514,7 +514,7 @@ const OctChart = ({f, u, ch, m}: {f: number; u: number; ch: ReturnType<typeof ch
         return <Candle key={k} x={ch.x(k)} w={ch.w} o={ch.y(c.o)} c={ch.y(c.c)} h={ch.y(c.h)} l={ch.y(c.l)} color={c.c >= c.o ? K.up : K.down} opacity={o} />;
       })}
       {/* the heading, once the chart is wide */}
-      <g opacity={ramp(f, U_IN[0] + 8, U_IN[1]) * fadeQ}>
+      <g opacity={ramp(f, U_IN[0] + 8, U_IN[1]) * fadeQ * (f >= T.sempat && f < T.persen ? 0 : 1)}>
         <Txt x={ch.x(0) - 4} y={700} size={34} weight={700} color={LINE} anchor="start">
           Bitcoin harian di Binance
         </Txt>
@@ -572,7 +572,7 @@ const OCT_Z = 1.0;
 const KEYS: CK[] = [
   // hook: the wheel and the strip, a slow push
   {f: 0, x: 540, y: 905, z: 0.97},
-  {f: T.yang0 - 1, x: 540, y: 930, z: 1.04},
+  {f: T.yang0 - 1, x: 540, y: 896, z: 1.04}, // the rail stays under the headline as the camera pushes
   // the red field and its chips
   {f: T.yang0, x: 1440, y: 1100, z: 1.22, cut: true},
   {f: T.justru - 1, x: 1450, y: 1104, z: 1.26},
@@ -614,23 +614,37 @@ const KEYS: CK[] = [
   {f: M_IN[1] + 6, x: 540, y: 1100, z: 1.0},
   {f: T.data - 4, x: 548, y: 1090, z: 1.05},
   // whip to the board
+  {f: T.data + 1, x: FX, y: -300, z: 1.0, mb: 0.9}, // over the casino roof, not through it
   {f: T.data + 6, x: BX + BW / 2, y: 880, z: 1.0, mb: 0.9},
   {f: T.tiga1 + 2, x: BX + BW / 2, y: 870, z: 1.05},
   {f: T.tiga1 + 28, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 130, z: 1.0},
-  {f: T.bukan - 1, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 136, z: 1.04},
-  {f: T.bukan, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 110, z: 1.1, cut: true},
-  {f: T.beli0 + 8, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 114, z: 1.08},
+  // "enam dari sepuluh … Bitcoin memang bukan roulette": stepping in by cuts on the words, then pulling back as the
+  // roulette line swaps in
+  {f: T.sepuluh0 - 1, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 132, z: 1.01},
+  {f: T.sepuluh0, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 120, z: 1.04, cut: true},
+  {f: T.bitcoin1 - 1, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 118, z: 1.05},
+  {f: T.bitcoin1, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 110, z: 1.07, cut: true},
+  {f: T.bukan - 1, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 108, z: 1.08},
+  {f: T.bukan, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 130, z: 0.98, cut: true},
+  {f: T.beli0 + 8, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 128, z: 1.0},
   // into the October run, then back out as the 30 days draw
   {f: T.hijau2 + 14, x: cellXY(OCT_CELL)[0] + 50, y: cellXY(OCT_CELL)[1] + 40, z: 4.2, e: 'out', mb: 0.3},
   {f: T.month + 4, x: cellXY(OCT_CELL)[0] + 56, y: cellXY(OCT_CELL)[1] + 40, z: 4.3},
   {f: T.month + 26, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 130, z: 1.0},
-  {f: T.oct - 4, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 134, z: 1.03},
+  {f: T.harganya - 1, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 132, z: 1.02},
+  // "harganya lebih rendah": a step in on the grid of lines
+  {f: T.harganya, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 110, z: 1.06, cut: true},
+  {f: T.oct - 4, x: BX + BW / 2, y: GY0 + (7 * CH) / 2 - 108, z: 1.08},
   // whip back to the five candles; the chart widens around them
   {f: T.oct + 6, x: 540, y: 1100, z: 1.0, mb: 0.9},
   {f: T.dalam - 1, x: 545, y: 1096, z: 1.03},
   {f: U_IN[1], x: 540, y: 1090, z: OCT_Z},
-  {f: T.persen + 4, x: 600, y: 1130, z: 1.08},
-  {f: T.question - 1, x: 604, y: 1132, z: 1.09},
+  {f: T.sempat - 1, x: 543, y: 1092, z: 1.01},
+  // "sempat turun": close on the drop; out again as the number lands
+  {f: T.sempat, x: 600, y: 1180, z: 1.25, cut: true},
+  {f: T.persen - 1, x: 606, y: 1186, z: 1.28},
+  {f: T.persen, x: 600, y: 1120, z: 1.06, cut: true},
+  {f: T.question - 1, x: 604, y: 1124, z: 1.08},
   // the chip rides back onto the felt; the wheel; the question (holds into the outro)
   {f: M_OUT[1] + 6, x: H.x, y: H.y, z: H.z},
   {f: T.end + 60, x: 540, y: 915, z: 1.01},

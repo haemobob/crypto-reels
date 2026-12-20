@@ -1,6 +1,6 @@
 # Transition map — monte-carlo
 
-Kinds used (5): hard cut on a word, zoom-through (the door), whip, morph in place (felt ↔ chart), carry across (the chip), plus a push inside the board.
+Kinds used (5): hard cut on a word, zoom-through (the door), whip, morph in place (felt ↔ chart), carry across (the chip), plus a push inside the board and reframe cuts on the words (board, month lines, October drop). The whip chart → board crosses the night sky over the casino roof, so the casino front doesn't flash mid-whip.
 
 | Boundary | Outgoing composition | Incoming composition | Why they connect | Transition type | Trigger word/frame | Sound cue | QA midframe |
 |---|---|---|---|---|---|---|---|
@@ -14,7 +14,12 @@ Kinds used (5): hard cut on a word, zoom-through (the door), whip, morph in plac
 | felt → chart | 26 black dots | 5 red candles on a grid | the same streak, another market | morph in place | "crypto" 27,36 → 28,2 | slow-mo whoosh | mid-morph |
 | chart → board | 5 candles + bubble | the history line | test it on all the data | whip | "Data" 32,97 | transition swoosh | mid-whip |
 | line → grid | 35 red ticks on the line | 35 runs in a grid | each tick is one run | push down, ticks fly | "tiga" 37,59 | data whoosh | mid-push |
+| board, stepping in | 21 dari 35, board wide | the same board, closer | "6 of 10", then the caveat | hard cuts (reframes) | "sepuluh" 40,97 / "Bitcoin" 42,17 | — | cut frames |
+| board, pulling back | the board close | the board wide, "roulette: tetap 18 dari 37" | the comparison needs the whole board | hard cut (reframe) | "bukan" 43,11 | — | cut frame |
+| month lines, stepping in | 30-day lines, wide | the same lines, closer | "harganya lebih rendah" | hard cut (reframe) | "harganya" 48,97 | — | cut frame |
 | board → October chart | 35 runs with lines | the mirror's five candles | a real recent case, the same candles | whip | "Oktober" 50,62 | swoosh | mid-whip |
+| October chart, close on the drop | the chart wide with its heading | the buy line and the drop, close | where the 31,9% happens | hard cut (reframe; heading steps out) | "sempat" 55,83 | — | cut frame |
+| October chart, back out | the drop, close | the chart wide, −31,9% landed | the number lands, then context | hard cut (reframe) | "persen" 58,0 | — | cut frame |
 | chart → felt | chip on 27 Okt | chip on the felt, wheel spinning | the buy is a bet | carry across (the chip holds, the world morphs) | "Jadi" 58,85 | slow whoosh | mid-morph |
 
 ## Test
