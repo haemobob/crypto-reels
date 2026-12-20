@@ -1,10 +1,11 @@
 # Visual brief — monte-carlo
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework**: Remotion (2D SVG world with a keyed camera, as penguin-pertama).
+- **Visual subject** and why it is the most relevant: the roulette wheel itself, seen from above. The story is one wheel that came up black 26 times and a room that kept betting red, so the wheel and its result strip are the subject; then the same strip becomes Bitcoin's red days. No famous faces, no person at the centre: the mechanism (a wheel without memory, a chart without "giliran") carries it.
+- **Visual concept**: **the result strip**. A paper strip of results lies under the wheel: 26 black dots and an empty 27th box with a "?". The crowd treats it as the wheel's memory; the wheel doesn't have one. In the mirror the same strip turns into five real red Bitcoin candles (22–26 Okt 2026) and an empty sixth slot, the same "?"; it travels through the 35-run board and comes back as the October chart.
+- **Different from recent episodes** (reference/episode-visual-log.md): the last five were side-view fables in nature (penguins on ice, caterpillars in a garden, a monkey in a night forest, meerkats on a savannah). This one is **top-down** (an overhead camera on a casino table and a crowd of heads seen from above), an **interior** with lamp light on blue baize, plus one front-elevation exterior (the casino at night). The mirror is a **morph in place** (felt → chart grid around the strip) rather than a character turning into a person. The data is a board of 35 real runs drawn from their real candles, each with its real 30 days after.
+- **Opening asset hierarchy level**: 5 by choice (motion graphics first, user decision 17 Dec 2026): the drawn wheel acting from frame 0. Real data is the proof in the body (Binance candles: the whole history line, the 35 runs, the October chart).
+- **Visual nouns**: roulette wheel (37 pockets in the real single-zero order; red 18, black 18, green 1), the ball, the paper result strip (27 boxes), the red ◆ / black ◆ fields of a French layout, blue chips (the bet; later the buy marker on the green day), the croupier's rake, heads seen from above (crowd as data) with "udah giliran!" bubbles, the casino facade at night, red/green daily candles, the whole BTC history line, the 35-run board, mini 30-day lines, the October–November 2026 chart with a −31,9% bracket.
+- **Polarity chapters** (by meaning): warm lamp-lit blue felt for 1913 (the belief) → navy chart grid for crypto (the test) → back to the felt for the question (the same belief, now named). Green/red carry meaning only (roulette red = red candle; green = the hoped-for day).
+- **Hero move(s)**: (1) the zoom through the casino door into the overhead hall (Monte Carlo, 1913); (2) the morph in place on "Di crypto": the felt sinks into a chart grid while the 26 black dots collapse into five real red candles, the "?" box becoming the sixth slot.
+- **Ending**: the wheel spins again with the ball still circling, as in frame 0, so the Reel loops.

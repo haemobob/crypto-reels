@@ -1,18 +1,20 @@
-import {AbsoluteFill} from 'remotion';
 import captions from '../../../episodes/monte-carlo/captions.json';
 import config from '../../../episodes/monte-carlo/episode.json';
-import {Ground} from '../../components/Ground';
-import {Headline} from '../../components/Headline';
 import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
+import {Film} from './Film';
+import {T} from './timeline';
 
-const Scene = () => (
-  <Ground polarity="navy">
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', padding: '0 90px'}}>
-      <Headline>monte-carlo</Headline>
-    </AbsoluteFill>
-  </Ground>
-);
+const Scene = () => <Film />;
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene};
+const episode: EpisodeModule = {
+  config: config as EpisodeConfig,
+  captions: captions as Captions,
+  Scene,
+  // the name card and the closing question read alone
+  captionMute: [
+    [T.monte1 - 4, T.mirror],
+    [T.tanya - 2, T.end + 60],
+  ],
+};
 export default episode;

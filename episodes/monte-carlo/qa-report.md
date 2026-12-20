@@ -7,14 +7,14 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice; times estimated at 2,5 words/s, re-measured on the take)
-- [x] 1. Hook: "Roulette ini keluar hitam dua puluh enam kali berturut-turut. Yang rugi, justru yang yakin merah pasti keluar." (0–6 s): a roulette streak, and the people who bet on the obvious lost.
-- [x] 2. Evidence by 5 s: 26 blacks in a row (on screen as the tally); place and year follow at ~7 s.
-- [x] 3. First payoff by 8–15 s: "roda itu nggak punya ingatan… peluang merahnya sama kayak putaran pertama" (~14–20 s, a little after 12 s; the "why" answer arrives with the turn, as in ikut-depan).
-- [x] 4. Reason to continue: why they lost → what it's called (~20 s) → where I do it (~27 s) → is it true for Bitcoin? (~31 s) → surprise: partly (~38 s) → re-hook "Tapi yang beli di hari hijau itu?" (~42 s, paid at ~45 s) → real example (~49 s) → callback → question.
+### Script audit (times measured on the trimmed take, captions.json, 65,14 s)
+- [x] 1. Hook: "Roulette ini keluar hitam dua puluh enam kali berturut-turut. Yang rugi, justru yang yakin merah pasti keluar." (0,1–7,0 s): a roulette streak, and the people who bet on the obvious lost.
+- [x] 2. Evidence by 5 s: 26 blacks in a row (the strip fills to 26 by 2,5 s); place and year at 7,7–10,3 s.
+- [x] 3. First payoff by 8–15 s: "Masalahnya, roda itu nggak punya ingatan. Putaran kedua puluh tujuh, peluang merahnya tetap sama." (15,1–21,3 s, a little after 12 s; the "why" answer arrives with the turn, as in ikut-depan).
+- [x] 4. Reason to continue: why they lost → what it's called (21,9 s) → where I do it (27,2 s) → is it true for Bitcoin? (33,0 s) → surprise: partly (38,9–43,5 s) → re-hook "Tapi yang beli di hari hijau itu?" (44,2 s, paid at 46,4–49,9 s) → real example (50,6–58,0 s) → question (58,9 s).
 - [x] 5. Concrete nouns: roda, hitam, merah, chip, lima hari merah, hari hijau, sebulan. The only term is the name itself, defined in one line.
 - [x] 6. Cut test: the date was shortened to the year, odds and amounts dropped, no "di video ini", no repeated headline.
-- [x] 7. Promise/payoff: the opening (red-bettors lost because "it's due") is answered by the callback ("yang bikin rugi… alasan udah giliran") and the question.
+- [x] 7. Promise/payoff: the opening (red-bettors lost because "it's due") is answered by the closing question ("alasan lo apa, selain udah giliran?"), with the wheel back on screen. (The spoken callback was cut in the user's trim to ~68 s.)
 - [x] 8. Truth test: the 1913 story kept to what sources share (research.md); "Bitcoin memang bukan roulette" states the real next-day tilt; both 6/10s are on the same 35 streaks; the Oktober example is a past calculation, not a forecast.
 - [x] 9. Silent test: the tally (26), chips piling on red, the 35-streak board splitting 21/14 twice, and the Okt–Nov chart carry the beats muted.
 - [x] 10. Share reason: the friend who says "udah turun banyak, pasti mantul".
@@ -30,8 +30,8 @@ Visual-quality audit result: PENDING
 - [x] The viewer would feel the video delivered what it promised
 - [x] No follow/save/share request; the payoff is the last content beat
 
-### Retention ladder (estimated)
-- [x] 0 s streak · 4 s red-bettors lost · 7 s 1913, bets grow · 14 s no memory · 20 s the name · 27 s the crypto line · 31 s 35 streaks · 38 s 6th day green 6/10 · 42 s re-hook · 45 s a month later lower 6/10 · 49 s Oktober −30%+ · 56 s callback · 61 s question
+### Retention ladder (measured)
+- [x] 0,1 s streak · 3,9 s red-bettors lost · 7,7 s 1913, bets grow · 15,1 s no memory · 20,9 s 18 of 37 · 21,9 s the name · 27,2 s the crypto line · 33,0 s 35 runs · 38,9 s 6th day green 6/10 · 44,2 s re-hook · 46,4 s a month later lower 6/10 · 50,6 s Oktober −30%+ · 58,9 s question
 - [x] Bridges are specific ("Masalahnya, roda itu…", "Di crypto, bunyinya:", "Tapi yang beli di hari hijau itu?")
 - [x] No second intro; the BTC caveat sits at the claim ("Bitcoin memang bukan roulette")
 - [x] Final frame echoes the first: the wheel and the word "giliran"
@@ -41,7 +41,7 @@ Visual-quality audit result: PENDING
 - [ ] First frame lacks an understandable subject/stake — NO
 - [ ] Opening is only an animated logo or meaningless 3D — NO
 - [ ] Nothing recognisably real in the first 3–8 s — NO under the 17 Dec rule (motion graphics first; the substantiate beat is the 26-black tally and "1913")
-- [ ] No tangible proof or educational return by ~8–12 s — NO (the turn lands at ~14 s; accepted as in ikut-depan)
+- [ ] No tangible proof or educational return by ~8–12 s — NO (the turn lands at 15,1 s; accepted as in ikut-depan)
 - [ ] Script repeats context or pads with generic questions — NO
 - [ ] Animation is a deck of disconnected diagrams — NO (one table, one board, one chart; the wheel's results become candles)
 - [ ] Final answer does not fulfil the first question — NO
