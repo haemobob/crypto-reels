@@ -1,15 +1,14 @@
-# Draft for Gate 1 (20 Dec 2026): headline "HITAM 26 KALI BERTURUT-TURUT"; analogy format (~64 s). Bahasa Indonesia.
-# Format: Project Analogy Storytelling #6 (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> data -> re-hook -> proof -> callback -> one question.
+# Approved at Gate 1 (20 Dec 2026), trimmed by the user's choice to ~68 s: headline "HITAM 26 KALI BERTURUT-TURUT"; analogy format. Bahasa Indonesia.
+# Format: Project Analogy Storytelling #6 (reference/analogy-storytelling-study.md): fable -> twist -> name -> mirror -> data -> re-hook -> proof -> one question (it echoes "udah giliran").
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every fact and number: sources.md.
 [[hook]] *Roulette* ini keluar *hitam* dua puluh enam kali berturut-turut. Yang rugi, justru yang yakin *merah* pasti keluar.
-[[place]] Monte Carlo, tahun sembilan belas tiga belas. Tiap hitam keluar lagi, makin banyak yang pasang *merah*. *Udah giliran*.
-[[twist]] Masalahnya, roda itu *nggak punya ingatan*. Putaran kedua puluh tujuh, peluang merahnya *sama* kayak putaran pertama. [[pause:0.6]]
-[[name]] Kesalahan ini dinamai dari tempat itu: *Monte Carlo fallacy*. Ngira yang sering keluar, sekarang *harus gantian*.
+[[place]] Monte Carlo, sembilan belas tiga belas. Tiap hitam keluar, makin banyak yang pasang *merah*. *Udah giliran*.
+[[twist]] Masalahnya, roda itu *nggak punya ingatan*. Putaran kedua puluh tujuh, peluang merahnya *tetap sama*. [[pause:0.6]]
+[[name]] Kesalahan ini sampai dinamai dari tempat itu: *Monte Carlo fallacy*.
 [[mirror]] Di crypto, bunyinya: Bitcoin udah merah lima hari, besok *pasti hijau*.
-[[data]] Kami cek data Binance sejak dua ribu tujuh belas: merah lima hari beruntun, *tiga puluh lima* kali.
+[[data]] Data Binance sejak dua ribu tujuh belas: merah lima hari beruntun, *tiga puluh lima* kali.
 [[next]] Besoknya, hijau *enam dari sepuluh* kali. Bitcoin memang bukan roulette.
 [[rehook]] Tapi yang beli di hari hijau itu?
 [[month]] Sebulan kemudian, *enam dari sepuluh* kali harganya lebih rendah.
-[[oct]] Oktober kemarin: lima hari merah, lalu hijau. Dalam empat minggu, Bitcoin sempat turun lagi *lebih dari tiga puluh persen*.
-[[callback]] Di Monte Carlo, yang bikin rugi bukan hitamnya. Tapi alasan *udah giliran*.
+[[oct]] Oktober kemarin: lima hari merah, lalu hijau. Dalam empat minggu, sempat turun lagi *lebih dari tiga puluh persen*.
 [[question]] Jadi sebelum beli karena udah merah terus, tanya: alasan lo apa, *selain udah giliran*?

@@ -1,14 +1,14 @@
 [intrigued] Roulette ini keluar hitam dua puluh enam kali berturut-turut. Yang rugi, justru yang yakin merah pasti keluar.
 
-[storytelling] Monte Carlo, tahun sembilan belas tiga belas. Tiap hitam keluar lagi, makin banyak yang pasang merah. Udah giliran.
+[storytelling] Monte Carlo, sembilan belas tiga belas. Tiap hitam keluar, makin banyak yang pasang merah. Udah giliran.
 
-[matter-of-fact] Masalahnya, roda itu nggak punya ingatan. Putaran kedua puluh tujuh, peluang merahnya sama kayak putaran pertama.
+[matter-of-fact] Masalahnya, roda itu nggak punya ingatan. Putaran kedua puluh tujuh, peluang merahnya tetap sama.
 
-[confident] Kesalahan ini dinamai dari tempat itu: Monte Carlo fallacy. Ngira yang sering keluar, sekarang harus gantian.
+[confident] Kesalahan ini sampai dinamai dari tempat itu: Monte Carlo fallacy.
 
 [playful] Di crypto, bunyinya: Bitcoin udah merah lima hari, besok pasti hijau.
 
-[serious] Kami cek data Binance sejak dua ribu tujuh belas: merah lima hari beruntun, tiga puluh lima kali.
+[serious] Data Binance sejak dua ribu tujuh belas: merah lima hari beruntun, tiga puluh lima kali.
 
 [curious] Besoknya, hijau enam dari sepuluh kali. Bitcoin memang bukan roulette.
 
@@ -16,27 +16,24 @@
 
 [serious] Sebulan kemudian, enam dari sepuluh kali harganya lebih rendah.
 
-[matter-of-fact] Oktober kemarin: lima hari merah, lalu hijau. Dalam empat minggu, Bitcoin sempat turun lagi lebih dari tiga puluh persen.
-
-[calm] Di Monte Carlo, yang bikin rugi bukan hitamnya. Tapi alasan udah giliran.
+[matter-of-fact] Oktober kemarin: lima hari merah, lalu hijau. Dalam empat minggu, sempat turun lagi lebih dari tiga puluh persen.
 
 [curious] Jadi sebelum beli karena udah merah terus, tanya: alasan lo apa, selain udah giliran?
 
 ----------------------------------------------------------------
 PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
-Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~60–66 s raw
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~68 s after tightening
 - Delivery: a normal speaking voice at full volume, clear and conversational, like a friend telling a true story. No whispering, no hushed or quiet reading. If a take comes out breathy or whispered, regenerate it.
 - Pronunciation: "Roulette" as "rolet"; "Monte Carlo fallacy" as "monte karlo felasi"; "crypto" as "kripto"; "Binance" as "bainens".
 - Intonation, paragraph by paragraph:
   - hook: amused disbelief on "dua puluh enam kali"; a short stop, then "Yang rugi, justru…" turns.
   - place: storytelling; "Udah giliran." as the gamblers' own voice, a little smug.
   - twist: plain and firm on "nggak punya ingatan".
-  - name: confident; the name lands, the definition plain.
+  - name: confident; the name lands.
   - mirror: playful, quoting a friend.
   - data: serious, steady on "tiga puluh lima kali".
   - next day: fair, almost conceding: "Bitcoin memang bukan roulette."
   - re-hook: lower, a short stop before it.
   - a month later: slower; "lebih rendah" lands.
   - October: matter-of-fact; "lebih dari tiga puluh persen" slow.
-  - callback: calm; "udah giliran" softly echoes the place line.
   - question: curious, a stop after "tanya:", the last words "selain udah giliran" slow.
