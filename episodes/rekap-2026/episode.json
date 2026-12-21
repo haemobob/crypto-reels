@@ -1,8 +1,8 @@
 {
   "id": "rekap-2026",
-  "title": "rekap-2026",
-  "minSeconds": 35,
-  "maxSeconds": 60,
+  "title": "Rapor investasi 2026",
+  "minSeconds": 60,
+  "maxSeconds": 80,
   "captions": "micro",
   "tailSeconds": 0.6,
   "outro": true

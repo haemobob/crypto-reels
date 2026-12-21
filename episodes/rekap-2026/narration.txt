@@ -1,2 +1,14 @@
-# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
-# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+# DRAFT for Gate 1 (21 Dec 2026). Headline "RAPOR INVESTASI 2026". Year recap, Bahasa Indonesia.
+# Data locked to the last close all four markets share: Fri 18 Dec 2026 (evidence/scoreboard.py). Spoken numbers are rounded; re-run before the voice.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence. Every fact and number: sources.md.
+[[hook]] *Rapor investasi* dua ribu dua puluh enam. Empat aset, cuma *satu* yang naik. Dan itu *bukan emas*.
+[[btc]] *Bitcoin* dulu. Januari sempat *sembilan puluh tujuh ribu dolar*. Lima Februari, jatuh *empat belas persen* sehari. Nilainya: *minus empat puluh delapan*.
+[[ihsg]] *IHSG*, mirip. Enam belas Oktober, setelah usulan *MSCI*, anjlok hampir *dua belas persen* sehari. Terparah sejak *krismon*. Nilainya: *minus empat puluh*.
+[[rehook]] Tinggal dua. Salah satunya *emas*, yang katanya *aman*.
+[[gold]] Akhir Januari cetak *rekor*. Besoknya anjlok sekitar *sepuluh persen*, setelah Trump pilih calon ketua *The Fed*. Nilainya: *minus enam belas*.
+[[spx]] Jadi yang naik cuma *saham Amerika*. *S&P lima ratus*: *plus tujuh*.
+[[depo]] Deposito aja, sekitar *plus tiga*, ngalahin tiga aset tadi.
+[[unfair]] Tapi rapor ini *belum adil*. Lo belanja pakai *rupiah*. [[pause:0.4]]
+[[kurs]] Rupiah sempat *terlemah sepanjang sejarah*. Dolar naik hampir *sepuluh persen*.
+[[twist]] Dalam rupiah, saham Amerika jadi *plus tujuh belas*. Emas cuma *minus delapan*. Bitcoin, *minus empat puluh tiga*.
+[[payoff]] Jadi hasil investasi lo: *harga aset, plus kurs*. Hitung dalam *rupiah*. Dan kurs juga bisa *balik arah*.

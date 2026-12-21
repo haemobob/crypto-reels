@@ -1,43 +1,38 @@
 # Retention brief — rekap-2026
 
-Written before any full script (viewer-value directive §1 and retention rules, Rule 1).
+Written before any full script (viewer-value directive §1 and retention rules, Rule 1). The user's idea (21 Dec 2026): a year-end recap as line charts with the incidents on their dates, "fun and dynamic", across assets ("btc, then snp, then ihsg, gold"). Agreed set: Bitcoin, S&P 500, IHSG and gold, with a deposito baseline and a rupiah twist at the end.
 
-## Viewer reward (answer concretely first)
-Weak: "The viewer learns about cryptocurrency." Strong: "The viewer learns how to identify two warning signs of low liquidity before buying an altcoin."
-
-- **Who it is for**:
-- **Viewer's problem, question or misconception**:
-- **What exactly they learn** (know, understand, or be able to do after watching):
-- **Why it matters to an Indonesian crypto investor**:
-- **What they keep afterwards** (practical check / mental model / comparison / warning; the reason to save it):
+## Viewer reward
+- **Who it is for**: Indonesians who hold any of the four (crypto on an Indonesian exchange, US stocks through an app, IHSG stocks or funds, gold) or who keep their money in a deposito and wonder whether they "missed out".
+- **Viewer's problem**: they judge the year from dollar charts and headlines ("Bitcoin −48%"), but they bought and will sell in rupiah. They also assume gold is the safe one.
+- **What exactly they learn**: (1) how the four assets and a deposito actually finished 2026, with the one day that defined each; (2) that in rupiah the result is the asset's price change plus the dollar's move against the rupiah: S&P 500 +7% becomes about +17%, gold −16% becomes about −8%, Bitcoin −48% becomes about −43%, IHSG stays −40%.
+- **Why it matters to an Indonesian crypto investor**: their exchange shows BTC in rupiah; this year the weak rupiah cushioned their loss, and the same effect can run the other way when the rupiah strengthens. Comparing a crypto result with a deposito or IHSG only makes sense in one currency.
+- **What they keep**: one rule, "hasil investasi = harga aset + kurs; hitung dalam rupiah", and the 2026 scoreboard itself (a save-worthy recap).
 
 ## Discovery sequence
-- **Early useful insight** (by 8–12 s):
-- **Visual demonstration** (the mechanism shown, not decorated):
-- **Final takeaway** (the last content beat; answers the opening):
-- **Real assets the mechanism needs** (and which ones the user must supply):
+- **Early useful insight** (by 8–12 s): Bitcoin's year in one line: 97 ribu dolar in January, −14% in one day on 5 Feb, finishing −48%.
+- **Visual demonstration**: a rapor (report card) whose rows are line charts; each line draws across the year with its incident pinned on its date, then its grade lands. In the twist, a kurs line rises under the rapor and lifts every dollar asset's line by the same ~10%, while IHSG and the deposito stay put.
+- **Final takeaway**: hasil = harga aset + kurs; hitung dalam rupiah; kurs juga bisa balik arah.
+- **Real assets the mechanism needs**: none supplied by the user. Real data drawn as lines (Binance BTC/USDT and PAXG/USDT, Yahoo Finance index closes, Bank Indonesia JISDOR, LPS rates; all in `evidence/`). No photos; the incidents are pins with dates (motion graphics first, 17 Dec decision).
 
-## Concept scorecard (1–5 each; score = sum × 4)
-Rework the angle when any criterion is below 3, or Educational payoff or Credibility is below 4. An editorial filter, not a prediction.
+## Concept scorecard
+| Criterion | Score | Why |
+|---|---|---|
+| Viewer relevance | 5 | Year-end, everyone holds one of these or a deposito; the rupiah hit a record low this week |
+| Educational payoff | 4 | A verified scoreboard plus one portable rule (price + kurs, compare in rupiah) |
+| Retention structure | 4 | Elimination (which one went up?) carries the first 40 s; the "belum adil" twist re-opens it; the final rapor answers both |
+| Credibility | 4 | Every close is reproducible from public data (`evidence/scoreboard.py`); event causes are reported causes, worded as "setelah", not proven causes |
+| Visual explanation | 5 | Lines on a shared year axis with pins; the kurs lift is literally visible as every dollar line rising together |
 
-| Criterion | Question | Score | Why |
-|---|---|---|---|
-| Viewer relevance | Would an Indonesian crypto investor care? | | |
-| Educational payoff | Does the viewer leave with a useful insight? | | |
-| Retention structure | Is there a clear reason to watch each section? | | |
-| Credibility | Are facts and examples accurate and properly framed? | | |
-| Visual explanation | Do the graphics clarify how something works? | | |
+Concept score: 22 × 4 = **88/100**
 
-Concept score: /100
-
-## Retention brief (V3) If the topic is only "news happened" with no viewer-facing consequence, reframe the angle instead of manufacturing stakes.
-
-- **Audience** (exactly who should care):
-- **Consequence** ("Why should I spend a minute on this?", one sentence):
-- **Counterintuitive fact** (verified surprise or contradiction, if the evidence supports one):
-- **Evidence** (exact person / event / date / number that makes the premise credible, with source):
-- **One-sentence payoff** (what the viewer understands by the end):
-- **Misconception** (what the viewer might wrongly believe now):
-- **Share trigger** (who a viewer would send this to, and why it is useful to them):
-- **Emotional shape** (concern / curiosity / surprise / relief / clarity; no fabricated fear):
-- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why:
+## Retention brief (V3)
+- **Audience**: Indonesian retail investors, crypto first, who also watch IHSG, gold and US stocks.
+- **Consequence**: the number on the dollar chart isn't the number in your account; in 2026 the gap was about 10 points.
+- **Counterintuitive fact**: gold, the "safe" asset (and 2025's winner, about +60%), finished 2026 down about 16%; a plain deposito beat gold, IHSG and Bitcoin; and in rupiah US stocks made about +17%, not +7%.
+- **Evidence**: last 2025 close → 18 Dec 2026 close. Bitcoin 87.648 → 45.742 USD (−47,8%); IHSG 8.646,94 → 5.191,49 (−40,0%); gold (spot, PAXG) 4.337 → 3.634 USD (−16,2%); S&P 500 6.845,50 → 7.301,33 (+6,7%); JISDOR 16.782 → 18.423 (dollar +9,8%); deposito at the LPS rate after tax ≈ +2,8%.
+- **One-sentence payoff**: an investment's result for us is its price change plus the rupiah's move, so compare everything in rupiah, and remember the kurs can turn.
+- **Misconception**: "gold always protects you" and "the dollar chart is my result".
+- **Share trigger**: the friend who says "harusnya taruh di emas aja" or "untung main saham Amerika", and the group chat doing year-end recaps.
+- **Emotional shape**: curiosity (which one?) → recognition (ouch, IHSG and BTC) → surprise (not gold) → clarity (the kurs twist).
+- **Chosen length**: about 72–75 s (159 words, 329 syllables at the voice's ~4,6 syllables/s; window 60–80 s). A trimmed cut (no MSCI, no Fed cause, no deposito line) would run about 64 s. Four assets each need their number and one dated incident; the twist needs the kurs and three recomputed numbers. Cutting an asset would break the agreed set.

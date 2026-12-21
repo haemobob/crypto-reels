@@ -7,17 +7,17 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice generation; quote exact lines and timestamps)
-- [ ] 1. Hook: a stranger can say what is at stake —
-- [ ] 2. Evidence: the proof that appears by second 5 —
-- [ ] 3. First payoff: the useful answer delivered by second 8–12 —
-- [ ] 4. Reason to continue: each answer leads to a genuine next question —
-- [ ] 5. Concrete nouns: a 12-year-old can picture the mechanism without jargon —
-- [ ] 6. Cut test: removed every line that repeats the headline, delays explanation, asks an empty rhetorical question or adds irrelevant context —
-- [ ] 7. Promise/payoff: the ending answers the opening —
-- [ ] 8. Truth test: no proposal, prediction or allegation can be mistaken for completed fact (first frame and wording) —
-- [ ] 9. Silent test: first 3 s legible muted; an explanation beat's diagram carries the relationship muted —
-- [ ] 10. Share reason: a real person this would be useful to —
+### Script audit (before voice generation; draft 21 Dec 2026, times estimated at ~4,6 syllables/s)
+- [x] 1. Hook: "Rapor investasi dua ribu dua puluh enam. Empat aset, cuma satu yang naik. Dan itu bukan emas." (0–7 s). Stake: three of four popular assets lost money this year, including gold.
+- [x] 2. Evidence by 5 s: the four named rows with their real lines drawing; "cuma satu yang naik" (3 s).
+- [x] 3. First payoff by 8–12 s: Bitcoin's year, "Januari sempat sembilan puluh tujuh ribu dolar. Lima Februari, jatuh empat belas persen sehari" (8–15 s), "minus empat puluh delapan" (16 s).
+- [x] 4. Reason to continue: elimination (BTC no → IHSG no → "Tinggal dua. Salah satunya emas" 29 s → gold no → "Jadi yang naik cuma saham Amerika" 42 s), then "Tapi rapor ini belum adil. Lo belanja pakai rupiah." (51 s) re-opens it, paid at 61–68 s.
+- [x] 5. Concrete nouns: rapor, nilai, sehari, rekor, deposito, rupiah, dolar. "MSCI" and "The Fed" are named as the trigger only; the pins say what they did ("usulan MSCI turunkan status pasar", "calon ketua The Fed").
+- [x] 6. Cut test: no greeting, no "di video ini"; each asset gets one number and one day. Dropped: BTC's December low and IHSG's January halts (pins only), "Bulan ini" before the rupiah record.
+- [x] 7. Promise/payoff: the hook asks which one rose (answered 42 s); the rapor returns at the end recalculated in rupiah, and the last line gives the rule.
+- [x] 8. Truth test: causes are worded as timing ("setelah usulan MSCI", "setelah Trump pilih calon ketua The Fed"); the 5 Feb crash gets no cause (disputed); "sekitar" on gold's −9,5 to −10,8% day and on the deposito; the deposito is labelled "bunga LPS, setelah pajak" on screen; rounded numbers match `evidence/scoreboard.json`.
+- [ ] 9. Silent test: planned (rows, pins with dates, grades in the "Nilai" column, the kurs line lifting the dollar rows). Check at Gate 2.
+- [x] 10. Share reason: the friend who says "harusnya taruh di emas" or who compares their crypto loss with a dollar chart.
 
 ### Viewer-value gate (directive §10, before animation)
 - [ ] Opening understandable within three seconds
