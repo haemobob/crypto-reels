@@ -1,6 +1,8 @@
 # Audio map — rekap-2026
 
-- Voice: see voice.json; take measured by npm run voice
-- Duration (measured):
-- Cue times: captions.json
-- Music / SFX cue points and licences:
+- Voice: ElevenLabs Eleven v3, "Ongky Himawan – Calm, Deep" (voice.json), generated through the API from `voice/rekap-2026.txt` (approved script, 21 Dec 2026; abbreviations written as spoken: i-ha-es-ge, em-es-si-ai, de fed, es en pi). Raw take 83,44 s (`voice-cache/eleven-ad29c61ee484b5aa.mp3`); pauses over 0,45 s tightened to 0,40 s (silencedetect −40 dB) and the take sped up 5% (atempo 1.05, pitch kept) for a brisker recap → `voice-cache/rekap-tight.wav`.
+- Duration (measured): narration.wav 73,05 s; window 60–80 s OK.
+- Alignment: whisper.cpp small, 142 of 160 words matched (spoken numbers come back as digits). The number phrases and "IHSG, mirip" were re-timed from the take's own pauses (`evidence/fix_captions.py`). Whisper hears "sempat sembilan puluh tujuh ribu" as "$47.000" (it splits "s-empat"); in English mode it hears "$497,000", so the take says 97 ribu.
+- Cue times (s): hook 0,04 · btc 7,66 · ihsg 17,32 · rehook 28,85 · gold 32,60 · spx 41,39 · depo 46,05 · unfair 49,66 · kurs 53,29 · twist 58,47 · payoff 66,22.
+- Key words (s): "bukan emas" 6,41 · "sembilan puluh tujuh ribu" 9,54 · "Lima Februari" 11,54 · BTC "minus" 15,34 · "Enam belas Oktober" 19,32 · "krismon" 25,84 · IHSG "minus" 27,56 · "rekor" 34,04 · "Besoknya" 34,70 · gold "minus" 40,15 · "saham Amerika" 42,50 · "plus tujuh" 44,95 · "plus tiga" 47,59 · "belum adil" 50,49 · "terlemah" 54,12 · "Dolar naik" 56,09 · "plus tujuh belas" 60,71 · "minus delapan" 62,48 · "minus empat puluh tiga" 64,54 · "harga aset, plus kurs" 67,89 · "balik arah" 72,19.
+- Music and SFX: to do at the build (original score + `public/sfx/newest`).

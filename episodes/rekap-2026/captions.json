@@ -1,6 +1,979 @@
 {
-  "durationSec": 35,
-  "words": [],
-  "cues": {},
-  "timing": "PLACEHOLDER: no voice yet (run npm run voice)"
+  "durationSec": 73.046604,
+  "timing": "supplied take rekap-tight.wav; whisper.cpp 1.7.5 small, aligned to narration.txt (142/160 words matched, rest interpolated); number phrases re-timed from pauses (evidence/fix_captions.py)",
+  "words": [
+    {
+      "text": "Rapor",
+      "start": 0.04,
+      "end": 0.53,
+      "highlight": true
+    },
+    {
+      "text": "investasi",
+      "start": 0.53,
+      "end": 1.44,
+      "highlight": true
+    },
+    {
+      "text": "dua",
+      "start": 1.44,
+      "end": 1.566,
+      "highlight": false
+    },
+    {
+      "text": "ribu",
+      "start": 1.566,
+      "end": 1.819,
+      "highlight": false
+    },
+    {
+      "text": "dua",
+      "start": 1.819,
+      "end": 1.945,
+      "highlight": false
+    },
+    {
+      "text": "puluh",
+      "start": 1.945,
+      "end": 2.198,
+      "highlight": false
+    },
+    {
+      "text": "enam.",
+      "start": 2.198,
+      "end": 2.45,
+      "highlight": false
+    },
+    {
+      "text": "Empat",
+      "start": 2.88,
+      "end": 3.15,
+      "highlight": false
+    },
+    {
+      "text": "aset,",
+      "start": 3.15,
+      "end": 3.7,
+      "highlight": false
+    },
+    {
+      "text": "cuma",
+      "start": 3.7,
+      "end": 3.87,
+      "highlight": false
+    },
+    {
+      "text": "satu",
+      "start": 3.87,
+      "end": 4.26,
+      "highlight": true
+    },
+    {
+      "text": "yang",
+      "start": 4.26,
+      "end": 4.59,
+      "highlight": false
+    },
+    {
+      "text": "naik.",
+      "start": 4.59,
+      "end": 4.774,
+      "highlight": false
+    },
+    {
+      "text": "Dan",
+      "start": 5.126,
+      "end": 5.56,
+      "highlight": false
+    },
+    {
+      "text": "itu",
+      "start": 5.56,
+      "end": 6.41,
+      "highlight": false
+    },
+    {
+      "text": "bukan",
+      "start": 6.41,
+      "end": 6.86,
+      "highlight": true
+    },
+    {
+      "text": "emas.",
+      "start": 6.86,
+      "end": 7.305,
+      "highlight": true
+    },
+    {
+      "text": "Bitcoin",
+      "start": 7.663,
+      "end": 8.31,
+      "highlight": true
+    },
+    {
+      "text": "dulu.",
+      "start": 8.31,
+      "end": 9,
+      "highlight": false
+    },
+    {
+      "text": "Januari",
+      "start": 8.82,
+      "end": 9.249,
+      "highlight": false
+    },
+    {
+      "text": "sempat",
+      "start": 9.249,
+      "end": 9.536,
+      "highlight": false
+    },
+    {
+      "text": "sembilan",
+      "start": 9.536,
+      "end": 9.965,
+      "highlight": true
+    },
+    {
+      "text": "puluh",
+      "start": 9.965,
+      "end": 10.251,
+      "highlight": false
+    },
+    {
+      "text": "tujuh",
+      "start": 10.251,
+      "end": 10.537,
+      "highlight": false
+    },
+    {
+      "text": "ribu",
+      "start": 10.537,
+      "end": 10.824,
+      "highlight": false
+    },
+    {
+      "text": "dolar.",
+      "start": 10.824,
+      "end": 11.11,
+      "highlight": true
+    },
+    {
+      "text": "Lima",
+      "start": 11.54,
+      "end": 11.877,
+      "highlight": false
+    },
+    {
+      "text": "Februari,",
+      "start": 11.877,
+      "end": 12.384,
+      "highlight": false
+    },
+    {
+      "text": "jatuh",
+      "start": 12.384,
+      "end": 12.721,
+      "highlight": false
+    },
+    {
+      "text": "empat",
+      "start": 12.721,
+      "end": 13.059,
+      "highlight": true
+    },
+    {
+      "text": "belas",
+      "start": 13.059,
+      "end": 13.396,
+      "highlight": false
+    },
+    {
+      "text": "persen",
+      "start": 13.396,
+      "end": 13.734,
+      "highlight": true
+    },
+    {
+      "text": "sehari.",
+      "start": 13.734,
+      "end": 14.24,
+      "highlight": false
+    },
+    {
+      "text": "Nilainya:",
+      "start": 14.62,
+      "end": 15.2,
+      "highlight": false
+    },
+    {
+      "text": "minus",
+      "start": 15.34,
+      "end": 15.662,
+      "highlight": true
+    },
+    {
+      "text": "empat",
+      "start": 15.662,
+      "end": 15.984,
+      "highlight": false
+    },
+    {
+      "text": "puluh",
+      "start": 15.984,
+      "end": 16.307,
+      "highlight": false
+    },
+    {
+      "text": "delapan.",
+      "start": 16.307,
+      "end": 16.79,
+      "highlight": true
+    },
+    {
+      "text": "IHSG,",
+      "start": 17.32,
+      "end": 18.17,
+      "highlight": true
+    },
+    {
+      "text": "mirip.",
+      "start": 18.43,
+      "end": 18.78,
+      "highlight": false
+    },
+    {
+      "text": "Enam",
+      "start": 19.322,
+      "end": 19.529,
+      "highlight": false
+    },
+    {
+      "text": "belas",
+      "start": 19.529,
+      "end": 19.84,
+      "highlight": false
+    },
+    {
+      "text": "Oktober,",
+      "start": 19.84,
+      "end": 20.38,
+      "highlight": false
+    },
+    {
+      "text": "setelah",
+      "start": 20.38,
+      "end": 20.95,
+      "highlight": false
+    },
+    {
+      "text": "usulan",
+      "start": 20.95,
+      "end": 21.45,
+      "highlight": false
+    },
+    {
+      "text": "MSCI,",
+      "start": 21.45,
+      "end": 21.92,
+      "highlight": true
+    },
+    {
+      "text": "anjlok",
+      "start": 22.197,
+      "end": 22.64,
+      "highlight": false
+    },
+    {
+      "text": "hampir",
+      "start": 22.64,
+      "end": 23.25,
+      "highlight": false
+    },
+    {
+      "text": "dua",
+      "start": 23.25,
+      "end": 23.406,
+      "highlight": true
+    },
+    {
+      "text": "belas",
+      "start": 23.406,
+      "end": 23.667,
+      "highlight": false
+    },
+    {
+      "text": "persen",
+      "start": 23.667,
+      "end": 23.98,
+      "highlight": true
+    },
+    {
+      "text": "sehari.",
+      "start": 23.98,
+      "end": 24.86,
+      "highlight": false
+    },
+    {
+      "text": "Terparah",
+      "start": 24.86,
+      "end": 25.46,
+      "highlight": false
+    },
+    {
+      "text": "sejak",
+      "start": 25.46,
+      "end": 25.84,
+      "highlight": false
+    },
+    {
+      "text": "krismon.",
+      "start": 25.84,
+      "end": 26.6,
+      "highlight": true
+    },
+    {
+      "text": "Nilainya:",
+      "start": 26.6,
+      "end": 27.56,
+      "highlight": false
+    },
+    {
+      "text": "minus",
+      "start": 27.56,
+      "end": 27.873,
+      "highlight": true
+    },
+    {
+      "text": "empat",
+      "start": 27.873,
+      "end": 28.122,
+      "highlight": false
+    },
+    {
+      "text": "puluh.",
+      "start": 28.491,
+      "end": 28.541,
+      "highlight": true
+    },
+    {
+      "text": "Tinggal",
+      "start": 28.851,
+      "end": 29.13,
+      "highlight": false
+    },
+    {
+      "text": "dua.",
+      "start": 29.13,
+      "end": 29.71,
+      "highlight": false
+    },
+    {
+      "text": "Salah",
+      "start": 29.71,
+      "end": 29.94,
+      "highlight": false
+    },
+    {
+      "text": "satunya",
+      "start": 29.94,
+      "end": 30.59,
+      "highlight": false
+    },
+    {
+      "text": "emas,",
+      "start": 30.59,
+      "end": 30.98,
+      "highlight": true
+    },
+    {
+      "text": "yang",
+      "start": 30.98,
+      "end": 31.36,
+      "highlight": false
+    },
+    {
+      "text": "katanya",
+      "start": 31.36,
+      "end": 32.02,
+      "highlight": false
+    },
+    {
+      "text": "aman.",
+      "start": 32.02,
+      "end": 32.237,
+      "highlight": true
+    },
+    {
+      "text": "Akhir",
+      "start": 32.599,
+      "end": 32.89,
+      "highlight": false
+    },
+    {
+      "text": "Januari",
+      "start": 32.89,
+      "end": 33.54,
+      "highlight": false
+    },
+    {
+      "text": "cetak",
+      "start": 33.54,
+      "end": 34.04,
+      "highlight": false
+    },
+    {
+      "text": "rekor.",
+      "start": 34.04,
+      "end": 34.374,
+      "highlight": true
+    },
+    {
+      "text": "Besoknya",
+      "start": 34.696,
+      "end": 35.44,
+      "highlight": false
+    },
+    {
+      "text": "anjlok",
+      "start": 35.44,
+      "end": 35.98,
+      "highlight": false
+    },
+    {
+      "text": "sekitar",
+      "start": 35.98,
+      "end": 36.5,
+      "highlight": false
+    },
+    {
+      "text": "sepuluh",
+      "start": 36.5,
+      "end": 36.802,
+      "highlight": true
+    },
+    {
+      "text": "persen,",
+      "start": 36.802,
+      "end": 37.06,
+      "highlight": true
+    },
+    {
+      "text": "setelah",
+      "start": 37.06,
+      "end": 37.52,
+      "highlight": false
+    },
+    {
+      "text": "Trump",
+      "start": 37.52,
+      "end": 37.82,
+      "highlight": false
+    },
+    {
+      "text": "pilih",
+      "start": 37.82,
+      "end": 38.12,
+      "highlight": false
+    },
+    {
+      "text": "calon",
+      "start": 38.12,
+      "end": 38.45,
+      "highlight": false
+    },
+    {
+      "text": "ketua",
+      "start": 38.45,
+      "end": 38.78,
+      "highlight": false
+    },
+    {
+      "text": "The",
+      "start": 38.78,
+      "end": 38.926,
+      "highlight": true
+    },
+    {
+      "text": "Fed.",
+      "start": 39.28,
+      "end": 39.39,
+      "highlight": true
+    },
+    {
+      "text": "Nilainya:",
+      "start": 39.39,
+      "end": 40.15,
+      "highlight": false
+    },
+    {
+      "text": "minus",
+      "start": 40.15,
+      "end": 40.64,
+      "highlight": true
+    },
+    {
+      "text": "enam",
+      "start": 40.64,
+      "end": 40.933,
+      "highlight": false
+    },
+    {
+      "text": "belas.",
+      "start": 40.933,
+      "end": 41.041,
+      "highlight": true
+    },
+    {
+      "text": "Jadi",
+      "start": 41.391,
+      "end": 41.6,
+      "highlight": false
+    },
+    {
+      "text": "yang",
+      "start": 41.6,
+      "end": 41.9,
+      "highlight": false
+    },
+    {
+      "text": "naik",
+      "start": 41.9,
+      "end": 42.2,
+      "highlight": false
+    },
+    {
+      "text": "cuma",
+      "start": 42.2,
+      "end": 42.5,
+      "highlight": false
+    },
+    {
+      "text": "saham",
+      "start": 42.5,
+      "end": 42.87,
+      "highlight": true
+    },
+    {
+      "text": "Amerika.",
+      "start": 42.87,
+      "end": 43.269,
+      "highlight": true
+    },
+    {
+      "text": "S&P",
+      "start": 43.63,
+      "end": 43.864,
+      "highlight": true
+    },
+    {
+      "text": "lima",
+      "start": 43.864,
+      "end": 44.332,
+      "highlight": false
+    },
+    {
+      "text": "ratus:",
+      "start": 44.332,
+      "end": 44.8,
+      "highlight": true
+    },
+    {
+      "text": "plus",
+      "start": 44.95,
+      "end": 45.163,
+      "highlight": true
+    },
+    {
+      "text": "tujuh.",
+      "start": 45.163,
+      "end": 45.59,
+      "highlight": true
+    },
+    {
+      "text": "Deposito",
+      "start": 46.05,
+      "end": 46.73,
+      "highlight": false
+    },
+    {
+      "text": "aja,",
+      "start": 46.73,
+      "end": 47.01,
+      "highlight": false
+    },
+    {
+      "text": "sekitar",
+      "start": 47.01,
+      "end": 47.59,
+      "highlight": false
+    },
+    {
+      "text": "plus",
+      "start": 47.59,
+      "end": 47.86,
+      "highlight": true
+    },
+    {
+      "text": "tiga,",
+      "start": 47.86,
+      "end": 48.13,
+      "highlight": true
+    },
+    {
+      "text": "ngalahin",
+      "start": 48.13,
+      "end": 48.72,
+      "highlight": false
+    },
+    {
+      "text": "tiga",
+      "start": 48.72,
+      "end": 48.98,
+      "highlight": false
+    },
+    {
+      "text": "aset",
+      "start": 48.98,
+      "end": 49.15,
+      "highlight": false
+    },
+    {
+      "text": "tadi.",
+      "start": 49.15,
+      "end": 49.305,
+      "highlight": false
+    },
+    {
+      "text": "Tapi",
+      "start": 49.664,
+      "end": 49.86,
+      "highlight": false
+    },
+    {
+      "text": "rapor",
+      "start": 49.86,
+      "end": 50.25,
+      "highlight": false
+    },
+    {
+      "text": "ini",
+      "start": 50.25,
+      "end": 50.49,
+      "highlight": false
+    },
+    {
+      "text": "belum",
+      "start": 50.49,
+      "end": 50.88,
+      "highlight": true
+    },
+    {
+      "text": "adil.",
+      "start": 50.88,
+      "end": 51.48,
+      "highlight": true
+    },
+    {
+      "text": "Lo",
+      "start": 51.48,
+      "end": 51.56,
+      "highlight": false
+    },
+    {
+      "text": "belanja",
+      "start": 51.56,
+      "end": 52.24,
+      "highlight": false
+    },
+    {
+      "text": "pakai",
+      "start": 52.24,
+      "end": 52.65,
+      "highlight": false
+    },
+    {
+      "text": "rupiah.",
+      "start": 52.65,
+      "end": 52.915,
+      "highlight": true
+    },
+    {
+      "text": "Rupiah",
+      "start": 53.288,
+      "end": 53.67,
+      "highlight": false
+    },
+    {
+      "text": "sempat",
+      "start": 53.67,
+      "end": 54.12,
+      "highlight": false
+    },
+    {
+      "text": "terlemah",
+      "start": 54.12,
+      "end": 54.84,
+      "highlight": true
+    },
+    {
+      "text": "sepanjang",
+      "start": 54.84,
+      "end": 55.42,
+      "highlight": false
+    },
+    {
+      "text": "sejarah.",
+      "start": 55.42,
+      "end": 55.747,
+      "highlight": true
+    },
+    {
+      "text": "Dolar",
+      "start": 56.095,
+      "end": 56.47,
+      "highlight": false
+    },
+    {
+      "text": "naik",
+      "start": 56.47,
+      "end": 56.86,
+      "highlight": false
+    },
+    {
+      "text": "hampir",
+      "start": 56.86,
+      "end": 57.44,
+      "highlight": false
+    },
+    {
+      "text": "sepuluh",
+      "start": 57.44,
+      "end": 57.903,
+      "highlight": true
+    },
+    {
+      "text": "persen.",
+      "start": 57.903,
+      "end": 58.106,
+      "highlight": true
+    },
+    {
+      "text": "Dalam",
+      "start": 58.465,
+      "end": 58.77,
+      "highlight": false
+    },
+    {
+      "text": "rupiah,",
+      "start": 58.77,
+      "end": 59.51,
+      "highlight": false
+    },
+    {
+      "text": "saham",
+      "start": 59.51,
+      "end": 59.88,
+      "highlight": false
+    },
+    {
+      "text": "Amerika",
+      "start": 59.88,
+      "end": 60.45,
+      "highlight": false
+    },
+    {
+      "text": "jadi",
+      "start": 60.45,
+      "end": 60.71,
+      "highlight": false
+    },
+    {
+      "text": "plus",
+      "start": 60.71,
+      "end": 61.01,
+      "highlight": true
+    },
+    {
+      "text": "tujuh",
+      "start": 61.01,
+      "end": 61.275,
+      "highlight": false
+    },
+    {
+      "text": "belas.",
+      "start": 61.275,
+      "end": 61.356,
+      "highlight": true
+    },
+    {
+      "text": "Emas",
+      "start": 61.712,
+      "end": 61.94,
+      "highlight": false
+    },
+    {
+      "text": "cuma",
+      "start": 61.94,
+      "end": 62.48,
+      "highlight": false
+    },
+    {
+      "text": "minus",
+      "start": 62.48,
+      "end": 63.15,
+      "highlight": true
+    },
+    {
+      "text": "delapan.",
+      "start": 63.15,
+      "end": 63.388,
+      "highlight": true
+    },
+    {
+      "text": "Bitcoin,",
+      "start": 63.755,
+      "end": 64.54,
+      "highlight": false
+    },
+    {
+      "text": "minus",
+      "start": 64.54,
+      "end": 65.29,
+      "highlight": true
+    },
+    {
+      "text": "empat",
+      "start": 65.29,
+      "end": 65.565,
+      "highlight": false
+    },
+    {
+      "text": "puluh",
+      "start": 65.565,
+      "end": 65.84,
+      "highlight": false
+    },
+    {
+      "text": "tiga.",
+      "start": 65.84,
+      "end": 65.89,
+      "highlight": true
+    },
+    {
+      "text": "Jadi",
+      "start": 66.223,
+      "end": 66.38,
+      "highlight": false
+    },
+    {
+      "text": "hasil",
+      "start": 66.38,
+      "end": 66.78,
+      "highlight": false
+    },
+    {
+      "text": "investasi",
+      "start": 66.78,
+      "end": 67.51,
+      "highlight": false
+    },
+    {
+      "text": "lo:",
+      "start": 67.51,
+      "end": 67.89,
+      "highlight": false
+    },
+    {
+      "text": "harga",
+      "start": 67.89,
+      "end": 68.33,
+      "highlight": true
+    },
+    {
+      "text": "aset,",
+      "start": 68.33,
+      "end": 68.77,
+      "highlight": false
+    },
+    {
+      "text": "plus",
+      "start": 68.77,
+      "end": 69.14,
+      "highlight": false
+    },
+    {
+      "text": "kurs.",
+      "start": 69.14,
+      "end": 69.537,
+      "highlight": true
+    },
+    {
+      "text": "Hitung",
+      "start": 69.913,
+      "end": 70.21,
+      "highlight": false
+    },
+    {
+      "text": "dalam",
+      "start": 70.21,
+      "end": 70.61,
+      "highlight": false
+    },
+    {
+      "text": "rupiah.",
+      "start": 70.61,
+      "end": 70.883,
+      "highlight": true
+    },
+    {
+      "text": "Dan",
+      "start": 71.254,
+      "end": 71.32,
+      "highlight": false
+    },
+    {
+      "text": "kurs",
+      "start": 71.32,
+      "end": 71.62,
+      "highlight": false
+    },
+    {
+      "text": "juga",
+      "start": 71.62,
+      "end": 71.93,
+      "highlight": false
+    },
+    {
+      "text": "bisa",
+      "start": 71.93,
+      "end": 72.19,
+      "highlight": false
+    },
+    {
+      "text": "balik",
+      "start": 72.19,
+      "end": 72.55,
+      "highlight": true
+    },
+    {
+      "text": "arah.",
+      "start": 72.55,
+      "end": 73.1,
+      "highlight": true
+    }
+  ],
+  "cues": {
+    "hook": 0.04,
+    "btc": 7.663,
+    "ihsg": 17.32,
+    "rehook": 28.851,
+    "gold": 32.599,
+    "spx": 41.391,
+    "depo": 46.05,
+    "unfair": 49.664,
+    "kurs": 53.288,
+    "twist": 58.465,
+    "payoff": 66.223
+  }
 }

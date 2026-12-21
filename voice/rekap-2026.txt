@@ -1,0 +1,39 @@
+[playful] Rapor investasi dua ribu dua puluh enam. Empat aset, cuma satu yang naik. Dan itu... bukan emas.
+
+[matter-of-fact] Bitcoin dulu. Januari sempat sembilan puluh tujuh ribu dolar. Lima Februari, jatuh empat belas persen sehari. Nilainya: minus empat puluh delapan.
+
+[serious] i-ha-es-ge, mirip. Enam belas Oktober, setelah usulan em-es-si-ai, anjlok hampir dua belas persen sehari. Terparah sejak krismon. Nilainya: minus empat puluh.
+
+[intrigued] Tinggal dua. Salah satunya emas, yang katanya aman.
+
+[storytelling] Akhir Januari cetak rekor. Besoknya anjlok sekitar sepuluh persen, setelah Trump pilih calon ketua de fed. Nilainya: minus enam belas.
+
+[confident] Jadi yang naik cuma saham Amerika. Es en pi lima ratus: plus tujuh.
+
+[playful] Deposito aja, sekitar plus tiga, ngalahin tiga aset tadi.
+
+[curious] Tapi rapor ini belum adil. Lo belanja pakai rupiah.
+
+[serious] Rupiah sempat terlemah sepanjang sejarah. Dolar naik hampir sepuluh persen.
+
+[matter-of-fact] Dalam rupiah, saham Amerika jadi plus tujuh belas. Emas cuma minus delapan. Bitcoin, minus empat puluh tiga.
+
+[confident] Jadi hasil investasi lo: harga aset, plus kurs. Hitung dalam rupiah. Dan kurs juga bisa balik arah.
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~70 s
+- Delivery: a normal speaking voice at full volume, a bit brisker than monte-carlo: a year-end recap, fun, like reading out a report card to a friend. No whispering or hushed reading.
+- Abbreviations are written as spoken: IHSG "i-ha-es-ge", MSCI "em-es-si-ai", The Fed "de fed", S&P 500 "es en pi lima ratus". Subtitles keep the originals (narration.txt).
+- Intonation, paragraph by paragraph:
+  - hook: playful; a short beat before "bukan emas", which lands.
+  - Bitcoin: matter-of-fact; "Nilainya:" with a stop, then the grade read like a teacher.
+  - IHSG: serious; "Terparah sejak krismon" slow.
+  - re-hook: lower, a little teasing on "yang katanya aman".
+  - gold: storytelling; "Besoknya anjlok" turns.
+  - S&P: the reveal, confident, a stop after "lima ratus:".
+  - deposito: amused.
+  - twist: a stop before "Tapi"; "belum adil" slow.
+  - rupiah: serious, steady.
+  - recount: each number lands, short stops between.
+  - payoff: confident; "balik arah" slow, the last words.
