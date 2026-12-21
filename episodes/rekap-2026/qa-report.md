@@ -16,7 +16,7 @@ Visual-quality audit result: PENDING
 - [x] 6. Cut test: no greeting, no "di video ini"; each asset gets one number and one day. Dropped: BTC's December low and IHSG's January halts (pins only), "Bulan ini" before the rupiah record.
 - [x] 7. Promise/payoff: the hook asks which one rose (answered 42 s); the rapor returns at the end recalculated in rupiah, and the last line gives the rule.
 - [x] 8. Truth test: causes are worded as timing ("setelah usulan MSCI", "setelah Trump pilih calon ketua The Fed"); the 5 Feb crash gets no cause (disputed); "sekitar" on gold's −9,5 to −10,8% day and on the deposito; the deposito is labelled "bunga LPS, setelah pajak" on screen; rounded numbers match `evidence/scoreboard.json`.
-- [ ] 9. Silent test: planned (rows, pins with dates, grades in the "Nilai" column, the kurs line lifting the dollar rows). Check at Gate 2.
+- [x] 9. Silent test (Gate 2 stills, sound off, 21 Dec 2026): frame 0 reads "RAPOR INVESTASI 2026" over a report card with four rows and empty "?" grades; by 4 s "cuma 1 dari 4 yang naik". Each chart carries its dated pins (97 ribu dolar 14 Jan; −14% sehari 5 Feb; −11,6% sehari 16 Okt + "terparah sejak 1998"; rekor 5.595 dolar 29 Jan; sekitar −10% sehari 30 Jan + the Trump line) and its grade in the headline. "Belum adil / nilainya masih dalam dolar" with "$"/"Rp" pills, the kurs ruler ($1: Rp16.782 → Rp18.423, "+9,8% dolar naik"), the re-graded card, and "Hasil = harga aset + kurs" carry the twist and payoff without the voice. Motion NOT REVIEWED (stills only).
 - [x] 10. Share reason: the friend who says "harusnya taruh di emas" or who compares their crypto loss with a dollar chart.
 
 ### Viewer-value gate (directive §10, before animation)
