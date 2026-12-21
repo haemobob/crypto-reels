@@ -38,10 +38,12 @@ import ikutDepan from './ikut-depan';
 import alarmPalsu from './alarm-palsu';
 import penguinPertama from './penguin-pertama';
 import monteCarlo from './monte-carlo';
+import rekap2026 from './rekap-2026';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'rekap-2026': rekap2026,
   'monte-carlo': monteCarlo,
   'penguin-pertama': penguinPertama,
   'alarm-palsu': alarmPalsu,
