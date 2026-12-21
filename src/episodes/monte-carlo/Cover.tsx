@@ -181,7 +181,7 @@ const VisualC = () => (
   </svg>
 );
 
-export const Cover = ({variant = 'b'}: {variant?: Variant}) => (
+export const Cover = ({variant = 'a'}: {variant?: Variant}) => (
   <AbsoluteFill style={{backgroundColor: K.night0}}>
     {variant !== 'b' && <Backdrop />}
     {variant === 'a' ? <VisualA /> : variant === 'b' ? <VisualB /> : <VisualC />}
