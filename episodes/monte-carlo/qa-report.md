@@ -103,7 +103,7 @@ Visual-quality audit result: PASS
 ## Fixes completed and rechecked
 - Gate 2 (stills): hook headline and question cleared of the rail; chips moved off the red ◆; facade towers shortened and a garden added; hall reframed; "putaran ke-27" kept in frame; the board moved off the facade sky; bigger stacks and a slower zoom into the Okt cell; base-rate wording made unambiguous.
 - After the first render (pace ✖: a 1,77 s still at 41,3–43,1 s, a 4,17 s event gap at 54,7–58,9 s): step-in cuts on "sepuluh" and "Bitcoin" with the pull-back on "bukan"; a reframe cut on "harganya"; a close-up on the October drop from "sempat" to "persen", with the chart heading hidden there. The whip from the chart to the board now crosses the night sky instead of flashing the casino front for 2–3 frames. The hook push re-aimed so the rail never touches the headline at 3 s.
-- Cover: the title names Bitcoin ("Bitcoin merah 5 hari. / Besok pasti hijau?").
+- Cover (user, 21 Dec 2026: the title had no hook and no context): three variants with a real hook, each naming Bitcoin and keeping everything inside the 3:4 grid band: A curiosity gap ("Kesalahan penjudi 1913 / masih diulang / trader Bitcoin"), B contradiction on the real October chart ("Bitcoin merah 5 hari, / besoknya hijau. / Kok yang beli rugi?" with "beli, 27 Okt", the drop to "21 Nov" and −31,9%), C the viewer ("Hitam 26 kali. / Mereka pasang merah. / Lo juga, di Bitcoin?"). B is the default (`variant` prop), pending the user's pick; the dates are built into the chart, no footer source line.
 
 ## Final verified artifact path
 output/monte-carlo.mp4 (rendered in this session; the user may re-render with `npm run render -- monte-carlo`). Cover: output/monte-carlo-cover.jpg and -cover-grid.jpg.
