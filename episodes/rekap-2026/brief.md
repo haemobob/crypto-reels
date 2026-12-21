@@ -1,10 +1,11 @@
 # Visual brief — rekap-2026
 
-- **Framework**: Remotion (or HyperFrames, and why)
-- **Visual subject** and why it is the most relevant:
-- **Visual concept** (the one idea the look is built around):
-- **Different from recent episodes** (see reference/episode-visual-log.md):
-- **Opening asset hierarchy level** (and why, if below 3):
-- **Visual nouns**:
-- **Polarity chapters** (by meaning):
-- **Hero move(s)**:
+- **Framework**: Remotion (2D SVG world with the keyed camera from penguin-pertama, plus a screen-space chart overlay).
+- **Visual subject** and why it is the most relevant: the data itself. The story is a year of four markets and one currency, so a report card (rapor) of real daily closes carries it: no person, no animal, no metaphor actor. Each asset's line is its real 2026 path (Binance BTC/USDT, PAXG/USDT for spot gold, Yahoo ^JKSE and ^GSPC; deposito from the LPS rate), and the rupiah is JISDOR.
+- **Visual concept**: **the rapor whose rows become chart rooms**. A report card for "Investor Indonesia, 2026" with four rows and an empty "Nilai" column. Each row's little lane grows into a full chart (the object becomes the world), the line draws to its dated incident, and the grade lands in the headline and the cell. Then the card is re-graded in rupiah: a "+kurs" chip lifts off the header and lands in each dollar row as its grade rolls.
+- **Different from recent episodes** (reference/episode-visual-log.md): the last six were analogy fables (caterpillars, monkey, anglerfish, meerkats, penguins, a roulette table). This one has **no analogy and no character**: a document (the rapor) and real line charts. New devices: the lane → full-chart grow/shrink, chart → chart vertical push, and a whip to a vertical kurs ruler. The card re-sorting by grade (deposito climbing past three assets) is new too.
+- **Opening asset hierarchy level**: 5 by choice (motion graphics first, 17 Dec 2026 rule): the designed card with real lines starting to draw from frame 0. The real data is the proof inside every chart.
+- **Visual nouns**: the rapor card (Nama, Tahun, Aset, Jan–Des lanes, Nilai cells), the "?" chips, the red "bukan" stamp on Emas, line charts with month axis and % grid, dated pins (97 ribu dolar 14 Jan; −14% sehari 5 Feb; perdagangan dihentikan 28–29 Jan; usulan MSCI; −11,6% sehari 16 Okt; rekor 5.595 dolar 29 Jan; sekitar −10% sehari 30 Jan; rekor 6 Okt; −4,4% sehari 5 Nov), the "terparah sejak 1998" stamp, "$" / "Rp" pills, the kurs ruler with the $1 tag and its trail, "+9,8% dolar naik", the "kurs +9,8%" header chip that flips to "bisa balik".
+- **Polarity chapters** (by meaning): one navy ground throughout (a recap, one place). Chapters are marked by scale instead: the card (overview) ↔ the chart rooms (detail) ↔ the kurs ruler (the other variable). Green/red carry meaning only (above/below zero, gains/losses).
+- **Hero move(s)**: (1) the first lane growing into the Bitcoin chart on "Bitcoin dulu"; (2) the whip to the kurs ruler and the $1 tag climbing to the record, then the whip back and the re-grade.
+- **Ending**: the re-graded card holds under "Hasil = harga aset + kurs / hitung dalam rupiah"; the header chip turns to "bisa balik" on "balik arah".

@@ -1,19 +1,21 @@
 # Beat sheet — rekap-2026
 
-Topic:
-Viewer payoff:
-Narrative question:
-Runtime target:
-Date checked / source links:
+Topic: 2026 in four markets plus deposito, graded in dollars and then in rupiah.
+Viewer payoff: your result is asset price plus the exchange rate; count it in rupiah, and the rate can turn too.
+Narrative question: which of the four went up, and is the report card fair to someone who pays in rupiah?
+Runtime: 73,05 s narration + 0,6 s tail + 2 s outro (measured).
+Data: closes to 18 Dec 2026 (scoreboard.json), JISDOR 30 Dec 2025 and 18 Dec 2026; sources.md D1–D7, E1–E7, K1–K3, L1–L4, C1–C3.
 
-| Beat / time (provisional) | Spoken thought | New info the viewer learns | Stay reason (what they wait for → paid at) | Visual noun | Reveal word/time | Source and qualifier | Main on-screen text |
+| Beat / time | Spoken thought | New info the viewer learns | Stay reason (waiting for → paid at) | Visual noun | Reveal word/time | Source and qualifier | Main on-screen text |
 |---|---|---|---|---|---|---|---|
-| 01 | | | | | | | |
-| 02 | | | | | | | |
-
-## Argument integrity
-- What is established fact?
-- What is disputed / speculative / conditional?
-- Which statistic needs units, reference date, and comparison?
-- Where does a text-only thesis interruption improve clarity?
-- Does the ending actually answer the hook?
+| 01 hook 0,0–7,7 | Rapor investasi 2026. Empat aset, cuma satu yang naik. Dan itu bukan emas. | 1 of 4 rose; not gold | which one → 41,4–45,6 | the rapor, lines starting from 1 Jan, "?" in every Nilai cell, the stamp on Emas | "empat" 2,9 (labels light); "satu" 4,1 ("?" chips); "bukan" 6,4 (stamp) | D1–D3 | RAPOR INVESTASI / 2026 / cuma 1 dari 4 yang naik |
+| 02 btc 7,7–17,3 | Bitcoin dulu. Januari 97 ribu dolar. 5 Feb −14% sehari. Nilainya −48. | the year's peak and worst day; grade −48% | IHSG → 17,3 | Bitcoin lane grows into the chart; Jan close-up, Feb close-up, full year | "sembilan" 9,5; "jatuh" 12,4; "minus" 15,3 | D1, E1, E2 | Bitcoin −48% (pins in chart) |
+| 03 ihsg 17,3–28,9 | IHSG mirip. 16 Okt, setelah usulan MSCI, hampir −12% sehari; terparah sejak krismon. −40. | the October crash and its record | the last two → 28,9 | push to the IHSG chart; Jan halts pin; Oct close-up; "terparah sejak 1998" stamp; full year | "usulan" 21,0; "dua" 23,3; "Terparah" 24,9; "minus" 27,6 | D3, E4, E5 ("setelah": timing, not proven cause) | IHSG −40% |
+| 04 rehook 28,9–32,6 | Tinggal dua. Salah satunya emas, yang katanya aman. | gold is the one people call safe | gold's grade → 40,2 | IHSG shrinks back into its row; the card; Emas row ringed, "aman?" chip | "emas" 30,6; "aman" 32,0 | — | Sisa dua / emas, si aset aman? |
+| 05 gold 32,6–41,4 | Akhir Januari rekor. Besoknya sekitar −10%, setelah Trump pilih calon ketua The Fed. −16. | gold's record and its crash day; grade −16% | the one that rose → 41,4 | Emas lane grows into the chart; Jan close-ups; Trump line; full year | "rekor" 34,0; "sepuluh" 36,5; "Trump" 37,5; "minus" 40,2 | D2 (PAXG), E6 | Emas −16% |
+| 06 spx 41,4–46,1 | Jadi yang naik cuma saham Amerika. S&P 500 +7. | the only riser; grade +7% | how it compares to doing nothing → 46,1 | push to the S&P chart; record 6 Okt and −4,4% 5 Nov pins; Jun–Des view | "S&P" 43,6; "plus" 45,0 | D3–D5, E7 | S&P 500 +7% / saham Amerika |
+| 07 depo 46,1–49,7 | Deposito aja, sekitar +3, ngalahin tiga aset tadi. | deposito beat three of four | is the card fair? → 49,7 | S&P shrinks back; deposito row joins; the card re-sorts by grade | "plus" 47,6; "ngalahin" 48,1 | L1–L4, C1 (LPS rate, after 20% tax) | Deposito / di atas 3 aset |
+| 08 unfair 49,7–53,3 | Tapi rapor ini belum adil. Lo belanja pakai rupiah. | three grades are in dollars | what the rupiah did → 53,3 | "$" / "Rp" pills in each Nilai cell | "belum" 50,5; "rupiah" 52,7 | — | Belum adil / nilainya masih dalam dolar |
+| 09 kurs 53,3–58,5 | Rupiah sempat terlemah sepanjang sejarah. Dolar naik hampir 10%. | record weak rupiah; the dollar +9,8% | what that does to the grades → 58,5 | whip to the kurs ruler; the $1 tag climbs from Rp16.782 to the record Rp18.448 (17 Des), settles at Rp18.423 (18 Des); trail → "+9,8% dolar naik" | "terlemah" 54,1; "Dolar" 56,1; "sepuluh" 57,4 | K1–K3 (JISDOR) | Rupiah / rekor terlemah |
+| 10 twist 58,5–66,2 | Dalam rupiah: S&P +17, emas −8, Bitcoin −43. | the re-graded card | the rule → 66,2 | whip back; the header chip "kurs +9,8%"; a "+kurs" chip flies into each dollar row, the grade rolls, "$" → "Rp" | "plus" 60,7; "minus" 62,5; "minus" 64,5 | C2 (scoreboard.json) | Dihitung dalam rupiah |
+| 11 payoff 66,2–73,1 | Hasil investasi lo: harga aset plus kurs. Hitung dalam rupiah. Dan kurs juga bisa balik arah. | the rule and its caveat | — (answers the hook: the grades depend on the currency) | the re-graded card holds; "Nilai (Rp)" ticked; header chip flips to "bisa balik" | "harga" 67,9; "Hitung" 69,9; "balik" 72,2 | C2 (exact: (1+r)(1+k)−1; the sum is the approximation) | Hasil = harga aset + kurs / hitung dalam rupiah |
