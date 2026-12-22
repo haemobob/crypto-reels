@@ -27,6 +27,7 @@ import {
   WIN_AT,
   dayAt,
   dwellEnd,
+  TEXT_F,
   evFrame,
   headOf,
   landAt,
@@ -113,8 +114,8 @@ const ORDER_AT: Asset[][] = (() => {
     const v = viewAt(f);
     const val = Object.fromEntries(ORDER.map((k) => [k, valAt(k, headOf(k, f))])) as Record<Asset, number>;
     if (!cur) cur = [...ORDER].sort((a, b) => val[b] - val[a]);
-    // no hysteresis around an incident: an overtake named on screen must show on the labels
-    const h = EVENTS.some((e) => f >= evFrame(e) - 10 && f <= dwellEnd(e)) ? 0 : 0.012 * (v.vt - v.vb);
+    // no hysteresis around the named overtake (13 Mei): it must show on the labels as it is named
+    const h = EVENTS.some((e) => e.t.includes('salip') && f >= evFrame(e) - 10 && f <= dwellEnd(e)) ? 0 : 0.012 * (v.vt - v.vb);
     for (let pass = 0; pass < 3; pass++)
       for (let i = 0; i + 1 < cur.length; i++) if (val[cur[i + 1]] > val[cur[i]] + h) [cur[i], cur[i + 1]] = [cur[i + 1], cur[i]];
     out.push([...cur]);
@@ -218,10 +219,11 @@ const Chart = ({f}: {f: number}) => {
         {[...ORDER].sort((a, b) => (focus?.k === a ? 1 : 0) - (focus?.k === b ? 1 : 0) || (a === winner ? 1 : 0) - (b === winner ? 1 : 0)).map((k) => {
           const h = headOf(k, f);
           const dim = focus && focus.k !== k ? 1 - 0.5 * focus.amt : 1;
-          const lose = k === winner ? 1 : 1 - 0.6 * won;
+          const lose = k === winner ? 1 : 1 - 0.6 * ramp(f, landAt(k), landAt(k) + 10);
+          const flash = EVENTS.reduce((a, e) => a + (e.k === k ? hit(f, evFrame(e), 12) : 0), 0);
           return (
             <g key={k} opacity={dim * lose}>
-              <path d={pathOf(k, h, X, Y)} fill="none" stroke={LINE[k]} strokeWidth={k === winner ? 5 + 2 * won : 5} strokeLinejoin="round" strokeLinecap="round" />
+              <path d={pathOf(k, h, X, Y)} fill="none" stroke={LINE[k]} strokeWidth={(k === winner ? 5 + 2 * won : 5) + 4 * flash} strokeLinejoin="round" strokeLinecap="round" />
             </g>
           );
         })}
@@ -234,7 +236,7 @@ const Chart = ({f}: {f: number}) => {
           const x = X(e.d);
           const y = Y(valAt(e.k, e.d));
           const ring = ramp(f, at, at + 18);
-          const lose = e.k === winner ? 1 : 1 - 0.6 * won;
+          const lose = e.k === winner ? 1 : 1 - 0.6 * ramp(f, landAt(e.k), landAt(e.k) + 10);
           return (
             <g key={i} opacity={lose}>
               {ring < 1 && <circle cx={x} cy={y} r={10 + 38 * ring} fill="none" stroke={LINE[e.k]} strokeWidth={4} opacity={1 - ring} />}
@@ -254,7 +256,7 @@ const Chart = ({f}: {f: number}) => {
         const land = landAt(k);
         const s = 1 + 0.3 * ramp(f, land - 2, land + 8) + 0.18 * hit(f, land, 12) + 0.16 * EVENTS.reduce((a, e) => a + (e.k === k ? hit(f, evFrame(e), 12) : 0), 0);
         const dim = focus && focus.k !== k ? 1 - 0.35 * focus.amt : 1;
-        const lose = k === winner ? 1 : 1 - 0.35 * won;
+        const lose = k === winner ? 1 : 1 - 0.35 * ramp(f, land + 4, land + 14);
         return (
           <g key={k} opacity={dim * lose}>
             {Math.abs(y - hy) > 4 && <path d={`M${hx + 10} ${hy} C ${hx + 22} ${hy}, ${lx - 18} ${y}, ${lx - 6} ${y}`} fill="none" stroke={LINE[k]} strokeOpacity={0.6} strokeWidth={2} />}
@@ -317,7 +319,11 @@ const EvLine = ({e}: {e: Ev}) => {
         {parts.length > 1 && <span style={{color: LINE[e.k], fontWeight: 800}}>{NAME[e.k]}</span>}
         {parts.length > 1 && paint(parts[1])}
       </div>
-      {e.sub && <div style={{fontFamily: fonts.heading, fontWeight: 500, fontSize: 30, color: colors.muted, marginTop: 6, textShadow: shadow}}>{e.sub}</div>}
+      <div style={{fontFamily: fonts.heading, fontWeight: 500, fontSize: 30, color: colors.muted, marginTop: 6, textShadow: shadow}}>
+        {/* its own date, since the ticker above keeps running */}
+        <span style={{color: colors.light, fontWeight: 700}}>{e.date ?? dateOf(e.d).replace(/ 2026$/, '')}</span>
+        {e.sub ? `, ${e.sub}` : ''}
+      </div>
     </>
   );
 };
@@ -351,7 +357,7 @@ export const Race = () => {
       {EVENTS.map((e, i) => {
         const a = evFrame(e);
         // until the next incident, or a moment after its slow motion ends (the date moves on)
-        const next = Math.min(i + 1 < EVENTS.length ? evFrame(EVENTS[i + 1]) : END, dwellEnd(e) + 10);
+        const next = Math.min(i + 1 < EVENTS.length ? evFrame(EVENTS[i + 1]) : END, a + TEXT_F);
         return (
           <Head key={i} f={f} a={a} b={next} top={402}>
             <EvLine e={e} />

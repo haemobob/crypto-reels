@@ -45,24 +45,26 @@ export const valAt = (k: Asset, d: number) => {
  * 13 May for good, and gold back under its 2025 close on 5 Jun after +27,8% at the 28 Jan close.
  * `t` is the line; `{n}` is the asset's name in its colour. `b` is the beat it lands on.
  */
-export type Ev = {k: Asset; d: number; b: number; t: string; sub?: string; dwell?: number; crawl?: number};
+export type Ev = {k: Asset; d: number; b: number; t: string; sub?: string; date?: string; dwell?: number; crawl?: number};
 export const EVENTS: Ev[] = [
   {k: 'BTC', d: 14, b: 5, t: '{n} sempat 97 ribu dolar', sub: 'tertinggi 2026'},
-  {k: 'IHSG', d: 28, b: 10, t: 'Perdagangan {n} dihentikan', sub: 'setelah peringatan MSCI'},
+  {k: 'IHSG', d: 28, b: 10, t: 'Perdagangan {n} dihentikan', sub: 'setelah peringatan MSCI', date: '28–29 Jan'},
   {k: 'GOLD', d: 29, b: 13, t: '{n} cetak rekor 5.595 dolar', crawl: 0.1},
   {k: 'GOLD', d: 30, b: 16, t: '{n} sekitar −10% sehari', sub: 'Trump pilih calon ketua The Fed'},
   {k: 'BTC', d: 36, b: 20, t: '{n} −14% sehari'},
   {k: 'SPX', d: 133, b: 28, t: '{n} salip emas', sub: 'naik ke posisi 1'},
   {k: 'GOLD', d: 156, b: 32, t: '{n} kehilangan semua', sub: 'kenaikan Januari'},
   {k: 'SPX', d: 279, b: 40, t: '{n} cetak rekor'},
-  {k: 'IHSG', d: 289, b: 44, t: '{n} −11,6% sehari', sub: 'terparah sejak 1998, setelah usulan MSCI', dwell: 3},
+  {k: 'IHSG', d: 289, b: 44, t: '{n} −11,6% sehari', sub: 'terparah sejak 1998, setelah usulan MSCI'},
   {k: 'SPX', d: 309, b: 48, t: '{n} −4,4% sehari', sub: 'aksi jual saham chip AI'},
   {k: 'BTC', d: 339, b: 52, t: '{n} sempat 40.833 dolar', sub: 'terendah 2026'},
 ];
 export const evFrame = (e: Ev) => beat(e.b);
-export const DWELL = 2.5; // beats of slow motion at each incident (the line reads for about 1,2 s)
-export const CRAWL = 0.5; // days covered during a dwell
+export const DWELL = 1.25; // beats of slow motion at each incident; its line stays on screen ~1,7 s with its own date
+/** Days covered during a dwell: later in the year the time axis is compressed, so the race keeps more speed. */
+export const crawlOf = (e: Ev) => e.crawl ?? Math.max(0.4, 0.018 * e.d);
 export const dwellEnd = (e: Ev) => beat(e.b + (e.dwell ?? DWELL));
+export const TEXT_F = 52; // frames an incident's line stays up (unless the next one lands first)
 
 export const HOOK_END = beat(4); // the hook headline gives way to the date ticker
 export const END = beat(56); // 21 Des reached (bar 14)
@@ -78,7 +80,7 @@ const KEYS: Array<[number, number, (t: number) => number]> = (() => {
   const k: Array<[number, number, (t: number) => number]> = [[0, 5, (t) => t]];
   for (const e of EVENTS) {
     k.push([beat(e.b), e.d, travel]);
-    k.push([dwellEnd(e), e.d + (e.crawl ?? CRAWL), (t) => t]);
+    k.push([dwellEnd(e), e.d + crawlOf(e), (t) => t]);
   }
   k.push([END, LAST_DAY, travel]);
   return k;

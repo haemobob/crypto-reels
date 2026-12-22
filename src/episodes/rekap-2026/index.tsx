@@ -4,6 +4,7 @@ import config from '../../../episodes/rekap-2026/episode.json';
 import type {EpisodeModule} from '../../lib/episode-module';
 import type {Captions, EpisodeConfig} from '../../lib/types';
 import {colors} from '../../theme/colors';
+import {Cover} from './Cover';
 import {Race} from './Race';
 import {Sound} from './Sound';
 
@@ -18,5 +19,5 @@ const Scene = () => (
 /** The original score (scripts/score-rekap-2026.ts), across the whole Reel: its final hit rings out under the outro. */
 const Soundtrack = () => <Audio src={staticFile('episodes/rekap-2026/score.mp3')} />;
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene, Soundtrack};
+const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene, Soundtrack, Cover};
 export default episode;
