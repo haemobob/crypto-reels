@@ -1,5 +1,6 @@
 """Daily % change from the last 2025 close for the film's lines (src/episodes/rekap-2026/data.json).
-x = calendar day from 31 Dec 2025 (day 0). Closes as in scoreboard.py. Run: python3 -I film_data.py 2026-12-18"""
+x = calendar day from 31 Dec 2025 (day 0). Closes as in scoreboard.py. Each series runs to its last close on or before
+END (IHSG's last session can be earlier). Run: python3 -I film_data.py 2026-12-21"""
 import json, os, sys, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 END = sys.argv[1]
@@ -21,8 +22,12 @@ for k, rr in rows.items():
     pts = [x for x in rr if base[0] <= x[0] <= END]
     out['series'][k] = {
         'base': base[1],
+        'endDate': pts[-1][0],
+        'endDay': day(pts[-1][0]),
+        'low': min(pts[1:], key=lambda x: x[3])[0],
+        'high': max(pts[1:], key=lambda x: x[2])[0],
         # [day, close %, high %, low %]; the base row sits at day 0 even when it was 30 Dec (IHSG)
         'pts': [[max(0, day(x[0])), round(100 * (x[1] / base[1] - 1), 2), round(100 * (x[2] / base[1] - 1), 2), round(100 * (x[3] / base[1] - 1), 2)] for x in pts],
     }
-    print(k, len(pts), pts[0][0], pts[-1][0], out['series'][k]['pts'][-1])
+    print(k, len(pts), pts[0][0], pts[-1][0], out['series'][k]['pts'][-1], 'base', base[1], 'last', pts[-1][1], 'low', out['series'][k]['low'], 'high', out['series'][k]['high'])
 json.dump(out, open(os.path.join(HERE, '..', '..', '..', 'src', 'episodes', 'rekap-2026', 'data.json'), 'w'))
