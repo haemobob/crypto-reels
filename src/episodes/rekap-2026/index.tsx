@@ -1,4 +1,4 @@
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, Audio, staticFile} from 'remotion';
 import captions from '../../../episodes/rekap-2026/captions.json';
 import config from '../../../episodes/rekap-2026/episode.json';
 import type {EpisodeModule} from '../../lib/episode-module';
@@ -15,5 +15,8 @@ const Scene = () => (
   </AbsoluteFill>
 );
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene};
+/** The original score (scripts/score-rekap-2026.ts), across the whole Reel: its final hit rings out under the outro. */
+const Soundtrack = () => <Audio src={staticFile('episodes/rekap-2026/score.mp3')} />;
+
+const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene, Soundtrack};
 export default episode;
