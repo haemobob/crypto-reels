@@ -1,13 +1,12 @@
 # Visual brief — rekap-2026
 
-**Format change (user, 22 Dec 2026):** a wordless, fast chart race, not a narrated explainer. The narrated rapor version (73 s, ElevenLabs take) is kept in git history (ad8c5f5) and is not used.
+**Format (user, 22 Dec 2026):** a wordless, fast chart race with **all four assets on one chart at once** ("show the movement of all at once"). This replaces the narrated rapor (73 s, ElevenLabs take, git ad8c5f5) and the one-asset-at-a-time race (git 9956308).
 
-- **Framework**: Remotion (screen-space SVG charts on a 128 BPM grid, `src/episodes/rekap-2026/race.ts`).
-- **Visual subject** and why it is the most relevant: the data itself: four real 2026 price lines (Binance BTC/USDT, PAXG/USDT for spot gold, Yahoo ^GSPC and ^JKSE), each from its last 2025 close to its last 2026 close (21 Des; IHSG 18 Des, its last session in the data). No person, no metaphor.
-- **Visual concept**: **a chart race with a scoreboard that fills**. A set of four chips at the top (Bitcoin, S&P 500, IHSG, Emas) shows what is coming; each asset's line races 1 Jan → Des with the window riding the head and a live readout (% and price), pauses on its dated incidents, zooms out to the whole year and slams its grade, which drops into its chip. The last chart shrinks into the final board, which answers the opening "Cuma 1 dari 4 yang naik".
-- **Different from recent episodes**: no analogy, no character, no voice; pure data in motion. New devices: the head-riding window with auto-scaling, the chip scoreboard, the shrink into a ranked board.
-- **Opening**: frame 0 is the Bitcoin line already moving under the hook "Cuma 1 dari 4 yang naik", with the four chips (motion graphics first, 17 Dec 2026 rule).
-- **Visual nouns**: line charts with month axis and % grid, green/red fill above/below 0%, the head dot and its readout pill, dated pins (sources.md E1–E7), the chips, the ranked board with mini lines.
-- **Polarity**: one navy ground; green/red carry meaning only.
-- **Hero move**: the zoom out to the whole year on each grade; the last chart shrinking into the board.
-- **Ending**: the board, S&P 500 ringed green, "Cuma 1 yang naik".
+- **Framework**: Remotion; one SVG chart on a 128 BPM grid (`src/episodes/rekap-2026/race.ts` holds the schedule for picture, SFX and score).
+- **Visual subject**: the data itself: four real 2026 price lines, as % from each one's last 2025 close (Binance BTC/USDT and PAXG/USDT for spot gold; Yahoo ^GSPC and ^JKSE), to 21 Des (IHSG 18 Des, its last session in the data). No person, no metaphor.
+- **Visual concept**: **a four-line race with a growing time axis**. The lines start together at 0% on 1 Jan and race to 21 Des; each head carries its name and live %. The time axis grows with the race, so the past compresses as the year runs; the % axis widens as the lines spread. Each dated incident slows the race for 2,5 beats, rings its point on the line, spotlights that line and writes itself under the date ticker. At 21 Des the values land worst first, the losers dim and the one line above 0% answers the opening.
+- **Line colours**: identity only (Bitcoin orange, gold yellow, S&P 500 brand blue, IHSG white). Green/red stay for the numbers and the faint gain/loss tint above/below 0%.
+- **Different from recent episodes**: no voice, no character, no analogy; data in motion on a single continuous stage, with the time axis itself as the camera.
+- **Opening**: frame 0 is the four lines already moving under "Cuma 1 dari 4 yang naik" (motion graphics first, 17 Dec 2026 rule).
+- **Hero move**: the overtake on 13 Mei (S&P 500 passes gold for good), then the final tracer along the S&P 500 line.
+- **Ending**: "Cuma 1 yang naik / S&P 500 +7,4%", the board of four values on the line heads.

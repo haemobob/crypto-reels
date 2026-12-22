@@ -1,12 +1,20 @@
-# Beat sheet — rekap-2026 (wordless chart race)
+# Beat sheet — rekap-2026 (wordless, four lines at once)
 
-128 BPM; one asset per 4 bars (7,5 s); board 2 bars; 33,8 s + 2 s outro. Data to 21 Des 2026 (IHSG 18 Des). Each % is from the last 2025 close.
+128 BPM (beat = 14,06 frames). Scene 900 frames (30 s) + 2 s outro. Data to 21 Des 2026 (IHSG 18 Des); % from the last 2025 close.
 
-| Beat / time | On screen | Stay reason (waiting for → paid at) | Source |
-|---|---|---|---|
-| Hook 0–1,9 | "Cuma 1 dari 4 yang naik"; chips Bitcoin, S&P 500, IHSG, Emas; the Bitcoin line already racing | which one → 32 s | D1–D3 |
-| Bitcoin 0–7,5 | race with pins 14 Jan "sempat 97 ribu dolar", 5 Feb "−14% sehari", 5 Des "sempat 40.833 dolar, terendah 2026"; zoom out; −48,6% | next asset → 7,5 | D1, E1–E3 |
-| S&P 500 7,5–15 | race; 6 Okt "rekor", 5 Nov "−4,4% sehari"; +7,4% | → 15 | D3, E7 |
-| IHSG 15–22,5 | race; 28–29 Jan "perdagangan dihentikan", 16 Okt "−11,6% sehari, terparah sejak 1998, setelah usulan MSCI"; −40,0% (to 18 Des) | → 22,5 | D3, E4, E5 |
-| Emas 22,5–30 | race; 29 Jan "rekor 5.595 dolar", 30 Jan "sekitar −10% sehari, Trump pilih calon ketua The Fed"; −16,8% | the ranking → 30 | D2, E6 |
-| Board 30–33,8 | rows land worst first; S&P 500 last, ringed green: "Cuma 1 yang naik" | — (answers the hook) | as above |
+| Beat (s) | Date ticker / incident line | On the chart | Stay reason → paid | Source |
+|---|---|---|---|---|
+| 0 (0) | hook "Cuma 1 dari 4 yang naik" | four lines already racing from 0% | which one → 28 s | D1–D3 |
+| 5 (2,3) | 14 Jan: Bitcoin sempat 97 ribu dolar, tertinggi 2026 | ring on the Bitcoin line | | E1 |
+| 10 (4,7) | 28 Jan: Perdagangan IHSG dihentikan, setelah peringatan MSCI | IHSG ring | | E5 |
+| 13 (6,1) | 29 Jan: Emas cetak rekor 5.595 dolar | gold at +27,8% | | E6 |
+| 16 (7,5) | 30 Jan: Emas sekitar −10% sehari, Trump pilih calon ketua The Fed | gold drops | | E6 |
+| 20 (9,4) | 5 Feb: Bitcoin −14% sehari | Bitcoin to −27% | | E2 |
+| 28 (13,1) | 13 Mei: S&P 500 salip emas, naik ke posisi 1 | labels swap | will it hold → 28 s | D3, D2 |
+| 32 (15) | 5 Jun: Emas kehilangan semua kenaikan Januari | gold under 0% | | D2 |
+| 40 (18,8) | 6 Okt: S&P 500 cetak rekor | | | E7 |
+| 44 (20,6) | 16 Okt: IHSG −11,6% sehari, terparah sejak 1998, setelah usulan MSCI | IHSG to −40% | | E4 |
+| 48 (22,5) | 5 Nov: S&P 500 −4,4% sehari, aksi jual saham chip AI | | | E7 |
+| 52 (24,4) | 5 Des: Bitcoin sempat 40.833 dolar, terendah 2026 | Bitcoin to −50% | | E3 |
+| 56 (26,3) | "Nilai akhir 2026, 1 Jan – 21 Des 2026" | values land worst first: Bitcoin −48,6%, IHSG −40,0% (18 Des), Emas −16,8% | | D1–D3 |
+| 60 (28,1) | "Cuma 1 yang naik / S&P 500 +7,4%" | S&P 500 ring and tracer; others dim | answers the hook | D3 |

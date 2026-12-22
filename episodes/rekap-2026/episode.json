@@ -1,8 +1,8 @@
 {
   "id": "rekap-2026",
-  "title": "Rapor 2026: Bitcoin, S&P 500, IHSG, emas (chart race tanpa narasi)",
-  "minSeconds": 30,
-  "maxSeconds": 40,
+  "title": "Rapor 2026: Bitcoin, S&P 500, IHSG, emas (chart race tanpa narasi, empat sekaligus)",
+  "minSeconds": 28,
+  "maxSeconds": 36,
   "captions": "none",
   "tailSeconds": 0,
   "outro": true

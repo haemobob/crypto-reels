@@ -1,12 +1,12 @@
-# Transition map — rekap-2026 (wordless chart race)
+# Transition map — rekap-2026 (four lines at once)
 
-Kinds (4): push (vertical, inside the chart band), whip (horizontal, motion blur), shrink (the last chart into its board row), and the live viewport (the window riding the head, the zoom out to the year). Seams sit on bar downbeats; charts are clipped to the band so nothing crosses the text zones.
+One continuous stage, no cuts. What moves the frame: the race itself (heads), the growing time axis (the past compresses), the % axis widening, the date ticker, the label swaps, the incident rings and the spotlight on the line in focus. Header text changes are pushes in place: the outgoing line leaves upward and is gone before the incoming one rises in (never a crossfade in one spot).
 
-| Boundary | Out | In | Why | Kind | Frame | Sound |
-|---|---|---|---|---|---|---|
-| hook → Bitcoin headline | "Cuma 1 dari 4 yang naik" | "Bitcoin" + date ticker | the first of the four | headline swap on bar 2 | 56 | — |
-| Bitcoin → S&P 500 | Bitcoin, whole year | S&P 500 at 1 Jan | next asset | push up | 225 | swoosh |
-| S&P 500 → IHSG | S&P, whole year | IHSG at 1 Jan | next asset | whip left | 450 | deep whoosh |
-| IHSG → Emas | IHSG, whole year | gold at 1 Jan | next asset | push up | 675 | swoosh |
-| Emas → board | gold, whole year | its row on the board | the ranking | shrink into the row | 900 | whoosh |
-| inside each chart | the window on the head | the whole year | the grade needs the year | zoom out (viewport) | seg + 156 → 181 | hit on 169 |
+| Moment | Out | In | Kind | Frame | Sound |
+|---|---|---|---|---|---|
+| hook → ticker | "Cuma 1 dari 4 yang naik" | date ticker | push in place | 56 | — |
+| each incident | previous incident line | the new one + ring + spotlight | push in place, slow motion | beat 5…52 | pop / bounce; whoosh-hit on the falls |
+| overtake 13 Mei | Emas label on top | S&P 500 label on top | label swap (carry) | ~390 | bounce |
+| 21 Des | ticker | "Nilai akhir 2026" | push in place | 788 | deep whoosh |
+| ranking | values | labels grow worst first | build on the beats | 802–844 | buttons, chord on the winner |
+| winner | "Nilai akhir" | "Cuma 1 yang naik", tracer along S&P 500 | push + tracer | 844 | data whoosh |

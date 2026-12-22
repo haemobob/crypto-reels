@@ -1,32 +1,23 @@
 /**
- * rekap-2026 (wordless chart race, user direction 22 Dec 2026): the schedule shared by the picture (Race.tsx), the
- * sound effects (Sound.tsx) and the score (scripts/score-rekap-2026.ts). Everything sits on a 128 BPM grid:
- * one asset per 4 bars (7,5 s), the final scoreboard 2 bars.
+ * rekap-2026 (wordless chart race, user direction 22 Dec 2026: "show the movement of all at once"): the schedule
+ * shared by the picture (Race.tsx), the sound effects (Sound.tsx) and the score (scripts/score-rekap-2026.ts).
+ * All four lines race together from 1 Jan to 21 Des on a 128 BPM grid; each dated incident lands on a beat and slows
+ * the race for a beat and a half; the final ranking lands on bar 13.
  */
-import {ease} from '../../theme/motion';
+import {Easing} from 'remotion';
 import data from './data.json';
 
 export const FPS = 30;
 export const BPM = 128;
 export const BEAT_F = (60 / BPM) * FPS; // 14.0625 frames
 export const BAR_F = BEAT_F * 4; // 56.25 frames
-export const SEG_F = BAR_F * 4; // 225 frames
+export const beat = (b: number) => Math.round(b * BEAT_F);
 
 export type Asset = 'BTC' | 'SPX' | 'IHSG' | 'GOLD';
-/** The user's order (21 Dec 2026): Bitcoin, then S&P 500, then IHSG, then gold. */
 export const ORDER: Asset[] = ['BTC', 'SPX', 'IHSG', 'GOLD'];
 export const NAME: Record<Asset, string> = {BTC: 'Bitcoin', SPX: 'S&P 500', IHSG: 'IHSG', GOLD: 'Emas'};
-export const segStart = (i: number) => Math.round(i * SEG_F);
-export const BOARD = segStart(ORDER.length); // 900
-export const SCENE_FRAMES = Math.round(BOARD + BAR_F * 2); // 1013
-
-/** Inside a segment (local frames): the race, the zoom out to the whole year, the grade on the bar-4 downbeat. */
-export const RACE_FROM = 6;
-export const RACE_TO = 156;
-export const SLAM = Math.round(BAR_F * 3); // 169
-export const FULL_AT = SLAM + 12;
-export const HOLD = 12;
-export const SEAM = 7; // half-length of a seam, frames each side of the boundary
+/** Line colours: identity only (Bitcoin orange, gold yellow, the brand blue, white); green/red stay for the numbers. */
+export const LINE: Record<Asset, string> = {BTC: '#F7931A', SPX: '#2997FF', IHSG: '#E8EEF7', GOLD: '#F4C542'};
 
 type Series = {base: number; endDate: string; endDay: number; pts: number[][]};
 export const S = data.series as Record<Asset, Series>;
@@ -37,6 +28,7 @@ export const END_LABEL: Record<Asset, string> = Object.fromEntries(
   }),
 ) as Record<Asset, string>;
 export const FINAL: Record<Asset, number> = Object.fromEntries(ORDER.map((k) => [k, S[k].pts[S[k].pts.length - 1][1]])) as Record<Asset, number>;
+export const LAST_DAY = Math.max(...ORDER.map((k) => S[k].endDay)); // 355 = 21 Des
 
 export const valAt = (k: Asset, d: number) => {
   const p = S[k].pts;
@@ -48,91 +40,58 @@ export const valAt = (k: Asset, d: number) => {
   return a[1] + (b[1] - a[1]) * ((d - a[0]) / (b[0] - a[0]));
 };
 
-/** A dated incident (sources.md E1–E7). The label clears nothing: it scrolls with the chart. */
-export type Pin = {d: number; t1: string; t2?: string; t3?: string; up: boolean; tone?: 'neg' | 'pos'};
-export const PINS: Record<Asset, Pin[]> = {
-  BTC: [
-    {d: 14, t1: 'sempat 97 ribu dolar', t2: '14 Jan, tertinggi 2026', up: true},
-    {d: 36, t1: '−14% sehari', t2: '5 Feb', up: false, tone: 'neg'},
-    {d: 339, t1: 'sempat 40.833 dolar', t2: '5 Des, terendah 2026', up: false, tone: 'neg'},
-  ],
-  SPX: [
-    {d: 279, t1: 'rekor', t2: '6 Okt', up: true, tone: 'pos'},
-    {d: 309, t1: '−4,4% sehari', t2: '5 Nov', up: false, tone: 'neg'},
-  ],
-  IHSG: [
-    {d: 28, t1: 'perdagangan dihentikan', t2: '28–29 Jan', up: false},
-    {d: 289, t1: '−11,6% sehari', t2: '16 Okt, terparah sejak 1998', t3: 'setelah usulan MSCI', up: false, tone: 'neg'},
-  ],
-  GOLD: [
-    {d: 29, t1: 'rekor 5.595 dolar', t2: '29 Jan', up: true},
-    {d: 30, t1: 'sekitar −10% sehari', t2: '30 Jan', t3: 'Trump pilih calon ketua The Fed', up: false, tone: 'neg'},
-  ],
-};
+/**
+ * Dated incidents (sources.md E1–E7) and two read straight off the data (D1–D3): the S&P 500 passing gold on
+ * 13 May for good, and gold back under its 2025 close on 5 Jun after +27,8% at the 28 Jan close.
+ * `t` is the line; `{n}` is the asset's name in its colour. `b` is the beat it lands on.
+ */
+export type Ev = {k: Asset; d: number; b: number; t: string; sub?: string; dwell?: number; crawl?: number};
+export const EVENTS: Ev[] = [
+  {k: 'BTC', d: 14, b: 5, t: '{n} sempat 97 ribu dolar', sub: 'tertinggi 2026'},
+  {k: 'IHSG', d: 28, b: 10, t: 'Perdagangan {n} dihentikan', sub: 'setelah peringatan MSCI'},
+  {k: 'GOLD', d: 29, b: 13, t: '{n} cetak rekor 5.595 dolar', crawl: 0.1},
+  {k: 'GOLD', d: 30, b: 16, t: '{n} sekitar −10% sehari', sub: 'Trump pilih calon ketua The Fed'},
+  {k: 'BTC', d: 36, b: 20, t: '{n} −14% sehari'},
+  {k: 'SPX', d: 133, b: 28, t: '{n} salip emas', sub: 'naik ke posisi 1'},
+  {k: 'GOLD', d: 156, b: 32, t: '{n} kehilangan semua', sub: 'kenaikan Januari'},
+  {k: 'SPX', d: 279, b: 40, t: '{n} cetak rekor'},
+  {k: 'IHSG', d: 289, b: 44, t: '{n} −11,6% sehari', sub: 'terparah sejak 1998, setelah usulan MSCI', dwell: 3},
+  {k: 'SPX', d: 309, b: 48, t: '{n} −4,4% sehari', sub: 'aksi jual saham chip AI'},
+  {k: 'BTC', d: 339, b: 52, t: '{n} sempat 40.833 dolar', sub: 'terendah 2026'},
+];
+export const evFrame = (e: Ev) => beat(e.b);
+export const DWELL = 2.5; // beats of slow motion at each incident (the line reads for about 1,2 s)
+export const CRAWL = 0.5; // days covered during a dwell
+export const dwellEnd = (e: Ev) => beat(e.b + (e.dwell ?? DWELL));
 
-/** Race keys [local frame, day]: moving time shared by day span (at least 12 frames a leg), a hold at each pin. */
-const MIN_LEG = 12;
-export const RACE: Record<Asset, Array<[number, number]>> = Object.fromEntries(
-  ORDER.map((k) => {
-    const pins = PINS[k].map((p) => p.d);
-    const stops = [0, ...pins, S[k].endDay];
-    const spans = stops.slice(1).map((d, i) => d - stops[i]);
-    // Bitcoin is already moving on frame 0 (the hook), so its race starts a few frames before the film
-    const from = k === 'BTC' ? RACE_FROM - 12 : RACE_FROM;
-    const moving = RACE_TO - from - HOLD * pins.length;
-    // share moving frames by span, with a floor per leg
-    const dur = spans.map(() => 0);
-    let free = spans.map((_, i) => i);
-    let budget = moving;
-    for (let pass = 0; pass < 4; pass++) {
-      const total = free.reduce((a, i) => a + spans[i], 0);
-      const short = free.filter((i) => (budget * spans[i]) / total < MIN_LEG);
-      if (!short.length) {
-        free.forEach((i) => (dur[i] = (budget * spans[i]) / total));
-        break;
-      }
-      short.forEach((i) => (dur[i] = MIN_LEG));
-      budget -= MIN_LEG * short.length;
-      free = free.filter((i) => !short.includes(i));
-    }
-    const keys: Array<[number, number]> = [[from, 0]];
-    let t = from;
-    stops.slice(1).forEach((d, i) => {
-      t += dur[i];
-      keys.push([t, d]);
-      if (i < pins.length) {
-        t += HOLD;
-        keys.push([t, d]);
-      }
-    });
-    return [k, keys];
-  }),
-) as Record<Asset, Array<[number, number]>>;
+export const HOOK_END = beat(4); // the hook headline gives way to the date ticker
+export const END = beat(56); // 21 Des reached (bar 14)
+/** The ranking: worst first on the beats after END, the winner last. */
+export const RANKED: Asset[] = [...ORDER].sort((a, b) => FINAL[b] - FINAL[a]);
+export const landAt = (k: Asset) => beat(56 + (RANKED.length - RANKED.indexOf(k)));
+export const WIN_AT = landAt(RANKED[0]); // bar 15
+export const SCENE_FRAMES = beat(64); // bar 16: 900 frames
 
-/** Where the line's head is (in days) at a local frame of its segment. */
-export const dayAt = (k: Asset, t: number) => {
-  const keys = RACE[k];
-  if (t <= keys[0][0]) return keys[0][1];
-  for (let i = 0; i + 1 < keys.length; i++) {
-    const [fa, da] = keys[i];
-    const [fb, db] = keys[i + 1];
-    if (t < fb) return da + (db - da) * ease.inOut(Math.max(0, Math.min(1, (t - fa) / (fb - fa))));
+/** Race keys [frame, day, easing of the leg that ends here]. */
+const travel = Easing.bezier(0.33, 0.12, 0.3, 1); // already moving when it leaves, settles into the incident
+const KEYS: Array<[number, number, (t: number) => number]> = (() => {
+  const k: Array<[number, number, (t: number) => number]> = [[0, 5, (t) => t]];
+  for (const e of EVENTS) {
+    k.push([beat(e.b), e.d, travel]);
+    k.push([dwellEnd(e), e.d + (e.crawl ?? CRAWL), (t) => t]);
   }
-  return keys[keys.length - 1][1];
-};
-/** Absolute frame at which each pin is reached (for the pops). */
-export const pinFrames = (k: Asset) => {
-  const keys = RACE[k];
-  const base = segStart(ORDER.indexOf(k));
-  return PINS[k].map((p) => {
-    const hitKey = keys.find(([, d], i) => i > 0 && d === p.d);
-    return base + Math.round(hitKey ? hitKey[0] : 0);
-  });
-};
+  k.push([END, LAST_DAY, travel]);
+  return k;
+})();
 
-/** The scoreboard, best first; rows land on beats from the bottom up, the one that rose last. */
-export const BOARD_ORDER: Asset[] = [...ORDER].sort((a, b) => FINAL[b] - FINAL[a]);
-export const boardLand = (k: Asset) => {
-  const slot = BOARD_ORDER.indexOf(k);
-  return BOARD + Math.round(BEAT_F * (BOARD_ORDER.length - slot)); // worst first
+/** Where the race is (in days, 0 = 31 Dec 2025) at a frame. */
+export const dayAt = (f: number) => {
+  if (f <= KEYS[0][0]) return KEYS[0][1];
+  for (let i = 0; i + 1 < KEYS.length; i++) {
+    const [fa, da] = KEYS[i];
+    const [fb, db, e] = KEYS[i + 1];
+    if (f < fb) return da + (db - da) * e(Math.max(0, Math.min(1, (f - fa) / (fb - fa))));
+  }
+  return LAST_DAY;
 };
+export const headOf = (k: Asset, f: number) => Math.min(dayAt(f), S[k].endDay);
