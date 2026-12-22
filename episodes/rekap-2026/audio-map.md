@@ -1,8 +1,10 @@
-# Audio map — rekap-2026
+# Audio map — rekap-2026 (wordless chart race)
 
-- Voice: ElevenLabs Eleven v3, "Ongky Himawan – Calm, Deep" (voice.json), generated through the API from `voice/rekap-2026.txt` (approved script, 21 Dec 2026; abbreviations written as spoken: i-ha-es-ge, em-es-si-ai, de fed, es en pi). Raw take 83,44 s (`voice-cache/eleven-ad29c61ee484b5aa.mp3`); pauses over 0,45 s tightened to 0,40 s (silencedetect −40 dB) and the take sped up 5% (atempo 1.05, pitch kept) for a brisker recap → `voice-cache/rekap-tight.wav`.
-- Duration (measured): narration.wav 73,05 s; window 60–80 s OK.
-- Alignment: whisper.cpp small, 142 of 160 words matched (spoken numbers come back as digits). The number phrases and "IHSG, mirip" were re-timed from the take's own pauses (`evidence/fix_captions.py`). Whisper hears "sempat sembilan puluh tujuh ribu" as "$47.000" (it splits "s-empat"); in English mode it hears "$497,000", so the take says 97 ribu.
-- Cue times (s): hook 0,04 · btc 7,66 · ihsg 17,32 · rehook 28,85 · gold 32,60 · spx 41,39 · depo 46,05 · unfair 49,66 · kurs 53,29 · twist 58,47 · payoff 66,22.
-- Key words (s): "bukan emas" 6,41 · "sembilan puluh tujuh ribu" 9,54 · "Lima Februari" 11,54 · BTC "minus" 15,34 · "Enam belas Oktober" 19,32 · "krismon" 25,84 · IHSG "minus" 27,56 · "rekor" 34,04 · "Besoknya" 34,70 · gold "minus" 40,15 · "saham Amerika" 42,50 · "plus tujuh" 44,95 · "plus tiga" 47,59 · "belum adil" 50,49 · "terlemah" 54,12 · "Dolar naik" 56,09 · "plus tujuh belas" 60,71 · "minus delapan" 62,48 · "minus empat puluh tiga" 64,54 · "harga aset, plus kurs" 67,89 · "balik arah" 72,19.
-- Music and SFX: to do at the build (original score + `public/sfx/newest`).
+- **Voice: none.** User direction 22 Dec 2026: a simple, non-narrative, fast chart race. The narrated version's ElevenLabs take (73,05 s) and its notes are in git history (ad8c5f5); `narration.wav` was removed and `captions.json` has no words (`captions: "none"`).
+- **Music**: original, synthesized, no samples: `scripts/score-rekap-2026.ts` → `public/episodes/rekap-2026/score.mp3` (32,04 s), played by `EpisodeModule.Soundtrack` across the Reel and the outro. 128 BPM on the picture's grid (`race.ts`):
+  - 0–26,25 s: Am – F – C – G a bar each; kick on every beat from frame 0, off-beat hats, clap on 2 and 4 from bar 2, sixteenths from bar 3, eighth-note bass.
+  - 26,25 s (21 Des): the drums stop; G held, bass on each beat as the values land, a riser.
+  - 28,13 s (winner): C add9 with a crash; kick and hats return for the last bar.
+  - 30,0 s: a final boom + C add9 chord and a crash ring out under the 2 s outro.
+  - Pre-mix integrated −19,8 LUFS; the render normalises the whole mix to −14 LUFS.
+- **SFX** (`Sound.tsx`, pack `public/sfx/newest`, user-cleared): data-whoosh at 0; one per incident on its beat (pop / digital-bounce alternating; whoosh-and-hit-2 for the falls: gold −10%, Bitcoin −14%, IHSG −11,6%, S&P −4,4%); deep whoosh into 21 Des; digital-button as each loser's value lands; the positive chord for the S&P 500; data-whoosh under the winner's tracer.

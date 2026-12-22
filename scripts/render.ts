@@ -13,9 +13,11 @@ const audit = auditStatus(id);
 if (audit.retention !== 'PASS' || audit.visual !== 'PASS')
   console.warn(`⚠ Audits not passed (retention: ${audit.retention}, visual: ${audit.visual}). This render is not final.`);
 
-const raw = p('output', `${id}.raw.mp4`);
+// Lossless intermediate: Remotion's chunked AAC can leave a click at a chunk seam (rekap-2026, 22 Dec 2026: a +4,6 dBFS
+// spike at 5,86 s that the WAV mix of the same film didn't have), and the loudness pass re-encodes the audio anyway.
+const raw = p('output', `${id}.raw.mkv`);
 const final = p('output', `${id}.mp4`);
-remotion(['render', p('src', 'index.ts'), id, raw, '--codec', 'h264', '--audio-codec', 'aac', '--log', process.env.RENDER_LOG ?? 'error']);
+remotion(['render', p('src', 'index.ts'), id, raw, '--codec', 'h264', '--audio-codec', 'pcm-16', '--log', process.env.RENDER_LOG ?? 'error']);
 
 // Two-pass loudnorm: measure, then apply with the measured values (video stream copied untouched).
 // TP aims at -1.5 because AAC encoding adds a few tenths of overshoot; the result lands under -1 dBTP.

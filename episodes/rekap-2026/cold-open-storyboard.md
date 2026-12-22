@@ -1,5 +1,10 @@
 # Cold open 0–12 s — rekap-2026
 
+> **Format change (user, 22 Dec 2026): wordless chart race.** Cold open now: 0 s kicker "RAPOR INVESTASI 2026", hook "Cuma 1 dari 4 yang naik", four labelled lines already moving (Bitcoin +7%, gold, IHSG, S&P near 0) → 1,9 s the date ticker takes the headline → 2,3 s first incident "Bitcoin sempat 97 ribu dolar, 14 Jan, tertinggi 2026" → 4,7 s IHSG halt → 6,1 s gold record → 7,5 s gold about −10% in a day → 9,4 s Bitcoin −14% in a day. By 5 s the viewer knows the four, the year and the first real event; by 12 s gold leads and Bitcoin is −25%. Approved to animate the rest: YES (user approved the stills, 22 Dec 2026). The storyboard below is the narrated version's.
+
+---
+
+
 Motion graphics first (17 Dec 2026): the story's drawn subject acts from frame 0. Times are estimates until the voice exists.
 
 | Time | Job | Narration (exact) | Main visual + headline | Evidence on screen | Audio |

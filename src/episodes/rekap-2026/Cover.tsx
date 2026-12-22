@@ -36,7 +36,7 @@ const Chart = () => {
         </text>
       ))}
       <line x1={R.x0} x2={R.x1} y1={Y(0)} y2={Y(0)} stroke={colors.text} strokeOpacity={0.6} strokeWidth={3} strokeDasharray="14 10" />
-      <text x={R.x0 + 8} y={Y(0) - 12} fontFamily={fonts.mono} fontWeight={800} fontSize={30} fill={colors.text}>
+      <text x={R.x0 - 12} y={Y(0) + 10} textAnchor="end" fontFamily={fonts.mono} fontWeight={700} fontSize={26} fill={colors.muted}>
         0%
       </text>
       {ORDER.map((k) => (

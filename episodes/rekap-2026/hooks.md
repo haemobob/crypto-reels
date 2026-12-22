@@ -1,5 +1,10 @@
 # Hook Lab — rekap-2026
 
+> **Format change (user, 22 Dec 2026): wordless chart race.** Chosen hook on screen: **"Cuma 1 dari 4 yang naik"** (contradiction/result-first, board row 1: result first → which one), over the four lines already racing from frame 0; context = "RAPOR INVESTASI 2026" kicker + the four names at the line heads; lean = the hook's number; snapback = gold leading early, then falling (13 Mei the S&P 500 passes it). The candidates below were for the narrated version.
+
+---
+
+
 Scores are an internal editorial rubric, not a predictor of virality. Checks first (context in the first three spoken words · lean by ~3 s · snapback by ~5 s); then C consequence · N novelty · S specificity · E evidence · V one striking visual, 0–5 each.
 
 ## Opening archetype

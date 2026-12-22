@@ -1,5 +1,17 @@
 # Retention brief — rekap-2026
 
+> **Format change (user, 22 Dec 2026): wordless chart race, all four on one chart.** What follows below the line is the narrated version's brief (kept for the record). For the race:
+> - **Viewer reward**: see 2026's year for four things Indonesians hold or watch (Bitcoin, the S&P 500, IHSG, gold) side by side on one scale, with the days that moved them; leave with the scoreboard: only the S&P 500 ended above its 2025 close (+7,4%); Bitcoin −48,6%, IHSG −40,0%, emas −16,8% (to 21 Des 2026).
+> - **Consequence**: even gold, the "safe" one, lost this year; diversification across these four didn't protect a rupiah portfolio from three red results.
+> - **Counterintuitive**: gold led until May (+27,8% at the 28 Jan close) and ended −16,8%; the index most Indonesians don't own was the only one up.
+> - **Hook**: "Cuma 1 dari 4 yang naik" over the four lines already racing (result first → which one, paid at 28 s).
+> - **Length**: 30 s + 2 s outro (fast; one idea: the race).
+> - **Share trigger**: the friend who says "harusnya taruh di emas aja" or who checks only Bitcoin.
+> - **Rupiah twist and deposito**: dropped with the narration (a wordless race shows one currency-neutral number per asset: % change in its own quote).
+
+---
+
+
 Written before any full script (viewer-value directive §1 and retention rules, Rule 1). The user's idea (21 Dec 2026): a year-end recap as line charts with the incidents on their dates, "fun and dynamic", across assets ("btc, then snp, then ihsg, gold"). Agreed set: Bitcoin, S&P 500, IHSG and gold, with a deposito baseline and a rupiah twist at the end.
 
 ## Viewer reward
