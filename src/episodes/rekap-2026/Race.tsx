@@ -263,10 +263,10 @@ const Chart = ({f}: {f: number}) => {
             <g transform={`translate(${lx} ${y}) scale(${s})`}>
               <text y={-7} fontFamily={fonts.heading} fontWeight={700} fontSize={24} fill={LINE[k]}>
                 {NAME[k]}
-                {k === 'IHSG' && f >= END && (
+                {END_LABEL[k] !== END_LABEL.BTC && f >= END && (
                   <tspan fontSize={17} fontWeight={600} fill={colors.muted}>
                     {' '}
-                    {END_LABEL.IHSG}
+                    {END_LABEL[k]}
                   </tspan>
                 )}
               </text>

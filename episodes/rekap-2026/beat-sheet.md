@@ -1,6 +1,6 @@
 # Beat sheet — rekap-2026 (wordless, four lines at once)
 
-128 BPM (beat = 14,06 frames). Scene 900 frames (30 s) + 2 s outro. Data to 21 Des 2026 (IHSG 18 Des); % from the last 2025 close.
+128 BPM (beat = 14,06 frames). Scene 900 frames (30 s) + 2 s outro. Data to the 21 Des 2026 close for all four; % from the last 2025 close.
 
 | Beat (s) | Date ticker / incident line | On the chart | Stay reason → paid | Source |
 |---|---|---|---|---|
@@ -16,5 +16,5 @@
 | 44 (20,6) | 16 Okt: IHSG −11,6% sehari, terparah sejak 1998, setelah usulan MSCI | IHSG to −40% | | E4 |
 | 48 (22,5) | 5 Nov: S&P 500 −4,4% sehari, aksi jual saham chip AI | | | E7 |
 | 52 (24,4) | 5 Des: Bitcoin sempat 40.833 dolar, terendah 2026 | Bitcoin to −50% | | E3 |
-| 56 (26,3) | "Nilai akhir 2026, 1 Jan – 21 Des 2026" | values land worst first: Bitcoin −48,6%, IHSG −40,0% (18 Des), Emas −16,8% | | D1–D3 |
+| 56 (26,3) | "Nilai akhir 2026, 1 Jan – 21 Des 2026" | values land worst first: Bitcoin −48,6%, IHSG −40,0%, Emas −16,8% | | D1–D3 |
 | 60 (28,1) | "Cuma 1 yang naik / S&P 500 +7,4%" | S&P 500 ring and tracer; others dim | answers the hook | D3 |
