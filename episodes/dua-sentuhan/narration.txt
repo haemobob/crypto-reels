@@ -1,0 +1,15 @@
+# Draft for Gate 1 (23 Dec 2026): Project Analogy Storytelling #7, fast cut (story over by ~8 s, name by ~12 s). Bahasa Indonesia.
+# Spine: the touch. One touch (a raindrop) vs two (the trap shuts) -> a poke above the 20-day high vs the daily close -> the question.
+# [[cue]] before a beat's first word, *keyword* for blue. Every fact and number: sources.md, evidence/.
+[[hook]] *Venus flytrap* nggak langsung nutup pas disentuh. Dia *ngitung*.
+[[one]] Satu sentuhan: bisa aja *tetes hujan*.
+[[two]] Dua, dalam tiga puluh detik: baru *nutup*.
+[[mirror]] Di Bitcoin, banyak yang beli di *sentuhan pertama*.
+[[name]] Padahal di chart, tetes hujan ini ada namanya: *fakeout*.
+[[data]] Sejak dua ribu tujuh belas, Bitcoin *dua ratus dua puluh* kali nembus harga tertinggi dua puluh harinya.
+[[wick]] *Sembilan puluh sembilan* kali, candle hariannya tutup balik di bawah. Hampir *separuh*.
+[[rule1]] Jadi sentuhan kedua lo: candle harian *tutup* di atas.
+[[rehook]] Tapi itu pun belum tentu mangsa. *Empat dari sepuluh* balik ke bawah dalam tiga hari.
+[[rule2]] Flytrap juga gitu. Kalau bukan mangsa, dia *buka lagi*.
+[[exit]] Tutup balik di bawah, keluar. Rugi kecil lebih sering, tapi rugi terburuk tinggal kira-kira *setengahnya*.
+[[question]] Jadi tiap harga nembus, tanya: ini baru *sentuhan pertama*, atau udah *tutup*?
