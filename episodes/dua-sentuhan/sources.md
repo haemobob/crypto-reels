@@ -11,6 +11,8 @@ Checked 23 Dec 2026.
 | S4 | Davis, A. L. et al. (2019). The American Naturalist. https://ib.berkeley.edu/labs/martin/papers/Davis2019AmNat.pdf | Closing and reopening has a cost; traps weaken after closures |
 | S5 | Volkov, A. G. et al., PMC3115172. https://pmc.ncbi.nlm.nih.gov/articles/PMC3115172 | Non-nutritive catch → the semi-closed trap returns to open |
 
+| S6 | Suda, H. et al. (2020). "Calcium dynamics during trap closure visualized in transgenic Venus flytrap." Nature Plants; press release https://www.nibb.ac.jp/en/press/2020/10/06.html ; coverage https://sites.harvard.edu/sitn/?p=18441 (read as search summaries, 24 Dec 2026) | "Nggak punya otak": no brain or nervous system, yet it remembers a touch for about 30 s. "Lebih sabar dari trader Bitcoin" is banter, not a measured claim |
+
 The page texts of S2's Science News piece (403) and S3 (body not extractable) were not read directly; their claims are taken from search summaries and match S1, S4, S5. Not used: a "reopens in 12 hours" figure (one weak source).
 
 ## Market data

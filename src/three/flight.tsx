@@ -124,7 +124,8 @@ export type FlightPostProps = {
   /** World point in focus (moves per frame). */
   focus: V3;
   bokeh?: number;
-  focalLength?: number;
+  /** Depth that stays sharp around the focus point, in world units. */
+  sharp?: number;
   bloom?: number;
   bloomThreshold?: number;
   grain?: number;
@@ -138,13 +139,13 @@ export type FlightPostProps = {
 };
 
 /** Film finish for a flying camera: depth of field, bloom, AgX, grain, and motion blur measured from the flight itself. */
-export const FlightPost = ({shots, kicks, focus, bokeh = 3, focalLength = 0.03, bloom = 0.7, bloomThreshold = 0.7, grain = 0.035, shutter = 0.6, chroma = 0, flash = [1, 1, 1, 0], dark = 0}: FlightPostProps) => {
+export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0.7, bloomThreshold = 0.7, grain = 0.02, shutter = 0.6, chroma = 0, flash = [1, 1, 1, 0], dark = 0}: FlightPostProps) => {
   const f = useCurrentFrame();
   const {gl, scene, camera, size} = useThree();
   const pipe = useMemo(() => {
     const composer = new EffectComposer(gl, {frameBufferType: THREE.HalfFloatType});
     composer.addPass(new RenderPass(scene, camera));
-    const dof = new DepthOfFieldEffect(camera, {focalLength, bokehScale: bokeh, height: Math.round(720 * gl.getPixelRatio())});
+    const dof = new DepthOfFieldEffect(camera, {focusRange: sharp, bokehScale: bokeh, height: Math.round(720 * gl.getPixelRatio())});
     dof.target = new THREE.Vector3(...focus);
     composer.addPass(new EffectPass(camera, dof));
     const mat = blurMaterial();
@@ -162,6 +163,7 @@ export const FlightPost = ({shots, kicks, focus, bokeh = 3, focalLength = 0.03, 
   const b = cameraBlur(f, shots, kicks, size.width / size.height, dist);
   pipe.dof.target = new THREE.Vector3(...focus);
   pipe.dof.bokehScale = bokeh;
+  pipe.dof.cocMaterial.focusRange = sharp;
   pipe.mat.uniforms.uDir.value.set(b.dir[0] * shutter, b.dir[1] * shutter);
   pipe.mat.uniforms.uZoom.value = b.zoom * shutter;
   pipe.mat.uniforms.uChroma.value = chroma;

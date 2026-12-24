@@ -18,13 +18,19 @@ export const wordIn = (beat: string, text: string, nth = 0) => {
 };
 
 export const T = {
-  impact: wordIn('hook', 'pertama') + 2, // the raindrop meets the hair
-  one: cue('one'),
+  bite: 9, // the first trap shuts at the lens
+  turn: wordIn('hook', 'tapi'),
+  fomo: wordIn('hook', 'dari') - 3, // cut to the chart
+  shout: wordIn('hook', 'trader') + 3, // BELI!
+  dump: wordIn('hook', 'bitcoin') + 12, // and straight back down
+  drop: cue('one') - 5, // back to the bog: the raindrop is on its way
+  impact: wordIn('one', 'sekali') + 8, // it meets the hair
+  one: wordIn('one', 'diem'),
   two: cue('two'),
-  touch2: wordIn('two', 'kedua') + 3, // the fly meets the second hair
+  touch2: wordIn('two', 'kali') + 3, // the fly meets the second hair
   snap: wordIn('two', 'hap'), // the trap shuts
   mirror: cue('mirror'),
-  poke: wordIn('mirror', 'berapa') + 2, // 28 Aug 2026 goes through the 20-day high
+  poke: wordIn('mirror', 'langsung') - 4, // 28 Aug 2026 goes through the 20-day high
   data: cue('data'),
   count: wordIn('data', 'dua'),
   wick: cue('wick'),

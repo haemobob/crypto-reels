@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import type {V3} from '../../three/camera';
 import {glowTexture, rng} from '../../three/kit';
 import {ease} from '../../theme/motion';
-import {Drop, Fly, HAIRS, hairBase, hairTip, lobe, Trap, type TrapAssets} from './Trap';
+import {Fly} from './Fly';
+import {Drop, HAIRS, hairBase, hairTip, lobe, Trap, type TrapAssets} from './Trap';
 import {T} from './timeline';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -14,7 +15,7 @@ const ramp = (f: number, a: number, b: number, e: (t: number) => number = (t) =>
 export const worldTime = (f: number) => {
   let t = 0;
   for (let i = 0; i < f; i++) {
-    const slow = i < T.impact - 12 ? 0.6 : i < T.impact ? 0.4 : i < T.impact + 10 ? 0.62 : i < T.two - 14 ? 0.055 : 1;
+    const slow = i < T.drop ? 1 : i < T.impact - 7 ? 0.6 : i < T.impact ? 0.4 : i < T.impact + 10 ? 0.62 : i < T.two - 14 ? 0.055 : 1;
     t += slow / 30;
   }
   return t;
@@ -26,38 +27,37 @@ const sinceImpact = (f: number) => (f <= T.impact ? 0 : worldTime(f) - worldTime
 export const snapAt = (f: number) => {
   if (f < T.snap) return 0;
   const k = f - T.snap;
-  return k < 4 ? [0.3, 0.86, 1.06, 0.97][k] : 1 + 0.02 * Math.sin(k * 1.4) * Math.exp(-k / 4);
+  return k < 6 ? [0.1, 0.32, 0.66, 0.97, 1.06, 0.97][k] : 1 + 0.02 * Math.sin(k * 1.4) * Math.exp(-k / 4);
 };
 
 export const TIP = hairTip(0);
 export const FLY_HAIR = 1;
-export const DROP_R = 0.15;
+export const DROP_R = 0.125;
 export const dropAt = (f: number): V3 => {
   // Falls from just over the lens to the hair, faster and faster.
-  const t = ramp(f, -6, T.impact);
+  const t = ramp(f, T.drop - 8, T.impact);
   return [TIP[0] - 0.02, TIP[1] + DROP_R * 0.8 + 1.02 * (1 - Math.pow(t, 1.9)), TIP[2]];
 };
 
 /** Where the fly stands: on the left lobe, walking to the second hair. */
 export const flyPose = (f: number) => {
-  const land = T.one + 26;
+  const land = T.impact + 42;
   const walk = ramp(f, land + 6, T.touch2);
   const h = HAIRS[FLY_HAIR];
   const u = h.u + 0.44 * (1 - walk) + 0.13;
-  const {p, normal, along} = hairBase(FLY_HAIR);
+  const {p, normal, along} = hairBase(FLY_HAIR, snapAt(f)); // carried by the lobe when it shuts
   const base = new THREE.Vector3(p[0], p[1], u * 1.15 * 1.05);
   const n = new THREE.Vector3(...normal);
   const air = 1 - ramp(f, land - 34, land, ease.out);
-  base.addScaledVector(n, 0.02 + air * 1.6).add(new THREE.Vector3(-0.9 * air, 1.1 * air, 1.6 * air));
+  base.addScaledVector(n, 0.004 + air * 1.6).add(new THREE.Vector3(-0.9 * air, 1.1 * air, 1.6 * air));
   return {pos: base, n, along: new THREE.Vector3(...along), walk, air};
 };
 
-export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
+/** The night bog around any trap: grass, ground, far lights and the rain. */
+const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
   const f = useCurrentFrame();
   const wt = worldTime(f);
   const glow = useMemo(() => glowTexture(128, 1.1), []);
-  const soft = useMemo(() => glowTexture(128, 2.6), []);
-
   const field = useMemo(() => {
     const r = rng(21);
     const blade = new THREE.ConeGeometry(0.035, 1, 5, 6);
@@ -87,13 +87,7 @@ export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
       return {p: [Math.cos(a) * d, -0.6 + r() * 6.5, Math.sin(a) * d] as V3, s: 0.35 + r() * 1.1, c: r() > 0.8 ? '#ffcf8a' : r() > 0.4 ? '#2997FF' : '#75C7FF', o: 0.12 + r() * 0.3};
     });
     const rain = Array.from({length: 260}, () => ({x: (r() - 0.5) * 9, y: r() * 9, z: (r() - 0.5) * 9, v: 7 + r() * 3, l: 0.16 + r() * 0.24}));
-    const splash = Array.from({length: 40}, (_, i) => {
-      const a = (i / 40) * Math.PI * 2 + r() * 0.3;
-      const s = 0.75 + r() * 0.75;
-      return {v: [Math.cos(a) * s, 1.0 + r() * 1.5, Math.sin(a) * s] as V3, r: 0.01 + 0.03 * r() * r()};
-    });
-    const dew = Array.from({length: 30}, () => ({u: -0.8 + 1.6 * r(), v: 0.25 + 0.7 * r(), side: (r() > 0.5 ? 1 : -1) as 1 | -1, r: 0.014 + r() * 0.026}));
-    return {grass, lights, rain, splash, dew};
+    return {grass, lights, rain};
   }, []);
 
   const rainMesh = useMemo(() => {
@@ -102,7 +96,6 @@ export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
     return m;
   }, []);
   const o = new THREE.Object3D();
-  const slow = f >= T.impact - 12 && f < T.two - 14;
   field.rain.forEach((d, i) => {
     const y = ((((d.y - d.v * wt) % 9) + 9) % 9) - 1.6;
     o.position.set(d.x, y, d.z);
@@ -113,6 +106,71 @@ export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
   });
   rainMesh.instanceMatrix.needsUpdate = true;
 
+  return (
+    <>
+      <primitive object={field.grass} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.55, 0]}>
+        <planeGeometry args={[60, 60]} />
+        <meshStandardMaterial color="#04100f" roughness={0.28} metalness={0.35} />
+      </mesh>
+      {field.lights.map((l, i) => (
+        <sprite key={i} position={l.p} scale={[l.s, l.s, 1]}>
+          <spriteMaterial map={glow} color={l.c} transparent opacity={l.o} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+        </sprite>
+      ))}
+      <primitive object={rainMesh} />
+    </>
+  );
+};
+
+/** The first bite: a trap that faces the lens like a mouth. Its hinge runs left to right, so the jaws shut up and down. */
+const MOUTH = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+export const Maw = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
+  const f = useCurrentFrame();
+  const k = f - T.bite;
+  const snap = k < 0 ? 0 : k < 4 ? [0.3, 0.86, 1.07, 0.96][k] : 1 + 0.045 * Math.sin(k * 0.95) * Math.exp(-k / 22); // it keeps squeezing
+  const lunge = ramp(f, T.bite - 4, T.bite + 2, ease.in) * (1 - 0.7 * ramp(f, T.bite + 3, T.bite + 16, ease.out));
+  return (
+    <group>
+      <hemisphereLight args={['#5b9dff', '#0a1a10', 0.8]} />
+      <directionalLight position={[-4, 6, -5]} intensity={4} color="#6fb2ff" />
+      <directionalLight position={[3, 5, 6]} intensity={2} color="#fff0e0" />
+      <pointLight position={[0, 0.1, 0.55]} intensity={3.2 * (1 - 0.6 * Math.min(1, snap))} distance={4} color="#ff4a5e" />
+      <group position={[0, 0, 0.95 * lunge]} rotation={[-0.06 - 0.12 * lunge, 0, 0.07]}>
+        <group matrixAutoUpdate={false} matrix={MOUTH}>
+          <Trap assets={assets} snap={snap} glow={0.12} />
+        </group>
+        <mesh position={[0, -0.5, -1.5]} rotation={[0.5, 0, 0]} scale={[0.34, 0.06, 1.5]} material={assets.outside}><sphereGeometry args={[1, 32, 16]} /></mesh>
+      </group>
+      {f < T.bite ? (
+        <group position={[0.06 + 0.03 * Math.sin(f * 0.7), 0.02 + 0.03 * Math.cos(f * 0.9), 0.95]} rotation={[0.35, -0.35 + f * 0.02, 0.1]} scale={2.1}>
+          <Fly air={1} flap={f % 2 ? 0.75 : -0.15} />
+        </group>
+      ) : (
+        // caught: it struggles behind the teeth
+        <group position={[-0.72 + 0.02 * Math.sin(f * 2.3), -0.16 + 0.015 * Math.sin(f * 3.1), 0.72]} rotation={[0.1 * Math.sin(f * 1.9), -1.05 + 0.12 * Math.sin(f * 1.3), 0.12 * Math.sin(f * 2.7)]} scale={1.25}>
+          <Fly air={0.35} flap={Math.sin(f * 2.2) * 0.5} step={f * 0.11} />
+        </group>
+      )}
+      <Surround cam={cam} slow={false} />
+    </group>
+  );
+};
+
+export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
+  const f = useCurrentFrame();
+  const soft = useMemo(() => glowTexture(128, 2.6), []);
+
+  const {splash, dew} = useMemo(() => {
+    const r = rng(33);
+    const splash = Array.from({length: 40}, (_, i) => {
+      const a = (i / 40) * Math.PI * 2 + r() * 0.3;
+      const s = 0.75 + r() * 0.75;
+      return {v: [Math.cos(a) * s, 1.0 + r() * 1.5, Math.sin(a) * s] as V3, r: 0.01 + 0.03 * r() * r()};
+    });
+    const dew = Array.from({length: 30}, () => ({u: -0.8 + 1.6 * r(), v: 0.25 + 0.7 * r(), side: (r() > 0.5 ? 1 : -1) as 1 | -1, r: 0.014 + r() * 0.026}));
+    return {splash, dew};
+  }, []);
   const snap = snapAt(f);
   const s = sinceImpact(f);
   const hit = f >= T.impact;
@@ -147,21 +205,11 @@ export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
           <Trap assets={assets} snap={0} />
         </group>
       ))}
-      <primitive object={field.grass} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.55, 0]}>
-        <planeGeometry args={[60, 60]} />
-        <meshStandardMaterial color="#04100f" roughness={0.28} metalness={0.35} />
-      </mesh>
-      {field.lights.map((l, i) => (
-        <sprite key={i} position={l.p} scale={[l.s, l.s, 1]}>
-          <spriteMaterial map={glow} color={l.c} transparent opacity={l.o} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
-        </sprite>
-      ))}
-      <primitive object={rainMesh} />
+      <Surround cam={cam} slow={f >= T.impact - 7 && f < T.two - 14} />
       {/* dew on the lobes */}
-      {snap < 0.2 && field.dew.map((d, i) => <Drop key={i} at={hairBaseAt(d.u, d.v, d.side)} r={d.r} />)}
+      {snap < 0.2 && dew.map((d, i) => <Drop key={i} at={hairBaseAt(d.u, d.v, d.side)} r={d.r} />)}
       {!hit && <Drop at={dropAt(f)} r={DROP_R} stretch={0.35 + 0.4 * ramp(f, 0, T.impact)} />}
-      {hit && s < 1.4 && field.splash.map((d, i) => {
+      {hit && s < 1.4 && splash.map((d, i) => {
         const p: V3 = [TIP[0] + d.v[0] * (0.05 + s * 1.7), TIP[1] - 0.12 + d.v[1] * s * 1.9 - 4.4 * s * s, TIP[2] + d.v[2] * (0.05 + s * 1.7)];
         return <Drop key={i} at={p} r={d.r * Math.min(1, s / 0.13)} stretch={0.5} />;
       })}
@@ -176,9 +224,9 @@ export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
       {touch > 0 && f < T.snap + 3 && (
         <sprite position={hairTip(FLY_HAIR)} scale={[0.26 * touch, 0.26 * touch, 1]}><spriteMaterial map={soft} color={[0.4, 1.8, 1.3]} transparent opacity={0.7 * Math.exp(-Math.max(0, f - T.touch2) / 7)} blending={THREE.AdditiveBlending} depthWrite={false} /></sprite>
       )}
-      {f > T.one - 12 && snap < 0.9 && (
+      {f > T.impact + 6 && (
         <group position={fly.pos} quaternion={flyQ} scale={0.85}>
-          <Fly flap={fly.air > 0.02 ? 0.5 + 0.5 * Math.sin(f * 2.6) : 0.02} step={fly.walk * 5} />
+          <Fly air={Math.min(1, fly.air * 5)} flap={f % 2 ? 0.75 : -0.15} step={f < T.touch2 ? fly.walk * 5 : 0} />
         </group>
       )}
     </group>

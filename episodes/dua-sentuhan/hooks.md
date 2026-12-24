@@ -20,7 +20,12 @@ Three hook checks first (retention rules, "The three hook checks"): a ✗ on any
 
 | 6 (draft 2) | Contradiction | 3 belief → contradiction: waits for *what the second touch does* (paid at ~6.5 s) | "*Venus flytrap* nggak nutup di *sentuhan pertama*. Bisa aja itu cuma *tetes hujan*. Sentuhan kedua? *Hap*!" | "Bitcoin nembus? Jangan hap dulu." over the open trap and a falling drop | ✓ "Venus flytrap" | ✓ it doesn't close | ✓ "cuma tetes hujan" (3–5 s) | 3 | 5 | 4 | 4 | 5 | 21 | #1 cut to its bones after the user's note (24 Dec 2026: don't drag the story, high energy): the whole fable is 3 lines and ends on a snap at ~6.5 s; the headline already names the Bitcoin stake |
 
-**Selected hook (24 Dec 2026): #6.** Draft 1 selected #1; the reasons below still apply.
+| 7 (draft 3) | Contradiction | 3 belief → contradiction: waits for *how a brainless plant is more patient than me* (paid 4.5–8 s) | "Tanaman ini *nggak punya otak*. Tapi lebih sabar dari *trader Bitcoin*." | "Nggak punya otak. Lebih sabar dari trader Bitcoin." over a trap that bites at the lens | ✓ "Tanaman ini" + the trap | ✓ no brain | ✓ "Tapi lebih sabar dari trader Bitcoin" (2–4 s) | 5 | 5 | 4 | 4 | 5 | 23 | The viewer is in the hook from the first second instead of at 7 s; it stings and it's funny, so it's easy to send to a trader friend. "Lebih sabar" is banter, not a statistic |
+| 8 (draft 3, runner-up) | Question | 1 result first: waits for *which choice was right* | "*Bitcoin nembus*. Lo beli, atau tunggu? Hampir separuh yang nembus, jatuh lagi hari itu juga." | "Bitcoin nembus. Beli atau tunggu?" over the candle at the glass | ✓ | ✓ a choice | ✓ "hampir separuh jatuh lagi" | 5 | 3 | 5 | 5 | 4 | 22 | Strongest stake and number, but starts on a chart like every other crypto Reel, and the plant arrives late |
+
+**Selected hook (24 Dec 2026, draft 3): #7**, after the user's note that #6 wasn't strong enough: #6 talked about a plant, and the viewer only came in at 7 s.
+**What changed in the picture:** the trap bites at the lens at 0.3 s with a boom; the caught fly struggles behind the teeth; crash zoom into a one-second flash of the real 28 Aug 2026 poke with "BELI!" slammed on it, which drops straight back. Three pictures in 4 s.
+Draft 2 selected #6; draft 1 selected #1; the reasons below still apply.
 **Draft 1's selected hook:** #1, with #5's personal line as the mirror at 10 s ("Di Bitcoin, banyak yang beli di sentuhan pertama.").
 **Why it wins for this audience:** the user asked for storytelling first, but fast. #1 tells the whole fable in three lines (story over by ~8 s) and the picture (a raindrop on a hair, no snap) reads with the sound off.
 **Alternative for broader audiences:** #4 ("tanpa mata, tanpa otak").

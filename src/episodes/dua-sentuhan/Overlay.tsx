@@ -31,12 +31,16 @@ export const Overlay = () => {
   const sub: CSSProperties = {fontFamily: fonts.heading, fontWeight: 700, fontSize: 58, lineHeight: 1.12, color: '#FFFFFF', marginTop: 34, textShadow: '0 4px 22px rgba(0,8,30,0.9)'};
   return (
     <AbsoluteFill style={{textAlign: 'center', color: '#FFFFFF'}}>
-      <div style={{position: 'absolute', left: 60, right: 60, top: 462, fontFamily: fonts.heading, fontWeight: 800, fontSize: 104, lineHeight: 1.0, letterSpacing: '-0.025em'}}>
-        {/* on screen from frame 0: the first frame has to say it all */}
-        <Line at={-20} out={T.impact - 9} style={{textShadow: block('#0a2a66', 9)}}>
-          Bitcoin nembus?
+      <div style={{position: 'absolute', left: 50, right: 50, top: 446, fontFamily: fonts.heading, fontWeight: 800, fontSize: 106, lineHeight: 0.98, letterSpacing: '-0.03em'}}>
+        {/* on screen from frame 0 and through the cut to the chart: the first frame has to say it all */}
+        <Line at={-20} out={T.dump} style={{textShadow: block('#0a2a66', 9)}}>
+          Nggak punya otak.
           <br />
-          <span style={{color: colors.light}}>Jangan hap dulu.</span>
+          <span style={{color: colors.light}}>
+            Lebih sabar dari
+            <br />
+            trader Bitcoin.
+          </span>
         </Line>
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 450}}>

@@ -140,7 +140,7 @@ export const makeTrapAssets = () => {
   const skin = insideSkin();
   return {
     tooth: toothGeometry(),
-    inside: new THREE.MeshPhysicalMaterial({map: skin.color, bumpMap: skin.bump, bumpScale: 2.2, roughness: 0.42, clearcoat: 0.75, clearcoatRoughness: 0.22, side: THREE.DoubleSide, emissive: '#c40f30', emissiveMap: skin.color, emissiveIntensity: 0.3}),
+    inside: new THREE.MeshPhysicalMaterial({map: skin.color, bumpMap: skin.bump, bumpScale: 2.2, roughness: 0.46, clearcoat: 0.55, clearcoatRoughness: 0.2, envMapIntensity: 0.55, side: THREE.DoubleSide, emissive: '#c40f30', emissiveMap: skin.color, emissiveIntensity: 0.3}),
     outside: new THREE.MeshPhysicalMaterial({color: '#3f7a2c', roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.3, side: THREE.DoubleSide, emissive: '#1d3a12', emissiveIntensity: 0.5}),
     toothMat: new THREE.MeshPhysicalMaterial({color: '#b7c95a', roughness: 0.35, clearcoat: 0.6, emissive: '#5e6d1c', emissiveIntensity: 0.35}),
     hairMat: new THREE.MeshPhysicalMaterial({color: '#ffd9c9', roughness: 0.3, clearcoat: 0.8, emissive: '#ff9a86', emissiveIntensity: 0.4}),
@@ -244,41 +244,3 @@ const BALL = new THREE.SphereGeometry(1, 36, 24);
 export const Drop = ({at, r = 0.13, stretch = 0}: {at: V3; r?: number; stretch?: number}) => (
   <mesh geometry={BALL} material={waterMaterial} position={at} scale={[r * (1 - stretch * 0.22), r * (1 + stretch * 0.45), r * (1 - stretch * 0.22)]} />
 );
-
-/** A small fly; +z is its nose. `flap` 0–1 wing beat, `step` walks the legs. */
-export const Fly = ({flap = 0, step = 0}: {flap?: number; step?: number}) => {
-  const shell = useMemo(() => new THREE.MeshPhysicalMaterial({color: '#0c2230', metalness: 0.75, roughness: 0.25, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 420]}), []);
-  const leg = useMemo(() => new THREE.MeshStandardMaterial({color: '#0a0d12', roughness: 0.5}), []);
-  return (
-    <group>
-      <mesh material={shell} position={[0, 0.11, -0.13]} scale={[0.085, 0.08, 0.15]}><sphereGeometry args={[1, 28, 20]} /></mesh>
-      <mesh material={shell} position={[0, 0.13, 0.04]} scale={[0.082, 0.082, 0.095]}><sphereGeometry args={[1, 28, 20]} /></mesh>
-      <mesh material={shell} position={[0, 0.13, 0.155]} scale={[0.06, 0.056, 0.05]}><sphereGeometry args={[1, 24, 16]} /></mesh>
-      {[-1, 1].map((s) => (
-        <group key={s}>
-          <mesh position={[s * 0.042, 0.142, 0.172]} scale={[0.036, 0.045, 0.036]}>
-            <sphereGeometry args={[1, 24, 16]} />
-            <meshPhysicalMaterial color="#8c1420" roughness={0.18} clearcoat={1} emissive="#5c0a12" emissiveIntensity={0.8} />
-          </mesh>
-          <group position={[s * 0.04, 0.2, 0.02]} rotation={[0.1, s * 0.5, s * (0.15 + flap * 1.1)]}>
-            <mesh position={[s * 0.075, 0, -0.15]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.075, 0.2, 1]}>
-              <circleGeometry args={[1, 28]} />
-              <meshPhysicalMaterial color="#cfe6ff" transparent opacity={0.32} side={THREE.DoubleSide} roughness={0.15} iridescence={1} iridescenceIOR={1.4} depthWrite={false} />
-            </mesh>
-          </group>
-          {[-0.05, 0.03, 0.1].map((z, i) => {
-            const w = Math.sin(step * 6.28 + i * 2.1 + (s > 0 ? 3.1 : 0)) * 0.22;
-            return (
-              <group key={z} position={[s * 0.05, 0.1, z]} rotation={[w + (i - 1) * -0.5, 0, s * 0.95]}>
-                <mesh material={leg} position={[0, 0.045, 0]}><cylinderGeometry args={[0.007, 0.009, 0.1, 8]} /></mesh>
-                <group position={[0, 0.095, 0]} rotation={[0, 0, s * -2.1]}>
-                  <mesh material={leg} position={[0, 0.085, 0]}><cylinderGeometry args={[0.003, 0.007, 0.18, 8]} /></mesh>
-                </group>
-              </group>
-            );
-          })}
-        </group>
-      ))}
-    </group>
-  );
-};

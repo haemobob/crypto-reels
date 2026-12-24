@@ -46,7 +46,7 @@ const fallAt = (p: (typeof pokes)[number]) => T.fall + (p.hero ? 0 : 5 + p.rnd *
 /** ...after it has turned red, on the spoken "sembilan puluh sembilan". */
 export const redAt = (p: (typeof pokes)[number]) => T.wick + (p.hero ? 0 : 1 + p.rnd * 21);
 
-const glassMaterial = () =>
+export const glassMaterial = () =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -82,7 +82,7 @@ const glassMaterial = () =>
  * Lit edges, a line for every 1.000 dolar (so a climb reads as height), a glow that follows the instance colour, and
  * a fade into the dark below the glass.
  */
-const tower = (m: THREE.MeshPhysicalMaterial, {tint = 0, edge = 0, ticks = 0, to = -1, floor = 1}: {tint?: number; edge?: number; ticks?: number; to?: number; floor?: number}) => {
+export const tower = (m: THREE.MeshPhysicalMaterial, {tint = 0, edge = 0, ticks = 0, to = -1, floor = 1}: {tint?: number; edge?: number; ticks?: number; to?: number; floor?: number}) => {
   m.customProgramCacheKey = () => [tint, edge, ticks, to, floor].join();
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader
@@ -116,6 +116,7 @@ export const makeChartAssets = (font: Font, level: TextTexture, price: TextTextu
   level,
   price,
   one: text3D(font, '1', {size: 1, depth: 0.24, bevel: 0.03}),
+  buy: text3D(font, 'BELI!', {size: 1, depth: 0.32, bevel: 0.04}),
   fake: text3D(font, 'FAKE', {size: 1.5, depth: 0.55, bevel: 0.05}),
   out: text3D(font, 'OUT', {size: 1.5, depth: 0.55, bevel: 0.05}),
 });
@@ -248,6 +249,46 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
         <group position={[0, -9.4 + 9 * (1 - slam), -6.4]}>
           <mesh geometry={assets.fake} position={[0, 0.98, 0]}><meshPhysicalMaterial color="#ff3b4f" emissive="#ff1f38" emissiveIntensity={0.75} roughness={0.22} metalness={0.2} clearcoat={1} /></mesh>
           <mesh geometry={assets.out} position={[0, -0.98, 0]}><meshPhysicalMaterial color="#ffffff" emissive="#ffb8c0" emissiveIntensity={0.35} roughness={0.2} metalness={0.2} clearcoat={1} /></mesh>
+        </group>
+      )}
+    </group>
+  );
+};
+
+/**
+ * The first glimpse (hook): the same 28 Aug candle bursts through the glass, somebody shouts BELI!, and it drops
+ * straight back to its real close, taking the word with it.
+ */
+export const Glimpse = ({assets, cam}: {assets: ChartAssets; cam: [number, number, number]}) => {
+  const f = useCurrentFrame();
+  const c = data.candles[data.hit];
+  const burst = T.fomo + 5;
+  const glass = useMemo(glassMaterial, []);
+  glass.uniforms.uHero.value = f >= burst ? (f - burst) / 30 : -1;
+  glass.uniforms.uCam.value.set(...cam);
+  glass.uniforms.uDanger.value = ramp(f, T.dump, T.dump + 5) * 0.8;
+  const mats = useMemo(() => {
+    const m = (color: string, emissive: string, k: number) => tower(new THREE.MeshPhysicalMaterial({color, metalness: 0.2, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.3, emissive, emissiveIntensity: k}), {edge: 2.5, to: -2.4, floor: 0.15});
+    return {up: m('#2f8dff', '#1677FF', 1.1), red: m('#ff4055', '#ff2038', 0.9), past: m('#125ad0', '#0b45b8', 0.4)};
+  }, []);
+  const up = ramp(f, T.fomo - 4, burst + 1, ease.in);
+  const drop = ramp(f, T.dump, T.dump + 12, ease.in);
+  const price = c.o - 2200 * (1 - up) + (c.h - c.o) * up + (c.c - c.h) * drop;
+  const top = yOf(price);
+  const slam = ramp(f, T.shout - 5, T.shout, ease.in);
+  return (
+    <group>
+      <hemisphereLight args={['#7fb4ff', '#071026', 0.8]} />
+      <directionalLight position={[5, 10, 8]} intensity={2.6} color="#e6f0ff" />
+      <pointLight position={[0, 1.4, 1.6]} intensity={8 + (f >= burst ? 30 * Math.exp(-(f - burst) / 8) : 0)} distance={9} color={drop > 0 ? '#ff5263' : '#75C7FF'} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} material={glass} renderOrder={5} frustumCulled={false}><planeGeometry args={[120, 120]} /></mesh>
+      <mesh material={drop > 0 ? mats.red : mats.up} position={[0, top - 4, 0]} scale={[0.86, 8, 0.86]}><boxGeometry args={[1, 1, 1]} /></mesh>
+      {data.candles.slice(data.hit - 7, data.hit).map((k, i) => (
+        <mesh key={k.d} material={mats.past} position={[xOf(data.hit - 7 + i), (yOf(k.o) + yOf(k.c)) / 2, 0]} scale={[0.86, Math.abs(yOf(k.o) - yOf(k.c)) + 0.06, 0.86]}><boxGeometry args={[1, 1, 1]} /></mesh>
+      ))}
+      {f >= T.shout - 5 && (
+        <group position={[0, 0.5 + 2.6 * (1 - slam) - 5.5 * drop * drop, 0.62]} rotation={[-0.1 + drop * 1.1, 0.12 * (1 - slam), 0.05 - drop * 0.5]} scale={0.68}>
+          <mesh geometry={assets.buy}><meshPhysicalMaterial color="#19D69A" emissive="#12c78d" emissiveIntensity={0.9} roughness={0.22} clearcoat={1} /></mesh>
         </group>
       )}
     </group>

@@ -4,8 +4,14 @@ import {T} from './timeline';
 /** Effects for the opening, each on its picture. The music bed is written once the voice take sets the real timing. */
 export const Sound = () => (
   <>
-    <Sfx name="ese-fight-pack-whoosh-slowmo-01" at={0} volume={0.35} frames={T.impact} />
-    <Sfx name="whoosh-deep-short" at={T.impact - 14} volume={0.3} />
+    {/* the first bite */}
+    <Sfx name="jail-lock-2" at={T.bite} volume={0.8} frames={40} />
+    <Sfx name="cinematic-boom-soft" at={T.bite} volume={0.75} frames={55} />
+    <Sfx name="data-whoosh" at={T.fomo - 12} volume={0.45} />
+    <Sfx name="whoosh-and-hit-2" at={T.shout - 8} volume={0.45} frames={40} />
+    <Sfx name="digital-button" at={T.shout} volume={0.6} />
+    <Sfx name="bass-drop-descend" at={T.dump} volume={0.55} frames={24} />
+    <Sfx name="whoosh-deep-short" at={T.drop - 4} volume={0.35} />
     <Sfx name="impact-bass-echo" at={T.impact} volume={0.5} frames={95} />
     <Sfx name="ui-clicks-notification-pop" at={T.impact + 4} volume={0.45} />
     {/* whip onto the fly */}

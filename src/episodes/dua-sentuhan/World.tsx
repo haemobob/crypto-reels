@@ -9,8 +9,8 @@ import {loadFont, text3D} from '../../three/kit';
 import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
-import {Bog, dropAt, flyPose, TIP} from './Bog';
-import {Chart, makeChartAssets, xOf} from './Chart';
+import {Bog, dropAt, flyPose, Maw, TIP} from './Bog';
+import {Chart, Glimpse, makeChartAssets, xOf} from './Chart';
 import {makeTrapAssets} from './Trap';
 import {T} from './timeline';
 
@@ -18,7 +18,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (f: number, a: number, b: number, e: (t: number) => number = (t) => t) => interpolate(f, [a, b], [0, 1], {...clamp, easing: e});
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-const INSIDE = T.snap - 3; // cut inside the trap just before it shuts
+const INSIDE = T.snap - 1; // cut inside the trap just before it shuts
 const LAUNCH = T.mirror - 9; // the camera shoots up through the teeth
 export const CHART_IN = T.mirror; // and comes out under the glass of the chart
 
@@ -27,23 +27,39 @@ const FLY: V3 = [fly.x, fly.y, fly.z];
 
 const between = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
 export const shots: FlyKey[][] = [
-  // 1. Dive with the raindrop into the trap, then a slow-motion arc around the hair it hit.
+  // 0a. A mouth that bites at the lens; the camera flinches, slides round it and whips away.
   [
-    {f: 0, pos: [0.9, 3.2, 3.35], look: [0.24, 1.62, 0.1], fov: 52, roll: 0.09},
-    {f: between(0, T.impact, 0.5), pos: [1.05, 2.35, 2.3], look: [0.42, 1.42, -0.1], fov: 46, roll: 0.02},
+    {f: 0, pos: [0.5, 1.0, 6.6], look: [0.04, 1.1, 0], fov: 50, roll: 0.05},
+    {f: T.bite, pos: [0.25, 0.8, 6.0], look: [0, 1.12, 0.3], fov: 50, roll: 0.02},
+    {f: T.bite + 16, pos: [-2.3, 0.85, 4.4], look: [-0.15, 0.86, 0.35], fov: 48, roll: -0.06},
+    {f: T.turn + 2, pos: [-3.5, 0.7, 2.3], look: [-0.35, 0.62, 0.45], fov: 45, roll: 0.05},
+    // crash zoom into the bars
+    {f: T.fomo, pos: [-1.75, 0.16, 1.35], look: [-0.5, 0.1, 0.55], fov: 40, roll: 0.22},
+  ],
+  // 0b. The chart, one second: burst, BELI!, and down.
+  [
+    {f: T.fomo, pos: [1.9, 0.5, 3.2], look: [0, 0.75, 0], fov: 66, roll: -0.24},
+    {f: T.shout, pos: [0.5, 1.5, 4.3], look: [0, 0.95, 0], fov: 52, roll: 0.03},
+    {f: T.dump, pos: [0.1, 1.7, 4.5], look: [0, 0.95, 0], fov: 50, roll: 0.05},
+    {f: T.drop, pos: [-0.2, 2.6, 2.6], look: [0, -2.2, 0], fov: 64, roll: 0.3},
+  ],
+  // 1. Down with a raindrop into an open trap, then a slow-motion arc around the hair it hit.
+  [
+    {f: T.drop, pos: [1.0, 2.9, 2.5], look: [0.4, 1.5, -0.1], fov: 54, roll: 0.16},
     {f: T.impact, pos: add(TIP, [0.32, 0.4, 1.05]), look: add(TIP, [0, 0.13, 0]), fov: 40, roll: -0.05},
-    {f: T.one + 14, pos: add(TIP, [-0.5, 0.2, 1.0]), look: add(TIP, [0, 0.13, 0]), fov: 36, roll: -0.1},
-    {f: T.two - 12, pos: add(TIP, [-1.0, 0.42, 0.85]), look: add(TIP, [-0.06, 0.1, 0]), fov: 38, roll: -0.04},
+    {f: T.impact + 36, pos: add(TIP, [-0.5, 0.2, 1.0]), look: add(TIP, [0, 0.13, 0]), fov: 36, roll: -0.1},
+    {f: T.two - 14, pos: add(TIP, [-1.0, 0.42, 0.85]), look: add(TIP, [-0.06, 0.1, 0]), fov: 38, roll: -0.04},
     // whip and crash-zoom onto the fly
-    {f: T.two + 5, pos: add(FLY, [1.0, 0.8, -0.75]), look: add(FLY, [0.04, 0.12, -0.05]), fov: 44, roll: 0.2},
+    {f: T.two - 1, pos: add(FLY, [1.0, 0.8, -0.75]), look: add(FLY, [0.04, 0.12, -0.05]), fov: 44, roll: 0.2},
     {f: T.touch2 + 2, pos: add(FLY, [0.66, 0.46, -1.1]), look: add(FLY, [0.03, 0.16, -0.05]), fov: 37, roll: 0.08},
     {f: INSIDE, pos: add(FLY, [0.4, 0.34, -0.98]), look: add(FLY, [0.02, 0.17, -0.05]), fov: 35, roll: -0.03},
   ],
   // 2. Inside, looking up: the lobes close over the lens. Then up and out between the teeth.
   [
-    {f: INSIDE, pos: [0.02, 0.14, 0.42], look: [0, 1.5, -0.1], fov: 96, roll: 0, stop: true},
-    {f: LAUNCH, pos: [0.0, 0.26, 0.34], look: [0, 1.5, -0.06], fov: 90, roll: 0.22},
-    {f: CHART_IN, pos: [0, 1.95, 0.02], look: [0, 3.4, -0.2], fov: 106, roll: 0.7},
+    // rolled a quarter turn: the lobes shut from above and below, like jaws
+    {f: INSIDE, pos: [0.0, 0.1, 0.44], look: [0, 1.5, -0.1], fov: 116, roll: 1.5, stop: true},
+    {f: LAUNCH, pos: [0.0, 0.24, 0.34], look: [0, 1.5, -0.06], fov: 98, roll: 1.72},
+    {f: CHART_IN, pos: [0, 1.95, 0.02], look: [0, 3.4, -0.2], fov: 108, roll: 2.3},
   ],
   // 3. Out at the foot of the real August rally: up along the towers, through the glass, and down onto the poke.
   [
@@ -53,7 +69,7 @@ export const shots: FlyKey[][] = [
     {f: between(CHART_IN, T.poke, 0.86), pos: [xOf(24.7), -1.6, 3.6], look: [xOf(25.9), -0.5, 0], fov: 54, roll: 0.1},
     {f: T.poke, pos: [0.35, 1.6, 3.75], look: [0, 0.42, 0], fov: 47, roll: 0.05},
     {f: T.poke + 14, pos: [0.12, 1.75, 4.15], look: [0, 0.46, 0], fov: 46, roll: 0.02},
-    {f: T.data + 2, pos: [-0.3, 1.8, 4.3], look: [0, 0.5, 0], fov: 45, roll: -0.04},
+    {f: T.data + 2, pos: [-0.3, 1.8, 4.3], look: [0, 0.5, 0], fov: 45, roll: -0.04, stop: true},
     // the big pull-back: 1 becomes 220; then a swoop low over the wicks and up again as they turn red
     {f: T.count + 26, pos: [-9.5, 9.0, 20], look: [-0.5, 7.7, -2], fov: 56, roll: -0.16},
     {f: between(T.count + 26, T.wick, 0.55), pos: [0.88, 2.5, 16.5], look: [0.2, 2.0, -4], fov: 60, roll: 0.02},
@@ -70,9 +86,12 @@ export const shots: FlyKey[][] = [
 ];
 
 const kicks: Kick[] = [
+  {f: T.bite + 1, amp: 0.16, decay: 5},
+  {f: T.fomo + 5, amp: 0.05, decay: 4},
+  {f: T.shout, amp: 0.1, decay: 4},
   {f: T.impact, amp: 0.012, decay: 5},
   {f: T.touch2, amp: 0.012, decay: 4},
-  {f: T.snap + 2, amp: 0.09, decay: 5},
+  {f: T.snap + 3, amp: 0.025, decay: 5},
   {f: T.poke, amp: 0.05, decay: 5},
   {f: T.slam, amp: 0.22, decay: 5},
 ];
@@ -86,12 +105,14 @@ const cam3 = (f: number): V3 => {
 };
 
 const focusAt = (f: number): V3 => {
+  if (f < T.fomo) return f < T.bite + 6 ? [0, 0.2, 1.1] : [-0.7, 0.1, 0.8];
+  if (f < T.drop) return [0, 0.5, 0.2];
   if (f < T.impact) {
     const d = dropAt(f);
-    const t = ramp(f, 0, T.impact, ease.inOut);
+    const t = ramp(f, T.drop, T.impact, ease.inOut);
     return [d[0] + (TIP[0] - d[0]) * t, d[1] + (TIP[1] - d[1]) * t * 0.4, d[2]];
   }
-  if (f < T.two - 8) return TIP;
+  if (f < T.two - 7) return TIP;
   if (f < INSIDE) return add(FLY, [0, 0.12, 0]);
   if (f < CHART_IN) return [0, 1.2, 0];
   if (f < T.poke) return cam3(f);
@@ -112,6 +133,9 @@ const Studio = () => (
   </Environment>
 );
 
+/** How much depth is sharp around the focus point, in world units. */
+const depthAt = (f: number) => (f < T.fomo ? 2.2 : f < T.drop ? 3 : f < T.impact ? 0.9 : f < CHART_IN ? 0.55 : f < T.count ? 4 : 9);
+
 export const World = () => {
   const f = useCurrentFrame();
   const {width, height} = useVideoConfig();
@@ -129,12 +153,14 @@ export const World = () => {
     };
   }, 'dua-sentuhan');
   if (!assets) return null;
-  const bog = f < CHART_IN;
+  const maw = f < T.fomo;
+  const glimpse = !maw && f < T.drop;
+  const bog = maw || (f >= T.drop && f < CHART_IN);
   const cam = flyAt(f, shots, kicks);
   const oneIn = ramp(f, T.impact + 3, T.impact + 13, ease.out) * (1 - ramp(f, T.two - 14, T.two - 6, ease.in));
   const twoIn = ramp(f, T.touch2, T.touch2 + 7, ease.out);
-  const hits = [T.impact, T.snap + 2, T.poke, T.slam];
-  const chroma = hits.reduce((a, h) => (f >= h ? a + 0.012 * Math.exp(-(f - h) / 4) : a), 0) + ramp(f, LAUNCH, CHART_IN, ease.in) * (bog ? 0.03 : 0);
+  const hits = [T.bite + 1, T.shout, T.impact, T.snap + 3, T.poke, T.slam];
+  const chroma = hits.reduce((a, h) => (f >= h ? a + 0.012 * Math.exp(-(f - h) / 4) : a), 0) + (bog && !maw ? ramp(f, LAUNCH, CHART_IN, ease.in) * 0.03 : 0);
   // A flash carries the camera out of the trap and into the chart.
   const flash = f >= LAUNCH + 2 && f < CHART_IN + 8 ? (bog ? ramp(f, CHART_IN - 5, CHART_IN - 1, ease.in) : 1 - ramp(f, CHART_IN, CHART_IN + 6, ease.out)) : 0;
   const out = ramp(f, T.rule1 - 2, T.rule1 + 4, ease.in);
@@ -144,8 +170,8 @@ export const World = () => {
       <color attach="background" args={[bog ? '#030a18' : '#040a1a']} />
       <fog attach="fog" args={bog ? ['#04102a', 4, 17] : ['#050f2a', 12, 58]} />
       <Studio />
-      {bog ? <Bog assets={assets.trap} cam={cam.pos} /> : <Chart assets={assets.chart} cam={cam.pos} />}
-      {bog && oneIn > 0 && (
+      {maw ? <Maw assets={assets.trap} cam={cam.pos} /> : glimpse ? <Glimpse assets={assets.chart} cam={cam.pos} /> : bog ? <Bog assets={assets.trap} cam={cam.pos} /> : <Chart assets={assets.chart} cam={cam.pos} />}
+      {bog && !maw && oneIn > 0 && (
         <mesh geometry={assets.num.one} position={add(TIP, [0.02, 0.07 + 0.07 * oneIn, -0.3])} rotation={[0, 0.25 - 0.009 * (f - T.impact), 0]} scale={0.27 * oneIn}>
           <meshPhysicalMaterial color="#2997FF" emissive="#1677FF" emissiveIntensity={1.5} roughness={0.2} clearcoat={1} />
         </mesh>
@@ -155,7 +181,7 @@ export const World = () => {
           <meshPhysicalMaterial color="#19D69A" emissive="#12b07e" emissiveIntensity={1.3} roughness={0.2} clearcoat={1} />
         </mesh>
       )}
-      <FlightPost shots={shots} kicks={kicks} focus={focusAt(f)} focalLength={bog ? 0.018 : 0.03} bokeh={f >= INSIDE && bog ? 0.4 : bog ? 3.4 : 1.6} bloom={0.75} bloomThreshold={0.72} chroma={chroma} flash={[0.3, 0.66, 1, Math.max(flash, out)]} shutter={0.7} />
+      <FlightPost shots={shots} kicks={kicks} focus={focusAt(f)} sharp={depthAt(f)} bokeh={f >= INSIDE && bog ? 0.4 : bog ? 3.2 : 1.8} bloom={0.75} bloomThreshold={0.72} chroma={chroma} flash={[0.3, 0.66, 1, Math.max(flash, out)]} shutter={0.7} />
     </ThreeCanvas>
   );
 };
