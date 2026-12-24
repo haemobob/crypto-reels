@@ -46,9 +46,9 @@ export const Overlay = () => {
             <div style={sub}>kali nembus sejak 2017</div>
           </Line>
         )}
-        {f >= T.wick && f < T.fall - 6 && (
-          <Line at={T.wick - 4} out={T.fall - 6}>
-            <div style={{...big, color: '#FF5263', textShadow: block('#8f0f24', 16), transform: `scale(${1 + 0.05 * punch(T.wick + 33)})`}}>{red}</div>
+        {f >= T.wick && f < T.fall - 14 && (
+          <Line at={T.wick - 4} out={T.fall - 14}>
+            <div style={{...big, color: '#FF5263', textShadow: block('#8f0f24', 16), transform: `scale(${1 + 0.05 * punch(T.wick + 22)})`}}>{red}</div>
             <div style={sub}>balik lagi hari itu juga</div>
           </Line>
         )}

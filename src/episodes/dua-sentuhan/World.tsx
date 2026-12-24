@@ -52,16 +52,19 @@ export const shots: FlyKey[][] = [
     {f: between(CHART_IN, T.poke, 0.66), pos: [xOf(21.8), -5.2, 3.3], look: [xOf(25.2), -1.9, 0], fov: 62, roll: 0.14},
     {f: between(CHART_IN, T.poke, 0.86), pos: [xOf(24.7), -1.6, 3.6], look: [xOf(25.9), -0.5, 0], fov: 54, roll: 0.1},
     {f: T.poke, pos: [0.35, 1.6, 3.75], look: [0, 0.42, 0], fov: 47, roll: 0.05},
-    {f: T.data + 2, pos: [-0.3, 1.78, 4.15], look: [0, 0.5, 0], fov: 45, roll: -0.04},
-    // the big pull-back: 1 becomes 220
-    {f: T.count + 28, pos: [-5.2, 6.2, 21], look: [0, 5.3, -2], fov: 56, roll: -0.12},
-    {f: T.wick - 16, pos: [5.4, 4.4, 19], look: [-0.5, 3.9, -4], fov: 54, roll: 0.09},
+    {f: T.poke + 14, pos: [0.12, 1.75, 4.15], look: [0, 0.46, 0], fov: 46, roll: 0.02},
+    {f: T.data + 2, pos: [-0.3, 1.8, 4.3], look: [0, 0.5, 0], fov: 45, roll: -0.04},
+    // the big pull-back: 1 becomes 220; then a swoop low over the wicks and up again as they turn red
+    {f: T.count + 26, pos: [-9.5, 9.0, 20], look: [-0.5, 7.7, -2], fov: 56, roll: -0.16},
+    {f: between(T.count + 26, T.wick, 0.55), pos: [0.88, 2.5, 16.5], look: [0.2, 2.0, -4], fov: 60, roll: 0.02},
+    {f: T.wick - 4, pos: [7.2, 3.0, 13], look: [-1.5, 2.3, -4], fov: 58, roll: 0.16},
+    {f: T.wick + 26, pos: [3.4, 6.6, 13.5], look: [-0.5, 5.0, -3], fov: 58, roll: 0.05},
     // and a dive down through the glass, under the falling ones
-    {f: T.fall - 2, pos: [2.62, 1.5, 9.5], look: [0.4, 0.3, 0], fov: 60, roll: 0.16},
-    {f: T.fall + 14, pos: [0.88, -3.9, 5.6], look: [0, -1.4, -2.0], fov: 74, roll: -0.12},
-    {f: T.name - 6, pos: [-0.88, -7.8, 2.4], look: [0.2, -2.6, -5.0], fov: 76, roll: -0.2},
+    {f: T.fall - 2, pos: [1.0, 1.5, 9.5], look: [0.2, 0.3, 0], fov: 60, roll: 0.16},
+    {f: T.fall + 14, pos: [0.88, -3.9, 5.9], look: [0.2, -1.4, -2.0], fov: 74, roll: -0.12},
+    {f: T.name - 6, pos: [0.5, -7.8, 2.4], look: [0.2, -2.6, -5.0], fov: 76, roll: -0.2},
     {f: T.slam, pos: [0, -9.3, 2.2], look: [0, -9.35, -6], fov: 58, roll: 0},
-    {f: T.slam + 16, pos: [-0.05, -9.7, 0.6], look: [-0.6, -9.9, -6], fov: 54, roll: 0.03},
+    {f: T.slam + 19, pos: [0, -9.4, 1.5], look: [-0.1, -9.45, -6], fov: 56, roll: 0.03},
     {f: T.rule1 + 3, pos: [-1.52, -10.38, -7.2], look: [-1.52, -10.38, -14], fov: 62, roll: 0.2},
   ],
 ];
@@ -143,12 +146,12 @@ export const World = () => {
       <Studio />
       {bog ? <Bog assets={assets.trap} cam={cam.pos} /> : <Chart assets={assets.chart} cam={cam.pos} />}
       {bog && oneIn > 0 && (
-        <mesh geometry={assets.num.one} position={add(TIP, [0.02, 0.07 + 0.07 * oneIn, -0.3])} rotation={[0, 0.25 - 0.009 * (f - T.impact), 0]} scale={0.33 * oneIn}>
+        <mesh geometry={assets.num.one} position={add(TIP, [0.02, 0.07 + 0.07 * oneIn, -0.3])} rotation={[0, 0.25 - 0.009 * (f - T.impact), 0]} scale={0.27 * oneIn}>
           <meshPhysicalMaterial color="#2997FF" emissive="#1677FF" emissiveIntensity={1.5} roughness={0.2} clearcoat={1} />
         </mesh>
       )}
       {bog && twoIn > 0 && f < INSIDE && (
-        <mesh geometry={assets.num.two} position={add(FLY, [-0.02, 0.24 + 0.05 * twoIn, 0.14])} rotation={[0, 2.66 + 0.008 * (f - T.touch2), 0]} scale={0.23 * twoIn}>
+        <mesh geometry={assets.num.two} position={add(FLY, [-0.02, 0.22 + 0.05 * twoIn, 0.14])} rotation={[0, 2.66 + 0.008 * (f - T.touch2), 0]} scale={0.18 * twoIn}>
           <meshPhysicalMaterial color="#19D69A" emissive="#12b07e" emissiveIntensity={1.3} roughness={0.2} clearcoat={1} />
         </mesh>
       )}

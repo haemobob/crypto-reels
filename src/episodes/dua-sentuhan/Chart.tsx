@@ -44,7 +44,7 @@ const popAt = (d: number) => T.count - 6 + d * 3.1;
 const fallAt = (p: (typeof pokes)[number]) => T.fall + (p.hero ? 0 : 5 + p.rnd * 34 + p.dist * 0.6);
 
 /** ...after it has turned red, on the spoken "sembilan puluh sembilan". */
-export const redAt = (p: (typeof pokes)[number]) => T.wick + (p.hero ? 0 : 2 + p.rnd * 30);
+export const redAt = (p: (typeof pokes)[number]) => T.wick + (p.hero ? 0 : 1 + p.rnd * 21);
 
 const glassMaterial = () =>
   new THREE.ShaderMaterial({
@@ -232,15 +232,15 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
       {[assets.level, assets.price].map((t, i) => {
         const h = i ? 0.3 : 0.17;
         return (
-          <mesh key={i} position={[0, 0.02, i ? 1.5 : 1.02]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 1.7, 1]} renderOrder={8}>
+          <mesh key={i} position={[0, 0.02, i ? 1.36 : 0.94]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 1.7, 1]} renderOrder={8}>
             <planeGeometry args={[h * t.aspect, h]} />
-            <meshBasicMaterial map={t.texture} transparent opacity={cam[1] > 0.1 ? ramp(f, T.poke + 8 + i * 4, T.poke + 16 + i * 4) * (1 - ramp(f, T.count - 14, T.count - 4)) : 0} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial map={t.texture} transparent opacity={cam[1] > 0.1 ? ramp(f, T.poke + 12 + i * 4, T.poke + 20 + i * 4) * (1 - ramp(f, T.count - 14, T.count - 4)) : 0} depthWrite={false} toneMapped={false} />
           </mesh>
         );
       })}
       {/* the same "1" as the raindrop's */}
       {f >= T.poke && f < T.count && (
-        <mesh geometry={assets.one} position={[0, 0.42 + 0.3 * oneIn, -0.7]} rotation={[0, 0.25 - 0.5 * ramp(f, T.poke, T.count), 0]} scale={0.95 * oneIn * (1 - ramp(f, T.count - 8, T.count, ease.in))}>
+        <mesh geometry={assets.one} position={[0, 0.42 + 0.3 * oneIn, -0.7]} rotation={[0, 0.25 - 0.5 * ramp(f, T.poke, T.count), 0]} scale={0.68 * oneIn * (1 - ramp(f, T.count - 8, T.count, ease.in))}>
           <meshPhysicalMaterial color="#2997FF" emissive="#1677FF" emissiveIntensity={1.5} roughness={0.2} clearcoat={1} />
         </mesh>
       )}
