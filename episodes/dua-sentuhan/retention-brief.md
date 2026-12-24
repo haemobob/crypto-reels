@@ -14,7 +14,7 @@ Weak: "The viewer learns about cryptocurrency." Strong: "The viewer learns how t
 ## Discovery sequence
 - **Early useful insight** (by 8–12 s): the flytrap doesn't act on one touch, because one touch might be rain (0–8 s).
 - **Visual demonstration** (the mechanism shown, not decorated): the trap's rim becomes the 20-day-high line; 220 wicks poke above it in a row, 99 fall back below (they drip off like raindrops), the real 28 Aug 2026 candle; then the closed trap reopening as price closes back below.
-- **Final takeaway** (the last content beat; answers the opening): "ini baru sentuhan pertama, atau udah tutup?"
+- **Final takeaway** (the last content beat; answers the opening): "ini sentuhan pertama, atau kedua?"
 - **Real assets the mechanism needs** (and which ones the user must supply): only the Binance daily data (have it). No photos (motion graphics first).
 
 ## Concept scorecard (1–5 each; score = sum × 4)
@@ -24,7 +24,7 @@ Rework the angle when any criterion is below 3, or Educational payoff or Credibi
 |---|---|---|---|
 | Viewer relevance | Would an Indonesian crypto investor care? | 5 | Buying breakouts is everyday behaviour |
 | Educational payoff | Does the viewer leave with a useful insight? | 4 | Two usable rules with their honest limits |
-| Retention structure | Is there a clear reason to watch each section? | 4 | Fable → how often → rule 1 → "belum tentu mangsa" → rule 2 → question |
+| Retention structure | Is there a clear reason to watch each section? | 4 | Fable (6.5 s) → how often → rule 1 (with the 07.00 WIB close) → "Udah aman? Belum." → rule 2 → its price → question |
 | Credibility | Are facts and examples accurate and properly framed? | 5 | Our own reproducible data test; biology from papers; limits stated |
 | Visual explanation | Do the graphics clarify how something works? | 5 | The rim = the level, the touch = the wick, the snap = the close, the reopening = the exit |
 
@@ -40,4 +40,4 @@ Concept score: (5+4+4+5+5) × 4 = **92/100**
 - **Misconception** (what the viewer might wrongly believe now): that waiting for the close makes you right more often. It doesn't (43% lower a week later either way); it skips the raindrops. The script says "filter", not "win".
 - **Share trigger** (who a viewer would send this to, and why it is useful to them): the friend who buys every green breakout candle.
 - **Emotional shape** (concern / curiosity / surprise / relief / clarity; no fabricated fear): curiosity → surprise (99 of 220) → clarity (two rules).
-- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why: ~50–56 s (128 words). User direction 23 Dec 2026: storytelling then edu, faster, the story section not dragged: the fable is 3 lines (~8 s, vs ~20 s in earlier analogy Reels) and the concept is named by ~14 s.
+- **Chosen length** (the shortest runtime that keeps the mechanism and payoff; most single-idea Reels 35–60 s, 60–90+ s only when earned or requested) and why: ~45 s (106 words, draft 2). User direction 23–24 Dec 2026: storytelling then edu, but the story must not drag, every line has to be useful, delivered with energy, and the pictures immersive with a moving camera. The fable is 3 lines and ends at ~6.5 s (vs ~20 s in earlier analogy Reels), the mirror to the viewer comes at ~7.5 s and the concept is named at ~19 s.

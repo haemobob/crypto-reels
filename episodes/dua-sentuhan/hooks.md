@@ -18,7 +18,10 @@ Three hook checks first (retention rules, "The three hook checks"): a ✗ on any
 | 4 | Simulation | 2 A → B without C: waits for *how a plant does it* | "*Venus flytrap* nangkep lalat tanpa mata, tanpa otak. Cuma ngitung sampai dua." | "TANPA OTAK, TAPI NGITUNG" | ✓ | ✓ mind-blow | ✗ the turn ("cuma ngitung") lands at ~5–6 s | 1 | 5 | 3 | 4 | 5 | 18 | Lovely line but 2 s longer and further from Bitcoin |
 | 5 | Problem | 3 belief → contradiction: waits for *the second touch* | "*Harga Bitcoin nembus.* Lo beli. Besoknya balik ke bawah. Venus flytrap nggak bakal ketipu." | "BELI PAS NEMBUS?" over a poke and fall | ✓ | ✓ pain | ✓ "flytrap nggak bakal ketipu" | 5 | 3 | 3 | 3 | 4 | 18 | Most personal, but the story then has to be told after the turn, which drags the start (what the user asked to avoid) |
 
-**Selected hook:** #1, with #5's personal line as the mirror at 10 s ("Di Bitcoin, banyak yang beli di sentuhan pertama.").
+| 6 (draft 2) | Contradiction | 3 belief → contradiction: waits for *what the second touch does* (paid at ~6.5 s) | "*Venus flytrap* nggak nutup di *sentuhan pertama*. Bisa aja itu cuma *tetes hujan*. Sentuhan kedua? *Hap*!" | "Bitcoin nembus? Jangan hap dulu." over the open trap and a falling drop | ✓ "Venus flytrap" | ✓ it doesn't close | ✓ "cuma tetes hujan" (3–5 s) | 3 | 5 | 4 | 4 | 5 | 21 | #1 cut to its bones after the user's note (24 Dec 2026: don't drag the story, high energy): the whole fable is 3 lines and ends on a snap at ~6.5 s; the headline already names the Bitcoin stake |
+
+**Selected hook (24 Dec 2026): #6.** Draft 1 selected #1; the reasons below still apply.
+**Draft 1's selected hook:** #1, with #5's personal line as the mirror at 10 s ("Di Bitcoin, banyak yang beli di sentuhan pertama.").
 **Why it wins for this audience:** the user asked for storytelling first, but fast. #1 tells the whole fable in three lines (story over by ~8 s) and the picture (a raindrop on a hair, no snap) reads with the sound off.
 **Alternative for broader audiences:** #4 ("tanpa mata, tanpa otak").
 **Alternative for financially literate viewers:** #2 (99 of 220, result first).

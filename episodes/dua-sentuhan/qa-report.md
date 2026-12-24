@@ -7,16 +7,16 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice generation; draft 23 Dec 2026, times estimated at ~2,2 words/s)
-- [x] 1. Hook: "Venus flytrap nggak langsung nutup pas disentuh. Dia ngitung." (0–4 s); the stake arrives at 10 s: "Di Bitcoin, banyak yang beli di sentuhan pertama."
-- [x] 2. Evidence: the raindrop on one hair, nothing happens, counter "1" (0–4 s); "Dua, dalam tiga puluh detik" (7 s), sourced biology.
-- [x] 3. First payoff: why it waits (one touch could be rain) and that two close it (4–10 s); the mirror at 10 s; "fakeout" named at ~14 s.
-- [x] 4. Reason to continue: how often is a poke just rain? (99 of 220, 18–31 s) → what's the second touch? (the close, 31 s) → "Tapi itu pun belum tentu mangsa" (35 s, re-hook) → 4 in 10 → rule 2 (42 s) → its cost and benefit (46 s).
-- [x] 5. Concrete nouns: sentuhan, tetes hujan, nutup, mangsa, buka lagi; "harga tertinggi dua puluh hari" and "candle harian tutup" are shown as a line and a candle; "fakeout" is defined by the picture.
-- [x] 6. Cut test: cut "Soalnya salah nutup itu mahal" (the cost is shown, not said), the 28 Aug example (on screen only), the 30-day result; 147 → 128 words.
-- [x] 7. Promise/payoff: the opening's count (one touch vs two) returns as the question "ini baru sentuhan pertama, atau udah tutup?"
-- [x] 8. Truth test: "hampir separuh" = 45,0%; "empat dari sepuluh" = 42%; "rugi terburuk tinggal kira-kira setengahnya" = −24,0% → −12,7%, with its cost said ("rugi kecil lebih sering"); the script never says the close wins more often (it doesn't); "banyak yang beli" is framing, not a statistic; the 30 s rule is the accepted one (S1 notes exceptions).
-- [x] 9. Silent test (planned; verified at Gate 2 stills): "SATU SENTUHAN: DIAM" over the raindrop; the wicks counter 99/220 with the dripping wicks; "−24% → −12,7%" with "rugi kecil lebih sering" built in.
+### Script audit (before voice generation; draft 2, 24 Dec 2026, 106 words, times ESTIMATED at 45 s)
+- [x] 1. Hook: "Venus flytrap nggak nutup di sentuhan pertama." with the headline "Bitcoin nembus? Jangan hap dulu." from frame 0.
+- [x] 2. Evidence: the drop lands on a hair and the trap stays open (1.8 s); the real August 2026 candles from 7.5 s.
+- [x] 3. First payoff: "Bisa aja itu cuma tetes hujan. Sentuhan kedua? Hap!" (3–6.5 s): why it waits, and what it waits for.
+- [x] 4. Reason to continue: "lo beli Bitcoin di sentuhan ke berapa?" (7.5 s) → 220 (10.5 s) → 99 back the same day (15 s) → named fakeout (19 s) → the second touch is the 07.00 close (20.5 s) → "Udah aman? Belum." (25.5 s, re-hook, paid in 2 s) → exit rule (30.5–36 s) → its price (36 s) → question (40.5 s).
+- [x] 5. Concrete nouns: tetes hujan, sentuhan, buka lagi; the 20-day high is a sheet of glass, a poke is a wick through it.
+- [x] 6. Cut test: 128 → 106 words. Cut: "Dia ngitung", the 30-second detail, "banyak yang beli di sentuhan pertama" (now a question to the viewer), "belum tentu mangsa". Added one useful fact: the daily candle closes at 07.00 WIB.
+- [x] 7. Promise/payoff: the first touch / second touch of line 1 is the closing question.
+- [x] 8. Truth test: 220 and 99 counted from Binance daily data (Oct 2017 – Sep 2026); "empat dari sepuluh" = 51 of 121 (42%); "kira-kira setengah" = −24,0% → −12,7%, with its cost said first ("rugi kecil lebih sering"); the script never says waiting for the close wins more often (it doesn't: 43% lower a week later either way).
+- [x] 9. Silent test (checked on stills of the 3D opening): headline, drop on a hair with a "1", fly on a hair with a "2", the snap, the poke through "$81.273", 220 → 99 in red.
 - [x] 10. Share reason: the friend who buys every breakout candle.
 
 ### Viewer-value gate (directive §10, before animation)

@@ -1,0 +1,31 @@
+import {Sfx} from '../../components/Sfx';
+import {T} from './timeline';
+
+/** Effects for the opening, each on its picture. The music bed is written once the voice take sets the real timing. */
+export const Sound = () => (
+  <>
+    <Sfx name="ese-fight-pack-whoosh-slowmo-01" at={0} volume={0.35} frames={T.impact} />
+    <Sfx name="whoosh-deep-short" at={T.impact - 14} volume={0.3} />
+    <Sfx name="impact-bass-echo" at={T.impact} volume={0.5} frames={95} />
+    <Sfx name="ui-clicks-notification-pop" at={T.impact + 4} volume={0.45} />
+    {/* whip onto the fly */}
+    <Sfx name="data-whoosh" at={T.two - 13} volume={0.45} />
+    <Sfx name="ui-clicks-notification-pop" at={T.touch2 + 1} volume={0.55} />
+    {/* the snap */}
+    <Sfx name="jail-lock-2" at={T.snap + 1} volume={0.75} />
+    <Sfx name="cinematic-boom-soft" at={T.snap + 1} volume={0.65} frames={60} />
+    <Sfx name="metalic-riser" at={T.mirror - 24} volume={0.3} frames={26} />
+    <Sfx name="deep-whoosh" at={T.mirror - 3} volume={0.55} />
+    {/* through the glass */}
+    <Sfx name="whoosh-and-hit-2" at={T.poke - 10} volume={0.5} />
+    <Sfx name="ui-clicks-notification-pop" at={T.poke + 5} volume={0.45} />
+    <Sfx name="whoosh-deep-light" at={T.count - 12} volume={0.5} />
+    <Sfx name="ui-glitchy-counter" at={T.count - 2} volume={0.3} />
+    <Sfx name="ui-glitchy-counter" at={T.wick + 2} volume={0.35} />
+    <Sfx name="data-whoosh" at={T.fall - 22} volume={0.4} />
+    <Sfx name="bass-drop-descend" at={T.fall} volume={0.6} />
+    <Sfx name="deep-whoosh" at={T.name - 8} volume={0.4} />
+    <Sfx name="cinematic-boom-long" at={T.slam} volume={0.75} frames={70} />
+    <Sfx name="whoosh-deep-short" at={T.rule1 - 12} volume={0.5} />
+  </>
+);

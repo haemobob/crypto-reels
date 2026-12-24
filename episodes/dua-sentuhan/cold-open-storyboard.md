@@ -4,20 +4,21 @@ Build and review this as its own mini-story before animating the rest (retention
 
 | Time | Job | Narration (exact) | Main visual + headline | Evidence on screen (source, date, qualifier) | Audio |
 |---|---|---|---|---|---|
-| 0–4 s | Interrupt | "Venus flytrap nggak langsung nutup pas disentuh. Dia ngitung." | The drawn flytrap at dawn in a bog, open; a fly walks the rim; a raindrop hits one trigger hair, the hair bends, nothing happens. Headline "SATU SENTUHAN: DIAM" rising; a counter "1" on the hair | none needed (biology, sourced in sources.md) | rain tick, a small pop on "1" |
-| 4–7 s | Substantiate | "Satu sentuhan: bisa aja tetes hujan. Dua, dalam tiga puluh detik:" | The fly brushes a second hair; counter "2"; a 30 s arc closes around the two hairs | "2 sentuhan ≤ 30 detik" built into the arc | tick |
-| 7–8 s | First answer | "baru nutup." | SNAP: the lobes shut (hero motion), the counter flips to the closed trap | | snap hit |
-| 8–12 s | Next question | "Di Bitcoin, banyak yang beli di sentuhan pertama. Padahal…" | The closed trap's rim morphs in place into a 20-day-high line on a navy chart; a candle's wick pokes above it like the raindrop; a person icon taps BUY | Binance BTC/USDT daily (built into the chart) | whoosh on the morph |
+| 0–2.9 s | Interrupt | "Venus flytrap nggak nutup di sentuhan pertama." | Night bog in real 3D. The camera dives with one raindrop into the open trap; it lands on a trigger hair, the hair bends, the splash hangs in slow motion, a solid "1" stands up. The trap stays open. Headline from frame 0: "Bitcoin nembus? Jangan hap dulu." | none needed (biology, sources.md) | slow whoosh → bass impact, pop on the 1 |
+| 2.9–5.4 s | Substantiate | "Bisa aja itu cuma tetes hujan." | The camera arcs around the hair in slow motion between the hanging drops | | tail of the impact |
+| 5.4–7.4 s | First answer | "Sentuhan kedua? Hap!" | Whip to a fly walking up to a second hair, face to the lens; "2"; cut inside the trap as the lobes slam shut over the lens; the camera shoots out between the teeth | | whoosh, pop, lock + boom, riser |
+| 7.4–10.4 s | Next question | "Nah, lo beli Bitcoin di sentuhan ke berapa?" | Out at the foot of the real August 2026 rally: up along the candles (a line for every 1.000 dolar) and through the glass at the 20-day high; the 28 Aug candle pokes through with the same ripple and the same "1" | Binance BTC/USDT daily; "Tertinggi 20 hari, $81.273" painted on the glass | whoosh and hit |
+| 10.4–14.9 s | Proof | "Bitcoin udah dua ratus dua puluh kali nembus harga tertinggi dua puluh harinya." | Pull back: the one poke becomes all 220 real pokes, one column each | "220 kali nembus sejak 2017" | counter |
 
 ## What the viewer knows / still wants to know
 | Second | Knows | Open question |
 |---|---|---|
-| 0 | A flytrap; a raindrop hits it; it doesn't close | Why not? |
-| 1 | It's counting ("Dia ngitung") | Counting what? |
-| 3 | One touch could be rain | So what makes it close? |
-| 5 | Two touches within 30 s | — |
-| 8 | It snaps on the second touch: it filters false alarms | What has this to do with me? |
-| 12 | Bitcoin buyers often buy the first touch | How often is the first touch just rain? (paid 14–28 s: 99 of 220) |
+| 0 | A Bitcoin breakout, a flytrap, a drop about to land | What has a plant to do with Bitcoin? |
+| 1 | It won't close on the first touch | Why not? |
+| 3 | The drop touched a hair and nothing happened | What does make it close? |
+| 5 | One touch could be rain | The second touch? |
+| 8 | The second touch snaps it; now it asks me | Which touch do I buy at? |
+| 12 | Bitcoin has poked above its 20-day high 220 times | How many were just rain? (paid at ~15–19 s: 99) |
 
 Reject the cold open if it gives zero educational value by 8 s, or if it re-introduces the topic ("second intro") at 8–15 s.
 
