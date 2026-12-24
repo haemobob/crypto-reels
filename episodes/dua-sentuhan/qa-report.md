@@ -7,16 +7,16 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice generation; draft 3, 24 Dec 2026, 112 words, times ESTIMATED at 47 s)
-- [x] 1. Hook: "Tanaman ini nggak punya otak. Tapi lebih sabar dari trader Bitcoin." (0–4 s), with the headline "Nggak punya otak. Lebih sabar dari trader Bitcoin." from frame 0.
-- [x] 2. Evidence: the trap bites (0.3 s); the real 28 Aug 2026 poke that drops back the same day (2.7–4.2 s).
-- [x] 3. First payoff: "Disentuh sekali? Diem. Siapa tau hujan. Dua kali? Hap!" (4.4–9 s): why it waits, and what it waits for.
-- [x] 4. Reason to continue: "Lo? Bitcoin nembus dikit, langsung beli." (9.3 s) → 99 of 220 came back the same day (12–19 s) → named fakeout (20 s) → the second touch is the 07.00 close (21.7 s) → "Udah aman? Belum." (26.7 s, re-hook, paid in 2 s) → exit rule (31.4–37 s) → its price (37 s) → question (41 s).
-- [x] 5. Concrete nouns: otak, hujan, sentuh, buka lagi; the 20-day high is a sheet of glass, a poke is a wick through it.
-- [x] 6. Cut test: every line answers the one before it; draft 2's "Bisa aja itu cuma" → "Siapa tau".
-- [x] 7. Promise/payoff: "Masa kalah sama tanaman." answers the first line, after the check that lets the viewer win: "sentuhan pertama, atau kedua?"
-- [x] 8. Truth test: no brain (S6); "lebih sabar" and "langsung beli" are banter about traders, not statistics; 220 and 99 counted from Binance daily data (Oct 2017 – Sep 2026); "empat dari sepuluh" = 51 of 121 (42%); "kira-kira setengah" = −24,0% → −12,7%, with its cost said first; the script never says waiting for the close wins more often (it doesn't: 43% lower a week later either way).
-- [x] 9. Silent test (checked on stills of the 3D opening): headline over the bite, "BELI!" dropping with the candle, "1" and "2", the poke through "$81.273", 220 → 99 in red.
+### Script audit (before voice generation; draft 4, 24 Dec 2026, 121 words, times ESTIMATED at 51 s)
+- [x] 1. Hook: "Lempar Bitcoin ke mulut tanaman ini... nggak digigit." (0–3.4 s), with the headline "Bitcoin ini bakal digigit?" from frame 0.
+- [x] 2. Evidence: the touch that does nothing (~1 s) and the one that does (~4.5 s); the real 28 Aug 2026 poke that drops back the same day (5.8–8.4 s).
+- [x] 3. First payoff: "Lempar lagi? Hap!" (3.5–5.3 s); the reason follows: "sekali, bisa aja cuma hujan. Dua kali, baru mangsa." (8.6–13.2 s).
+- [x] 4. Reason to continue: "...itu lo" (7.7 s) → why one touch isn't enough (8.6 s) → "Bitcoin juga." (13.4 s) → 99 of 220 came back the same day (16.6–24 s) → named fakeout (24 s) → the second touch is the 07.00 close (25.8 s) → "Udah aman? Belum." (30.8 s, re-hook, paid in 2 s) → exit rule (35.5–41 s) → its price (41 s) → question (45.3 s).
+- [x] 5. Concrete nouns: lempar, mulut, digigit, hujan, mangsa; the 20-day high is a sheet of glass, a poke is a candle through it.
+- [x] 6. Cut test: every line answers the one before it. Watch: draft 4 is ~4 s longer than draft 3 by estimate; if the take runs over 50 s, cut "Nembus sekali, belum tentu naik."
+- [x] 7. Promise/payoff: the hook's two throws come back as the check: "sentuhan pertama, atau kedua? Masa kalah sama tanaman."
+- [x] 8. Truth test: the coin is a cartoon of the plant's real rule (two touches within about 30 s, S1; S1 also reports exceptions, such as one very slow bend); "itu lo" is banter, not a statistic; 220 and 99 counted from Binance daily data (Oct 2017 – Sep 2026); "empat dari sepuluh" = 51 of 121 (42%); "kira-kira setengah" = −24,0% → −12,7%, with its cost said first; the script never says waiting for the close wins more often (it doesn't: 43% lower a week later either way).
+- [x] 9. Silent test (checked on stills of the 3D opening): coin in, let go, thrown again, caught; "BELI!" dropping with the candle; "1" and "2"; the poke through "$81.273"; 220 → 99 in red.
 - [x] 10. Share reason: the trader friend who buys every breakout candle.
 
 ### Viewer-value gate (directive §10, before animation)

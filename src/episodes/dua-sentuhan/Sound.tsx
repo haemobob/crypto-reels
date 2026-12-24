@@ -4,7 +4,13 @@ import {T} from './timeline';
 /** Effects for the opening, each on its picture. The music bed is written once the voice take sets the real timing. */
 export const Sound = () => (
   <>
-    {/* the first bite */}
+    {/* one touch: a ping, and then nothing */}
+    <Sfx name="whoosh-deep-short" at={0} volume={0.5} />
+    <Sfx name="ui-clicks-notification-pop" at={T.touch} volume={0.65} />
+    <Sfx name="impact-bass-echo" at={T.touch} volume={0.45} frames={45} />
+    <Sfx name="digital-bounce" at={T.nope} volume={0.5} frames={24} />
+    {/* two: the bite */}
+    <Sfx name="data-whoosh" at={T.lob} volume={0.55} />
     <Sfx name="jail-lock-2" at={T.bite} volume={0.8} frames={40} />
     <Sfx name="cinematic-boom-soft" at={T.bite} volume={0.75} frames={55} />
     <Sfx name="data-whoosh" at={T.fomo - 12} volume={0.45} />
@@ -20,8 +26,8 @@ export const Sound = () => (
     {/* the snap */}
     <Sfx name="jail-lock-2" at={T.snap + 1} volume={0.75} />
     <Sfx name="cinematic-boom-soft" at={T.snap + 1} volume={0.65} frames={60} />
-    <Sfx name="metalic-riser" at={T.mirror - 24} volume={0.3} frames={26} />
-    <Sfx name="deep-whoosh" at={T.mirror - 3} volume={0.55} />
+    <Sfx name="metalic-riser" at={T.chart - 24} volume={0.3} frames={26} />
+    <Sfx name="deep-whoosh" at={T.chart - 3} volume={0.55} />
     {/* through the glass */}
     <Sfx name="whoosh-and-hit-2" at={T.poke - 10} volume={0.5} />
     <Sfx name="ui-clicks-notification-pop" at={T.poke + 5} volume={0.45} />

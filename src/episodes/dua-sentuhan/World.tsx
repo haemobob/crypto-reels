@@ -5,11 +5,11 @@ import * as THREE from 'three';
 import {fontsReady, textTexture, useAssets3D} from '../../three/assets';
 import type {V3} from '../../three/camera';
 import {FlightPost, FlyCamera, flyAt, type FlyKey, type Kick} from '../../three/flight';
-import {loadFont, text3D} from '../../three/kit';
+import {loadFont, svgShapes, text3D} from '../../three/kit';
 import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
-import {Bog, dropAt, flyPose, Maw, TIP} from './Bog';
+import {Bog, COIN_TIP, dropAt, flyPose, Maw, TIP} from './Bog';
 import {Chart, Glimpse, makeChartAssets, xOf} from './Chart';
 import {makeTrapAssets} from './Trap';
 import {T} from './timeline';
@@ -18,29 +18,32 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (f: number, a: number, b: number, e: (t: number) => number = (t) => t) => interpolate(f, [a, b], [0, 1], {...clamp, easing: e});
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-const INSIDE = T.snap - 1; // cut inside the trap just before it shuts
-const LAUNCH = T.mirror - 9; // the camera shoots up through the teeth
-export const CHART_IN = T.mirror; // and comes out under the glass of the chart
+const INSIDE = T.snap + 1; // cut inside the trap with the jaws already on their way
+const LAUNCH = T.chart - 9; // the camera shoots up through the teeth
+export const CHART_IN = T.chart; // and comes out under the glass of the chart
 
 const fly = flyPose(T.touch2).pos;
 const FLY: V3 = [fly.x, fly.y, fly.z];
 
 const between = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
 export const shots: FlyKey[][] = [
-  // 0a. A mouth that bites at the lens; the camera flinches, slides round it and whips away.
+  // 0a. Side-on, so the throw, the touch and the return can all be seen. The camera rides with the coin.
   [
-    {f: 0, pos: [0.5, 1.0, 6.6], look: [0.04, 1.1, 0], fov: 50, roll: 0.05},
-    {f: T.bite, pos: [0.25, 0.8, 6.0], look: [0, 1.12, 0.3], fov: 50, roll: 0.02},
-    {f: T.bite + 16, pos: [-2.3, 0.85, 4.4], look: [-0.15, 0.86, 0.35], fov: 48, roll: -0.06},
-    {f: T.turn + 2, pos: [-3.5, 0.7, 2.3], look: [-0.35, 0.62, 0.45], fov: 45, roll: 0.05},
-    // crash zoom into the bars
-    {f: T.fomo, pos: [-1.75, 0.16, 1.35], look: [-0.5, 0.1, 0.55], fov: 40, roll: 0.22},
+    {f: 0, pos: [4.85, 1.0, 5.75], look: [0.25, 1.05, 1.4], fov: 50, roll: 0.05},
+    {f: T.touch, pos: [4.5, 0.8, 5.2], look: [0.1, 1.0, 1.0], fov: 50, roll: -0.03},
+    {f: T.touch + 24, pos: [4.2, 0.6, 4.9], look: [0.1, 0.95, 1.0], fov: 50, roll: -0.06},
+    {f: T.nope - 2, pos: [3.6, 0.15, 4.0], look: [0.15, 0.62, 1.0], fov: 50, roll: -0.12},
+    {f: T.lob - 4, pos: [5.0, 0.9, 6.3], look: [0.55, 0.7, 2.05], fov: 53, roll: 0.06},
+    {f: T.bite - 10, pos: [4.9, 0.7, 5.9], look: [0.5, 0.55, 1.9], fov: 52, roll: 0.03},
+    {f: T.bite + 4, pos: [3.7, 0.45, 4.4], look: [0.15, 0.25, 1.0], fov: 50, roll: -0.05},
+    {f: T.fomo, pos: [1.9, 0.25, 2.9], look: [0.45, 0.02, 1.0], fov: 42, roll: -0.14},
   ],
-  // 0b. The chart, one second: burst, BELI!, and down.
+  // 0b. The chart: up from below the glass, through it, BELI!, and down.
   [
-    {f: T.fomo, pos: [1.9, 0.5, 3.2], look: [0, 0.75, 0], fov: 66, roll: -0.24},
-    {f: T.shout, pos: [0.5, 1.5, 4.3], look: [0, 0.95, 0], fov: 52, roll: 0.03},
-    {f: T.dump, pos: [0.1, 1.7, 4.5], look: [0, 0.95, 0], fov: 50, roll: 0.05},
+    {f: T.fomo, pos: [2.0, -1.7, 3.6], look: [0, -1.0, 0], fov: 66, roll: -0.3},
+    {f: T.burst + 3, pos: [1.2, 1.2, 4.0], look: [0, 0.85, 0], fov: 56, roll: 0.06},
+    {f: T.shout, pos: [0.3, 1.5, 4.5], look: [0, 0.98, 0], fov: 52, roll: 0.02},
+    {f: T.dump, pos: [-1.3, 1.35, 4.5], look: [0.05, 0.98, 0], fov: 50, roll: -0.06},
     {f: T.drop, pos: [-0.2, 2.6, 2.6], look: [0, -2.2, 0], fov: 64, roll: 0.3},
   ],
   // 1. Down with a raindrop into an open trap, then a slow-motion arc around the hair it hit.
@@ -69,7 +72,7 @@ export const shots: FlyKey[][] = [
     {f: between(CHART_IN, T.poke, 0.86), pos: [xOf(24.7), -1.6, 3.6], look: [xOf(25.9), -0.5, 0], fov: 54, roll: 0.1},
     {f: T.poke, pos: [0.35, 1.6, 3.75], look: [0, 0.42, 0], fov: 47, roll: 0.05},
     {f: T.poke + 14, pos: [0.12, 1.75, 4.15], look: [0, 0.46, 0], fov: 46, roll: 0.02},
-    {f: T.data + 2, pos: [-0.3, 1.8, 4.3], look: [0, 0.5, 0], fov: 45, roll: -0.04, stop: true},
+    {f: T.data + 2, pos: [-0.7, 1.5, 4.4], look: [0.12, 0.5, 0], fov: 45, roll: -0.04, stop: true},
     // the big pull-back: 1 becomes 220; then a swoop low over the wicks and up again as they turn red
     {f: T.count + 26, pos: [-9.5, 9.0, 20], look: [-0.5, 7.7, -2], fov: 56, roll: -0.16},
     {f: between(T.count + 26, T.wick, 0.55), pos: [0.88, 2.5, 16.5], look: [0.2, 2.0, -4], fov: 60, roll: 0.02},
@@ -86,8 +89,9 @@ export const shots: FlyKey[][] = [
 ];
 
 const kicks: Kick[] = [
+  {f: T.touch, amp: 0.03, decay: 4},
   {f: T.bite + 1, amp: 0.16, decay: 5},
-  {f: T.fomo + 5, amp: 0.05, decay: 4},
+  {f: T.burst, amp: 0.06, decay: 4},
   {f: T.shout, amp: 0.1, decay: 4},
   {f: T.impact, amp: 0.012, decay: 5},
   {f: T.touch2, amp: 0.012, decay: 4},
@@ -105,7 +109,7 @@ const cam3 = (f: number): V3 => {
 };
 
 const focusAt = (f: number): V3 => {
-  if (f < T.fomo) return f < T.bite + 6 ? [0, 0.2, 1.1] : [-0.7, 0.1, 0.8];
+  if (f < T.fomo) return f < T.bite + 6 ? [COIN_TIP.x + 0.3, COIN_TIP.y + 0.3, COIN_TIP.z + 0.3] : [0.5, 0, 1.2];
   if (f < T.drop) return [0, 0.5, 0.2];
   if (f < T.impact) {
     const d = dropAt(f);
@@ -144,6 +148,7 @@ export const World = () => {
     const font = await loadFont(staticFile('fonts/typeface/InterTight-800.json'));
     return {
       trap: makeTrapAssets(),
+      symbol: await svgShapes(staticFile('episodes/dua-sentuhan/bitcoin-symbol.svg'), '#FFF'),
       num: {one: text3D(font, '1', {size: 1, depth: 0.22, bevel: 0.03}), two: text3D(font, '2', {size: 1, depth: 0.22, bevel: 0.03})},
       chart: makeChartAssets(
         font,
@@ -159,7 +164,7 @@ export const World = () => {
   const cam = flyAt(f, shots, kicks);
   const oneIn = ramp(f, T.impact + 3, T.impact + 13, ease.out) * (1 - ramp(f, T.two - 14, T.two - 6, ease.in));
   const twoIn = ramp(f, T.touch2, T.touch2 + 7, ease.out);
-  const hits = [T.bite + 1, T.shout, T.impact, T.snap + 3, T.poke, T.slam];
+  const hits = [T.touch, T.bite + 1, T.shout, T.impact, T.snap + 3, T.poke, T.slam];
   const chroma = hits.reduce((a, h) => (f >= h ? a + 0.012 * Math.exp(-(f - h) / 4) : a), 0) + (bog && !maw ? ramp(f, LAUNCH, CHART_IN, ease.in) * 0.03 : 0);
   // A flash carries the camera out of the trap and into the chart.
   const flash = f >= LAUNCH + 2 && f < CHART_IN + 8 ? (bog ? ramp(f, CHART_IN - 5, CHART_IN - 1, ease.in) : 1 - ramp(f, CHART_IN, CHART_IN + 6, ease.out)) : 0;
@@ -170,7 +175,7 @@ export const World = () => {
       <color attach="background" args={[bog ? '#030a18' : '#040a1a']} />
       <fog attach="fog" args={bog ? ['#04102a', 4, 17] : ['#050f2a', 12, 58]} />
       <Studio />
-      {maw ? <Maw assets={assets.trap} cam={cam.pos} /> : glimpse ? <Glimpse assets={assets.chart} cam={cam.pos} /> : bog ? <Bog assets={assets.trap} cam={cam.pos} /> : <Chart assets={assets.chart} cam={cam.pos} />}
+      {maw ? <Maw assets={assets.trap} symbol={assets.symbol} cam={cam.pos} /> : glimpse ? <Glimpse assets={assets.chart} cam={cam.pos} /> : bog ? <Bog assets={assets.trap} cam={cam.pos} /> : <Chart assets={assets.chart} cam={cam.pos} />}
       {bog && !maw && oneIn > 0 && (
         <mesh geometry={assets.num.one} position={add(TIP, [0.02, 0.07 + 0.07 * oneIn, -0.3])} rotation={[0, 0.25 - 0.009 * (f - T.impact), 0]} scale={0.27 * oneIn}>
           <meshPhysicalMaterial color="#2997FF" emissive="#1677FF" emissiveIntensity={1.5} roughness={0.2} clearcoat={1} />

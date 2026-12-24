@@ -126,7 +126,9 @@ export const HERO_POKE = yOf(data.candles[data.hit].h);
 /** The hero's price during the day: opens, climbs to the glass, pokes through, then falls to its real close. */
 export const heroPrice = (f: number) => {
   const c = data.candles[data.hit];
-  if (f < T.fall) return c.o + (c.h - c.o) * ramp(f, T.poke - 26, T.poke, ease.in);
+  // Once through, it shivers on the glass: nobody knows yet which way it goes.
+  const shiver = 70 * ramp(f, T.doubt, T.doubt + 8) * (1 - ramp(f, T.count - 8, T.count)) * Math.sin((f - T.doubt) * 0.75);
+  if (f < T.fall) return c.o + (c.h - c.o) * ramp(f, T.poke - 26, T.poke, ease.in) - Math.abs(shiver) * 2;
   return c.h + (c.c - c.h) * ramp(f, T.fall, T.fall + 14, ease.in);
 };
 
@@ -209,7 +211,7 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
             if (i > data.hit) return null;
             const hero = i === data.hit;
             // Each tower shoots up just before the camera reaches it.
-            const g = hero ? 1 : ramp(f, T.mirror - 34 + i * 2.1, T.mirror - 22 + i * 2.1, ease.out);
+            const g = hero ? 1 : ramp(f, T.chart - 34 + i * 2.1, T.chart - 22 + i * 2.1, ease.out);
             if (g <= 0) return null;
             const close = hero ? heroPrice(f) : k.c;
             const y0 = yOf(Math.min(k.o, close));
@@ -262,7 +264,7 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
 export const Glimpse = ({assets, cam}: {assets: ChartAssets; cam: [number, number, number]}) => {
   const f = useCurrentFrame();
   const c = data.candles[data.hit];
-  const burst = T.fomo + 5;
+  const burst = T.burst;
   const glass = useMemo(glassMaterial, []);
   glass.uniforms.uHero.value = f >= burst ? (f - burst) / 30 : -1;
   glass.uniforms.uCam.value.set(...cam);
@@ -271,7 +273,7 @@ export const Glimpse = ({assets, cam}: {assets: ChartAssets; cam: [number, numbe
     const m = (color: string, emissive: string, k: number) => tower(new THREE.MeshPhysicalMaterial({color, metalness: 0.2, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.3, emissive, emissiveIntensity: k}), {edge: 2.5, to: -2.4, floor: 0.15});
     return {up: m('#2f8dff', '#1677FF', 1.1), red: m('#ff4055', '#ff2038', 0.9), past: m('#125ad0', '#0b45b8', 0.4)};
   }, []);
-  const up = ramp(f, T.fomo - 4, burst + 1, ease.in);
+  const up = ramp(f, T.fomo - 8, burst + 1);
   const drop = ramp(f, T.dump, T.dump + 12, ease.in);
   const price = c.o - 2200 * (1 - up) + (c.h - c.o) * up + (c.c - c.h) * drop;
   const top = yOf(price);

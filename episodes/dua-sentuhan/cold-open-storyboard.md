@@ -4,21 +4,21 @@ Build and review this as its own mini-story before animating the rest (retention
 
 | Time | Job | Narration (exact) | Main visual + headline | Evidence on screen (source, date, qualifier) | Audio |
 |---|---|---|---|---|---|
-| 0–2.6 s | Interrupt | "Tanaman ini nggak punya otak. Tapi lebih sabar…" | A flytrap faces the lens like an open mouth, a fly in front of it. At 0.3 s it bites at the camera. The camera slides round: the fly struggles behind the teeth like bars. Crash zoom into the bars. Headline from frame 0: "Nggak punya otak. Lebih sabar dari trader Bitcoin." | none needed (biology, sources.md) | lock + boom on the bite |
-| 2.6–4.2 s | Substantiate | "…dari trader Bitcoin." | One-second flash of the chart: the real 28 Aug 2026 candle bursts through the glass (20-day high), "BELI!" slams down on it, and both drop straight back to the real close | Binance BTC/USDT daily | hit, button, bass drop |
-| 4.4–7.5 s | First answer | "Disentuh sekali? Diem. Siapa tau hujan." | Down with a raindrop onto one trigger hair: a "1", the splash hangs in slow motion, the trap stays open | | bass impact, pop |
-| 7.6–9.2 s | Second answer | "Dua kali? Hap!" | Whip to a fly whose head touches a second hair: "2"; cut inside as the jaws shut from above and below; out between the teeth | | whoosh, pop, lock + boom, riser |
-| 9.3–12 s | Mirror | "Lo? Bitcoin nembus dikit, langsung beli." | Up the real August rally and through the glass: the same poke, now slowly, with the same "1" and ripple | "Tertinggi 20 hari, $81.273" painted on the glass | whoosh and hit |
+| 0–3.4 s | Interrupt | "Lempar Bitcoin ke mulut tanaman ini... nggak digigit." | Side-on: a Bitcoin already in the air, the open flytrap waiting. Headline from frame 0: "Bitcoin ini bakal digigit?" At ~1 s the coin taps one trigger hair: a ring of light, the rain hangs still, the jaws tense, and let it go. The coin floats back to the lens | illustration (drawn plant and coin) | whoosh, ping, near-silence, bounce |
+| 3.5–5.3 s | First answer | "Lempar lagi? Hap!" | The same coin is thrown again: second touch, the jaws shut on it; push in on the coin stuck behind the teeth | none needed (biology, sources.md) | whoosh, lock + boom |
+| 5.4–8.4 s | Mirror | "Yang langsung nyamber di sentuhan pertama itu... lo." | The real 28 Aug 2026 candle goes through the glass (20-day high) under "Lo, pas Bitcoin nembus dikit:"; "BELI!" slams on top; on "lo" both drop to the real close | Binance BTC/USDT daily | hit, button, bass drop |
+| 8.6–11.3 s | Why | "Padahal sekali, bisa aja cuma hujan." | Down with a raindrop onto one hair: "1", the splash hangs, the trap stays open | | bass impact, pop |
+| 11.5–13.2 s | Why, second half | "Dua kali, baru mangsa." | Whip to a fly touching a second hair: "2"; inside as the jaws shut; out between the teeth | | whoosh, pop, lock + boom, riser |
 
 ## What the viewer knows / still wants to know
 | Second | Knows | Open question |
 |---|---|---|
-| 0 | Something without a brain beats Bitcoin traders at patience | What is it, and how? |
-| 1 | It's a flytrap, and it just bit | More patient than me? |
-| 3 | Traders shout "BELI!" the moment price pokes through, and it drops back | What does the plant do instead? |
-| 5 | One touch: it stays open | Why? |
-| 8 | One touch could be rain; two touches and it shuts | Which touch do I buy at? |
-| 12 | I buy the first one | How often is that just rain? (paid at ~12–20 s: 99 of 220) |
+| 0 | A Bitcoin is flying into a flytrap's mouth | Will it bite? |
+| 1 | It touched | …and? |
+| 3 | It didn't bite | Why not? What if you do it again? |
+| 5 | Second touch: hap | So what's different about the second one? |
+| 8 | I'm the one who bites at the first touch | Why is that a mistake? |
+| 12 | One touch could be rain; two is prey | How often is Bitcoin's first touch just rain? (paid at ~16.5–24 s: 99 of 220) |
 
 Reject the cold open if it gives zero educational value by 8 s, or if it re-introduces the topic ("second intro") at 8–15 s.
 

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type {V3} from '../../three/camera';
 import {glowTexture, rng} from '../../three/kit';
 import {ease} from '../../theme/motion';
+import {BitcoinCoin} from '../../three/BitcoinCoin';
 import {Fly} from './Fly';
 import {Drop, HAIRS, hairBase, hairTip, lobe, Trap, type TrapAssets} from './Trap';
 import {T} from './timeline';
@@ -15,7 +16,7 @@ const ramp = (f: number, a: number, b: number, e: (t: number) => number = (t) =>
 export const worldTime = (f: number) => {
   let t = 0;
   for (let i = 0; i < f; i++) {
-    const slow = i < T.drop ? 1 : i < T.impact - 7 ? 0.6 : i < T.impact ? 0.4 : i < T.impact + 10 ? 0.62 : i < T.two - 14 ? 0.055 : 1;
+    const slow = i >= T.touch && i < T.nope - 2 ? 0.06 : i < T.drop ? 1 : i < T.impact - 7 ? 0.6 : i < T.impact ? 0.4 : i < T.impact + 10 ? 0.62 : i < T.two - 14 ? 0.055 : 1;
     t += slow / 30;
   }
   return t;
@@ -54,7 +55,7 @@ export const flyPose = (f: number) => {
 };
 
 /** The night bog around any trap: grass, ground, far lights and the rain. */
-const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
+const Surround = ({cam, slow, mown = false}: {cam: V3; slow: boolean; mown?: boolean}) => {
   const f = useCurrentFrame();
   const wt = worldTime(f);
   const glow = useMemo(() => glowTexture(128, 1.1), []);
@@ -74,7 +75,7 @@ const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
       const d = 1.7 + 10 * Math.pow(r(), 0.8);
       o.position.set(Math.cos(a) * d, -1.55, Math.sin(a) * d);
       o.rotation.set((r() - 0.5) * 0.5, r() * 7, (r() - 0.5) * 0.5);
-      const h = 0.5 + r() * 1.5 + d * 0.09;
+      const h = (0.5 + r() * 1.5 + d * 0.09) * (mown && o.position.x > -1.5 && o.position.z > -0.8 ? 0.3 : 1); // nothing between the lens and the throw
       o.scale.set(1 + r() * 0.8, h, 1 + r() * 0.8);
       o.updateMatrix();
       grass.setMatrixAt(i, o.matrix);
@@ -88,7 +89,7 @@ const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
     });
     const rain = Array.from({length: 260}, () => ({x: (r() - 0.5) * 9, y: r() * 9, z: (r() - 0.5) * 9, v: 7 + r() * 3, l: 0.16 + r() * 0.24}));
     return {grass, lights, rain};
-  }, []);
+  }, [mown]);
 
   const rainMesh = useMemo(() => {
     const m = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 5), new THREE.MeshBasicMaterial({color: '#9fd0ff', transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false}), 260);
@@ -123,36 +124,81 @@ const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
   );
 };
 
-/** The first bite: a trap that faces the lens like a mouth. Its hinge runs left to right, so the jaws shut up and down. */
+/** A trap that faces the lens like a mouth. Its hinge runs left to right, so the jaws shut up and down. */
 const MOUTH = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
-export const Maw = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
+const TILT = new THREE.Euler(-0.06, 0, 0.07);
+/** The hair the coins touch: middle of the lower jaw. */
+const COIN_HAIR = 5;
+const COIN_R = 0.42;
+export const COIN_TIP = new THREE.Vector3(...hairTip(COIN_HAIR)).applyMatrix4(MOUTH).applyEuler(TILT);
+const TAP = COIN_TIP.clone().add(new THREE.Vector3(0.02, 0.35, 0.18)); // its lower edge on the tip of the hair
+
+/**
+ * One coin, always in the picture: thrown in, it taps the hair and is let go, hangs by the lens, and is thrown again.
+ * The second touch gets it caught.
+ */
+const START = new THREE.Vector3(1.5, 0.62, 3.35);
+const HANG = new THREE.Vector3(1.75, 0.75, 3.9);
+export const coinAt = (f: number): {p: THREE.Vector3; r: [number, number, number]} => {
+  if (f < T.touch) {
+    const t = ramp(f, -4, T.touch);
+    const p = START.clone().lerp(TAP, t);
+    p.y += 0.5 * Math.sin(Math.PI * t);
+    return {p, r: [-0.1 - 0.9 * t, 0.75 - 0.35 * t + Math.PI * 2 * t, 0.15]};
+  }
+  if (f < T.lob) {
+    const slow = ramp(f, T.touch, T.nope, ease.out);
+    const go = ramp(f, T.nope - 3, T.lob - 6, ease.inOut);
+    const p = TAP.clone().add(new THREE.Vector3(0.12 * slow, 0.34 * slow, 0.42 * slow)).lerp(HANG, go);
+    p.y += 0.55 * Math.sin(Math.PI * go);
+    return {p, r: [-1.0 + 0.95 * slow, 0.4 + 0.35 * slow - Math.PI * 2 * go, 0.15]};
+  }
+  if (f < T.bite) {
+    const back = ramp(f, T.lob, T.lob + 12, ease.inOut) * (1 - ramp(f, T.lob + 12, T.lob + 18));
+    const t = ramp(f, T.lob + 12, T.bite, ease.in);
+    const p = HANG.clone().add(new THREE.Vector3(0.12 * back, 0.06 * back, 0.22 * back)).lerp(TAP, t);
+    p.y += 0.4 * Math.sin(Math.PI * t);
+    return {p, r: [-0.05 - 0.9 * t, 0.75 + 0.35 * back + Math.PI * 4 * t, 0.15]};
+  }
+  const k = f - T.bite;
+  const j = Math.exp(-k / 30);
+  return {p: new THREE.Vector3(0.5 + 0.03 * j * Math.sin(k * 2.1), -0.02 + 0.03 * j * Math.sin(k * 2.9), 0.98), r: [0.1 * j * Math.sin(k * 1.7), 0.62 + 0.1 * j * Math.sin(k * 1.3), 0.25 + 0.14 * j * Math.sin(k * 2.3)]};
+};
+
+export const Maw = ({assets, symbol, cam}: {assets: TrapAssets; symbol: THREE.Shape[]; cam: V3}) => {
   const f = useCurrentFrame();
   const k = f - T.bite;
-  const snap = k < 0 ? 0 : k < 4 ? [0.3, 0.86, 1.07, 0.96][k] : 1 + 0.045 * Math.sin(k * 0.95) * Math.exp(-k / 22); // it keeps squeezing
-  const lunge = ramp(f, T.bite - 4, T.bite + 2, ease.in) * (1 - 0.7 * ramp(f, T.bite + 3, T.bite + 16, ease.out));
+  // One touch: the jaws tense, think about it, and stay open.
+  const tense = 0.085 * ramp(f, T.touch + 3, T.touch + 12, ease.out) * (1 - ramp(f, T.nope - 3, T.nope + 6, ease.inOut)) * (1 + 0.16 * Math.sin(f * 1.9));
+  const snap = k < 0 ? tense : k < 4 ? [0.3, 0.86, 1.07, 0.96][k] : 1 + 0.045 * Math.sin(k * 0.95) * Math.exp(-k / 22); // it keeps squeezing
+  const lunge = ramp(f, T.bite - 2, T.bite + 3, ease.in) * (1 - 0.7 * ramp(f, T.bite + 4, T.bite + 16, ease.out));
+  const coin = coinAt(f);
+  const hit = f >= T.touch ? Math.exp(-(f - T.touch) / 11) * Math.cos((f - T.touch) * 0.55) : 0;
+  const ring = ramp(f, T.touch, T.touch + 24, ease.out);
+  const base = hairBase(COIN_HAIR, snap);
   return (
     <group>
       <hemisphereLight args={['#5b9dff', '#0a1a10', 0.8]} />
       <directionalLight position={[-4, 6, -5]} intensity={4} color="#6fb2ff" />
       <directionalLight position={[3, 5, 6]} intensity={2} color="#fff0e0" />
       <pointLight position={[0, 0.1, 0.55]} intensity={3.2 * (1 - 0.6 * Math.min(1, snap))} distance={4} color="#ff4a5e" />
-      <group position={[0, 0, 0.95 * lunge]} rotation={[-0.06 - 0.12 * lunge, 0, 0.07]}>
+      <group position={[0, 0, 0.95 * lunge]} rotation={[TILT.x - 0.12 * lunge, 0, TILT.z]}>
         <group matrixAutoUpdate={false} matrix={MOUTH}>
-          <Trap assets={assets} snap={snap} glow={0.12} />
+          <Trap assets={assets} snap={snap} bend={[{hair: COIN_HAIR, amount: 1.1 * hit, dir: [-0.5, 0, 0.5]}]} glow={0.12 + (f >= T.touch ? 0.6 * Math.exp(-(f - T.touch) / 8) : 0)} />
+          {/* the touch runs out over the skin */}
+          {ring > 0 && ring < 1 && (
+            <mesh position={[base.p[0] + base.normal[0] * 0.06, base.p[1] + base.normal[1] * 0.06, base.p[2]]} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...base.normal).normalize())} scale={0.1 + ring * 1.1}>
+              <ringGeometry args={[0.92, 1, 72]} />
+              <meshBasicMaterial color={[1.2, 2.8, 5]} transparent opacity={(1 - ring) * 0.95} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+            </mesh>
+          )}
         </group>
         <mesh position={[0, -0.5, -1.5]} rotation={[0.5, 0, 0]} scale={[0.34, 0.06, 1.5]} material={assets.outside}><sphereGeometry args={[1, 32, 16]} /></mesh>
       </group>
-      {f < T.bite ? (
-        <group position={[0.06 + 0.03 * Math.sin(f * 0.7), 0.02 + 0.03 * Math.cos(f * 0.9), 0.95]} rotation={[0.35, -0.35 + f * 0.02, 0.1]} scale={2.1}>
-          <Fly air={1} flap={f % 2 ? 0.75 : -0.15} />
-        </group>
-      ) : (
-        // caught: it struggles behind the teeth
-        <group position={[-0.72 + 0.02 * Math.sin(f * 2.3), -0.16 + 0.015 * Math.sin(f * 3.1), 0.72]} rotation={[0.1 * Math.sin(f * 1.9), -1.05 + 0.12 * Math.sin(f * 1.3), 0.12 * Math.sin(f * 2.7)]} scale={1.25}>
-          <Fly air={0.35} flap={Math.sin(f * 2.2) * 0.5} step={f * 0.11} />
-        </group>
-      )}
-      <Surround cam={cam} slow={false} />
+      <group position={[coin.p.x, coin.p.y, coin.p.z + (k >= 0 ? 0.95 * lunge : 0)]} rotation={coin.r} scale={COIN_R}>
+        <BitcoinCoin symbol={symbol} glow={0.8} />
+      </group>
+      <Surround cam={cam} slow={f >= T.touch && f < T.nope - 2} mown />
     </group>
   );
 };

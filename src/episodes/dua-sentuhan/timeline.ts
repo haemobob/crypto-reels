@@ -18,19 +18,22 @@ export const wordIn = (beat: string, text: string, nth = 0) => {
 };
 
 export const T = {
-  bite: 9, // the first trap shuts at the lens
-  turn: wordIn('hook', 'tapi'),
-  fomo: wordIn('hook', 'dari') - 3, // cut to the chart
-  shout: wordIn('hook', 'trader') + 3, // BELI!
-  dump: wordIn('hook', 'bitcoin') + 12, // and straight back down
+  touch: wordIn('hook', 'mulut'), // the coin taps one trigger hair
+  nope: wordIn('hook', 'nggak'), // and is thrown back at the lens, unbitten
+  lob: cue('again') - 3, // the second coin
+  bite: wordIn('again', 'hap'), // second touch: the jaws shut
+  fomo: cue('mirror') - 2, // cut to the chart
+  burst: wordIn('mirror', 'nyamber'), // through the glass
+  shout: wordIn('mirror', 'pertama'), // BELI!
+  dump: wordIn('mirror', 'lo'), // and straight back down
   drop: cue('one') - 5, // back to the bog: the raindrop is on its way
   impact: wordIn('one', 'sekali') + 8, // it meets the hair
-  one: wordIn('one', 'diem'),
   two: cue('two'),
   touch2: wordIn('two', 'kali') + 3, // the fly meets the second hair
-  snap: wordIn('two', 'hap'), // the trap shuts
-  mirror: cue('mirror'),
-  poke: wordIn('mirror', 'langsung') - 4, // 28 Aug 2026 goes through the 20-day high
+  snap: wordIn('two', 'mangsa'), // the trap shuts
+  chart: cue('poke'), // out between the teeth, into the August rally
+  poke: wordIn('poke', 'nembus') + 4, // 28 Aug 2026 goes through the 20-day high
+  doubt: wordIn('poke', 'belum'),
   data: cue('data'),
   count: wordIn('data', 'dua'),
   wick: cue('wick'),

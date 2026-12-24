@@ -32,15 +32,16 @@ export const Overlay = () => {
   return (
     <AbsoluteFill style={{textAlign: 'center', color: '#FFFFFF'}}>
       <div style={{position: 'absolute', left: 50, right: 50, top: 446, fontFamily: fonts.heading, fontWeight: 800, fontSize: 106, lineHeight: 0.98, letterSpacing: '-0.03em'}}>
-        {/* on screen from frame 0 and through the cut to the chart: the first frame has to say it all */}
-        <Line at={-20} out={T.dump} style={{textShadow: block('#0a2a66', 9)}}>
-          Nggak punya otak.
+        {/* on screen from frame 0: the question the throw answers */}
+        <Line at={-20} out={T.touch + 26} style={{textShadow: block('#0a2a66', 9)}}>
+          Bitcoin ini
           <br />
-          <span style={{color: colors.light}}>
-            Lebih sabar dari
-            <br />
-            trader Bitcoin.
-          </span>
+          <span style={{color: colors.light}}>bakal digigit?</span>
+        </Line>
+        <Line at={T.fomo + 3} out={T.dump + 3} style={{textShadow: block('#0a2a66', 9)}}>
+          Lo, pas Bitcoin
+          <br />
+          nembus dikit:
         </Line>
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 450}}>

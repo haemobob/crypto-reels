@@ -46,10 +46,12 @@ export type BitcoinCoinProps = {
   symbol: THREE.Shape[];
   /** 0 = gold, 1 = dimmed (lost connection). */
   dim?: number;
+  /** Self-light, for dark sets where the metal has little to reflect (0 = off). */
+  glow?: number;
 } & ThreeElements['group'];
 
 /** Hero coin, faces on ±z (the camera looks at the ₿ from +z). Radius 1. */
-export const BitcoinCoin = ({symbol, dim = 0, ...group}: BitcoinCoinProps) => {
+export const BitcoinCoin = ({symbol, dim = 0, glow = 0, ...group}: BitcoinCoinProps) => {
   const parts = useMemo(() => {
     const rim = new THREE.LatheGeometry(rimProfile, 160);
     const field = new THREE.CircleGeometry(FIELD + 0.002, 96);
@@ -70,6 +72,9 @@ export const BitcoinCoin = ({symbol, dim = 0, ...group}: BitcoinCoinProps) => {
   mats.rim.color.set('#F2A33A').multiplyScalar(k);
   mats.field.color.set('#E8902A').multiplyScalar(k);
   mats.relief.color.set('#FFC266').multiplyScalar(k);
+  mats.rim.emissive.set('#B5620A').multiplyScalar(glow);
+  mats.field.emissive.set('#8A4406').multiplyScalar(glow);
+  mats.relief.emissive.set('#FFB04A').multiplyScalar(glow);
   return (
     <group {...group}>
       {/* Lathe/circle geometry is built around y; turn it so the faces look along ±z. */}
