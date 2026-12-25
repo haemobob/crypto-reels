@@ -7,7 +7,7 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice; draft 1, 25 Dec 2026, 118 words, times ESTIMATED at 52 s)
+### Script audit (before voice; draft 1, 25 Dec 2026, 117 words, times ESTIMATED at 52 s)
 - [x] 1. Hook: "Semut ini lagi pakai leverage lima puluh kali. Salah satu langkah... longsor. Dimakan." (0–5,8 s); headline "Semut ini pakai leverage 50x" from frame 0.
 - [x] 2. Evidence: the slide itself (4 s); the sum 100 ÷ 50 = 2% (11 s).
 - [x] 3. First payoff: why one step is enough ("miringnya pas di batas longsor", 6–11 s), then the viewer's own limit (11 s).
@@ -16,7 +16,7 @@ Visual-quality audit result: PENDING
 - [x] 6. Cut test: forced selling and cascades, the sand thrown at prey (one source only), and "hari itu juga" were cut.
 - [x] 7. Promise/payoff: the ant didn't know there was a pit; the viewer now does, and has the sum.
 - [x] 8. Truth test: 42,2% of 3.415 days (1.440); 10× held 30 days 46,2%; 6 Feb −4,6% before 07.30, close +12,2%. The simple rule is on the low side (real liquidation comes slightly sooner). "Modal yang lo pasang" = the margin in that position. 10× is never called safe.
-- [ ] 9. Silent test: on the stills, Stage 3.
+- [x] 9. Silent test (stills, 25 Dec 2026): frame 0 shows the ant, the jaws and "Semut ini pakai leverage 50x"; the sum and its result stand alone on screen in scene 4.
 - [x] 10. Share reason: the friend who shows off 50× screenshots.
 
 ### Viewer-value gate (directive §10, before animation)

@@ -1,0 +1,36 @@
+[intrigued] Semut ini lagi pakai leverage lima puluh kali.
+
+[excited] Salah satu langkah... longsor. Dimakan!
+
+[confident] Itu lubang undur-undur. Miringnya pas di batas longsor, jadi kepeleset dikit, tamat.
+
+[curious] Batas lo? [confident] Seratus dibagi leverage. Lima puluh kali: Bitcoin turun dua persen, modal yang lo pasang habis.
+
+[serious] Dua persen itu sering. Dari tiga ribu empat ratus hari, empat dari sepuluh turun segitu.
+
+[intrigued] Lebih nyesek lagi: tebakan lo bener, tetap habis.
+
+[serious] Enam Februari, Bitcoin jatuh hampir lima persen dalam setengah jam. [curious] Tutupnya? [excited] Naik dua belas persen. [serious] Yang lima puluh kali udah dimakan duluan.
+
+[matter-of-fact] Sepuluh kali, lubangnya lebih landai. Tapi ditahan sebulan, hampir separuh tetap kemakan.
+
+[confident] Jadi sebelum buka posisi, bagi dulu. Itu jarak lo ke rahangnya.
+
+[playful] Semut nggak tahu ada lubang. Lo tahu.
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~46–50 s after tightening
+- Delivery: high energy, quick, like telling a friend something you just found out. Full volume. No whispering, no hushed or quiet reading. If a take comes out breathy, slow or sleepy, regenerate it.
+- Pronunciation: "leverage" as "leveridj"; "Bitcoin" as "bitkoin"; "undur-undur" with even stress.
+- Intonation, paragraph by paragraph:
+  - hook: straight-faced, as if it were normal news; "lima puluh kali" lands.
+  - slip: a stop after "langkah", "longsor" drops, "Dimakan!" snaps, loud and short.
+  - pit: explains with relish; "tamat" flat.
+  - rule: "Batas lo?" rises, a stop, then the sum slowly and clearly; "habis" falls.
+  - data: steady; "sering" and "empat dari sepuluh" land.
+  - re-hook: lean in; "bener" up, "tetap habis" down.
+  - 6 February: fast on the fall, a stop after "Tutupnya?", bright on "Naik dua belas persen", then dry.
+  - ten: honest; "hampir separuh" lands.
+  - payoff: firm, slower on "bagi dulu".
+  - end: light, a stop, then "Lo tahu" with a grin.

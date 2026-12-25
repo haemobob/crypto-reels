@@ -32,7 +32,11 @@ A long opened at 07.00 WIB every day, no stop loss, no added margin, no fees.
 - Of the 1.440 days a 50× long was wiped out, 303 (21%) closed above the entry price.
 - 6 Feb 2026 (15-minute candles): 62.909,87 at 07.00; 60.100 inside the first 15 minutes; low 60.000 (−4,6%) before 07.30; back above the entry before 07.45; closed at 70.580,26 (+12,2%) at 07.00 the next day.
 
+- 1-minute candles, 6 Feb 2026: −1,6% reached at 07.05, −2% at 07.08, the low (−4,63%) at 07.19, back above the open at 07.38. On screen: "dalam 20 menit" (the low) and "kurang dari 10 menit" (the 50× limit).
+
 ## Limits said or shown
+- The price dune draws every real minute of the day, but its time axis is stretched at the start (t^0.45) so the first 40 minutes are visible; the times are written on screen.
+- "46%" beside 13 ants of which 6 fall (6/13 = 46,2%).
 - "Empat dari sepuluh" and "hampir separuh" are history, not a forecast.
 - Isolated margin: what is lost is the margin put into that position ("modal yang lo pasang").
 - Spot prices are used; exchanges liquidate on the mark price, which can differ a little.
