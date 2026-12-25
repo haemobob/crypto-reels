@@ -14,5 +14,8 @@ Checked 25 Dec 2026.
 
 Refused automated reading, so not used: PMC6452065, bioRxiv 2020.11.25.398073, Discover, APS Physics.
 
+## Method
+A long opened at each daily open (07.00 WIB), no stop loss; counted as wiped out when the low falls 100 ÷ leverage percent below the open (same day for 50×, within 30 days for 10×). The maintenance margin is left out, so real liquidation comes slightly sooner (with it: 49,5% at 50×, 47,6% at 10×). Script and results: `evidence/leverage.py`, `evidence/leverage.json`.
+
 ## Assets
 No third-party images: ant, undur-undur, sand and charts are our own 3D models.

@@ -1,6 +1,10 @@
 # Audio map — undur-undur
 
-- Voice: see voice.json; take measured by npm run voice
-- Duration (measured):
-- Cue times: captions.json
-- Music / SFX cue points and licences:
+- Voice: ElevenLabs Eleven v3, "Ongky Himawan – Calm, Deep" (voice.json, stability Natural 0.5, seed 1), generated through the API from `voice/undur-undur.txt` (the approved script, 117 words). One take: 64,60 s (`voice-cache/eleven-cb7aa5faf29085cf.mp3`).
+- Tightened: every pause over 0,28 s cut to 0,28 s, eight kept longer for the drama ("langkah…" 0,48, "longsor." 0,34, "tamat." 0,38, "habis." 0,4, "Tutupnya?" 0,42, "kemakan." 0,36, "rahangnya." 0,4, before "Lo tahu" 0,5), read sped up ×1,08 with the pitch kept → `voice-cache/undur-tight.wav`. Command: `npx tsx scripts/tighten.ts <take> <out> --gap 0.28 --tempo 1.08 --hold 1:0.48,2:0.34,6:0.38,14:0.4,16:0.42,20:0.36,22:0.4,23:0.5`.
+- Duration (measured): narration.wav 50,88 s; window 45–60 s OK. With the tail and the outro: 53,5 s.
+- Alignment: whisper.cpp small, 116 of 117 words matched ("ke rahangnya" is heard as one word). Word times then refined from the take's own pauses (`scripts/refine-captions.ts`): phrase starts are measured, times inside a phrase are an estimate.
+- Listen check: whisper hears every script word in order; nobody has listened to the take yet, so "leverage", "undur-undur" and "kepeleset" (whisper wrote "keplese") are for the user to confirm at Gate 3.
+- Cue times (s): hook 0,00 · slip 3,15 · pit 6,59 · rule 12,41 · data 19,79 · rehook 25,17 · feb 28,90 · ten 38,14 · payoff 43,96 · end 48,16.
+- Music: original, synthesised (`scripts/score-undur-undur.ts` → `public/episodes/undur-undur/score.mp3`, 94 layers, no samples, no third-party audio). 132 BPM, D with a flat second and a raised third; every section starts on its own cue. The pulse stops on the wrong step; major only at "tebakan lo bener" and at +12%; the beat is buried in the view from under the jaws; the last chord rings out under the outro (`Soundtrack`). The running sand is synthesised in the same file.
+- Effects: `Sound.tsx`, one on every picture event, from `public/sfx/newest` (cleared on the user's confirmation, 21 Oct 2026).

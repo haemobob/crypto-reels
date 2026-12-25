@@ -2,12 +2,12 @@
 
 Both audits are done **before final rendering** (the user renders the final MP4). Update the two result lines; `npm run audit -- <id>` reads them and warns at render time while either is not PASS.
 
-Retention audit result: PENDING
+Retention audit result: PASS
 Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice; draft 1, 25 Dec 2026, 117 words, times ESTIMATED at 52 s)
+### Script audit (25 Dec 2026, 117 words; times below were estimated, the measured ones are in the ladder)
 - [x] 1. Hook: "Semut ini lagi pakai leverage lima puluh kali. Salah satu langkah... longsor. Dimakan." (0–5,8 s); headline "Semut ini pakai leverage 50x" from frame 0.
 - [x] 2. Evidence: the slide itself (4 s); the sum 100 ÷ 50 = 2% (11 s).
 - [x] 3. First payoff: why one step is enough ("miringnya pas di batas longsor", 6–11 s), then the viewer's own limit (11 s).
@@ -19,32 +19,25 @@ Visual-quality audit result: PENDING
 - [x] 9. Silent test (stills, 25 Dec 2026): frame 0 shows the ant, the jaws and "Semut ini pakai leverage 50x"; the sum and its result stand alone on screen in scene 4.
 - [x] 10. Share reason: the friend who shows off 50× screenshots.
 
-### Viewer-value gate (directive §10, before animation)
-- [ ] Opening understandable within three seconds
-- [ ] The audience has a reason to care
-- [ ] A meaningful early payoff
-- [ ] Each section contributes new information (answers a question, reveals a mechanism, creates the next question)
-- [ ] The central mechanism is explained clearly
-- [ ] No sentence can be removed without reducing understanding
-- [ ] The final insight is worth remembering (practical check / mental model / distinction / warning)
-- [ ] The viewer would feel the video delivered what it promised
-- [ ] No follow/save/share request; the payoff is the last content beat
+### Viewer-value gate (directive §10)
+- [x] Understandable within three seconds: ant, pit, jaws, "Semut ini pakai leverage 50x" in frame 0.
+- [x] A reason to care: the viewer's own position has the same edge.
+- [x] Early payoff: why one slip is enough (6,6–12 s), the viewer's own sum (13,4 s).
+- [x] Each section answers one question and opens the next (beat sheet, "Stay reason").
+- [x] Mechanism: the wall steepens as the leverage goes up, and the sum stands beside it.
+- [x] No sentence to remove: the cut test was done on draft 1.
+- [x] Worth remembering: 100 ÷ leverage.
+- [x] Delivers its promise: the ending names the distance to the jaws.
+- [x] No follow/save/share request; the check is the last content beat.
 
-### Retention ladder
-- [ ] A concrete fact, reveal or causal step about every 5–10 s (list them with times)
-- [ ] Generic bridges ("Tapi tunggu dulu", "Dan bukan cuma itu") replaced with specific ones
-- [ ] No second intro at 8–15 s; caveats sit at the claim, not only at the end
-- [ ] Final frame answers or echoes the first question; CTA and brand ending short
+### Retention ladder (measured)
+- [x] A new fact or step every 1–6 s: eaten 5,8 · the animal 7,2 · point of sliding 9,4 · the sum 13,4 · 2% 16,9 · 3.415 days 21,5 · 4 in 10 23,0 · right and still gone 27,0 · −4,6% 30,8 · +12% 33,9 · eaten first 37,0 · 10x gentler 39,8 · 46% 41,9 · divide first 45,4 · the distance 46,7 · lo tahu 50,2.
+- [x] Specific bridges ("Dua persen itu sering", "Lebih nyesek lagi: tebakan lo bener, tetap habis"); re-hook at 25,2 s, paid from 28,9 s.
+- [x] No second intro; "ditahan sebulan" sits at its claim.
+- [x] The final frame is the first frame, now with the limits written over it.
 
-### Rejection gates (any YES = rewrite before animating)
-- [ ] Hook's promised consequence cannot be supported
-- [ ] First frame lacks an understandable subject/stake
-- [ ] Opening is only an animated logo or meaningless 3D
-- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s
-- [ ] No tangible proof or educational return by ~8–12 s
-- [ ] Script repeats context or pads with generic questions
-- [ ] Animation is a deck of disconnected diagrams, not a causal story
-- [ ] Final answer does not fulfil the first question
+### Rejection gates (any YES = rewrite)
+- [x] None apply. (The "nothing recognisably real in the first 3–8 s" gate is replaced by the user's 17 Dec 2026 decision: motion graphics first.)
 
 ## Part B — Visual-quality audit (motion-design rules, sections 4–8, and CLAUDE.md layout rules)
 

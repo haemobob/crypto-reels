@@ -19,8 +19,8 @@ export const shots: FlyKey[][] = [
   // 0. Over the ant's shoulder, down after it, into the jaws.
   [
     {f: 0, pos: [0.62, 1.58, 3.9], look: [-0.06, -0.12, 1.5], fov: 50, roll: 0.05},
-    {f: between(0, T.slip, 0.55), pos: [0.1, 1.75, 3.7], look: [0.0, -0.45, 1.35], fov: 50, roll: -0.04},
-    {f: T.step - 4, pos: [-0.8, 1.25, 3.15], look: [0.24, -0.15, 1.8], fov: 52, roll: -0.09},
+    {f: between(0, T.slip, 0.55), pos: [0.1, 1.72, 3.8], look: [0.0, -0.08, 1.2], fov: 52, roll: -0.04},
+    {f: T.step - 4, pos: [-0.8, 1.3, 3.3], look: [0.2, 0.12, 1.5], fov: 55, roll: -0.09},
     {f: T.slide, pos: [-0.55, 1.0, 2.85], look: add(antSpot(T.slide), [0.16, 0, -0.1]), fov: 58, roll: 0.02},
     {f: T.eat - 5, pos: [0.3, 0.45, 1.85], look: [0, -1.05, 0.25], fov: 58, roll: 0.14},
     {f: T.eat + 4, pos: [0.42, 0.12, 1.55], look: [0, -1.2, 0.02], fov: 48, roll: 0.05},
@@ -35,8 +35,8 @@ export const shots: FlyKey[][] = [
     // the wide, gentle bowl of 2x, and in as the wall rises
     {f: T.rule + 8, pos: [-3.1, 2.0, 12.9], look: [-2.6, 0.4, 0], fov: 50, roll: -0.03},
     {f: T.sum + 6, pos: [-2.1, 1.9, 12.5], look: [-2.6, 0.4, 0], fov: 50, roll: 0.03},
-    {f: T.sum + 24, pos: [-2.4, 1.4, 8.6], look: [-1.75, 0.15, 0], fov: 50, roll: -0.03},
-    {f: T.fifty + 14, pos: [-0.2, 0.9, 6.2], look: [-1.12, -0.15, 0], fov: 53, roll: 0.05},
+    {f: T.sum + 24, pos: [-2.3, 1.4, 9.2], look: [-2.2, 0.15, 0], fov: 59, roll: -0.03},
+    {f: T.fifty + 14, pos: [-0.3, 0.9, 6.4], look: [-1.22, -0.15, 0], fov: 54, roll: 0.05},
     {f: T.two, pos: [-1.0, 0.7, 5.8], look: [-1.25, -0.2, 0], fov: 54, roll: 0.0},
     {f: T.gone + 2, pos: [0.3, 0.1, 5.0], look: [-0.2, -0.2, 0], fov: 50, roll: -0.06},
     {f: T.data, pos: [0.3, 1.6, 3.4], look: [0, 2.4, -2], fov: 74, roll: -0.25},

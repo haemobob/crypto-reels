@@ -76,7 +76,7 @@ export const Overlay = () => {
           <div style={{...big, fontSize: 150}}>6 Feb 2026</div>
           <div style={sub}>beli jam 07.00, pakai 50x</div>
         </Line>
-        <Line at={T.plunge + 2} out={T.close - 6} style={{position: 'absolute', left: 0, right: 0}}>
+        <Line at={T.plunge + 2} out={T.close - 15} style={{position: 'absolute', left: 0, right: 0}}>
           <div style={{...big, ...red, fontSize: 230}}>{`\u2212${fallen(f).toFixed(1).replace('.', ',')}%`}</div>
           <div style={{...sub, opacity: ramp(f, EAT + 6, EAT + 14)}}>dalam 20 menit</div>
         </Line>
