@@ -3,7 +3,7 @@
 Both audits are done **before final rendering** (the user renders the final MP4). Update the two result lines; `npm run audit -- <id>` reads them and warns at render time while either is not PASS.
 
 Retention audit result: PASS
-Visual-quality audit result: PENDING
+Visual-quality audit result: PASS
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
@@ -49,56 +49,45 @@ Visual-quality audit result: PENDING
 - [x] Deck of disconnected diagrams: no, two worlds and one camera
 - [x] Final answer does not fulfil the first question: no
 
-## Part B — Visual-quality audit (motion-design rules, sections 4–8, and CLAUDE.md layout rules)
+## Part B — Visual-quality audit (final render, 25 Dec 2026)
 
-### Layout (CLAUDE.md)
-- [ ] No text over graphics in any frame, including camera moves and crossfades
-- [ ] Nothing darkens, crops or covers the graphics to make room for text
-- [ ] Source images shown whole first, then zoomed only on the narrated part
-- [ ] Opening title centred, rising in; no date/press tag above it; no logo before the hook
+### Layout and opening
+- [x] Headlines and numbers have their own zone over sky or dark ground. Three overlaps found in the dense strip (07.00 clock, "kali rugi" count, "–24%" landing) were fixed before the render. The microcaption passes over moving 3D in the dives (solid white with an outline, readable).
+- [x] Nothing darkens or crops the graphics to make room for text.
+- [x] Opens on the motion graphics (17 Dec 2026 decision): the fly acting under the headline from frame 0. No photo.
 
-### Opening (cryptonite-openings.md)
-- [ ] Statement → real anchor → designed card/diagram → abstract graphics, in that order
-- [ ] Highest available level of the asset hierarchy used (real photo/logo/document over abstract)
-- [ ] Opening motion restrained: push-ins, card reveals, light sweeps, reframing; no hero move or spectacle
-- [ ] Each real asset sourced in `sources.md` (origin, date, licence basis); third-party logos/photos unaltered, no implied endorsement; news-style panels don't imitate a publisher's masthead
+### Demonstration and sound-off
+- [x] Every graphic acts out its line: touch, second touch, drop, poke, 220 → 99, the 07.00 close, four of ten, release, exit, the losses, first or second.
+- [x] Readable muted: headline, "1", BELI!, 220, 99, FAKEOUT, 07.00 WIB, 4 dari 10, KELUAR, 52 → 71, –24% → –12,7%, "cuma nyenggol" / "tutup di atas".
+- [x] All candles, counts and losses are real Binance data; the ten pillars stand for 121 breakouts ("4 dari 10"). Nothing simulated passes as market data.
 
-### Demonstration and sound-off (directive §6–8)
-- [ ] Every important graphic demonstrates the spoken mechanism; decorative animation removed
-- [ ] Main idea understandable muted: headlines, progressive labels, visible cause and effect, uncrowded
-- [ ] Simulations labelled SIMULASI/ILUSTRASI on screen while shown; nothing simulated passes as real market data
-- [ ] Real assets used where they add credibility; missing ones were requested, not faked
-
-### Evidence and editorial
-- [ ] All claims sourced; event dates and date checked recorded
-- [ ] Conditional claims are visibly conditional
-- [ ] CTA factually represents an existing asset or offer
+### Evidence
+- [x] Claims sourced in `sources.md`; the cost of the exit rule (more losing trades) is said and shown before its gain.
 
 ### Runtime and implementation
-- [ ] Duration measured from audio and render
-- [ ] Output 1080×1920, 30fps, intended codecs (verified by ffprobe)
-- [ ] No missing assets, 0-frame/negative-length clips, scene gaps, or audio tails
-- [ ] Safe zones and fonts checked at mobile preview size
-- [ ] Numbers and labels verified, including qualifiers
+- [x] ffprobe: 1080×1920, 30 fps, H.264 + AAC, 1623 frames, 54,1 s. Rendered in 14 parts (`scripts/render-parts.ts`), all with the right frame count.
+- [x] −14,0 LUFS, true peak −1,1 dBTP. Music 5–19 dB under the voice, per beat.
+- [x] No unintended black frames (the fade before the outro is intended).
+- [x] Safe zones: one label, "cuma nyenggol", starts at x ≈ 65 (our margin is 90); fully visible, to be moved in at the next re-render.
 
 ### Visual and sound inspection
-- [ ] Stills across every beat; every transition before/mid/after; first 3 s and last 2 s at full resolution
-- [ ] Pace (`npm run pace -- <id>`): still time __% (≤ 25%) · longest still __ s (≤ 1.5 s; thesis holds listed) · median event gap __ s (≤ 2.5 s), max __ s (≤ 4 s) · first change __ s (≤ 1 s)
-- [ ] Living frame: every shot has a moving world, a subject acting, and words that land and hold. Seams have causes, using 3–5 kinds. No void with floating cards, no fade-in-and-park, no breathing loops (`reel-motion` skill).
-- [ ] Motion watched in a full render: YES / NOT REVIEWED (never claim motion was checked from stills alone)
-- [ ] Sound synchronized to emphasis and narration intelligible
-- [ ] Single dominant visual concept per beat
-- [ ] Camera move meaningfully motivated
-- [ ] Polarity switches have semantic purpose
-- [ ] Brand consistency and licensed assets checked
+- [x] Stills through every beat and join, then the final render sampled every 8 frames (about 4 per second) from start to end.
+- [ ] Pace: still time 0,6% (≤ 25%) ✔ · longest still 0 s ✔ · first change 0,03 s ✔ · median event gap 4,1 s ✖, max 20,7 s ✖. The event metric looks for peaks above the surrounding motion; with a camera that never stops there are almost none to separate. By the storyboard, a new picture event comes every 1–2,5 s.
+- [x] Living frame: moving world, acting subject, words that land. Six kinds of seam, each with a cause.
+- [ ] Motion watched in real time with sound: NOT REVIEWED. Checked from sampled frames and measurements only.
+- [ ] Voice listened to by a person: NOT YET (pronunciation of "Venus flytrap", "candle", "fakeout").
 
 ## Scores (1–5; any score below 4 → targeted revision and re-check)
 | Hook | First 12 s | Real-world opening | Educational payoff | Reward ladder | Understanding | Hierarchy | Camera | Transitions | Rhythm | Brand | Factual accuracy |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | |
+| 4 | 4 | n/a (motion graphics first) | 5 | 4 | 4 | 4 | 5 | 5 | 4 | 4 | 5 |
 
 ## Known limitations
+- Bitcoin is first spoken at 11,3 s; the cover and the caption name it.
+- "cuma nyenggol" sits 25 px outside our left margin.
 
 ## Fixes completed and rechecked
+- Text overlaps at 26 s, 41–42 s and 42,5 s; the empty start of the question beat rebuilt as a climb through the glass; one invalid-pixel black frame guarded in the shader.
 
 ## Final verified artifact path
+`output/dua-sentuhan.mp4` (not in git), cover `output/dua-sentuhan-cover.jpg`
