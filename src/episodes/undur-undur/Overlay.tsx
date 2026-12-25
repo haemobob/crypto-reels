@@ -80,10 +80,10 @@ export const Overlay = () => {
           <div style={{...big, ...red, fontSize: 230}}>{`\u2212${fallen(f).toFixed(1).replace('.', ',')}%`}</div>
           <div style={{...sub, opacity: ramp(f, EAT + 6, EAT + 14)}}>dalam 20 menit</div>
         </Line>
-        <Line at={T.up + 6} out={T.first - 9} style={{position: 'absolute', left: 0, right: 0}}>
+        <Line at={T.up + 6} out={T.back} style={{position: 'absolute', left: 0, right: 0}}>
           <div style={{...sub, marginTop: 130}}>07.00 besoknya</div>
         </Line>
-        <Line at={T.first + 2} out={T.ten - 5} style={{position: 'absolute', left: 0, right: 0}}>
+        <Line at={T.back + 17} out={T.ten - 5} style={{position: 'absolute', left: 0, right: 0}}>
           <div style={{...big, ...red, fontSize: 170}}>habis</div>
           <div style={sub}>kurang dari 10 menit</div>
         </Line>

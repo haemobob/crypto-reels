@@ -20,8 +20,8 @@ export const shots: FlyKey[][] = [
   [
     {f: 0, pos: [0.62, 1.58, 3.9], look: [-0.06, -0.12, 1.5], fov: 50, roll: 0.05},
     {f: between(0, T.slip, 0.55), pos: [0.1, 1.75, 3.7], look: [0.0, -0.45, 1.35], fov: 50, roll: -0.04},
-    {f: T.step - 4, pos: [-0.8, 1.25, 3.15], look: [0, -0.2, 1.7], fov: 48, roll: -0.09},
-    {f: T.slide, pos: [-0.55, 1.0, 2.85], look: add(antSpot(T.slide), [0, 0, -0.2]), fov: 54, roll: 0.02},
+    {f: T.step - 4, pos: [-0.8, 1.25, 3.15], look: [0.24, -0.15, 1.8], fov: 52, roll: -0.09},
+    {f: T.slide, pos: [-0.55, 1.0, 2.85], look: add(antSpot(T.slide), [0.16, 0, -0.1]), fov: 58, roll: 0.02},
     {f: T.eat - 5, pos: [0.3, 0.45, 1.85], look: [0, -1.05, 0.25], fov: 58, roll: 0.14},
     {f: T.eat + 4, pos: [0.42, 0.12, 1.55], look: [0, -1.2, 0.02], fov: 48, roll: 0.05},
     {f: T.pit, pos: [0.0, -0.75, 0.85], look: [0, -1.6, -0.05], fov: 66, roll: -0.18},
@@ -33,11 +33,11 @@ export const shots: FlyKey[][] = [
     {f: T.edge - 4, pos: [-1.0, 0.0, 6.2], look: [-0.15, -0.85, 0], fov: 48, roll: 0.03},
     {f: T.done, pos: [-1.7, 0.25, 4.6], look: [-0.55, -0.45, 0], fov: 50, roll: -0.09},
     // the wide, gentle bowl of 2x, and in as the wall rises
-    {f: T.rule + 8, pos: [-2.9, 2.0, 12.8], look: [-2.35, 0.4, 0], fov: 50, roll: -0.03},
-    {f: T.sum + 6, pos: [-1.9, 1.9, 12.4], look: [-2.35, 0.4, 0], fov: 50, roll: 0.03},
+    {f: T.rule + 8, pos: [-3.1, 2.0, 12.9], look: [-2.6, 0.4, 0], fov: 50, roll: -0.03},
+    {f: T.sum + 6, pos: [-2.1, 1.9, 12.5], look: [-2.6, 0.4, 0], fov: 50, roll: 0.03},
     {f: T.sum + 24, pos: [-2.4, 1.4, 8.6], look: [-1.75, 0.15, 0], fov: 50, roll: -0.03},
-    {f: T.fifty + 14, pos: [-0.2, 0.9, 6.2], look: [-0.95, -0.15, 0], fov: 50, roll: 0.05},
-    {f: T.two, pos: [-1.0, 0.7, 5.8], look: [-1.0, -0.25, 0], fov: 50, roll: 0.0},
+    {f: T.fifty + 14, pos: [-0.2, 0.9, 6.2], look: [-1.12, -0.15, 0], fov: 53, roll: 0.05},
+    {f: T.two, pos: [-1.0, 0.7, 5.8], look: [-1.25, -0.2, 0], fov: 54, roll: 0.0},
     {f: T.gone + 2, pos: [0.3, 0.1, 5.0], look: [-0.2, -0.2, 0], fov: 50, roll: -0.06},
     {f: T.data, pos: [0.3, 1.6, 3.4], look: [0, 2.4, -2], fov: 74, roll: -0.25},
   ],
@@ -53,17 +53,17 @@ export const shots: FlyKey[][] = [
   // 3. The dune of 6 February: the ant and the summit it is betting on; the hole in front of it; down; up; and back.
   [
     {f: T.rehook, pos: [-3.4, 2.4, 4.4], look: [1.5, 1.6, 0], fov: 72, roll: 0.25},
-    {f: T.rehook + 14, pos: [-2.6, 1.05, 1.2], look: [1.2, 0.75, 0.12], fov: 54, roll: 0.05},
-    {f: T.right + 4, pos: [-2.7, 1.05, 0.95], look: [7.3, 1.75, 0.5], fov: 50, roll: -0.03},
+    {f: T.rehook + 11, pos: [-2.9, 1.1, 0.95], look: [1.6, 0.85, -0.15], fov: 56, roll: 0.05},
+    {f: T.right + 8, pos: [-2.95, 1.0, 0.62], look: [7.3, 1.7, 0.1], fov: 51, roll: -0.03},
     {f: T.feb - 2, pos: [0.7, 1.5, 7.0], look: [1.4, -0.1, 0], fov: 57, roll: -0.05},
     {f: T.plunge - 6, pos: [1.3, 1.3, 6.5], look: [1.4, -0.15, 0], fov: 57, roll: 0.03},
     {f: EAT, pos: [1.9, 0.6, 4.6], look: add(VAL, [-0.35, 1.6, 0]), fov: 54, roll: 0.09},
     {f: EAT + 18, pos: [2.6, 0.75, 4.7], look: add(VAL, [0, 1.65, 0]), fov: 54, roll: -0.05},
     {f: T.close - 6, pos: [3.8, 1.2, 5.6], look: [5.4, 0.7, 0], fov: 56, roll: -0.1},
     {f: between(T.close, T.up, 0.7), pos: [11.0, 5.6, 7.5], look: [15.5, 4.2, 0], fov: 64, roll: -0.14},
-    {f: T.up + 10, pos: [17.2, 8.2, 9.2], look: [TOP[0] - 1.2, TOP[1] + 0.4, 0], fov: 50, roll: 0.04},
-    {f: T.first - 8, pos: [15.8, 9.0, 10.0], look: [TOP[0] - 2.0, TOP[1] + 0.4, 0], fov: 50, roll: 0.0},
-    {f: T.first + 6, pos: [4.6, 1.5, 6.4], look: [LOW_X + 0.15, -0.05, 0], fov: 54, roll: 0.07},
+    {f: T.up + 10, pos: [17.2, 8.2, 9.2], look: [TOP[0] - 0.4, TOP[1] + 0.4, 0], fov: 50, roll: 0.04},
+    {f: T.back - 4, pos: [16.4, 8.7, 9.8], look: [TOP[0] - 1.9, TOP[1] + 0.4, 0], fov: 50, roll: 0.0},
+    {f: T.back + 19, pos: [4.6, 1.5, 6.4], look: [LOW_X + 0.3, 0.45, 0], fov: 57, roll: 0.07, stop: true},
     {f: T.ten - 5, pos: [3.3, 0.7, 4.4], look: add(VAL, [0, 1.75, 0]), fov: 54, roll: -0.04},
     {f: T.ten, pos: [3.4, 0.0, 2.2], look: add(VAL, [0, 0.0, 0]), fov: 74, roll: -0.2},
   ],
@@ -94,6 +94,7 @@ export const kicks: Kick[] = [
   {f: T.four, amp: 0.06, decay: 9},
   {f: EAT, amp: 0.13, decay: 5},
   {f: T.up + 4, amp: 0.1, decay: 5},
+  {f: T.first + 2, amp: 0.07, decay: 5},
   {f: T.jaws + 3, amp: 0.025, decay: 5},
 ];
 
@@ -102,6 +103,7 @@ const SAND: V3 = [0.78, 0.45, 0.2];
 const BLUE: V3 = [0.2, 0.45, 1];
 const JOINS: Array<{f: number; c: V3; a: number; lead: number}> = [
   {f: T.pit, c: SAND, a: 0.95, lead: 6},
+  {f: T.rule, c: SAND, a: 0.92, lead: 4},
   {f: T.data, c: BLUE, a: 0.6, lead: 5},
   {f: T.rehook, c: [0.8, 0.05, 0.08], a: 0.8, lead: 5},
   {f: T.ten, c: SAND, a: 0.9, lead: 5},
@@ -116,7 +118,7 @@ const focusAt = (f: number): V3 => {
   if (f < T.rehook + 12) return [0, 0.2, 0.2];
   if (f < T.feb - 6) return [3, 0.6, 0.1];
   if (f < T.close) return [1.2, -0.4, 0.3];
-  if (f < T.first) return [TOP[0] - 2, TOP[1], 0];
+  if (f < T.back + 10) return [TOP[0] - 1, TOP[1], 0];
   if (f < T.ten) return VAL;
   if (f < T.payoff) return [0, -0.2, R10 * 0.6];
   return [0, 0.0, R50 + 0.1];

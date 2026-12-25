@@ -119,6 +119,7 @@ export const Dune = ({assets, cam}: {assets: DuneAssets; cam: V3}) => {
   const p = onCrest(x);
   const slope = Math.atan2(onCrest(x + 0.25)[1] - onCrest(x - 0.25)[1], 0.5);
   const shut = ramp(f, EAT - 2, EAT + 2, ease.in);
+  const chomp = 0.5 * ramp(f, T.first - 6, T.first - 1, ease.out) * (1 - ramp(f, T.first, T.first + 3, ease.in)); // once more, on "dimakan"
   const sink = 0.12 * Math.sin(f / 3) ** 2 * ramp(f, EAT + 6, EAT + 14); // chewing
   // the price draws itself: to the open while we wait, down with the ant, then up to the next morning
   const upto = Math.max(x, f < EAT ? 0 : LOW_X * ramp(f, EAT, EAT + 8), f < T.close - 20 ? 0 : LOW_X + (LEN - LOW_X) * ramp(f, T.close - 14, T.up + 10, ease.inOut));
@@ -134,7 +135,7 @@ export const Dune = ({assets, cam}: {assets: DuneAssets; cam: V3}) => {
     <>
       <Sky cam={cam} sun={DUNE_SUN} />
       <DesertEnv />
-      <Light at={f > T.close - 8 && f < T.first - 4 ? [LEN - 2, 3, 0] : [LOW_X * 0.7, -1, 0]} reach={7} sun={DUNE_SUN} power={5} />
+      <Light at={f > T.close - 8 && f < T.back + 8 ? [LEN - 2, 3, 0] : [LOW_X * 0.7, -1, 0]} reach={7} sun={DUNE_SUN} power={5} />
       <mesh geometry={assets.sand} material={sand} castShadow receiveShadow />
       <mesh geometry={assets.line}><meshBasicMaterial color={new THREE.Color(colors.light).multiplyScalar(2.2)} toneMapped={false} /></mesh>
       {/* the 50x limit: a tripwire across the gap */}
@@ -143,7 +144,7 @@ export const Dune = ({assets, cam}: {assets: DuneAssets; cam: V3}) => {
         <meshBasicMaterial color={new THREE.Color('#ff2038').multiplyScalar(2.4)} toneMapped={false} />
       </mesh>
       <group position={[LOW_X + 0.06, LOW_Y + 0.02 - 0.75 * sink, spine(LOW_X)]} rotation={[0, 0.15, 0]} scale={1.95}>
-        <Antlion open={(1 + 0.07 * Math.sin(f / 4)) * (1 - shut)} body={false} time={f / 30} />
+        <Antlion open={(1 + 0.07 * Math.sin(f / 4)) * (1 - shut) + chomp} body={false} time={f / 30} />
         {caught && (
           <group position={[0, 0.34, 0.03]} rotation={[-1.0, 1.2, 0.5]} scale={0.8}><group position={[0, -0.09, 0]}><Ant panic={1 - sink} time={f / 30} /></group></group>
         )}
@@ -158,8 +159,8 @@ export const Dune = ({assets, cam}: {assets: DuneAssets; cam: V3}) => {
       <Dust at={[LOW_X, LINE_Y - 0.4, spine(LOW_X)]} from={EAT} spread={1.3} power={0.4} />
       <group position={[LOW_X + 2.2, LINE_Y + 0.42, spine(LOW_X) + 1.0]} rotation={[0, 0.1, 0]}><mesh castShadow geometry={assets.limit}>{glow('#ff2f45', 0.8)}</mesh></group>
       {showUp > 0 && (
-        <group position={[TOP[0] - 0.3, TOP[1] + 1.05 * showUp - 0.2, spine(LEN)]} rotation={[0, -0.62, 0]} scale={(0.4 + 0.6 * showUp) * (full ? 1.35 : 1)}>
-          <mesh castShadow geometry={assets.up}><meshPhysicalMaterial color={full ? '#ffffff' : '#2997FF'} emissive={full ? '#9cc8ff' : '#1677FF'} emissiveIntensity={full ? 0.35 : 0.9} roughness={0.25} clearcoat={1} /></mesh>
+        <group position={[TOP[0] - 0.3, TOP[1] + (full ? 1.75 : 1.05) * showUp - 0.2, spine(LEN)]} rotation={[0, -0.62, 0]} scale={(0.4 + 0.6 * showUp) * (full ? 1.5 : 1)}>
+          <mesh castShadow geometry={assets.up}><meshPhysicalMaterial color={full ? '#1677FF' : '#2997FF'} emissive={full ? '#0b3fc0' : '#1677FF'} emissiveIntensity={full ? 0.6 : 0.9} roughness={0.25} clearcoat={1} /></mesh>
         </group>
       )}
     </>

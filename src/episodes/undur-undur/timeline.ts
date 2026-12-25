@@ -40,6 +40,7 @@ export const T = {
   plunge: wordIn('feb', 'jatuh'),
   close: wordIn('feb', 'tutupnya'),
   up: wordIn('feb', 'naik'),
+  back: wordIn('feb', 'yang'), // back down to the hole
   first: wordIn('feb', 'dimakan'),
   ten: cue('ten') - 5, // a gentler pit, a month in fast-forward
   gentle: wordIn('ten', 'landai'),
