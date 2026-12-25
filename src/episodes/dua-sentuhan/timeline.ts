@@ -18,26 +18,19 @@ export const wordIn = (beat: string, text: string, nth = 0) => {
 };
 
 export const T = {
-  touch: wordIn('hook', 'mulut'), // the coin taps one trigger hair
-  nope: wordIn('hook', 'nggak'), // and is thrown back at the lens, unbitten
-  lob: cue('again') - 3, // the second coin
-  bite: wordIn('again', 'hap'), // second touch: the jaws shut
-  fomo: cue('mirror') - 2, // cut to the chart
-  burst: wordIn('mirror', 'nyamber'), // through the glass
-  shout: wordIn('mirror', 'pertama'), // BELI!
-  dump: wordIn('mirror', 'lo'), // and straight back down
-  drop: cue('one') - 5, // back to the bog: the raindrop is on its way
-  impact: wordIn('one', 'sekali') + 8, // it meets the hair
-  two: cue('two'),
-  touch2: wordIn('two', 'kali') + 3, // the fly meets the second hair
-  snap: wordIn('two', 'mangsa'), // the trap shuts
-  chart: cue('poke'), // out between the teeth, into the August rally
-  poke: wordIn('poke', 'nembus') + 4, // 28 Aug 2026 goes through the 20-day high
-  doubt: wordIn('poke', 'belum'),
+  touch: wordIn('hook', 'nyenggol') + 6, // the fly lands and bumps one trigger hair
+  nope: wordIn('hook', 'nggak'), // and nothing happens
+  walk: cue('again') - 4, // it walks on
+  bite: wordIn('again', 'hap'), // second hair: the trap shuts
+  drop: cue('one') - 5, // a raindrop is on its way to the trap next door
+  impact: wordIn('one', 'sentuhan'), // it meets one hair
+  chart: cue('mirror') - 4, // straight up, into the August rally
+  poke: wordIn('mirror', 'nembus') + 3, // 28 Aug 2026 goes through the 20-day high
+  shout: wordIn('mirror', 'beli'), // BELI!
   data: cue('data'),
   count: wordIn('data', 'dua'),
   wick: cue('wick'),
-  fall: wordIn('wick', 'balik') - 26,
+  fall: wordIn('wick', 'balik') - 18,
   name: cue('name'),
   slam: wordIn('name', 'fakeout'),
   rule1: cue('rule1'),

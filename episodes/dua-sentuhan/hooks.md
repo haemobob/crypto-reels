@@ -4,7 +4,7 @@ At least five meaningfully different Indonesian cold opens, using at least three
 
 ## Opening archetype (opening rules)
 - **Archetype**: Asset/Market, told through an analogy (Project Analogy Storytelling #7, fast cut).
-- **Opening (17 Dec 2026 rule, motion graphics first)**: the drawn flytrap from frame 0, open, with a Bitcoin already in the air on its way in.
+- **Opening (17 Dec 2026 rule, motion graphics first)**: the drawn flytrap from frame 0, open, with a fly already hovering over it.
 - **Designed form it turns into**: the trap's two lobes become the chart's 20-day-high line; the touch becomes a wick poking above it.
 - **Real data**: Binance BTC/USDT daily candles (the 28 Aug 2026 fakeout on screen at the data beat).
 
@@ -23,8 +23,10 @@ Three hook checks first (retention rules, "The three hook checks"): a ✗ on any
 | 7 (draft 3) | Contradiction | 3 belief → contradiction: waits for *how a brainless plant is more patient than me* (paid 4.5–8 s) | "Tanaman ini *nggak punya otak*. Tapi lebih sabar dari *trader Bitcoin*." | "Nggak punya otak. Lebih sabar dari trader Bitcoin." over a trap that bites at the lens | ✓ "Tanaman ini" + the trap | ✓ no brain | ✓ "Tapi lebih sabar dari trader Bitcoin" (2–4 s) | 5 | 5 | 4 | 4 | 5 | 23 | The viewer is in the hook from the first second instead of at 7 s; it stings and it's funny, so it's easy to send to a trader friend. "Lebih sabar" is banter, not a statistic |
 | 8 (draft 3, runner-up) | Question | 1 result first: waits for *which choice was right* | "*Bitcoin nembus*. Lo beli, atau tunggu? Hampir separuh yang nembus, jatuh lagi hari itu juga." | "Bitcoin nembus. Beli atau tunggu?" over the candle at the glass | ✓ | ✓ a choice | ✓ "hampir separuh jatuh lagi" | 5 | 3 | 5 | 5 | 4 | 22 | Strongest stake and number, but starts on a chart like every other crypto Reel, and the plant arrives late |
 | 9 (draft 4) | Simulation | 2 A → B: waits for *does it bite?* (paid at ~2.4 s), then *so why did it bite now?* (paid at ~10 s) | "Lempar *Bitcoin* ke mulut tanaman ini... *nggak digigit*. Lempar *lagi*? *Hap*! Yang langsung nyamber di sentuhan *pertama* itu... *lo*." | "Bitcoin ini bakal digigit?" over a coin in the air in front of the open trap | ✓ "Lempar Bitcoin" | ✓ will it bite? | ✓ it doesn't; then "itu… lo" | 5 | 5 | 4 | 4 | 5 | 23 | The rubric gives it the same 23 as #7, but #7 is a statement and this is an action: throw, touch, nothing, throw, bite. The whole lesson (one touch, no; two, yes) is seen in 4.5 s with the sound off |
+| 10 (draft 5) | Simulation | 2 A → B: waits for *will it get eaten?* (paid at ~2.3 s, no; at ~4.5 s, yes), then *why not the first time?* (paid at ~6 s) | "Lalat ini nyenggol mulut *Venus flytrap*... *nggak digigit*. Nyenggol *lagi*? *Hap*!" | "Lalat ini bakal dimakan?" over a fly hovering above the open trap | ✓ "Lalat ini" + the trap | ✓ will it be eaten? | ✓ it isn't; then it is | 3 | 5 | 5 | 5 | 5 | 23 | Everyone knows what should happen when a fly lands in a flytrap, so the tension is there before a word is said. It is also literally how the plant works, not a cartoon. Bitcoin comes in at ~8.4 s ("Lo? Bitcoin nembus sekali, langsung beli") |
 
-**Selected hook (24 Dec 2026, draft 4): #9**, after the user's reference (`reference/hook-study-rocket-trampoline.md`): one odd action, side-on, in one shot, with the result in about 3 s, then turned on the viewer.
+**Selected hook (25 Dec 2026, draft 5): #10.** The user rejected #9: "it looks so weird and so off the topic without the fly". The coin had no reason to be in a plant; the fly does. #10 keeps #9's shape (one action, one shot, nothing, again, bite).
+**Trade-off to watch:** Bitcoin isn't named until ~9 s (the draft 4 hook named it in the second word). The caption and cover have to carry the topic for the first seconds.
 **Runner-up:** #8 (Bitcoin nembus. Lo beli, atau tunggu?).
 
 **Earlier: draft 3 selected #7**, after the user's note that #6 wasn't strong enough: #6 talked about a plant, and the viewer only came in at 7 s.

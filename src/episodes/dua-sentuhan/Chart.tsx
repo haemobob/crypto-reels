@@ -126,9 +126,7 @@ export const HERO_POKE = yOf(data.candles[data.hit].h);
 /** The hero's price during the day: opens, climbs to the glass, pokes through, then falls to its real close. */
 export const heroPrice = (f: number) => {
   const c = data.candles[data.hit];
-  // Once through, it shivers on the glass: nobody knows yet which way it goes.
-  const shiver = 70 * ramp(f, T.doubt, T.doubt + 8) * (1 - ramp(f, T.count - 8, T.count)) * Math.sin((f - T.doubt) * 0.75);
-  if (f < T.fall) return c.o + (c.h - c.o) * ramp(f, T.poke - 26, T.poke, ease.in) - Math.abs(shiver) * 2;
+  if (f < T.fall) return c.o + (c.h - c.o) * ramp(f, T.poke - 26, T.poke, ease.in);
   return c.h + (c.c - c.h) * ramp(f, T.fall, T.fall + 14, ease.in);
 };
 
@@ -194,7 +192,8 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
   }
 
   const chartOut = ramp(f, T.count - 14, T.count + 4, ease.in); // the daily chart sinks away as the field rises
-  const oneIn = ramp(f, T.poke + 2, T.poke + 11, ease.out);
+  const shout = ramp(f, T.shout - 6, T.shout, ease.in);
+  const tip = ramp(f, T.data + 2, T.data + 20, ease.in);
   const slam = ramp(f, T.slam - 9, T.slam, ease.in);
   return (
     <group>
@@ -231,7 +230,11 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
       )}
       {showField && <primitive object={field.body} />}
       {showField && <primitive object={field.wick} />}
-      {/* what the glass is, painted on it like a road marking */}
+      {/* what the glass is, on a plate lying on it like a road sign */}
+      <mesh position={[0, 0.015, 1.18]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={7}>
+        <planeGeometry args={[1.62, 1.06]} />
+        <meshBasicMaterial color="#030918" transparent opacity={cam[1] > 0.1 ? 0.88 * ramp(f, T.poke + 10, T.poke + 18) * (1 - ramp(f, T.count - 14, T.count - 4)) : 0} depthWrite={false} />
+      </mesh>
       {[assets.level, assets.price].map((t, i) => {
         const h = i ? 0.3 : 0.17;
         return (
@@ -241,56 +244,16 @@ export const Chart = ({assets, cam}: {assets: ChartAssets; cam: [number, number,
           </mesh>
         );
       })}
-      {/* the same "1" as the raindrop's */}
-      {f >= T.poke && f < T.count && (
-        <mesh geometry={assets.one} position={[0, 0.42 + 0.3 * oneIn, -0.7]} rotation={[0, 0.25 - 0.5 * ramp(f, T.poke, T.count), 0]} scale={0.68 * oneIn * (1 - ramp(f, T.count - 8, T.count, ease.in))}>
-          <meshPhysicalMaterial color="#2997FF" emissive="#1677FF" emissiveIntensity={1.5} roughness={0.2} clearcoat={1} />
-        </mesh>
+      {/* somebody shouts, and is knocked off by the numbers */}
+      {f >= T.shout - 6 && f < T.count + 10 && (
+        <group position={[0, 0.62 + 2.8 * (1 - shout) - 6 * tip * tip, 0.5 + 0.9 * tip]} rotation={[-0.1 + tip * 1.6, 0.1 * (1 - shout), 0.05 - tip * 0.6]} scale={0.66}>
+          <mesh geometry={assets.buy}><meshPhysicalMaterial color="#19D69A" emissive="#12c78d" emissiveIntensity={0.9} roughness={0.22} clearcoat={1} /></mesh>
+        </group>
       )}
       {f >= T.slam - 9 && (
         <group position={[0, -9.4 + 9 * (1 - slam), -6.4]}>
           <mesh geometry={assets.fake} position={[0, 0.98, 0]}><meshPhysicalMaterial color="#ff3b4f" emissive="#ff1f38" emissiveIntensity={0.75} roughness={0.22} metalness={0.2} clearcoat={1} /></mesh>
           <mesh geometry={assets.out} position={[0, -0.98, 0]}><meshPhysicalMaterial color="#ffffff" emissive="#ffb8c0" emissiveIntensity={0.35} roughness={0.2} metalness={0.2} clearcoat={1} /></mesh>
-        </group>
-      )}
-    </group>
-  );
-};
-
-/**
- * The first glimpse (hook): the same 28 Aug candle bursts through the glass, somebody shouts BELI!, and it drops
- * straight back to its real close, taking the word with it.
- */
-export const Glimpse = ({assets, cam}: {assets: ChartAssets; cam: [number, number, number]}) => {
-  const f = useCurrentFrame();
-  const c = data.candles[data.hit];
-  const burst = T.burst;
-  const glass = useMemo(glassMaterial, []);
-  glass.uniforms.uHero.value = f >= burst ? (f - burst) / 30 : -1;
-  glass.uniforms.uCam.value.set(...cam);
-  glass.uniforms.uDanger.value = ramp(f, T.dump, T.dump + 5) * 0.8;
-  const mats = useMemo(() => {
-    const m = (color: string, emissive: string, k: number) => tower(new THREE.MeshPhysicalMaterial({color, metalness: 0.2, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.3, emissive, emissiveIntensity: k}), {edge: 2.5, to: -2.4, floor: 0.15});
-    return {up: m('#2f8dff', '#1677FF', 1.1), red: m('#ff4055', '#ff2038', 0.9), past: m('#125ad0', '#0b45b8', 0.4)};
-  }, []);
-  const up = ramp(f, T.fomo - 8, burst + 1);
-  const drop = ramp(f, T.dump, T.dump + 12, ease.in);
-  const price = c.o - 2200 * (1 - up) + (c.h - c.o) * up + (c.c - c.h) * drop;
-  const top = yOf(price);
-  const slam = ramp(f, T.shout - 5, T.shout, ease.in);
-  return (
-    <group>
-      <hemisphereLight args={['#7fb4ff', '#071026', 0.8]} />
-      <directionalLight position={[5, 10, 8]} intensity={2.6} color="#e6f0ff" />
-      <pointLight position={[0, 1.4, 1.6]} intensity={8 + (f >= burst ? 30 * Math.exp(-(f - burst) / 8) : 0)} distance={9} color={drop > 0 ? '#ff5263' : '#75C7FF'} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} material={glass} renderOrder={5} frustumCulled={false}><planeGeometry args={[120, 120]} /></mesh>
-      <mesh material={drop > 0 ? mats.red : mats.up} position={[0, top - 4, 0]} scale={[0.86, 8, 0.86]}><boxGeometry args={[1, 1, 1]} /></mesh>
-      {data.candles.slice(data.hit - 7, data.hit).map((k, i) => (
-        <mesh key={k.d} material={mats.past} position={[xOf(data.hit - 7 + i), (yOf(k.o) + yOf(k.c)) / 2, 0]} scale={[0.86, Math.abs(yOf(k.o) - yOf(k.c)) + 0.06, 0.86]}><boxGeometry args={[1, 1, 1]} /></mesh>
-      ))}
-      {f >= T.shout - 5 && (
-        <group position={[0, 0.5 + 2.6 * (1 - slam) - 5.5 * drop * drop, 0.62]} rotation={[-0.1 + drop * 1.1, 0.12 * (1 - slam), 0.05 - drop * 0.5]} scale={0.68}>
-          <mesh geometry={assets.buy}><meshPhysicalMaterial color="#19D69A" emissive="#12c78d" emissiveIntensity={0.9} roughness={0.22} clearcoat={1} /></mesh>
         </group>
       )}
     </group>

@@ -13,7 +13,7 @@ const reach = (u: number) => 1.28 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u
 
 /** A point of the lobe: u -1..1 along the hinge, v 0..1 from hinge to rim. angle = the surface direction from vertical. */
 export const lobe = (u: number, v: number, side: 1 | -1, snap: number) => {
-  const theta = mix(0.86, 0.7, snap);
+  const theta = mix(0.68, 0.7, snap);
   const kappa = mix(0.42, -1.1, snap);
   const r = v * reach(u);
   const a = theta + kappa * r;
@@ -74,19 +74,21 @@ export const hairTip = (i: number): V3 => {
   return [p[0] + normal[0] * HAIR, p[1] + normal[1] * HAIR, p[2]];
 };
 
-/** Skin of the inside: deep crimson at the hinge, hot red in the middle, yellow-green towards the rim; veins and glands. */
+/** Skin of the inside, as on the real plant: green at the hinge, salmon red in the middle, a broad green rim; veins and glands. */
 const insideSkin = () => {
   const r = rng(7);
   const W = 1024;
   const H = 768;
   const color = canvasTexture(W, H, (g) => {
     const grad = g.createLinearGradient(0, H, 0, 0); // v = 0 (hinge) is the canvas bottom
-    grad.addColorStop(0, '#4d0716');
-    grad.addColorStop(0.3, '#a30f2c');
-    grad.addColorStop(0.62, '#d61f3f');
-    grad.addColorStop(0.84, '#e0573f');
-    grad.addColorStop(0.93, '#c9a24a');
-    grad.addColorStop(1, '#8fb043');
+    grad.addColorStop(0, '#5f7a2a');
+    grad.addColorStop(0.1, '#8a3a30');
+    grad.addColorStop(0.3, '#b32c3c');
+    grad.addColorStop(0.55, '#c9434a');
+    grad.addColorStop(0.72, '#cf6a50');
+    grad.addColorStop(0.84, '#b89a4c');
+    grad.addColorStop(0.93, '#8fae45');
+    grad.addColorStop(1, '#7fa63c');
     g.fillStyle = grad;
     g.fillRect(0, 0, W, H);
     for (let i = 0; i < 46; i++) {
@@ -124,6 +126,34 @@ const insideSkin = () => {
   return {color, bump};
 };
 
+/** The outside of a lobe: leaf green, parallel veins, a red blush towards the rim. */
+const leafSkin = () => {
+  const r = rng(19);
+  return canvasTexture(1024, 512, (g, W, H) => {
+    const grad = g.createLinearGradient(0, H, 0, 0);
+    grad.addColorStop(0, '#3f7426');
+    grad.addColorStop(0.6, '#6aa03a');
+    grad.addColorStop(1, '#93b24a');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 60; i++) {
+      const x = (i + 0.5) * (W / 60);
+      g.strokeStyle = i % 3 ? `rgba(28,62,14,${0.22 + r() * 0.2})` : `rgba(196,214,120,${0.2 + r() * 0.15})`;
+      g.lineWidth = 2 + r() * 4;
+      g.beginPath();
+      g.moveTo(W / 2 + (x - W / 2) * 0.9, H);
+      g.bezierCurveTo(x + (r() - 0.5) * 14, H * 0.6, x + (r() - 0.5) * 14, H * 0.3, x, 0);
+      g.stroke();
+    }
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = `rgba(150,52,44,${0.05 + r() * 0.12})`;
+      g.beginPath();
+      g.arc(r() * W, H * r() * 0.6, 3 + r() * 12, 0, 7);
+      g.fill();
+    }
+  }).texture;
+};
+
 /** A tooth: a slender cone, base at the origin, pointing to +y and hooked towards +x. */
 const toothGeometry = () => {
   // Closed, rounded base, so no cut end shows where it grows out of the rim.
@@ -140,8 +170,8 @@ export const makeTrapAssets = () => {
   const skin = insideSkin();
   return {
     tooth: toothGeometry(),
-    inside: new THREE.MeshPhysicalMaterial({map: skin.color, bumpMap: skin.bump, bumpScale: 2.2, roughness: 0.46, clearcoat: 0.55, clearcoatRoughness: 0.2, envMapIntensity: 0.55, side: THREE.DoubleSide, emissive: '#c40f30', emissiveMap: skin.color, emissiveIntensity: 0.3}),
-    outside: new THREE.MeshPhysicalMaterial({color: '#3f7a2c', roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.3, side: THREE.DoubleSide, emissive: '#1d3a12', emissiveIntensity: 0.5}),
+    inside: new THREE.MeshPhysicalMaterial({map: skin.color, bumpMap: skin.bump, bumpScale: 2.2, roughness: 0.58, clearcoat: 0.28, clearcoatRoughness: 0.35, envMapIntensity: 0.3, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: skin.color, emissiveIntensity: 0.12}),
+    outside: new THREE.MeshPhysicalMaterial({map: leafSkin(), roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.4, side: THREE.DoubleSide, emissive: '#1d3a12', emissiveIntensity: 0.5}),
     toothMat: new THREE.MeshPhysicalMaterial({color: '#b7c95a', roughness: 0.35, clearcoat: 0.6, emissive: '#5e6d1c', emissiveIntensity: 0.35}),
     hairMat: new THREE.MeshPhysicalMaterial({color: '#ffd9c9', roughness: 0.3, clearcoat: 0.8, emissive: '#ff9a86', emissiveIntensity: 0.4}),
     hair: (() => {
@@ -192,7 +222,7 @@ export const Trap = ({assets, snap, bend = [], glow}: {assets: TrapAssets; snap:
     m.frustumCulled = false;
     return m;
   }, [assets, s]);
-  if (glow !== undefined) assets.inside.emissiveIntensity = 0.3 + glow; // the background traps leave it alone
+  if (glow !== undefined) assets.inside.emissiveIntensity = 0.12 + glow; // the background traps leave it alone
   return (
     <group>
       <mesh geometry={geo.ri} material={assets.inside} frustumCulled={false} />

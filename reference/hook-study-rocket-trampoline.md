@@ -38,4 +38,6 @@ Studied at the user's request ("the hook at the very beginning is very strong, i
 - Truth limit: the result has to be true of the real thing (or be plainly a cartoon), and the turn on the viewer has to follow from it.
 - Test: describe the first 3 seconds with one verb. If the sentence needs "is" or "has", it is a statement, not a hook.
 
-First use: `dua-sentuhan` draft 4 (a Bitcoin thrown into a Venus flytrap). Whether it holds viewers better for us is unknown until there are real Insights.
+- **The object has to belong in the scene** (user feedback, 25 Dec 2026). Draft 4 of `dua-sentuhan` threw a Bitcoin into a Venus flytrap: "it looks so weird and so off the topic without the fly". An odd action works when the viewer already knows what *should* happen (a rocket falls, a fly gets eaten). Swapping in our own symbol takes that expectation away, and the tension with it.
+
+First use: `dua-sentuhan` draft 5 (a fly bumps a flytrap once, then twice). Whether it holds viewers better for us is unknown until there are real Insights.

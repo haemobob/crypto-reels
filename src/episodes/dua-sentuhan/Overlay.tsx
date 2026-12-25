@@ -32,16 +32,11 @@ export const Overlay = () => {
   return (
     <AbsoluteFill style={{textAlign: 'center', color: '#FFFFFF'}}>
       <div style={{position: 'absolute', left: 50, right: 50, top: 446, fontFamily: fonts.heading, fontWeight: 800, fontSize: 106, lineHeight: 0.98, letterSpacing: '-0.03em'}}>
-        {/* on screen from frame 0: the question the throw answers */}
-        <Line at={-20} out={T.touch + 26} style={{textShadow: block('#0a2a66', 9)}}>
-          Bitcoin ini
+        {/* on screen from frame 0: the question the picture answers */}
+        <Line at={-20} out={T.touch + 17} style={{textShadow: block('#0a2a66', 9)}}>
+          Lalat ini
           <br />
-          <span style={{color: colors.light}}>bakal digigit?</span>
-        </Line>
-        <Line at={T.fomo + 3} out={T.dump + 3} style={{textShadow: block('#0a2a66', 9)}}>
-          Lo, pas Bitcoin
-          <br />
-          nembus dikit:
+          <span style={{color: colors.light}}>bakal dimakan?</span>
         </Line>
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 450}}>
@@ -51,8 +46,8 @@ export const Overlay = () => {
             <div style={sub}>kali nembus sejak 2017</div>
           </Line>
         )}
-        {f >= T.wick && f < T.fall - 14 && (
-          <Line at={T.wick - 4} out={T.fall - 14}>
+        {f >= T.wick && f < T.fall - 1 && (
+          <Line at={T.wick - 4} out={T.fall - 1}>
             <div style={{...big, color: '#FF5263', textShadow: block('#8f0f24', 16), transform: `scale(${1 + 0.05 * punch(T.wick + 22)})`}}>{red}</div>
             <div style={sub}>balik lagi hari itu juga</div>
           </Line>

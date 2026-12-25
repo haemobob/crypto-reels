@@ -1,10 +1,8 @@
-[[hook]] Lempar *Bitcoin* ke mulut tanaman ini... *nggak digigit*.
-[[again]] Lempar *lagi*? *Hap*!
-[[mirror]] Yang langsung nyamber di sentuhan *pertama* itu... *lo*.
-[[one]] Padahal sekali, bisa aja cuma *hujan*.
-[[two]] Dua kali, baru *mangsa*.
-[[poke]] Bitcoin juga. Nembus sekali, belum tentu *naik*.
-[[data]] Dari *dua ratus dua puluh* kali nembus harga tertinggi dua puluh harinya,
+[[hook]] Lalat ini nyenggol mulut *Venus flytrap*... *nggak digigit*.
+[[again]] Nyenggol *lagi*? *Hap*!
+[[one]] Soalnya satu sentuhan, bisa aja cuma *hujan*.
+[[mirror]] Lo? Bitcoin nembus *sekali*, langsung *beli*.
+[[data]] Padahal dari *dua ratus dua puluh* kali nembus harga tertinggi dua puluh harinya,
 [[wick]] *sembilan puluh sembilan* kali, hari itu juga *balik lagi*.
 [[name]] Itu namanya *fakeout*.
 [[rule1]] Candle harian tutup jam *tujuh pagi*. Masih di atas garis? Itu sentuhan *kedua*.

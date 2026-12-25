@@ -7,16 +7,16 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice generation; draft 4, 24 Dec 2026, 121 words, times ESTIMATED at 51 s)
-- [x] 1. Hook: "Lempar Bitcoin ke mulut tanaman ini... nggak digigit." (0–3.4 s), with the headline "Bitcoin ini bakal digigit?" from frame 0.
-- [x] 2. Evidence: the touch that does nothing (~1 s) and the one that does (~4.5 s); the real 28 Aug 2026 poke that drops back the same day (5.8–8.4 s).
-- [x] 3. First payoff: "Lempar lagi? Hap!" (3.5–5.3 s); the reason follows: "sekali, bisa aja cuma hujan. Dua kali, baru mangsa." (8.6–13.2 s).
-- [x] 4. Reason to continue: "...itu lo" (7.7 s) → why one touch isn't enough (8.6 s) → "Bitcoin juga." (13.4 s) → 99 of 220 came back the same day (16.6–24 s) → named fakeout (24 s) → the second touch is the 07.00 close (25.8 s) → "Udah aman? Belum." (30.8 s, re-hook, paid in 2 s) → exit rule (35.5–41 s) → its price (41 s) → question (45.3 s).
-- [x] 5. Concrete nouns: lempar, mulut, digigit, hujan, mangsa; the 20-day high is a sheet of glass, a poke is a candle through it.
-- [x] 6. Cut test: every line answers the one before it. Watch: draft 4 is ~4 s longer than draft 3 by estimate; if the take runs over 50 s, cut "Nembus sekali, belum tentu naik."
-- [x] 7. Promise/payoff: the hook's two throws come back as the check: "sentuhan pertama, atau kedua? Masa kalah sama tanaman."
-- [x] 8. Truth test: the coin is a cartoon of the plant's real rule (two touches within about 30 s, S1; S1 also reports exceptions, such as one very slow bend); "itu lo" is banter, not a statistic; 220 and 99 counted from Binance daily data (Oct 2017 – Sep 2026); "empat dari sepuluh" = 51 of 121 (42%); "kira-kira setengah" = −24,0% → −12,7%, with its cost said first; the script never says waiting for the close wins more often (it doesn't: 43% lower a week later either way).
-- [x] 9. Silent test (checked on stills of the 3D opening): coin in, let go, thrown again, caught; "BELI!" dropping with the candle; "1" and "2"; the poke through "$81.273"; 220 → 99 in red.
+### Script audit (before voice generation; draft 5, 25 Dec 2026, 110 words, times ESTIMATED at 46 s)
+- [x] 1. Hook: "Lalat ini nyenggol mulut Venus flytrap... nggak digigit." (0–3.4 s), with the headline "Lalat ini bakal dimakan?" from frame 0.
+- [x] 2. Evidence: the touch that does nothing (~0.8 s) and the one that does (~4.5 s).
+- [x] 3. First payoff: "Nyenggol lagi? Hap!" (3.5–5.2 s) and its reason, "satu sentuhan, bisa aja cuma hujan" (5.4–8.2 s).
+- [x] 4. Reason to continue: "Lo? Bitcoin nembus sekali, langsung beli." (8.4 s) → 99 of 220 came back the same day (11.3–19 s) → named fakeout (19.2 s) → the second touch is the 07.00 close (20.9 s) → "Udah aman? Belum." (25.9 s, re-hook, paid in 2 s) → exit rule (30.6–36 s) → its price (36.1 s) → question (40.5 s).
+- [x] 5. Concrete nouns: lalat, mulut, digigit, hujan; the 20-day high is a sheet of glass, a poke is a candle through it.
+- [x] 6. Cut test: "Dua kali, baru mangsa" and "Bitcoin juga. Nembus sekali, belum tentu naik" were cut from draft 4; the pictures already say them. Two worlds (bog, chart) instead of four switches between them.
+- [x] 7. Promise/payoff: the hook's two touches come back as the check: "sentuhan pertama, atau kedua? Masa kalah sama tanaman."
+- [x] 8. Truth test: the two-touch rule is the plant's real behaviour (two touches within about 30 s, S1; S1 also reports exceptions, such as one very slow bend) and rain as a false touch is S3; "Lo? … langsung beli" is banter, not a statistic; 220 and 99 counted from Binance daily data (Oct 2017 – Sep 2026); "empat dari sepuluh" = 51 of 121 (42%); "kira-kira setengah" = −24,0% → −12,7%, with its cost said first; the script never says waiting for the close wins more often (it doesn't: 43% lower a week later either way).
+- [x] 9. Silent test (checked on stills of the 3D opening): fly lands, one ring, open; walks on, jaws shut, fly behind the teeth; one drop, "1", open; candle through the glass, "BELI!"; 220 → 99 in red; FAKEOUT.
 - [x] 10. Share reason: the trader friend who buys every breakout candle.
 
 ### Viewer-value gate (directive §10, before animation)

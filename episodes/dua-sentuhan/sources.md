@@ -15,11 +15,7 @@ Checked 23 Dec 2026.
 The page texts of S2's Science News piece (403) and S3 (body not extractable) were not read directly; their claims are taken from search summaries and match S1, S4, S5. Not used: a "reopens in 12 hours" figure (one weak source).
 
 ## Assets
-| Asset | File | Source and licence |
-|---|---|---|
-| ₿ symbol on the coin | `public/episodes/dua-sentuhan/bitcoin-symbol.svg` (copied from `public/episodes/jpmorgan-bitcoin/`) | Wikimedia Commons, File:Bitcoin.svg, public domain; the coin around it is our own 3D model |
-
-The hook's coin throw is an illustration of the two-touch rule (S1), not a recorded experiment.
+No third-party images. The fly, the plant and the charts are our own 3D models, built in code. The two-touch rule they act out is S1.
 
 ## Market data
 | # | Source | Used for |
