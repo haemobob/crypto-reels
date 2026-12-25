@@ -1,0 +1,178 @@
+{
+ "range": [
+  "2017-08-17",
+  "2026-12-22"
+ ],
+ "simple rule 100/leverage": {
+  "2x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 0,
+    "pct": 0.0,
+    "ended_higher": 0,
+    "pct_of_wiped": 0.0
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 49,
+    "pct": 1.4,
+    "ended_higher": 0,
+    "pct_of_wiped": 0.0
+   }
+  },
+  "5x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 11,
+    "pct": 0.3,
+    "ended_higher": 1,
+    "pct_of_wiped": 9.1
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 756,
+    "pct": 22.3,
+    "ended_higher": 55,
+    "pct_of_wiped": 7.3
+   }
+  },
+  "10x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 96,
+    "pct": 2.8,
+    "ended_higher": 8,
+    "pct_of_wiped": 8.3
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 1565,
+    "pct": 46.2,
+    "ended_higher": 352,
+    "pct_of_wiped": 22.5
+   }
+  },
+  "20x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 426,
+    "pct": 12.5,
+    "ended_higher": 52,
+    "pct_of_wiped": 12.2
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 2353,
+    "pct": 69.5,
+    "ended_higher": 845,
+    "pct_of_wiped": 35.9
+   }
+  },
+  "50x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 1440,
+    "pct": 42.2,
+    "ended_higher": 303,
+    "pct_of_wiped": 21.0
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 2930,
+    "pct": 86.5,
+    "ended_higher": 1364,
+    "pct_of_wiped": 46.6
+   }
+  }
+ },
+ "with 0.4% maintenance margin": {
+  "2x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 0,
+    "pct": 0.0,
+    "ended_higher": 0,
+    "pct_of_wiped": 0.0
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 51,
+    "pct": 1.5,
+    "ended_higher": 0,
+    "pct_of_wiped": 0.0
+   }
+  },
+  "5x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 14,
+    "pct": 0.4,
+    "ended_higher": 1,
+    "pct_of_wiped": 7.1
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 782,
+    "pct": 23.1,
+    "ended_higher": 59,
+    "pct_of_wiped": 7.5
+   }
+  },
+  "10x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 107,
+    "pct": 3.1,
+    "ended_higher": 8,
+    "pct_of_wiped": 7.5
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 1611,
+    "pct": 47.6,
+    "ended_higher": 373,
+    "pct_of_wiped": 23.2
+   }
+  },
+  "20x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 490,
+    "pct": 14.3,
+    "ended_higher": 61,
+    "pct_of_wiped": 12.4
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 2420,
+    "pct": 71.5,
+    "ended_higher": 896,
+    "pct_of_wiped": 37.0
+   }
+  },
+  "50x": {
+   "1d": {
+    "days": 3415,
+    "wiped": 1692,
+    "pct": 49.5,
+    "ended_higher": 406,
+    "pct_of_wiped": 24.0
+   },
+   "30d": {
+    "days": 3386,
+    "wiped": 3005,
+    "pct": 88.7,
+    "ended_higher": 1438,
+    "pct_of_wiped": 47.9
+   }
+  }
+ },
+ "6 Feb 2026": {
+  "open": 62909.87,
+  "high": 71751.33,
+  "low": 60000.0,
+  "close": 70580.26,
+  "low_pct": -4.63,
+  "close_pct": 12.19
+ }
+}

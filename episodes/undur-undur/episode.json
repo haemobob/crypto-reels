@@ -1,0 +1,9 @@
+{
+  "id": "undur-undur",
+  "title": "Semut ini pakai leverage 50x",
+  "minSeconds": 45,
+  "maxSeconds": 60,
+  "captions": "micro",
+  "tailSeconds": 0.6,
+  "outro": true
+}
