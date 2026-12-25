@@ -1,0 +1,41 @@
+[intrigued] Lalat ini nyenggol mulut Venus flytrap... nggak digigit.
+
+[excited] Nyenggol lagi? Hap!
+
+[confident] Tanaman ini sengaja nunggu. Soalnya satu sentuhan, bisa aja cuma hujan.
+
+[playful] Lo? Bitcoin nembus sekali, langsung beli.
+
+[serious] Padahal dari dua ratus dua puluh kali nembus harga tertinggi dua puluh harinya, sembilan puluh sembilan kali, hari itu juga balik lagi.
+
+[confident] Itu namanya fakeout.
+
+[matter-of-fact] Candle harian tutup jam tujuh pagi. Masih di atas garis? [excited] Nah, itu baru sentuhan kedua.
+
+[curious] Udah aman? Belum. Empat dari sepuluh jatuh lagi dalam tiga hari.
+
+[intrigued] Flytrap salah tangkap? Dia buka lagi.
+
+[confident] Lo juga: tutup di bawah garis, keluar.
+
+[serious] Rugi kecil lebih sering, tapi rugi terburuknya tinggal kira-kira setengah.
+
+[playful] Jadi pas Bitcoin nembus, hitung dulu: sentuhan pertama, atau kedua? Masa kalah sama tanaman.
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~46–50 s after tightening
+- Delivery: high energy, quick, like telling a friend something you just found out. Full volume. No whispering, no hushed or quiet reading. If a take comes out breathy, slow or sleepy, regenerate it.
+- Pronunciation: "Venus flytrap" as "vinus flaitrep"; "fakeout" as "fekaut"; "candle" as "kendel".
+- Intonation, paragraph by paragraph:
+  - hook: lean in on "nyenggol", a short stop, then a surprised "nggak digigit".
+  - hap: "Nyenggol lagi?" rises; "Hap!" snaps, loud and short.
+  - the plant: proud of it, "sengaja nunggu" lands; "cuma hujan" light.
+  - mirror: a stop after "Lo?", teasing, then fast: "langsung beli".
+  - data: steady; "sembilan puluh sembilan kali" lands, "balik lagi" drops.
+  - name: firm.
+  - rule 1: plain, then "Nah, itu baru sentuhan kedua" with energy.
+  - re-hook: "Udah aman?" light, "Belum." flat and short.
+  - rule 2 and exit: quick, "keluar" firm.
+  - cost: honest and slower.
+  - question: "pertama, atau kedua?" slow; the last line with a grin.

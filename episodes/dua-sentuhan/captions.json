@@ -1,5 +1,5 @@
 {
-  "durationSec": 46.12,
+  "durationSec": 48.83,
   "words": [
     {
       "text": "Lalat",
@@ -68,614 +68,651 @@
       "highlight": true
     },
     {
-      "text": "Soalnya",
+      "text": "Tanaman",
       "start": 5.365,
-      "end": 5.615,
+      "end": 5.74,
+      "highlight": false
+    },
+    {
+      "text": "ini",
+      "start": 5.77,
+      "end": 6.02,
+      "highlight": false
+    },
+    {
+      "text": "sengaja",
+      "start": 6.05,
+      "end": 6.425,
+      "highlight": true
+    },
+    {
+      "text": "nunggu.",
+      "start": 6.455,
+      "end": 6.705,
+      "highlight": true
+    },
+    {
+      "text": "Soalnya",
+      "start": 7.475,
+      "end": 7.725,
       "highlight": false
     },
     {
       "text": "satu",
-      "start": 5.645,
-      "end": 5.895,
+      "start": 7.755,
+      "end": 8.005,
       "highlight": false
     },
     {
       "text": "sentuhan,",
-      "start": 5.925,
-      "end": 6.3,
+      "start": 8.035,
+      "end": 8.41,
       "highlight": false
     },
     {
       "text": "bisa",
-      "start": 6.5,
-      "end": 6.75,
+      "start": 8.61,
+      "end": 8.86,
       "highlight": false
     },
     {
       "text": "aja",
-      "start": 6.78,
-      "end": 7.03,
+      "start": 8.89,
+      "end": 9.14,
       "highlight": false
     },
     {
       "text": "cuma",
-      "start": 7.06,
-      "end": 7.31,
+      "start": 9.17,
+      "end": 9.42,
       "highlight": false
     },
     {
       "text": "hujan.",
-      "start": 7.34,
-      "end": 7.59,
+      "start": 9.45,
+      "end": 9.7,
       "highlight": true
     },
     {
       "text": "Lo?",
-      "start": 8.36,
-      "end": 8.485,
+      "start": 10.47,
+      "end": 10.595,
       "highlight": false
     },
     {
       "text": "Bitcoin",
-      "start": 8.905,
-      "end": 9.155,
+      "start": 11.015,
+      "end": 11.265,
       "highlight": false
     },
     {
       "text": "nembus",
-      "start": 9.185,
-      "end": 9.435,
+      "start": 11.295,
+      "end": 11.545,
       "highlight": false
     },
     {
       "text": "sekali,",
-      "start": 9.465,
-      "end": 9.84,
+      "start": 11.575,
+      "end": 11.95,
       "highlight": true
     },
     {
       "text": "langsung",
-      "start": 10.04,
-      "end": 10.29,
+      "start": 12.15,
+      "end": 12.4,
       "highlight": false
     },
     {
       "text": "beli.",
-      "start": 10.32,
-      "end": 10.57,
+      "start": 12.43,
+      "end": 12.68,
       "highlight": true
     },
     {
       "text": "Padahal",
-      "start": 11.34,
-      "end": 11.715,
+      "start": 13.45,
+      "end": 13.825,
       "highlight": false
     },
     {
       "text": "dari",
-      "start": 11.745,
-      "end": 11.995,
+      "start": 13.855,
+      "end": 14.105,
       "highlight": false
     },
     {
       "text": "dua",
-      "start": 12.025,
-      "end": 12.15,
+      "start": 14.135,
+      "end": 14.26,
       "highlight": true
     },
     {
       "text": "ratus",
-      "start": 12.18,
-      "end": 12.43,
+      "start": 14.29,
+      "end": 14.54,
       "highlight": false
     },
     {
       "text": "dua",
-      "start": 12.46,
-      "end": 12.585,
+      "start": 14.57,
+      "end": 14.695,
       "highlight": false
     },
     {
       "text": "puluh",
-      "start": 12.615,
-      "end": 12.865,
+      "start": 14.725,
+      "end": 14.975,
       "highlight": true
     },
     {
       "text": "kali",
-      "start": 12.895,
-      "end": 13.145,
+      "start": 15.005,
+      "end": 15.255,
       "highlight": false
     },
     {
       "text": "nembus",
-      "start": 13.175,
-      "end": 13.425,
+      "start": 15.285,
+      "end": 15.535,
       "highlight": false
     },
     {
       "text": "harga",
-      "start": 13.455,
-      "end": 13.705,
+      "start": 15.565,
+      "end": 15.815,
       "highlight": false
     },
     {
       "text": "tertinggi",
-      "start": 13.735,
-      "end": 14.11,
+      "start": 15.845,
+      "end": 16.22,
       "highlight": false
     },
     {
       "text": "dua",
-      "start": 14.14,
-      "end": 14.265,
+      "start": 16.25,
+      "end": 16.375,
       "highlight": false
     },
     {
       "text": "puluh",
-      "start": 14.295,
-      "end": 14.545,
+      "start": 16.405,
+      "end": 16.655,
       "highlight": false
     },
     {
       "text": "harinya,",
-      "start": 14.575,
-      "end": 14.95,
+      "start": 16.685,
+      "end": 17.06,
       "highlight": false
     },
     {
       "text": "sembilan",
-      "start": 15.5,
-      "end": 15.875,
+      "start": 17.61,
+      "end": 17.985,
       "highlight": true
     },
     {
       "text": "puluh",
-      "start": 15.905,
-      "end": 16.155,
+      "start": 18.015,
+      "end": 18.265,
       "highlight": false
     },
     {
       "text": "sembilan",
-      "start": 16.185,
-      "end": 16.56,
+      "start": 18.295,
+      "end": 18.67,
       "highlight": true
     },
     {
       "text": "kali,",
-      "start": 16.59,
-      "end": 16.84,
+      "start": 18.7,
+      "end": 18.95,
       "highlight": false
     },
     {
       "text": "hari",
-      "start": 17.04,
-      "end": 17.29,
+      "start": 19.15,
+      "end": 19.4,
       "highlight": false
     },
     {
       "text": "itu",
-      "start": 17.32,
-      "end": 17.57,
+      "start": 19.43,
+      "end": 19.68,
       "highlight": false
     },
     {
       "text": "juga",
-      "start": 17.6,
-      "end": 17.85,
+      "start": 19.71,
+      "end": 19.96,
       "highlight": false
     },
     {
       "text": "balik",
-      "start": 17.88,
-      "end": 18.13,
+      "start": 19.99,
+      "end": 20.24,
       "highlight": true
     },
     {
       "text": "lagi.",
-      "start": 18.16,
-      "end": 18.41,
+      "start": 20.27,
+      "end": 20.52,
       "highlight": true
     },
     {
       "text": "Itu",
-      "start": 19.18,
-      "end": 19.43,
+      "start": 21.29,
+      "end": 21.54,
       "highlight": false
     },
     {
       "text": "namanya",
-      "start": 19.46,
-      "end": 19.835,
+      "start": 21.57,
+      "end": 21.945,
       "highlight": false
     },
     {
       "text": "fakeout.",
-      "start": 19.865,
-      "end": 20.115,
+      "start": 21.975,
+      "end": 22.225,
       "highlight": true
     },
     {
       "text": "Candle",
-      "start": 20.885,
-      "end": 21.135,
+      "start": 22.995,
+      "end": 23.245,
       "highlight": false
     },
     {
       "text": "harian",
-      "start": 21.165,
-      "end": 21.415,
+      "start": 23.275,
+      "end": 23.525,
       "highlight": false
     },
     {
       "text": "tutup",
-      "start": 21.445,
-      "end": 21.695,
+      "start": 23.555,
+      "end": 23.805,
       "highlight": false
     },
     {
       "text": "jam",
-      "start": 21.725,
-      "end": 21.85,
+      "start": 23.835,
+      "end": 23.96,
       "highlight": false
     },
     {
       "text": "tujuh",
-      "start": 21.88,
-      "end": 22.13,
+      "start": 23.99,
+      "end": 24.24,
       "highlight": true
     },
     {
       "text": "pagi.",
-      "start": 22.16,
-      "end": 22.41,
+      "start": 24.27,
+      "end": 24.52,
       "highlight": true
     },
     {
       "text": "Masih",
-      "start": 22.83,
-      "end": 23.08,
+      "start": 24.94,
+      "end": 25.19,
       "highlight": false
     },
     {
       "text": "di",
-      "start": 23.11,
-      "end": 23.235,
+      "start": 25.22,
+      "end": 25.345,
       "highlight": false
     },
     {
       "text": "atas",
-      "start": 23.265,
-      "end": 23.515,
+      "start": 25.375,
+      "end": 25.625,
       "highlight": false
     },
     {
       "text": "garis?",
-      "start": 23.545,
-      "end": 23.795,
+      "start": 25.655,
+      "end": 25.905,
       "highlight": false
     },
     {
-      "text": "Itu",
-      "start": 24.215,
-      "end": 24.465,
-      "highlight": false
-    },
-    {
-      "text": "sentuhan",
-      "start": 24.495,
-      "end": 24.87,
-      "highlight": false
-    },
-    {
-      "text": "kedua.",
-      "start": 24.9,
-      "end": 25.15,
-      "highlight": true
-    },
-    {
-      "text": "Udah",
-      "start": 25.92,
-      "end": 26.17,
-      "highlight": false
-    },
-    {
-      "text": "aman?",
-      "start": 26.2,
+      "text": "Nah,",
+      "start": 26.325,
       "end": 26.45,
       "highlight": false
     },
     {
-      "text": "Belum.",
-      "start": 26.87,
-      "end": 27.12,
+      "text": "itu",
+      "start": 26.65,
+      "end": 26.9,
       "highlight": false
     },
     {
-      "text": "Empat",
-      "start": 27.54,
-      "end": 27.79,
-      "highlight": true
-    },
-    {
-      "text": "dari",
-      "start": 27.82,
-      "end": 28.07,
-      "highlight": false
-    },
-    {
-      "text": "sepuluh",
-      "start": 28.1,
-      "end": 28.475,
-      "highlight": true
-    },
-    {
-      "text": "jatuh",
-      "start": 28.505,
-      "end": 28.755,
-      "highlight": false
-    },
-    {
-      "text": "lagi",
-      "start": 28.785,
-      "end": 29.035,
-      "highlight": false
-    },
-    {
-      "text": "dalam",
-      "start": 29.065,
-      "end": 29.315,
-      "highlight": false
-    },
-    {
-      "text": "tiga",
-      "start": 29.345,
-      "end": 29.595,
-      "highlight": false
-    },
-    {
-      "text": "hari.",
-      "start": 29.625,
-      "end": 29.875,
-      "highlight": false
-    },
-    {
-      "text": "Flytrap",
-      "start": 30.645,
-      "end": 30.895,
-      "highlight": false
-    },
-    {
-      "text": "salah",
-      "start": 30.925,
-      "end": 31.175,
-      "highlight": false
-    },
-    {
-      "text": "tangkap?",
-      "start": 31.205,
-      "end": 31.455,
-      "highlight": false
-    },
-    {
-      "text": "Dia",
-      "start": 31.875,
-      "end": 32,
-      "highlight": false
-    },
-    {
-      "text": "buka",
-      "start": 32.03,
-      "end": 32.28,
-      "highlight": true
-    },
-    {
-      "text": "lagi.",
-      "start": 32.31,
-      "end": 32.56,
-      "highlight": true
-    },
-    {
-      "text": "Lo",
-      "start": 33.33,
-      "end": 33.455,
-      "highlight": false
-    },
-    {
-      "text": "juga:",
-      "start": 33.485,
-      "end": 33.735,
-      "highlight": false
-    },
-    {
-      "text": "tutup",
-      "start": 33.935,
-      "end": 34.185,
-      "highlight": false
-    },
-    {
-      "text": "di",
-      "start": 34.215,
-      "end": 34.34,
-      "highlight": false
-    },
-    {
-      "text": "bawah",
-      "start": 34.37,
-      "end": 34.62,
-      "highlight": false
-    },
-    {
-      "text": "garis,",
-      "start": 34.65,
-      "end": 34.9,
-      "highlight": false
-    },
-    {
-      "text": "keluar.",
-      "start": 35.1,
-      "end": 35.35,
-      "highlight": true
-    },
-    {
-      "text": "Rugi",
-      "start": 36.12,
-      "end": 36.37,
-      "highlight": false
-    },
-    {
-      "text": "kecil",
-      "start": 36.4,
-      "end": 36.65,
-      "highlight": false
-    },
-    {
-      "text": "lebih",
-      "start": 36.68,
-      "end": 36.93,
-      "highlight": false
-    },
-    {
-      "text": "sering,",
-      "start": 36.96,
-      "end": 37.21,
-      "highlight": false
-    },
-    {
-      "text": "tapi",
-      "start": 37.41,
-      "end": 37.66,
-      "highlight": false
-    },
-    {
-      "text": "rugi",
-      "start": 37.69,
-      "end": 37.94,
-      "highlight": false
-    },
-    {
-      "text": "terburuknya",
-      "start": 37.97,
-      "end": 38.47,
-      "highlight": false
-    },
-    {
-      "text": "tinggal",
-      "start": 38.5,
-      "end": 38.75,
-      "highlight": false
-    },
-    {
-      "text": "kira-kira",
-      "start": 38.78,
-      "end": 39.28,
-      "highlight": false
-    },
-    {
-      "text": "setengah.",
-      "start": 39.31,
-      "end": 39.685,
-      "highlight": true
-    },
-    {
-      "text": "Jadi",
-      "start": 40.455,
-      "end": 40.705,
-      "highlight": false
-    },
-    {
-      "text": "pas",
-      "start": 40.735,
-      "end": 40.86,
-      "highlight": false
-    },
-    {
-      "text": "Bitcoin",
-      "start": 40.89,
-      "end": 41.14,
-      "highlight": false
-    },
-    {
-      "text": "nembus,",
-      "start": 41.17,
-      "end": 41.42,
-      "highlight": false
-    },
-    {
-      "text": "hitung",
-      "start": 41.62,
-      "end": 41.87,
-      "highlight": false
-    },
-    {
-      "text": "dulu:",
-      "start": 41.9,
-      "end": 42.15,
+      "text": "baru",
+      "start": 26.93,
+      "end": 27.18,
       "highlight": false
     },
     {
       "text": "sentuhan",
-      "start": 42.35,
-      "end": 42.725,
+      "start": 27.21,
+      "end": 27.585,
+      "highlight": false
+    },
+    {
+      "text": "kedua.",
+      "start": 27.615,
+      "end": 27.865,
+      "highlight": true
+    },
+    {
+      "text": "Udah",
+      "start": 28.635,
+      "end": 28.885,
+      "highlight": false
+    },
+    {
+      "text": "aman?",
+      "start": 28.915,
+      "end": 29.165,
+      "highlight": false
+    },
+    {
+      "text": "Belum.",
+      "start": 29.585,
+      "end": 29.835,
+      "highlight": false
+    },
+    {
+      "text": "Empat",
+      "start": 30.255,
+      "end": 30.505,
+      "highlight": true
+    },
+    {
+      "text": "dari",
+      "start": 30.535,
+      "end": 30.785,
+      "highlight": false
+    },
+    {
+      "text": "sepuluh",
+      "start": 30.815,
+      "end": 31.19,
+      "highlight": true
+    },
+    {
+      "text": "jatuh",
+      "start": 31.22,
+      "end": 31.47,
+      "highlight": false
+    },
+    {
+      "text": "lagi",
+      "start": 31.5,
+      "end": 31.75,
+      "highlight": false
+    },
+    {
+      "text": "dalam",
+      "start": 31.78,
+      "end": 32.03,
+      "highlight": false
+    },
+    {
+      "text": "tiga",
+      "start": 32.06,
+      "end": 32.31,
+      "highlight": false
+    },
+    {
+      "text": "hari.",
+      "start": 32.34,
+      "end": 32.59,
+      "highlight": false
+    },
+    {
+      "text": "Flytrap",
+      "start": 33.36,
+      "end": 33.61,
+      "highlight": false
+    },
+    {
+      "text": "salah",
+      "start": 33.64,
+      "end": 33.89,
+      "highlight": false
+    },
+    {
+      "text": "tangkap?",
+      "start": 33.92,
+      "end": 34.17,
+      "highlight": false
+    },
+    {
+      "text": "Dia",
+      "start": 34.59,
+      "end": 34.715,
+      "highlight": false
+    },
+    {
+      "text": "buka",
+      "start": 34.745,
+      "end": 34.995,
+      "highlight": true
+    },
+    {
+      "text": "lagi.",
+      "start": 35.025,
+      "end": 35.275,
+      "highlight": true
+    },
+    {
+      "text": "Lo",
+      "start": 36.045,
+      "end": 36.17,
+      "highlight": false
+    },
+    {
+      "text": "juga:",
+      "start": 36.2,
+      "end": 36.45,
+      "highlight": false
+    },
+    {
+      "text": "tutup",
+      "start": 36.65,
+      "end": 36.9,
+      "highlight": false
+    },
+    {
+      "text": "di",
+      "start": 36.93,
+      "end": 37.055,
+      "highlight": false
+    },
+    {
+      "text": "bawah",
+      "start": 37.085,
+      "end": 37.335,
+      "highlight": false
+    },
+    {
+      "text": "garis,",
+      "start": 37.365,
+      "end": 37.615,
+      "highlight": false
+    },
+    {
+      "text": "keluar.",
+      "start": 37.815,
+      "end": 38.065,
+      "highlight": true
+    },
+    {
+      "text": "Rugi",
+      "start": 38.835,
+      "end": 39.085,
+      "highlight": false
+    },
+    {
+      "text": "kecil",
+      "start": 39.115,
+      "end": 39.365,
+      "highlight": false
+    },
+    {
+      "text": "lebih",
+      "start": 39.395,
+      "end": 39.645,
+      "highlight": false
+    },
+    {
+      "text": "sering,",
+      "start": 39.675,
+      "end": 39.925,
+      "highlight": false
+    },
+    {
+      "text": "tapi",
+      "start": 40.125,
+      "end": 40.375,
+      "highlight": false
+    },
+    {
+      "text": "rugi",
+      "start": 40.405,
+      "end": 40.655,
+      "highlight": false
+    },
+    {
+      "text": "terburuknya",
+      "start": 40.685,
+      "end": 41.185,
+      "highlight": false
+    },
+    {
+      "text": "tinggal",
+      "start": 41.215,
+      "end": 41.465,
+      "highlight": false
+    },
+    {
+      "text": "kira-kira",
+      "start": 41.495,
+      "end": 41.995,
+      "highlight": false
+    },
+    {
+      "text": "setengah.",
+      "start": 42.025,
+      "end": 42.4,
+      "highlight": true
+    },
+    {
+      "text": "Jadi",
+      "start": 43.17,
+      "end": 43.42,
+      "highlight": false
+    },
+    {
+      "text": "pas",
+      "start": 43.45,
+      "end": 43.575,
+      "highlight": false
+    },
+    {
+      "text": "Bitcoin",
+      "start": 43.605,
+      "end": 43.855,
+      "highlight": false
+    },
+    {
+      "text": "nembus,",
+      "start": 43.885,
+      "end": 44.135,
+      "highlight": false
+    },
+    {
+      "text": "hitung",
+      "start": 44.335,
+      "end": 44.585,
+      "highlight": false
+    },
+    {
+      "text": "dulu:",
+      "start": 44.615,
+      "end": 44.865,
+      "highlight": false
+    },
+    {
+      "text": "sentuhan",
+      "start": 45.065,
+      "end": 45.44,
       "highlight": false
     },
     {
       "text": "pertama,",
-      "start": 42.755,
-      "end": 43.13,
+      "start": 45.47,
+      "end": 45.845,
       "highlight": true
     },
     {
       "text": "atau",
-      "start": 43.33,
-      "end": 43.58,
+      "start": 46.045,
+      "end": 46.295,
       "highlight": false
     },
     {
       "text": "kedua?",
-      "start": 43.61,
-      "end": 43.86,
+      "start": 46.325,
+      "end": 46.575,
       "highlight": true
     },
     {
       "text": "Masa",
-      "start": 44.28,
-      "end": 44.53,
+      "start": 46.995,
+      "end": 47.245,
       "highlight": false
     },
     {
       "text": "kalah",
-      "start": 44.56,
-      "end": 44.81,
+      "start": 47.275,
+      "end": 47.525,
       "highlight": false
     },
     {
       "text": "sama",
-      "start": 44.84,
-      "end": 45.09,
+      "start": 47.555,
+      "end": 47.805,
       "highlight": false
     },
     {
       "text": "tanaman.",
-      "start": 45.12,
-      "end": 45.495,
+      "start": 47.835,
+      "end": 48.21,
       "highlight": true
     }
   ],
   "cues": {
     "hook": 0.15,
     "again": 3.52,
-    "one": 5.365,
-    "mirror": 8.36,
-    "data": 11.34,
-    "wick": 15.5,
-    "name": 19.18,
-    "rule1": 20.885,
-    "rehook": 25.92,
-    "rule2": 30.645,
-    "exit": 33.33,
-    "cost": 36.12,
-    "question": 40.455
+    "wait": 5.365,
+    "one": 7.475,
+    "mirror": 10.47,
+    "data": 13.45,
+    "wick": 17.61,
+    "name": 21.29,
+    "rule1": 22.995,
+    "rehook": 28.635,
+    "rule2": 33.36,
+    "exit": 36.045,
+    "cost": 38.835,
+    "question": 43.17
   },
   "timing": "ESTIMATE (no voice yet): 8 syllables/s, not measured"
 }

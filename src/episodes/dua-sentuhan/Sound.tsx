@@ -11,7 +11,7 @@ export const Sound = () => (
     <Sfx name="ui-clicks-notification-pop" at={T.bite - 3} volume={0.5} frames={5} />
     <Sfx name="jail-lock-2" at={T.bite + 1} volume={0.8} frames={40} />
     <Sfx name="cinematic-boom-soft" at={T.bite + 1} volume={0.75} frames={55} />
-    <Sfx name="whoosh-deep-short" at={T.drop - 4} volume={0.35} />
+    <Sfx name="whoosh-deep-short" at={T.wait - 4} volume={0.35} />
     <Sfx name="impact-bass-echo" at={T.impact} volume={0.5} frames={70} />
     <Sfx name="ui-clicks-notification-pop" at={T.impact + 4} volume={0.45} />
     <Sfx name="metalic-riser" at={T.chart - 24} volume={0.3} frames={26} />

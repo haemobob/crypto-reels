@@ -1,11 +1,12 @@
 [[hook]] Lalat ini nyenggol mulut *Venus flytrap*... *nggak digigit*.
 [[again]] Nyenggol *lagi*? *Hap*!
+[[wait]] Tanaman ini *sengaja nunggu*.
 [[one]] Soalnya satu sentuhan, bisa aja cuma *hujan*.
 [[mirror]] Lo? Bitcoin nembus *sekali*, langsung *beli*.
 [[data]] Padahal dari *dua ratus dua puluh* kali nembus harga tertinggi dua puluh harinya,
 [[wick]] *sembilan puluh sembilan* kali, hari itu juga *balik lagi*.
 [[name]] Itu namanya *fakeout*.
-[[rule1]] Candle harian tutup jam *tujuh pagi*. Masih di atas garis? Itu sentuhan *kedua*.
+[[rule1]] Candle harian tutup jam *tujuh pagi*. Masih di atas garis? Nah, itu baru sentuhan *kedua*.
 [[rehook]] Udah aman? Belum. *Empat dari sepuluh* jatuh lagi dalam tiga hari.
 [[rule2]] Flytrap salah tangkap? Dia *buka lagi*.
 [[exit]] Lo juga: tutup di bawah garis, *keluar*.

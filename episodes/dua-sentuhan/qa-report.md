@@ -7,11 +7,11 @@ Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
-### Script audit (before voice generation; draft 5, 25 Dec 2026, 110 words, times ESTIMATED at 46 s)
+### Script audit (before voice generation; draft 5, 25 Dec 2026, 116 words, times ESTIMATED at 49 s)
 - [x] 1. Hook: "Lalat ini nyenggol mulut Venus flytrap... nggak digigit." (0–3.4 s), with the headline "Lalat ini bakal dimakan?" from frame 0.
 - [x] 2. Evidence: the touch that does nothing (~0.8 s) and the one that does (~4.5 s).
-- [x] 3. First payoff: "Nyenggol lagi? Hap!" (3.5–5.2 s) and its reason, "satu sentuhan, bisa aja cuma hujan" (5.4–8.2 s).
-- [x] 4. Reason to continue: "Lo? Bitcoin nembus sekali, langsung beli." (8.4 s) → 99 of 220 came back the same day (11.3–19 s) → named fakeout (19.2 s) → the second touch is the 07.00 close (20.9 s) → "Udah aman? Belum." (25.9 s, re-hook, paid in 2 s) → exit rule (30.6–36 s) → its price (36.1 s) → question (40.5 s).
+- [x] 3. First payoff: "Nyenggol lagi? Hap!" (3.5–5.2 s) and its reason, "Tanaman ini sengaja nunggu. Soalnya satu sentuhan, bisa aja cuma hujan" (5.4–10.3 s).
+- [x] 4. Reason to continue: "Lo? Bitcoin nembus sekali, langsung beli." (10.5 s) → 99 of 220 came back the same day (13.5–21 s) → named fakeout (21.3 s) → the second touch is the 07.00 close (23 s) → "Udah aman? Belum." (28.6 s, re-hook, paid in 2 s) → exit rule (33.4–39 s) → its price (38.8 s) → question (43.2 s).
 - [x] 5. Concrete nouns: lalat, mulut, digigit, hujan; the 20-day high is a sheet of glass, a poke is a candle through it.
 - [x] 6. Cut test: "Dua kali, baru mangsa" and "Bitcoin juga. Nembus sekali, belum tentu naik" were cut from draft 4; the pictures already say them. Two worlds (bog, chart) instead of four switches between them.
 - [x] 7. Promise/payoff: the hook's two touches come back as the check: "sentuhan pertama, atau kedua? Masa kalah sama tanaman."

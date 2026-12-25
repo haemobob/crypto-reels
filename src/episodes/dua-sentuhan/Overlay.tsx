@@ -49,7 +49,7 @@ export const Overlay = () => {
         {f >= T.wick && f < T.fall - 1 && (
           <Line at={T.wick - 4} out={T.fall - 1}>
             <div style={{...big, color: '#FF5263', textShadow: block('#8f0f24', 16), transform: `scale(${1 + 0.05 * punch(T.wick + 22)})`}}>{red}</div>
-            <div style={sub}>balik lagi hari itu juga</div>
+            <div style={{...sub, opacity: 1 - ramp(f, T.fall - 16, T.fall - 11)}}>balik lagi hari itu juga</div>
           </Line>
         )}
       </div>

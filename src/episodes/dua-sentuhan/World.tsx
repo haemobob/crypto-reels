@@ -33,13 +33,14 @@ export const shots: FlyKey[][] = [
     {f: T.walk, pos: add(FLY1, [1.35, 0.95, 2.9]), look: add(FLY1, [0.3, 0.3, 0.25]), fov: 46, roll: 0.0},
     {f: T.bite - 3, pos: [0.85, 1.6, 4.1], look: [-0.05, 0.92, 0], fov: 48, roll: 0.05},
     {f: T.bite + 5, pos: [0.5, 1.6, 3.7], look: [0, 0.92, 0.2], fov: 48, roll: -0.04},
-    {f: T.drop, pos: [0.2, 1.2, 2.5], look: [0, 0.8, 0.5], fov: 40, roll: -0.12},
+    {f: T.wait, pos: [0.2, 1.2, 2.5], look: [0, 0.8, 0.5], fov: 40, roll: -0.12},
   ],
-  // 1. Down with a raindrop onto one hair of the next trap, a slow-motion arc, then straight up.
+  // 1. The plant itself, open and waiting: round it from the other side, then in with a raindrop onto one hair, a slow-motion arc, then straight up.
   [
-    {f: T.drop, pos: [1.0, 2.9, 2.5], look: [0.4, 1.6, -0.1], fov: 54, roll: 0.16},
+    {f: T.wait, pos: [-1.55, 1.3, 3.9], look: [0.0, 0.98, 0], fov: 48, roll: -0.08},
+    {f: T.drop, pos: [0.35, 1.75, 3.35], look: [0.35, 1.25, -0.1], fov: 48, roll: 0.04},
     {f: between(T.drop, T.impact, 0.6), pos: add(TIP, [0.5, 1.0, 1.7]), look: add(dropAt(between(T.drop, T.impact, 0.6)), [0, 0.2, 0]), fov: 46, roll: 0.05},
-    {f: T.impact, pos: add(TIP, [0.32, 0.4, 1.05]), look: add(TIP, [0, 0.15, 0]), fov: 40, roll: -0.05},
+    {f: T.impact, pos: add(TIP, [0.32, 0.4, 1.05]), look: add(TIP, [0, 0.27, 0]), fov: 42, roll: -0.05},
     {f: between(T.impact, CHART_IN, 0.62), pos: add(TIP, [-0.5, 0.22, 1.0]), look: add(TIP, [0, 0.13, 0]), fov: 37, roll: -0.1},
     {f: CHART_IN - 9, pos: add(TIP, [-0.72, 0.3, 0.95]), look: add(TIP, [-0.02, 0.18, 0]), fov: 40, roll: -0.06, stop: true},
     {f: CHART_IN, pos: add(TIP, [-0.6, 3.2, 0.9]), look: add(TIP, [-0.4, 7, 0.2]), fov: 84, roll: -0.3},
@@ -86,7 +87,8 @@ const cam3 = (f: number): V3 => {
 };
 
 const focusAt = (f: number): V3 => {
-  if (f < T.drop) return f < T.bite ? (huntFly(f).pos.toArray() as V3) : [0, 0.68, 0.8];
+  if (f < T.wait) return f < T.bite ? (huntFly(f).pos.toArray() as V3) : [0, 0.68, 0.8];
+  if (f < T.drop) return [0.1, 0.7, 0.3];
   if (f < T.impact) {
     const d = dropAt(f);
     const t = ramp(f, T.drop, T.impact, ease.inOut);
@@ -112,7 +114,7 @@ const Studio = () => (
 );
 
 /** How much depth is sharp around the focus point, in world units. */
-const depthAt = (f: number) => (f < T.drop ? 1.5 : f < T.impact ? 0.9 : f < CHART_IN ? 0.55 : f < T.count ? 4 : 9);
+const depthAt = (f: number) => (f < T.drop ? 1.6 : f < T.impact ? 0.9 : f < CHART_IN ? 0.55 : f < T.count ? 4 : 9);
 
 export const World = () => {
   const f = useCurrentFrame();
@@ -131,7 +133,7 @@ export const World = () => {
     };
   }, 'dua-sentuhan');
   if (!assets) return null;
-  const hunt = f < T.drop;
+  const hunt = f < T.wait;
   const bog = f < CHART_IN;
   const cam = flyAt(f, shots, kicks);
   const oneIn = ramp(f, T.impact + 3, T.impact + 13, ease.out);

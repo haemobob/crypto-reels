@@ -27,9 +27,9 @@ const sinceImpact = (f: number) => (f <= T.impact ? 0 : worldTime(f) - worldTime
 export const TIP = hairTip(0);
 export const DROP_R = 0.125;
 export const dropAt = (f: number): V3 => {
-  // Falls from just over the lens to the hair, faster and faster.
-  const t = ramp(f, T.drop - 8, T.impact);
-  return [TIP[0] - 0.02, TIP[1] + DROP_R * 0.8 + 1.02 * (1 - Math.pow(t, 1.9)), TIP[2]];
+  // Falls in from over the frame to the hair, faster and faster.
+  const t = ramp(f, T.drop - 2, T.impact);
+  return [TIP[0] - 0.02, TIP[1] + DROP_R * 0.8 + 2.3 * (1 - Math.pow(t, 1.5)), TIP[2]];
 };
 
 /** The night bog around any trap: grass, ground, far lights and the rain. */
@@ -260,7 +260,7 @@ export const Bog = ({assets, cam}: {assets: TrapAssets; cam: V3}) => {
       <Plant assets={assets} />
       <Surround cam={cam} slow={f >= T.impact - 7 && f < T.chart - 12} />
       {dew.map((d, i) => <Drop key={i} at={hairBaseAt(d.u, d.v, d.side)} r={d.r} />)}
-      {!hit && <Drop at={dropAt(f)} r={DROP_R} stretch={0.35 + 0.4 * ramp(f, T.drop, T.impact)} />}
+      {f <= T.impact && f >= T.drop - 2 && <Drop at={dropAt(f)} r={DROP_R} stretch={0.35 + 0.4 * ramp(f, T.drop, T.impact)} />}
       {hit && s < 1.4 && splash.map((d, i) => {
         const p: V3 = [TIP[0] + d.v[0] * (0.05 + s * 1.7), TIP[1] - 0.12 + d.v[1] * s * 1.9 - 4.4 * s * s, TIP[2] + d.v[2] * (0.05 + s * 1.7)];
         return <Drop key={i} at={p} r={d.r * Math.min(1, s / 0.13)} stretch={0.5} />;

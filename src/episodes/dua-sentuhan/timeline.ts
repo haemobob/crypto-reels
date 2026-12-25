@@ -22,7 +22,8 @@ export const T = {
   nope: wordIn('hook', 'nggak'), // and nothing happens
   walk: cue('again') - 4, // it walks on
   bite: wordIn('again', 'hap'), // second hair: the trap shuts
-  drop: cue('one') - 5, // a raindrop is on its way to the trap next door
+  wait: cue('wait') - 5, // cut to the plant itself, open in the rain, waiting
+  drop: cue('one') - 5, // a raindrop is on its way to it
   impact: wordIn('one', 'sentuhan'), // it meets one hair
   chart: cue('mirror') - 4, // straight up, into the August rally
   poke: wordIn('mirror', 'nembus') + 3, // 28 Aug 2026 goes through the 20-day high

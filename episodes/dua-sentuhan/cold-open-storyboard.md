@@ -6,9 +6,10 @@ Build and review this as its own mini-story before animating the rest (retention
 |---|---|---|---|---|---|
 | 0–3.4 s | Interrupt | "Lalat ini nyenggol mulut Venus flytrap... nggak digigit." | One shot, end-on to the open jaws: a fly hovers in, lands, and bumps one trigger hair at ~0.8 s. A ring of light, the rain hangs still, the lobes tense, and nothing. Headline from frame 0: "Lalat ini bakal dimakan?" | drawn plant and fly (biology, sources.md) | ping, bass, near-silence |
 | 3.5–5.2 s | First answer | "Nyenggol lagi? Hap!" | The fly walks on and bumps a second hair: the jaws shut in 6 frames; push in on the fly looking out from behind the teeth | | pop, lock + boom |
-| 5.4–8.2 s | Why | "Soalnya satu sentuhan, bisa aja cuma hujan." | Down with a raindrop onto one hair of an open trap: "1", the splash hangs, it stays open; then straight up into the sky | | bass impact, pop, riser |
-| 8.4–11 s | Mirror | "Lo? Bitcoin nembus sekali, langsung beli." | Up along the real August 2026 candles, through the glass (the 20-day high, "Tertinggi 20 hari $81.273" on a plate); "BELI!" slams on top | Binance BTC/USDT daily | whoosh, hit, button |
-| 11.3–15.3 s | Scale | "Padahal dari dua ratus dua puluh kali nembus harga tertinggi dua puluh harinya," | "BELI!" tips over; pull back: one poke becomes 220 | "220 kali nembus sejak 2017" | bass drop, whoosh |
+| 5.4–7.3 s | Who is who | "Tanaman ini sengaja nunggu." | The plant alone, open in the rain; the camera comes round it. It makes the plant the one who decides, so the viewer is compared with the plant, not the fly | | whoosh |
+| 7.5–10.3 s | Why | "Soalnya satu sentuhan, bisa aja cuma hujan." | Down with a raindrop onto one of its hairs: "1", the splash hangs, it stays open; then straight up into the sky | | bass impact, pop, riser |
+| 10.5–13.1 s | Mirror | "Lo? Bitcoin nembus sekali, langsung beli." | Up along the real August 2026 candles, through the glass (the 20-day high, "Tertinggi 20 hari $81.273" on a plate); "BELI!" slams on top | Binance BTC/USDT daily | whoosh, hit, button |
+| 13.5–17.4 s | Scale | "Padahal dari dua ratus dua puluh kali nembus harga tertinggi dua puluh harinya," | "BELI!" tips over; pull back: one poke becomes 220 | "220 kali nembus sejak 2017" | bass drop, whoosh |
 
 ## What the viewer knows / still wants to know
 | Second | Knows | Open question |
@@ -17,8 +18,8 @@ Build and review this as its own mini-story before animating the rest (retention
 | 1 | It touched | …and? |
 | 3 | It wasn't eaten | Why not? |
 | 5 | Second touch: hap | What's different about the second one? |
-| 8 | One touch could just be rain | What has this got to do with me? |
-| 12 | I buy Bitcoin at the first touch | How often is that a mistake? (paid at ~15.5–19 s: 99 of 220) |
+| 8 | The plant waits on purpose: one touch could just be rain | What has this got to do with me? |
+| 12 | I buy Bitcoin at the first touch; the plant doesn't | How often is that a mistake? (paid at ~17.6–21 s: 99 of 220) |
 
 Reject the cold open if it gives zero educational value by 8 s, or if it re-introduces the topic ("second intro") at 8–15 s.
 
