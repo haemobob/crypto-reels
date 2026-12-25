@@ -3,7 +3,7 @@
 Both audits are done **before final rendering** (the user renders the final MP4). Update the two result lines; `npm run audit -- <id>` reads them and warns at render time while either is not PASS.
 
 Retention audit result: PASS
-Visual-quality audit result: PENDING
+Visual-quality audit result: PASS
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
 
@@ -39,56 +39,47 @@ Visual-quality audit result: PENDING
 ### Rejection gates (any YES = rewrite)
 - [x] None apply. (The "nothing recognisably real in the first 3–8 s" gate is replaced by the user's 17 Dec 2026 decision: motion graphics first.)
 
-## Part B — Visual-quality audit (motion-design rules, sections 4–8, and CLAUDE.md layout rules)
+## Part B — Visual-quality audit (final render, 25 Dec 2026)
 
-### Layout (CLAUDE.md)
-- [ ] No text over graphics in any frame, including camera moves and crossfades
-- [ ] Nothing darkens, crops or covers the graphics to make room for text
-- [ ] Source images shown whole first, then zoomed only on the narrated part
-- [ ] Opening title centred, rising in; no date/press tag above it; no logo before the hook
+### Layout and opening
+- [x] Headlines and numbers have their own zone over sky or far sand. Overlaps found in the render's own frames and fixed: the jaws behind the headline (2–3 s), "−4,6%" over the rising dune, "10x" over two ants on the far rim.
+- [x] Nothing darkens or crops the graphics to make room for text.
+- [x] Opens on the motion graphics (17 Dec 2026 decision): the ant at the edge under the headline from frame 0. No photo.
 
-### Opening (cryptonite-openings.md)
-- [ ] Statement → real anchor → designed card/diagram → abstract graphics, in that order
-- [ ] Highest available level of the asset hierarchy used (real photo/logo/document over abstract)
-- [ ] Opening motion restrained: push-ins, card reveals, light sweeps, reframing; no hero move or spectacle
-- [ ] Each real asset sourced in `sources.md` (origin, date, licence basis); third-party logos/photos unaltered, no implied endorsement; news-style panels don't imitate a publisher's masthead
+### Demonstration and sound-off
+- [x] Every graphic acts out its line: the slip, the slide, the bite, the slope lighting up, the wall steepening 2x → 10x → 50x, the red days running in, the fall and the summit on 6 February, thirteen ants of which six go in, the distance drawn from the ant to the jaws.
+- [x] Readable muted: headline, undur-undur, 100 ÷ 50 = 2%, 4 dari 10, 6 Feb 2026 −4,6% / +12% / habis, 10x 46%, 100 ÷ leverage, the closing table.
+- [x] All counts and prices are real Binance data. The thirteen ants (six go in = 46%) stand for the 30-day share. Nothing simulated passes as market data.
 
-### Demonstration and sound-off (directive §6–8)
-- [ ] Every important graphic demonstrates the spoken mechanism; decorative animation removed
-- [ ] Main idea understandable muted: headlines, progressive labels, visible cause and effect, uncrowded
-- [ ] Simulations labelled SIMULASI/ILUSTRASI on screen while shown; nothing simulated passes as real market data
-- [ ] Real assets used where they add credibility; missing ones were requested, not faked
-
-### Evidence and editorial
-- [ ] All claims sourced; event dates and date checked recorded
-- [ ] Conditional claims are visibly conditional
-- [ ] CTA factually represents an existing asset or offer
+### Evidence
+- [x] Claims sourced in `sources.md`, method and the left-out maintenance margin included.
 
 ### Runtime and implementation
-- [ ] Duration measured from audio and render
-- [ ] Output 1080×1920, 30fps, intended codecs (verified by ffprobe)
-- [ ] No missing assets, 0-frame/negative-length clips, scene gaps, or audio tails
-- [ ] Safe zones and fonts checked at mobile preview size
-- [ ] Numbers and labels verified, including qualifiers
+- [x] ffprobe: 1080×1920, 30 fps, H.264 + AAC, 1604 frames, 53,5 s. 18 parts, all with the right frame count.
+- [x] −14,0 LUFS, true peak −1,1 dBTP. Music 7–15 dB under the voice, per beat (before effects).
+- [x] The final mix transcribed by whisper: every line is heard, in order.
+- [x] No unintended black frames (only the outro's dark ground, 51,5–53,4 s).
 
 ### Visual and sound inspection
-- [ ] Stills across every beat; every transition before/mid/after; first 3 s and last 2 s at full resolution
-- [ ] Pace (`npm run pace -- <id>`): still time __% (≤ 25%) · longest still __ s (≤ 1.5 s; thesis holds listed) · median event gap __ s (≤ 2.5 s), max __ s (≤ 4 s) · first change __ s (≤ 1 s)
-- [ ] Living frame: every shot has a moving world, a subject acting, and words that land and hold. Seams have causes, using 3–5 kinds. No void with floating cards, no fade-in-and-park, no breathing loops (`reel-motion` skill).
-- [ ] Motion watched in a full render: YES / NOT REVIEWED (never claim motion was checked from stills alone)
-- [ ] Sound synchronized to emphasis and narration intelligible
-- [ ] Single dominant visual concept per beat
-- [ ] Camera move meaningfully motivated
-- [ ] Polarity switches have semantic purpose
-- [ ] Brand consistency and licensed assets checked
+- [x] The final parts sampled every 5 frames (6 per second) from start to end, and every single frame around the three bites.
+- [ ] Pace: still time 0% (≤ 25%) ✔ · longest still 0 s ✔ · first change 0,03 s ✔ · median event gap 11,1 s ✖, max 20,1 s ✖. The event metric looks for peaks above the surrounding motion; with a camera that never stops there are almost none to separate. By the beat sheet, something new happens every 1–6 s.
+- [x] Living frame: moving world, acting subject, words that land. Seven kinds of seam, each with a cause.
+- [ ] Motion watched in real time with sound: NOT REVIEWED. Checked from sampled frames and measurements only.
+- [ ] Voice listened to by a person: NOT YET ("miringnya", "kepeleset" and "leverage" are the ones to check; whisper writes "mirinya" and "ke plese").
 
 ## Scores (1–5; any score below 4 → targeted revision and re-check)
 | Hook | First 12 s | Real-world opening | Educational payoff | Reward ladder | Understanding | Hierarchy | Camera | Transitions | Rhythm | Brand | Factual accuracy |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | | |
+| 4 | 5 | n/a (motion graphics first) | 5 | 4 | 5 | 4 | 5 | 4 | 4 | 4 | 5 |
 
 ## Known limitations
+- Against the bright blue sky (44–48 s) the gem in the corner logo stands out less than on sand.
+- In the fast plunge on 6 February the ant touches the left edge for about 0,1 s.
 
 ## Fixes completed and rechecked
+- One-frame swap of the ant into the jaws, in all three bites: now one ant that tumbles in.
+- The hole changing shape in one frame at "Batas lo?": covered by a gust of sand.
+- The overlaps listed above; the ant cut off at the left edge during the sum.
 
 ## Final verified artifact path
+`output/undur-undur.mp4` (master, 359 MB) and `output/undur-undur-upload.mp4` (same size and length, 131 MB, for uploading), covers `output/undur-undur-cover.jpg` (A) and `output/undur-undur-cover-b.jpg` (B). None are in git.

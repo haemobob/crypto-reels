@@ -1,11 +1,11 @@
 # Cryptonite post-publication retention review
 
-Episode:
+Episode: undur-undur
 Published (WIB):
-Length (s):
-Topic and audience:
+Length (s): 53,5
+Topic and audience: leverage, new futures traders
 Hook variant / first 8s transcript:
-First frame visual:
+First frame visual: ant on the rim of the pit, jaws below, "Semut ini pakai leverage 50x"
 
 ## Real Instagram Insights (never invent missing metrics)
 
