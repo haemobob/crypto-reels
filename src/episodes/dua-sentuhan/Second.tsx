@@ -32,7 +32,7 @@ export const makeSecondAssets = (font: Font) => ({
   rule: text3D(font, `–${(-WORST.rule).toFixed(1).replace('.', ',')}%`, {size: 1.18, depth: 0.36, bevel: 0.045}),
 });
 
-const useMats = () =>
+export const useMats = () =>
   useMemo(() => {
     const m = (color: string, emissive: string, k: number, o: Parameters<typeof tower>[1]) => tower(new THREE.MeshPhysicalMaterial({color, metalness: 0.25, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.2, emissive, emissiveIntensity: k}), o);
     return {
@@ -114,7 +114,7 @@ const Ripple = ({at, t, color = [0.9, 2.4, 5]}: {at: V3; t: number; color?: V3})
     </mesh>
   );
 
-const Candle = ({x, z = 0, k, o, c, h, l, body, wick, w = 0.86}: {x: number; z?: number; k: number; o: number; c: number; h: number; l: number; body: THREE.Material; wick?: THREE.Material; w?: number}) => {
+export const Candle = ({x, z = 0, k, o, c, h, l, body, wick, w = 0.86}: {x: number; z?: number; k: number; o: number; c: number; h: number; l: number; body: THREE.Material; wick?: THREE.Material; w?: number}) => {
   const [y0, y1] = [Math.min(o, c) * k, Math.max(o, c) * k];
   return (
     <group position={[x, 0, z]}>

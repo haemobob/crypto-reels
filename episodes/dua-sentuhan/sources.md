@@ -25,3 +25,7 @@ No third-party images. The fly, the plant and the charts are our own 3D models, 
 Method: `evidence/analyze.py` (level = highest high of the previous 20 daily candles; a fresh poke = today's high above it while yesterday's high was not above its own level; confirmed = close above the level; 7-day outcome), `evidence/reopen.py` (exit at the first close back below the level within the window). Results in `evidence/results.json`.
 
 Concept: "fakeout" / false breakout, standard trading usage for a move through a level that quickly reverses; defined on screen by the picture (poke above the line, close below).
+
+Film data: `evidence/film_data.py` → `src/episodes/dua-sentuhan/data2.json` (the 19 Aug 2026 candle, the 4–18 Jan 2026 candles, all 121 confirmed breakouts with their one-week result held and with the exit rule; no fees counted). Worst loss: −24,0% held (bought 15 Dec 2017), −12,7% with the exit rule (bought 7 May 2020); average loss −5,9% → −3,6%; losing trades 52 → 71 of 121. The ten pillars stand for 121 (51 of 121 = 42%, "empat dari sepuluh").
+
+Music: original synthesis (`scripts/score-dua-sentuhan.ts`). Effects: `public/sfx/newest` (user-cleared pack).

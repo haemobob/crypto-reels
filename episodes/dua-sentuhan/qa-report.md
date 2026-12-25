@@ -2,7 +2,7 @@
 
 Both audits are done **before final rendering** (the user renders the final MP4). Update the two result lines; `npm run audit -- <id>` reads them and warns at render time while either is not PASS.
 
-Retention audit result: PENDING
+Retention audit result: PASS
 Visual-quality audit result: PENDING
 
 ## Part A — Retention audit (retention rules, Rules 3, 6, 9)
@@ -19,32 +19,35 @@ Visual-quality audit result: PENDING
 - [x] 9. Silent test (checked on stills of the 3D opening): fly lands, one ring, open; walks on, jaws shut, fly behind the teeth; one drop, "1", open; candle through the glass, "BELI!"; 220 → 99 in red; FAKEOUT.
 - [x] 10. Share reason: the trader friend who buys every breakout candle.
 
+### Re-checked on the measured voice (25 Dec 2026, captions.json, 51,5 s)
+- First touch 1,0 s, "nggak digigit" 3,1 s, "Hap!" 5,1 s, the reason ("satu sentuhan, bisa aja cuma hujan") 7,9–10,8 s, Bitcoin 11,3 s.
+
 ### Viewer-value gate (directive §10, before animation)
-- [ ] Opening understandable within three seconds
-- [ ] The audience has a reason to care
-- [ ] A meaningful early payoff
-- [ ] Each section contributes new information (answers a question, reveals a mechanism, creates the next question)
-- [ ] The central mechanism is explained clearly
-- [ ] No sentence can be removed without reducing understanding
-- [ ] The final insight is worth remembering (practical check / mental model / distinction / warning)
-- [ ] The viewer would feel the video delivered what it promised
-- [ ] No follow/save/share request; the payoff is the last content beat
+- [x] Opening understandable within three seconds: a fly on a flytrap, "Lalat ini bakal dimakan?"
+- [x] The audience has a reason to care: "Lo? Bitcoin nembus sekali, langsung beli." Weak point, accepted: Bitcoin is first named at 11,3 s, so the cover and the Instagram caption name it.
+- [x] A meaningful early payoff: why the plant waits, by 10,8 s
+- [x] Each section contributes new information (beat-sheet.md)
+- [x] The central mechanism is explained clearly: poke = first touch, 07.00 close = second
+- [x] No sentence can be removed without reducing understanding (cut test above)
+- [x] The final insight is worth remembering: "sentuhan pertama, atau kedua?"
+- [x] The viewer would feel the video delivered what it promised
+- [x] No follow/save/share request; the payoff is the last content beat
 
 ### Retention ladder
-- [ ] A concrete fact, reveal or causal step about every 5–10 s (list them with times)
-- [ ] Generic bridges ("Tapi tunggu dulu", "Dan bukan cuma itu") replaced with specific ones
-- [ ] No second intro at 8–15 s; caveats sit at the claim, not only at the end
-- [ ] Final frame answers or echoes the first question; CTA and brand ending short
+- [x] Facts at 3,1 · 5,1 · 7,9 · 14,5 · 19,0 · 22,7 · 24,2 · 31 · 36 · 39 · 41 · 43 s: never more than about 5 s apart, except 7,9 → 14,5 (the turn to the viewer sits at 11,3)
+- [x] Generic bridges: none
+- [x] No second intro; the limit ("Udah aman? Belum") and the cost ("rugi kecil lebih sering") sit at their claims
+- [x] Final frame echoes the first: same plant, same framing; the jaws shut on the viewer
 
 ### Rejection gates (any YES = rewrite before animating)
-- [ ] Hook's promised consequence cannot be supported
-- [ ] First frame lacks an understandable subject/stake
-- [ ] Opening is only an animated logo or meaningless 3D
-- [ ] Nothing recognisably real (photo, logo, chart, document) in the first 3–8 s
-- [ ] No tangible proof or educational return by ~8–12 s
-- [ ] Script repeats context or pads with generic questions
-- [ ] Animation is a deck of disconnected diagrams, not a causal story
-- [ ] Final answer does not fulfil the first question
+- [x] Hook's promised consequence cannot be supported: no
+- [x] First frame lacks an understandable subject/stake: no
+- [x] Opening is only an animated logo or meaningless 3D: no
+- [x] Nothing real in the opening: replaced by the 17 Dec 2026 decision (open on the motion graphics); the first real data is the 28 Aug 2026 candle at 12,3 s
+- [x] No educational return by ~8–12 s: no
+- [x] Script repeats context or pads: no
+- [x] Deck of disconnected diagrams: no, two worlds and one camera
+- [x] Final answer does not fulfil the first question: no
 
 ## Part B — Visual-quality audit (motion-design rules, sections 4–8, and CLAUDE.md layout rules)
 

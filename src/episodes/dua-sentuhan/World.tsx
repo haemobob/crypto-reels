@@ -195,7 +195,7 @@ const focusAt = (f: number): V3 => {
   return f < T.snap ? [0, 0.7, 0.4] : cam3(f);
 };
 
-const Studio = () => (
+export const Studio = () => (
   <Environment resolution={256} frames={1}>
     <color attach="background" args={['#04070f']} />
     <Lightformer form="rect" intensity={5} color="#ffffff" position={[-3, 6, 4]} scale={[5, 2.5, 1]} />

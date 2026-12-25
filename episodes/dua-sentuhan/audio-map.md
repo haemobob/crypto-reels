@@ -6,3 +6,6 @@
 - Alignment: whisper.cpp small, 110 of 116 words matched; the rest are "dua ratus dua puluh kali" (whisper writes "220x") and "fakeout" ("fake out"), both heard correctly. Word times then refined from the take's own pauses (`scripts/refine-captions.ts`): phrase starts are measured, times inside a phrase are an estimate.
 - Listen check: whisper hears every script word in order; nobody has listened to the take yet, so the pronunciation of "Venus flytrap", "candle" and "fakeout" is for the user to confirm at Gate 3.
 - Cue times (s): hook 0,00 · again 4,11 · wait 5,75 · one 7,85 · mirror 11,27 · data 14,48 · wick 19,02 · name 22,65 · rule1 24,17 · rehook 29,82 · rule2 34,66 · exit 37,24 · cost 40,02 · question 44,84.
+- Music: original, synthesised (`scripts/score-dua-sentuhan.ts` → `public/episodes/dua-sentuhan/score.mp3`, 70 layers, no samples, no third-party audio). 128 BPM, A minor; every section starts on its own cue, so a downbeat lands on each cut. Silence after HAP and after FAKEOUT; F major only at sunrise; under water in the loss scene; the last chord rings out under the outro (`Soundtrack`).
+- Balance (measured per beat): voice −18 to −20 LUFS, music 5–19 dB under it (closest on "Hap!" and "fakeout", the two hits).
+- Effects: `Sound.tsx`, one on every picture event, from `public/sfx/newest` (cleared on the user's confirmation, 21 Oct 2026).
