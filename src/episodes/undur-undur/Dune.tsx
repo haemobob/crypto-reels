@@ -7,9 +7,8 @@ import type {V3} from '../../three/camera';
 import {text3D} from '../../three/kit';
 import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
-import {Ant} from './Ant';
 import {Antlion} from './Antlion';
-import {Dust, ramp} from './Pit';
+import {Dust, place, ramp, Tumble} from './Pit';
 import {fbm, sandMaterial, sandUniforms} from './sand';
 import {DesertEnv, Light, Sky} from './Sky';
 import {T} from './timeline';
@@ -129,7 +128,9 @@ export const Dune = ({assets, cam}: {assets: DuneAssets; cam: V3}) => {
   assets.line.setDrawRange(0, Math.floor((share * n) / 48) * 48);
   const pop = ramp(f, T.up - 2, T.up + 9, ease.out);
   const showUp = full ? ramp(f, T.right - 8, T.right + 2, ease.out) : f > T.close - 20 ? pop : 0;
-  const caught = f >= EAT - 1;
+  const jaws = {at: [LOW_X + 0.06, LOW_Y + 0.02 - 0.75 * sink, spine(LOW_X)] as V3, turn: [0, 0.15, 0] as V3, size: 1.95};
+  const wall = place([p[0], p[1] + 0.01, p[2]], [0, 0, slope]).multiply(place([0, 0, 0], [0, Math.PI / 2 - Math.PI * ramp(f, T.plunge - 2, T.plunge + 7), 0], 1.45));
+  const held = place(jaws.at, jaws.turn, jaws.size).multiply(place([0, 0.34, 0.03], [-1.0, 1.2, 0.5], 0.8)).multiply(place([0, -0.09, 0], [0, 0, 0]));
   const glow = (c: string, k: number) => <meshStandardMaterial color={c} emissive={c} emissiveIntensity={k} roughness={0.35} />;
   return (
     <>
@@ -143,19 +144,10 @@ export const Dune = ({assets, cam}: {assets: DuneAssets; cam: V3}) => {
         <cylinderGeometry args={[0.022, 0.022, 3.4, 8]} />
         <meshBasicMaterial color={new THREE.Color('#ff2038').multiplyScalar(2.4)} toneMapped={false} />
       </mesh>
-      <group position={[LOW_X + 0.06, LOW_Y + 0.02 - 0.75 * sink, spine(LOW_X)]} rotation={[0, 0.15, 0]} scale={1.95}>
+      <group position={jaws.at} rotation={jaws.turn} scale={jaws.size}>
         <Antlion open={(1 + 0.07 * Math.sin(f / 4)) * (1 - shut) + chomp} body={false} time={f / 30} />
-        {caught && (
-          <group position={[0, 0.34, 0.03]} rotation={[-1.0, 1.2, 0.5]} scale={0.8}><group position={[0, -0.09, 0]}><Ant panic={1 - sink} time={f / 30} /></group></group>
-        )}
       </group>
-      {!caught && (
-        <group position={[p[0], p[1] + 0.01, p[2]]} rotation={[0, 0, slope]}>
-          <group rotation={[0, Math.PI / 2 - Math.PI * ramp(f, T.plunge - 2, T.plunge + 7), 0]} scale={1.45}>
-            <Ant time={f / 30} step={run > 0 ? 0 : f / 11} panic={ramp(f, T.plunge - 4, T.plunge)} />
-          </group>
-        </group>
-      )}
+      <Tumble from={wall} to={held} k={ramp(f, EAT - 7, EAT, ease.inOut)} pose={{time: f / 30, step: run > 0 ? 0 : f / 11, panic: ramp(f, T.plunge - 4, T.plunge) * (1 - sink)}} />
       <Dust at={[LOW_X, LINE_Y - 0.4, spine(LOW_X)]} from={EAT} spread={1.3} power={0.4} />
       <group position={[LOW_X + 2.2, LINE_Y + 0.42, spine(LOW_X) + 1.0]} rotation={[0, 0.1, 0]}><mesh castShadow geometry={assets.limit}>{glow('#ff2f45', 0.8)}</mesh></group>
       {showUp > 0 && (

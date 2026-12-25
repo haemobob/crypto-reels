@@ -21,7 +21,9 @@ const Y = new THREE.Vector3(0, 1, 0);
 /**
  * An ant on the sand at polar (r, a), standing on the slope there. `turn` 0 faces the pit, π faces away; `lift` raises it.
  */
-export const OnSand = ({r, a, R, turn = 0, size = 1.25, lift = 0, gouge, pose}: {r: number; a: number; R: number; turn?: number; size?: number; lift?: number; gouge?: Gouge; pose: AntPose}) => {
+type Stand = {r: number; a: number; R: number; turn?: number; size?: number; lift?: number; gouge?: Gouge};
+/** Where an ant stands on the wall and how it is turned. */
+const stand = ({r, a, R, turn = 0, size = 1.25, lift = 0, gouge}: Stand) => {
   const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
   const y = pitHeight(x, z, R, gouge);
   // The plane under its feet, measured over the length of its body.
@@ -35,8 +37,31 @@ export const OnSand = ({r, a, R, turn = 0, size = 1.25, lift = 0, gouge, pose}: 
   const mean = (h(e, 0) + h(-e, 0) + 2 * y) / 4;
   const q = new THREE.Quaternion().setFromUnitVectors(Y, n);
   const yaw = new THREE.Quaternion().setFromAxisAngle(Y, Math.atan2(-Math.cos(a), -Math.sin(a)) + turn);
+  return {at: new THREE.Vector3(x, mean + lift + 0.004, z), q: q.multiply(yaw), size};
+};
+export const OnSand = ({pose, ...s}: Stand & {pose: AntPose}) => {
+  const {at, q, size} = stand(s);
   return (
-    <group position={[x, mean + lift + 0.004, z]} quaternion={q.multiply(yaw)} scale={size}>
+    <group position={at} quaternion={q} scale={size}>
+      <Ant {...pose} />
+    </group>
+  );
+};
+type Spot = {at: THREE.Vector3; q: THREE.Quaternion; size: number};
+export const place = (at: V3, turn: V3, size = 1) => new THREE.Matrix4().compose(new THREE.Vector3(...at), new THREE.Quaternion().setFromEuler(new THREE.Euler(...turn)), new THREE.Vector3(size, size, size));
+const spotOf = (m: THREE.Matrix4): Spot => {
+  const [at, q, s] = [new THREE.Vector3(), new THREE.Quaternion(), new THREE.Vector3()];
+  m.decompose(at, q, s);
+  return {at, q, size: s.x};
+};
+/** The same ant from the wall (k 0) into the jaws (k 1), tumbling over with a small hop. */
+export const Tumble = ({from, to, k, hop = 0.12, pose}: {from: THREE.Matrix4 | Spot; to: THREE.Matrix4; k: number; hop?: number; pose: AntPose}) => {
+  const a = from instanceof THREE.Matrix4 ? spotOf(from) : from;
+  const b = spotOf(to);
+  const at = a.at.clone().lerp(b.at, k);
+  at.y += hop * Math.sin(Math.PI * k);
+  return (
+    <group position={at} quaternion={a.q.clone().slerp(b.q, k)} scale={mix(a.size, b.size, k)}>
       <Ant {...pose} />
     </group>
   );
@@ -187,7 +212,11 @@ export const Hunt = ({cam}: {cam: V3}) => {
   const lunge = ramp(f, T.eat - 6, T.eat, ease.out);
   const wave = f < T.slide ? 0.05 * Math.sin(f / 5) : 0.12 * Math.sin(f / 1.6) * (1 - shut);
   const turn = Math.PI * ramp(f, T.slide + 1, T.slide + 12, ease.inOut);
-  const caught = f >= T.eat - 1;
+  // One ant all the way: it slides down the wall and tumbles over into the closing jaws, which then carry it under.
+  const jaws = {at: [0, -DEPTH - 0.02 + 0.12 * lunge - 0.8 * sink, 0] as V3, turn: [0.05 * lunge, 0.2, 0] as V3, size: 1.4};
+  const fall = ramp(f, T.eat - 11, T.eat, ease.inOut);
+  const wall = stand({r, a: AT + 0.05 * Math.sin(down * 5), R: R50, turn, lift: 0.07 * ramp(f, T.slide, T.slide + 6), gouge: gouge.depth > 0 ? gouge : undefined});
+  const held = place(jaws.at, jaws.turn, jaws.size).multiply(place([0.02, 0.34, 0.05], [-0.7, 0.9 + 0.12 * Math.sin(f * 1.3), 0.4], 0.95)).multiply(place([0, -0.09, 0], [0, 0, 0]));
   return (
     <>
       <Sky cam={cam} />
@@ -195,31 +224,21 @@ export const Hunt = ({cam}: {cam: V3}) => {
       <Light at={[0, -0.5, 0.6]} reach={3.6} sun={HIGH} />
       <Ground R={R50} gouge={gouge.depth > 0 ? gouge : undefined} flow={flow} dir={AT} wedge={0.42} />
       <Loose R={R50} flow={flow} dir={AT} wedge={0.36} />
-      <group position={[0, -DEPTH - 0.02 + 0.12 * lunge - 0.8 * sink, 0]} rotation={[0.05 * lunge, 0.2, 0]} scale={1.4}>
+      <group position={jaws.at} rotation={jaws.turn} scale={jaws.size}>
         <Antlion open={(1 + wave) * (1 - shut)} body={false} time={f / 30} />
-        {caught && (
-          <group position={[0.02, 0.34, 0.05]} rotation={[-0.7, 0.9 + 0.12 * Math.sin(f * 1.3), 0.4]} scale={0.95}>
-            <group position={[0, -0.09, 0]}><Ant panic={1 - sink} time={f / 30} /></group>
-          </group>
-        )}
       </group>
-      {!caught && (
-        <OnSand
-          r={r}
-          a={AT + 0.05 * Math.sin(down * 5)}
-          R={R50}
-          turn={turn}
-          lift={0.07 * ramp(f, T.slide, T.slide + 6) + 0.2 * ramp(f, T.eat - 7, T.eat - 1, ease.in)} // on top of the slide, then thrown into the jaws
-          gouge={gouge.depth > 0 ? gouge : undefined}
-          pose={{
-            step: f < T.slide ? f / 9 : 0,
-            time: f / 30,
-            panic: ramp(f, T.slide, T.slide + 5),
-            nod: 0.35 * (1 - down),
-            reach: (s, i) => (i === 0 && f < T.slide ? [0, s > 0 ? -0.075 * (0.4 + 0.6 * over) : -0.05 * over, 0.03] : null),
-          }}
-        />
-      )}
+      <Tumble
+        from={wall}
+        to={held}
+        k={fall}
+        pose={{
+          step: f < T.slide ? f / 9 : 0,
+          time: f / 30,
+          panic: ramp(f, T.slide, T.slide + 5) * (1 - sink),
+          nod: 0.35 * (1 - down),
+          reach: (s, i) => (i === 0 && f < T.slide ? [0, s > 0 ? -0.075 * (0.4 + 0.6 * over) : -0.05 * over, 0.03] : null),
+        }}
+      />
       <Dust at={[0, -1.2, 0.2]} from={T.eat + 1} spread={0.9} power={0.2} />
       <Dust at={[0, -0.6, 1.3]} from={T.slide + 3} spread={0.8} n={10} power={0.22} />
     </>
@@ -249,6 +268,9 @@ export const Cut = ({cam}: {cam: V3}) => {
   const grow = rule ? 1 : ramp(f, T.edge - 4, T.edge + 12, ease.out);
   // before the rule: it has gone back under with the first ant; for the rule it lies in wait again
   const y = -DEPTH - (rule ? 0.1 : 0.34);
+  const wall = stand({r: rAnt, a, R, turn: Math.PI * ramp(f, T.two + 2, T.two + 10), size: 1.45});
+  wall.at.z += 0.05;
+  const held = place([0, y, 0.06], [0.04, 0, 0]).multiply(place([-0.02, 0.32, 0.07], [-0.9, -0.5, -0.4], 1.15)).multiply(place([0, -0.09, 0], [0, 0, 0]));
   return (
     <>
       <Sky cam={cam} />
@@ -263,20 +285,11 @@ export const Cut = ({cam}: {cam: V3}) => {
             <group position={[0, -0.09, 0]}><Ant panic={0.25 * (1 - ramp(f, T.pit, T.name))} time={f / 30} /></group>
           </group>
         )}
-        {caught && (
-          <group position={[-0.02, 0.32, 0.07]} rotation={[-0.9, -0.5, -0.4]} scale={1.15}>
-            <group position={[0, -0.09, 0]}><Ant panic={1} time={f / 30} /></group>
-          </group>
-        )}
       </group>
       {!rule && <Way R={R} a={a} grow={grow} z={0.03} />}
       {!rule && <Way R={R} a={0.001} grow={grow} z={0.03} />}
       {rule && !caught && <Way R={R} a={a} from={Math.min(R, rAnt)} z={0.03} color={f > T.two ? '#ff4a5c' : colors.electric} />}
-      {rule && !caught && (
-        <group position={[0, 0, 0.05]}>
-          <OnSand r={rAnt} a={a} R={R} turn={Math.PI * ramp(f, T.two + 2, T.two + 10)} size={1.45} pose={{time: f / 30, panic: ramp(f, T.two, T.two + 5), step: f < T.two ? f / 14 : 0}} />
-        </group>
-      )}
+      {rule && <Tumble from={wall} to={held} k={ramp(f, T.gone - 9, T.gone, ease.inOut)} hop={0.08} pose={{time: f / 30, panic: ramp(f, T.two, T.two + 5), step: f < T.two ? f / 14 : 0}} />}
       <Dust at={[0, -1.2, 0.2]} from={T.gone} spread={0.9} power={0.35} />
     </>
   );
