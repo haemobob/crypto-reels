@@ -47,7 +47,7 @@ export const Sound = () => (
     <Sfx name="jail-lock-2" at={T.first + 2} volume={0.6} frames={24} />
     {/* ten times, a month */}
     <Sfx name="deep-whoosh" at={T.ten - 7} volume={0.55} />
-    <Sfx name="digital-button" at={T.ten + 7} volume={0.45} frames={30} />
+    <Sfx name="digital-button" at={T.ten + 21} volume={0.45} frames={30} />
     <Sfx name="clock-ticking-1" at={T.month - 4} volume={0.4} frames={T.payoff - T.month - 4} />
     <Sfx name="impact-bass-echo" at={T.half - 2} volume={0.55} frames={50} />
     {/* from under the jaws */}

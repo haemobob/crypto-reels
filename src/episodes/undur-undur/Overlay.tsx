@@ -87,7 +87,7 @@ export const Overlay = () => {
           <div style={{...big, ...red, fontSize: 170}}>habis</div>
           <div style={sub}>kurang dari 10 menit</div>
         </Line>
-        <Line at={T.ten + 6} out={T.half - 4} style={{position: 'absolute', left: 0, right: 0}}>
+        <Line at={T.ten + 20} out={T.half - 4} style={{position: 'absolute', left: 0, right: 0}}>
           <div style={big}>10x</div>
           <div style={{...sub, opacity: ramp(f, T.month - 2, T.month + 6)}}>ditahan 30 hari</div>
         </Line>
