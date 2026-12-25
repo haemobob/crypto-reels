@@ -52,7 +52,7 @@ const SKY = new THREE.ShaderMaterial({
   }`,
 });
 
-const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
+export const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
   const f = useCurrentFrame();
   const wt = worldTime(f);
   const glow = useMemo(() => glowTexture(128, 1.1), []);
@@ -127,7 +127,7 @@ const Surround = ({cam, slow}: {cam: V3; slow: boolean}) => {
 };
 
 /** The rest of the plant: leaf stalks and the other traps of the rosette. */
-const Plant = ({assets}: {assets: TrapAssets}) => (
+export const Plant = ({assets}: {assets: TrapAssets}) => (
   <>
     <mesh position={[0, -0.6, -1.95]} rotation={[-0.42, 0, 0]} scale={[0.5, 0.05, 1.05]} material={assets.outside}><sphereGeometry args={[1, 40, 20]} /></mesh>
     <mesh position={[0, -0.03, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.7]} material={assets.outside}><capsuleGeometry args={[0.07, 2.2, 8, 20]} /></mesh>
@@ -140,7 +140,7 @@ const Plant = ({assets}: {assets: TrapAssets}) => (
   </>
 );
 
-const Light = ({snap}: {snap: number}) => (
+export const Light = ({snap}: {snap: number}) => (
   <>
     <hemisphereLight args={['#8fbcff', '#12301a', 0.95]} />
     {/* moon from behind: rims the teeth */}

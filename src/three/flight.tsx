@@ -111,6 +111,8 @@ const blurMaterial = () =>
           }
           col /= float(N);
         }
+        // One invalid pixel would spread over the whole frame in the bloom that follows.
+        if (!(col.r + col.g + col.b < 1.0e4)) col = vec3(0.0);
         col = mix(col, uFlash.rgb, uFlash.a) * (1.0 - uDark);
         gl_FragColor = vec4(col, 1.0);
       }`,

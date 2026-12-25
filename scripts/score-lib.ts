@@ -59,7 +59,7 @@ export const createScore = (id: string) => {
     const mix = [
       chains,
       `${layers.map((_, i) => `[l${i}]`).join('')}amix=inputs=${layers.length}:normalize=0,volume=1[m]`,
-      `[${voiceIdx}:a]aformat=sample_rates=${SR}:channel_layouts=stereo[v]`,
+      `[${voiceIdx}:a]aformat=sample_rates=${SR}:channel_layouts=stereo,apad[v]`,
       `[m][v]sidechaincompress=threshold=0.025:ratio=6:attack=30:release=450:knee=4[d]`,
       `[d]alimiter=limit=0.7,atrim=0:${endAt.toFixed(3)},afade=t=out:st=${(endAt - 0.04).toFixed(3)}:d=0.04[out]`,
     ].join(';');

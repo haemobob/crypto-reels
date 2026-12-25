@@ -51,16 +51,16 @@ export const glassMaterial = () =>
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
-    uniforms: {uT: {value: 0}, uHero: {value: -1}, uPop: {value: 0}, uCam: {value: new THREE.Vector3()}, uDanger: {value: 0}},
+    uniforms: {uT: {value: 0}, uHero: {value: -1}, uPop: {value: 0}, uCam: {value: new THREE.Vector3()}, uDanger: {value: 0}, uDay: {value: 0}, uSun: {value: new THREE.Vector3(0.2, 0.1, -1).normalize()}},
     vertexShader: 'varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position,1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
     fragmentShader: `
-      varying vec3 w; uniform float uHero; uniform float uPop; uniform vec3 uCam; uniform float uDanger;
-      float line(float x, float cell){ float d = abs(fract(x / cell - 0.5) - 0.5) * cell; float a = fwidth(x) * 1.1; return 1.0 - smoothstep(a, a * 2.2, d); }
+      varying vec3 w; uniform float uHero; uniform float uPop; uniform vec3 uCam; uniform float uDanger; uniform float uDay; uniform vec3 uSun;
+      float line(float x, float cell){ float d = abs(fract(x / cell - 0.5) - 0.5) * cell; float a = max(fwidth(x) * 1.1, 1e-4); return 1.0 - smoothstep(a, a * 2.2, d); }
       void main(){
         float d = length(w.xz);
         float grid = max(line(w.x, 1.75), line(w.z, 1.75));
         vec3 v = normalize(uCam - w);
-        float fres = pow(1.0 - abs(v.y), 3.0);
+        float fres = pow(clamp(1.0 - abs(v.y), 0.0, 1.0), 3.0);
         // The hero's touch: rings running out over the glass, like the drop on the leaf.
         float ring = 0.0;
         if (uHero >= 0.0) {
@@ -74,7 +74,10 @@ export const glassMaterial = () =>
         vec3 col = mix(blue, vec3(1.0, 0.16, 0.24), uDanger);
         float a = 0.05 + fres * 0.20 + grid * 0.30 + ring * 0.9 + wave * 0.35;
         a *= 1.0 - smoothstep(18.0, 46.0, length(w.xz - uCam.xz));
-        gl_FragColor = vec4(col * (0.38 + grid * 1.2 + ring * 5.0 + wave * 1.8 + fres * 0.6), a);
+        // Morning on the glass: the sun's streak, and a warm sheen towards the horizon.
+        float s = max(dot(reflect(-v, vec3(0.0, 1.0, 0.0)), uSun), 0.0);
+        float sun = (pow(s, 420.0) * 2.2 + pow(s, 40.0) * 0.28) * uDay * step(0.0, uCam.y);
+        gl_FragColor = vec4(col * (0.38 + grid * 1.2 + ring * 5.0 + wave * 1.8 + fres * 0.6) + vec3(1.0, 0.55, 0.28) * sun, min(1.0, a + sun * 0.5));
       }`,
   });
 
@@ -101,7 +104,7 @@ export const tower = (m: THREE.MeshPhysicalMaterial, {tint = 0, edge = 0, ticks 
         #else
           vec3 own = diffuse;
         #endif
-        vec2 px = min(vBox, 1.0 - vBox) / fwidth(vBox);
+        vec2 px = min(vBox, 1.0 - vBox) / max(fwidth(vBox), vec2(1e-5));
         float e = 1.0 - smoothstep(0.6, 2.6, min(px.x, px.y));
         float k = abs(fract(vWy / ${K.toFixed(3)} - 0.5) - 0.5) * ${K.toFixed(3)} / max(fwidth(vWy), 1e-4);
         float t = (1.0 - smoothstep(0.4, 1.8, k)) * vSide * step(fwidth(vWy), 0.2);

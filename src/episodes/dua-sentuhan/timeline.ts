@@ -1,4 +1,4 @@
-/** Narration-keyed frames for dua-sentuhan, from captions.json (ESTIMATED until the voice take is aligned). */
+/** Narration-keyed frames for dua-sentuhan, from captions.json (aligned to the voice take). */
 import captions from '../../../episodes/dua-sentuhan/captions.json';
 
 const F = (s: number) => Math.round(s * 30);
@@ -34,5 +34,28 @@ export const T = {
   fall: wordIn('wick', 'balik') - 18,
   name: cue('name'),
   slam: wordIn('name', 'fakeout'),
-  rule1: cue('rule1'),
+  rule1: cue('rule1'), // through the O, into the last hours of a day
+  seven: wordIn('rule1', 'tujuh'), // 07.00: the candle closes
+  above: wordIn('rule1', 'masih'), // is it still above the glass?
+  second: wordIn('rule1', 'kedua'), // the second touch: the giant trap shuts round it
+  rehook: cue('rehook'),
+  belum: wordIn('rehook', 'belum'), // back and up: it is one of ten
+  four: wordIn('rehook', 'empat'), // four turn red
+  drop4: wordIn('rehook', 'jatuh'), // and go through the glass, day 1, 2, 3
+  rule2: cue('rule2'), // the bog: shut on a twig
+  reopen: wordIn('rule2', 'buka'),
+  exit: cue('exit'), // January 2026, day by day
+  under: wordIn('exit', 'bawah'), // the first close under the line
+  leave: wordIn('exit', 'keluar'), // KELUAR
+  cost: cue('cost'), // under the glass: what each of the 121 trades lost
+  more: wordIn('cost', 'lebih'), // 52 -> 71 losing trades
+  worst: wordIn('cost', 'terburuknya'), // down to -24%
+  half: wordIn('cost', 'setengah'), // up to -12,7%
+  question: cue('question'),
+  pierce: wordIn('question', 'nembus'),
+  first: wordIn('question', 'pertama'),
+  close2: wordIn('question', 'kedua'),
+  plant: wordIn('question', 'masa'), // the plant again
+  snap: wordIn('question', 'tanaman'), // and it takes the camera
+  end: Math.round(captions.durationSec * 30),
 };
