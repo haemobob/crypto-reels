@@ -91,13 +91,14 @@ const cameraBlur = (f: number, shots: FlyKey[][], kicks: Kick[] | undefined, asp
 
 const blurMaterial = () =>
   new THREE.ShaderMaterial({
-    uniforms: {inputBuffer: {value: null}, uDir: {value: new THREE.Vector2()}, uZoom: {value: 0}, uChroma: {value: 0}, uFlash: {value: new THREE.Vector4(1, 1, 1, 0)}, uDark: {value: 0}},
+    uniforms: {inputBuffer: {value: null}, uDir: {value: new THREE.Vector2()}, uZoom: {value: 0}, uChroma: {value: 0}, uFlash: {value: new THREE.Vector4(1, 1, 1, 0)}, uDark: {value: 0}, uKeep: {value: new THREE.Vector4(0, 0, 0, 1)}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 1.0, 1.0); }',
     fragmentShader: `
-      uniform sampler2D inputBuffer; uniform vec2 uDir; uniform float uZoom; uniform float uChroma; uniform vec4 uFlash; uniform float uDark; varying vec2 vUv;
+      uniform sampler2D inputBuffer; uniform vec2 uDir; uniform float uZoom; uniform float uChroma; uniform vec4 uFlash; uniform float uDark; uniform vec4 uKeep; varying vec2 vUv;
       void main(){
         vec2 c = vUv - 0.5;
         vec2 d = uDir + c * uZoom;
+        if (uKeep.z > 0.0) d *= smoothstep(uKeep.z * 0.55, uKeep.z * 1.5, length((vUv - uKeep.xy) * vec2(uKeep.w, 1.0)));
         float amt = length(d) + uChroma;
         vec3 col = vec3(0.0);
         if (amt < 0.0008) { col = texture2D(inputBuffer, vUv).rgb; }
@@ -138,10 +139,12 @@ export type FlightPostProps = {
   /** Full-frame flash: [r, g, b, amount]. */
   flash?: [number, number, number, number];
   dark?: number;
+  /** Something that moves with the camera (a vehicle): world centre and radius that stay free of motion blur. */
+  keep?: {at: V3; r: number};
 };
 
 /** Film finish for a flying camera: depth of field, bloom, AgX, grain, and motion blur measured from the flight itself. */
-export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0.7, bloomThreshold = 0.7, grain = 0.02, shutter = 0.6, chroma = 0, flash = [1, 1, 1, 0], dark = 0}: FlightPostProps) => {
+export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0.7, bloomThreshold = 0.7, grain = 0.02, shutter = 0.6, chroma = 0, flash = [1, 1, 1, 0], dark = 0, keep}: FlightPostProps) => {
   const f = useCurrentFrame();
   const {gl, scene, camera, size} = useThree();
   const pipe = useMemo(() => {
@@ -171,6 +174,13 @@ export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0
   pipe.mat.uniforms.uChroma.value = chroma;
   pipe.mat.uniforms.uFlash.value.set(...flash);
   pipe.mat.uniforms.uDark.value = dark;
+  if (keep) {
+    const now = new THREE.PerspectiveCamera();
+    place(now, cam, size.width / size.height);
+    const c = new THREE.Vector3(...keep.at).project(now);
+    const d = Math.max(0.2, Math.hypot(keep.at[0] - cam.pos[0], keep.at[1] - cam.pos[1], keep.at[2] - cam.pos[2]));
+    pipe.mat.uniforms.uKeep.value.set(c.x / 2 + 0.5, c.y / 2 + 0.5, c.z < 1 ? keep.r / d / Math.tan((cam.fov * Math.PI) / 360) / 2 : 0, size.width / size.height);
+  } else pipe.mat.uniforms.uKeep.value.set(0, 0, 0, 1);
   useFrame(() => pipe.composer.render(), 1);
   return null;
 };

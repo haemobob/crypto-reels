@@ -16,7 +16,7 @@ Visual-quality audit result: PENDING
 - [x] 6. Cut test: the year-end prices moved from the voice to the screen, and "dua minggu, hampir separuh hilang" was cut because the hook already shows it.
 - [x] 7. Promise/payoff: the ending brings back the hook's two prices as questions.
 - [x] 8. Truth test: "bisa", SIMULASI in the first frame, "cuma tiga contoh, bukan jaminan" beside the claim. 2025 (−6%, then −44%) is logged in `research.md`; the script never says losing years are always followed by green ones.
-- [ ] 9. Silent test: waiting for the stills.
+- [x] 9. Silent test (stills and a silent 9,3 s clip, 1 Jan 2027): with the sound off, frame 0 reads "Bitcoin 2027: $26 ribu atau $170 ribu?" over a car going over an edge; the price tag falls to $26.336 by 14 January, then climbs to $172.539; each road names its year and its one number.
 - [x] 10. Share reason: the friend who sold at the bottom, bought the top, or is still waiting.
 
 ### Viewer-value gate (directive §10)

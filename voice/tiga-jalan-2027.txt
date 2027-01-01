@@ -1,0 +1,36 @@
+[excited] Bitcoin bisa jatuh ke dua puluh enam ribu dolar, pertengahan Januari.
+
+[excited] Atau naik ke seratus tujuh puluh ribu. [confident] Dua-duanya pernah kejadian.
+
+[serious] Tahun lalu Bitcoin ambruk empat puluh empat persen. Tiga tahun pernah lebih parah. [curious] Lanjutannya?
+
+[intrigued] Jalan satu: jurang. [serious] Habis jatuh, tiga ratus enam hari di bawah harga awal.
+
+[excited] Jalan dua: puncaknya Juni. [serious] Desember, hampir separuhnya lenyap.
+
+[excited] Jalan tiga: naik dari hari pertama. [confident] Harga awalnya nggak pernah balik.
+
+[confident] Tiga-tiganya finis lebih tinggi. [matter-of-fact] Cuma tiga contoh, bukan jaminan. [intrigued] Tapi tiap jalan ada korbannya.
+
+[serious] Yang panik. [playful] Yang serakah. [matter-of-fact] Yang kelamaan nunggu.
+
+[confident] Jalannya nggak bisa lo pilih. Rencananya bisa.
+
+[curious] Turun ke dua puluh enam, lo ngapain? [excited] Naik ke seratus tujuh puluh, lo ngapain?
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target ~45–50 s after tightening
+- Delivery: high energy, quick, like calling out a rollercoaster ride. Full volume. No whispering, no hushed or quiet reading. If a take comes out breathy, slow or sleepy, regenerate it.
+- Pronunciation: "Bitcoin" as "bitkoin"; "finis" as "finis", stress on the first syllable; "ngapain" in one go.
+- Intonation, paragraph by paragraph:
+  - hook: no run-up; "jatuh" drops, "dua puluh enam ribu" lands, "pertengahan Januari" a touch slower.
+  - flip: "Atau naik" jumps up; a stop, then "pernah kejadian" dry and certain.
+  - why: steady; "lebih parah" down; "Lanjutannya?" up, a stop.
+  - one: "jurang" falls; "tiga ratus enam hari" heavy.
+  - two: bright on "Juni"; a stop; "lenyap" falls.
+  - three: quick and light; "nggak pernah balik" lands.
+  - turn: "lebih tinggi" up; "bukan jaminan" honest, flat; "korbannya" leans in.
+  - victims: three short hits with a stop after each.
+  - payoff: firm; "Rencananya bisa" slower.
+  - end: two straight questions to one person; the second one up.

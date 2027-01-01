@@ -1,6 +1,6 @@
 # Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
 # [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
-# DRAFT 1, Gate 1 (1 Jan 2027): waiting for the user's approval.
+# Approved by the user at Gate 1, 1 Jan 2027.
 [[hook]] Bitcoin bisa jatuh ke *dua puluh enam ribu* dolar, *pertengahan Januari*.
 [[flip]] Atau naik ke *seratus tujuh puluh ribu*. Dua-duanya *pernah kejadian*.
 [[why]] Tahun lalu Bitcoin ambruk *empat puluh empat persen*. *Tiga tahun* pernah lebih parah. Lanjutannya?
