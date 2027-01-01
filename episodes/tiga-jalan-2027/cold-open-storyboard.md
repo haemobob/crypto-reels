@@ -10,4 +10,4 @@
 | 9–12 s | Pull back to the station on 1 Jan; the 2026 slope (−44%) comes in from behind | | last year's crash is the link | what came after the others? |
 
 - Who/what: Bitcoin in 2027. Why it matters: the same year can halve or triple. Why stay: three roads, and where each ends.
-- Approved to animate the rest: NO (script approved 1 Jan 2027; waiting for Gate 2).
+- Approved to animate the rest: YES (blocky toy look approved by the user at Gate 2, 1 Jan 2027)
