@@ -21,6 +21,8 @@ export type Pose = {
   beard?: number; // grows while waiting
   shades?: boolean;
   hat?: 'cap' | 'crown' | 'hair';
+  /** The "huss huss huss" dance: wide squat, elbows out, flat palms flapping beside the ears. */
+  huss?: boolean;
 };
 const SKIN = '#ffc48c';
 const INK = '#241a2e';
@@ -79,15 +81,46 @@ const Leg = ({side, angle, knee, color}: {side: number; angle: number; knee: num
     </group>
   </group>
 );
+/** Elbow out to the side, forearm up, an open palm beside the ear; `tip` flaps it outwards. */
+const FlapArm = ({side, tip, color}: {side: number; tip: number; color: string}) => (
+  <group position={[0.02, 0.29, side * 0.2]}>
+    <group rotation={[-side * 1.35, 0, 0]}><Box at={[0, -0.1, 0]} size={[0.13, 0.22, 0.13]} color={color} /></group>
+    <group position={[0.02, -0.03, side * 0.18]} rotation={[side * tip, 0, 0]}>
+      <Box at={[0, 0.1, 0]} size={[0.125, 0.22, 0.125]} color={color} />
+      <Box at={[0.01, 0.285, 0]} size={[0.06, 0.15, 0.14]} color={SKIN} b={0.02} />
+      {[-0.048, 0, 0.048].map((z) => <Box key={z} at={[0.01, 0.395, z]} size={[0.055, 0.11, 0.04]} color={SKIN} b={0.015} />)}
+      <Box at={[0.01, 0.29, -side * 0.095]} size={[0.055, 0.045, 0.08]} color={SKIN} b={0.015} turn={[side * 0.5, 0, 0]} />
+    </group>
+  </group>
+);
+/** Knee pushed out to the side, shin nearly upright. */
+const SquatLeg = ({side, color}: {side: number; color: string}) => (
+  <group position={[0, 0.02, side * 0.09]} rotation={[-side * 0.95, 0, 0]}>
+    <Box at={[0, -0.09, 0]} size={[0.16, 0.26, 0.16]} color={color} />
+    <group position={[0, -0.2, 0]} rotation={[side * 0.78, 0, 0]}>
+      <Box at={[0, -0.09, 0]} size={[0.155, 0.24, 0.155]} color={color} />
+      <group rotation={[side * 0.17, 0, 0]}><Box at={[0.03, -0.22, 0]} size={[0.22, 0.09, 0.165]} color="#ffffff" /></group>
+    </group>
+  </group>
+);
 export const Person = ({jacket = '#ff7a1a', hair = '#5a3218', pants = '#2452d6', pose = {}}: {jacket?: string; hair?: string; pants?: string; pose?: Pose}) => {
-  const {face = 'happy', swing = [0.5, 0.5], spread = [0.15, 0.15], lean = 0, twist = 0, head = [0, 0], legs = null, knees = [0, 0], beard = 0, shades = false, hat = 'cap'} = pose;
+  const {face = 'happy', swing = [0.5, 0.5], spread = [0.15, 0.15], lean = 0, twist = 0, head = [0, 0], legs = null, knees = [0, 0], beard = 0, shades = false, hat = 'cap', huss = false} = pose;
   return (
-    <group rotation={[0, twist, 0]}>
+    <group rotation={[0, twist, 0]} position={[0, huss ? -0.075 : 0, 0]}>
       <group rotation={[0, 0, -lean]}>
         <Box at={[0, 0.17, 0]} size={[0.21, 0.36, 0.31]} color={jacket} />
         <Box at={[0.1, 0.2, 0]} size={[0.03, 0.14, 0.14]} color="#ffffff" b={0.01} />
-        <Arm side={-1} angle={swing[0]} out={spread[0]} color={jacket} />
-        <Arm side={1} angle={swing[1]} out={spread[1]} color={jacket} />
+        {huss ? (
+          <>
+            <FlapArm side={-1} tip={0.2} color={jacket} />
+            <FlapArm side={1} tip={0.02} color={jacket} />
+          </>
+        ) : (
+          <>
+            <Arm side={-1} angle={swing[0]} out={spread[0]} color={jacket} />
+            <Arm side={1} angle={swing[1]} out={spread[1]} color={jacket} />
+          </>
+        )}
         <group position={[0.01, 0.35, 0]} rotation={[0, head[1], -head[0]]}>
           <Box at={[0, 0.17, 0]} size={[0.32, 0.32, 0.34]} color={SKIN} b={0.05} />
           <mesh position={[0.1625, 0.16, 0]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[0.28, 0.28]} /><meshStandardMaterial map={faceMap(face)} transparent roughness={0.6} polygonOffset polygonOffsetFactor={-2} /></mesh>
@@ -123,7 +156,8 @@ export const Person = ({jacket = '#ff7a1a', hair = '#5a3218', pants = '#2452d6',
           )}
         </group>
       </group>
-      {legs && ([-1, 1] as const).map((s, i) => <Leg key={s} side={s} angle={legs[i]} knee={knees[i]} color={pants} />)}
+      {huss && ([-1, 1] as const).map((s) => <SquatLeg key={s} side={s} color={pants} />)}
+      {legs && !huss && ([-1, 1] as const).map((s, i) => <Leg key={s} side={s} angle={legs[i]} knee={knees[i]} color={pants} />)}
     </group>
   );
 };

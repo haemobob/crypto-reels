@@ -3,6 +3,7 @@
  *
  * - a: the two prices: the car at the bottom of the drop, in a calm blue sky (user, 1 Jan 2027: the lava colours hurt the eyes).
  * - b: the three who get hurt, one on each road, the greedy one holding up the Bitcoin coin: which one is the viewer?
+ * The one who waited too long does the "huss huss huss" dance (user, 1 Jan 2027): the meme is "everybody goes out partying except me".
  * No "simulasi" on either (user, 1 Jan 2027); the film itself carries it in every frame.
  */
 import {ThreeCanvas} from '@remotion/three';
@@ -40,10 +41,12 @@ const CAMS: Record<Variant, {pos: V3; look: V3; fov: number; roll: number}> = {
   a: {pos: [CAR_X + 1.9, railAt(1, CAR_X)[1] + 0.85, railAt(1, CAR_X)[2] - 2.9], look: [CAR_X + 0.1, railAt(1, CAR_X)[1] + 1.42, railAt(1, CAR_X)[2]], fov: 62, roll: 0.05},
   b: {pos: [SET[0] + 7.3, SET[1] + 1.5, 0], look: [SET[0], SET[1] + 1.74, 0], fov: 54, roll: 0},
 };
+/** The breath, popping off his head: left, top, size, tilt. */
+const HUSS = [[692, 858, 48, -14], [782, 778, 56, -4], [908, 842, 62, 10]] as const;
 const THREE_OF_THEM: Array<{road: 1 | 2 | 3; z: number; jacket?: string; hair?: string; pose: Pose}> = [
   {road: 1, z: 1.24, pose: {...SCREAM, swing: [2.6, 2.9], spread: [0.6, 0.6], legs: [0, 0], knees: [0, 0]}},
-  {road: 2, z: 0, jacket: '#8b3dff', pose: {face: 'thrilled', swing: [3.05, 3.05], spread: [0.24, 0.24], shades: true, hat: 'hair', legs: [0, 0], knees: [0, 0]}},
-  {road: 3, z: -1.24, jacket: '#ff4f9a', hair: '#eef2fa', pose: {face: 'bored', hat: 'hair', beard: 0.9, swing: [0.15, 0.15], spread: [0.1, 0.1], legs: [0, 0], knees: [0, 0]}},
+  {road: 2, z: 0, jacket: '#8b3dff', pose: {face: 'thrilled', swing: [0.2, 0.2], spread: [0.42, 0.42], shades: true, hat: 'hair', legs: [0, 0], knees: [0, 0]}},
+  {road: 3, z: -1.24, jacket: '#ff4f9a', hair: '#eef2fa', pose: {face: 'bored', hat: 'hair', beard: 0.6, huss: true}},
 ];
 const Podium = ({road, digit}: {road: 1 | 2 | 3; digit: THREE.BufferGeometry}) => {
   const g = useMemo(() => new Blocks().add([0, -1.5, 0], [1.22, 3, 1.22], '#ffffff', 0.08).done(), []);
@@ -98,6 +101,9 @@ export const Cover = ({variant = 'a'}: {variant?: Variant}) => {
       <div style={{...abs, top: 372, left: 30, right: 30, textAlign: 'center', fontFamily: fonts.heading, fontWeight: 800, color: '#fff', letterSpacing: '-0.03em', textShadow: BLUE}}>
         {title.lines.map((line, i) => <div key={i} style={{fontSize: title.size, lineHeight: 1.06, whiteSpace: 'nowrap', position: 'relative'}}>{line}</div>)}
       </div>
+      {variant === 'b' && HUSS.map(([left, top, size, turn], i) => (
+        <div key={i} style={{...abs, left, top, fontFamily: fonts.heading, fontWeight: 800, fontSize: size, letterSpacing: '-0.03em', color: '#fff', textShadow: `${ring('#0c3fb0', 6)}, ${edge('#061f5c', 6, 5)}`, transform: `rotate(${turn}deg)`}}>huss</div>
+      ))}
     </AbsoluteFill>
   );
 };

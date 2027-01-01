@@ -78,4 +78,4 @@ Visual-quality audit result: PASS
 ## Final verified artifact path
 `output/tiga-jalan-2027.mp4` (60 MB), covers `output/tiga-jalan-2027-cover.jpg` (A) and `output/tiga-jalan-2027-cover-b.jpg` (B). None are in git.
 
-Covers revised on the user's feedback (1 Jan 2027): A moved from lava red and purple to blue sky, white clouds and a yellow track; B's middle character carries a Bitcoin coin in the logo's orange and white; "simulasi" removed from both covers (it stays on screen throughout the film).
+Covers revised on the user's feedback (1 Jan 2027): A moved from lava red and purple to blue sky, white clouds and a yellow track; B's middle character carries a Bitcoin coin in the logo's orange and white; "simulasi" removed from both covers (it stays on screen throughout the film). Then, also on the user's request, character 3 on cover B does the "huss huss huss" meme pose (our own figure; no Roblox or third-party asset, reference pictures not kept).
