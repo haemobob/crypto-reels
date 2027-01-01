@@ -107,11 +107,11 @@ export const shots: FlyKey[][] = [
   ],
   // 6. Three ends, all above the clouds.
   [
-    {f: T.turn, pos: [LEN - 14, 9.0, 4.5], look: [LEN + 2, 8.6, 1.5], fov: 66, roll: 0.07},
-    {f: T.higher + 6, pos: [LEN - 20, 9.6, 1.0], look: [LEN + 2, 9.4, 0], fov: 65, roll: 0},
-    {f: T.only + 8, pos: [LEN - 17.5, 8.4, -3.4], look: [LEN + 2, 9.5, -0.4], fov: 66, roll: -0.05},
-    {f: T.but, pos: [LEN - 21.5, 10.4, 1.6], look: [LEN + 2, 9.3, 0.2], fov: 64, roll: 0.04},
-    {f: T.panic - 13, pos: [LEN - 18.5, 7.4, -4.5], look: [LEN + 2, 9.4, -1.2], fov: 62, roll: -0.05},
+    {f: T.turn, pos: [LEN - 14, 9.0, 4.5], look: [LEN + 2, 10.2, 1.5], fov: 66, roll: 0.07},
+    {f: T.higher + 6, pos: [LEN - 20, 9.6, 1.0], look: [LEN + 2, 11.1, 0], fov: 65, roll: 0},
+    {f: T.only + 8, pos: [LEN - 17.5, 8.4, -3.4], look: [LEN + 2, 11.2, -0.4], fov: 66, roll: -0.05},
+    {f: T.but, pos: [LEN - 21.5, 10.4, 1.6], look: [LEN + 2, 11.0, 0.2], fov: 64, roll: 0.04},
+    {f: T.panic - 13, pos: [LEN - 18.5, 7.4, -4.5], look: [LEN + 2, 11.0, -1.2], fov: 62, roll: -0.05},
     {f: T.panic, pos: [LEN - 15, 1.0, -6.4], look: [LEN - 6, -4, -7], fov: 64, roll: -0.14},
   ],
   // 7–9. The three who got hurt.
@@ -124,8 +124,8 @@ export const shots: FlyKey[][] = [
     {f: T.wait, pos: [TOP + 2.4, railAt(2, TOP)[1] + 0.75, railAt(2, TOP)[2] - 1.9], look: [TOP - 0.1, railAt(2, TOP)[1] + 1.15, railAt(2, TOP)[2]], fov: 54, roll: 0.01},
   ],
   [
-    {f: T.wait, pos: [WAITER[0] + 2.1, 0.95, PLATFORM_Z - 1.15], look: [WAITER[0], 1.5, WAITER[2]], fov: 60, roll: 0.05},
-    {f: T.payoff, pos: [WAITER[0] + 1.6, 0.72, PLATFORM_Z - 0.95], look: [WAITER[0], 1.46, WAITER[2]], fov: 58, roll: 0},
+    {f: T.wait, pos: [WAITER[0] + 2.1, 0.95, PLATFORM_Z - 1.15], look: [WAITER[0], 1.5, WAITER[2] - 0.08], fov: 60, roll: 0.05},
+    {f: T.payoff, pos: [WAITER[0] + 1.85, 0.72, PLATFORM_Z - 1.08], look: [WAITER[0], 1.5, WAITER[2] - 0.2], fov: 60, roll: 0},
   ],
   // 10. Back at the split, and on into the first frame.
   [
@@ -249,7 +249,7 @@ const Picture = () => {
       {station && (
         <>
           <Suitcase at={[WAITER[0] - 0.02, WAITER[1], WAITER[2]]} turn={f >= T.wait && f < T.payoff ? 0.9 : 0.15} />
-          <group position={[WAITER[0], WAITER[1] + 0.44 + 0.45 * Math.sin(Math.PI * round), WAITER[2]]} rotation={[0, f >= T.wait && f < T.payoff ? 0.45 : mix(0.1, 3.25, round), 0]} scale={1.3}>
+          <group position={[WAITER[0], WAITER[1] + 0.44 + 0.1 * Math.sin(Math.PI * round), WAITER[2]]} rotation={[0, f >= T.wait && f < T.payoff ? 0.45 : mix(0.1, 3.25, round), 0]} scale={1.3}>
             <Person jacket="#ff4f9a" hair={f >= T.wait && f < T.payoff ? '#eef2fa' : '#5a3218'} pose={{beard: f >= T.wait && f < T.payoff ? 0.55 + 0.45 * ramp(f, T.wait, T.payoff - 8, ease.out) : 0, swing: round > 0.5 ? [0.9 + 0.1 * Math.sin(f / 4), 0.9 + 0.1 * Math.sin(f / 4)] : [0.9, 0.9], spread: round > 0.5 ? [0.9, 0.9] : [-0.12, -0.12], lean: 0.12, head: f >= T.turn ? [0.05, 0] : round > 0 ? [-0.2, 0.12 * Math.sin(f / 7)] : [-0.15, 0.9 * (1 - ramp(f, T.three + 6, T.never - 8, ease.inOut))], face: round > 0.5 ? 'worried' : 'bored', hat: 'hair', legs: [1.5, 1.5], knees: [1.5, 1.5]}} />
           </group>
         </>

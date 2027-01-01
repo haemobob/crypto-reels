@@ -108,7 +108,7 @@ export const Overlay = () => {
       {f >= T.one && f < T.two && <Tag at={spot(1, car.x, 0.4)} price={price} note={dateOf(day, 2027)} dy={470} show={ramp(f, T.one, T.one + 8)} />}
       {f >= T.two && f < T.three && <Tag at={spot(2, car.x, 0.4)} price={price} note={dateOf(day, 2027)} dx={300 * ramp(f, T.june, T.half, ease.inOut)} dy={470 - 330 * ramp(f, T.june, T.half, ease.inOut)} show={ramp(f, T.two, T.two + 8)} />}
       {f >= T.three && f < T.turn && <Tag at={spot(3, car.x, 1.6)} price={price} note={dateOf(day, 2027)} dx={150} dy={-40} top={1000} show={ramp(f, T.first - 8, T.first)} size={0.9} />}
-      {f >= T.turn && f < T.but + 20 && ([1, 2, 3] as const).map((r) => <Tag key={r} at={spot(r, LEN + 2, -1.1)} price={priceAt(r, LEN)} note={`jalan ${r}`} dy={60} dx={(r - 2) * 24} show={ramp(f, T.turn + 8 + r * 6, T.turn + 17 + r * 6, ease.out)} size={0.86} />)}
+      {f >= T.turn && f < T.but + 20 && ([1, 2, 3] as const).map((r) => <Tag key={r} at={spot(r, LEN + 2, -1.1)} price={priceAt(r, LEN)} note={`jalan ${r}`} dy={r === 2 ? 0 : 60} dx={(r - 2) * 24} show={ramp(f, T.turn + 8 + r * 6, T.turn + 17 + r * 6, ease.out) * (1 - ramp(f, T.but, T.but + 8))} size={0.86} />)}
       {f >= T.panic && f < T.greed && <Tag at={spot(1, car.x, 0)} price={priceAt(1, xOf(14))} note="14 Januari" dx={150} dy={400} />}
       {f >= T.greed && f < T.wait && <Tag at={spot(2, car.x, 0)} price={priceAt(2, xOf(177))} note="26 Juni" dy={300} />}
       <div style={{position: 'absolute', left: 0, right: 0, top: 446}}>
