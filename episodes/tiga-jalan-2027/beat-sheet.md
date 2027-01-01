@@ -15,7 +15,7 @@
 | turn 30,9 | All three ended higher; only three examples; each had victims | the same ending | who? → 37,7 | three cars above the clouds | $66.204 · $95.725 · $126.098 · cuma 3 contoh, bukan jaminan · korbannya? |
 | victims 37,7 | The panicked, the greedy, the one who waited too long | the three mistakes | which one am I? → 41,4 | one figure on each road | panik · serakah · kelamaan nunggu |
 | payoff 41,4 | You can't pick the road; you can pick the plan | the lesson | what plan? → 45,0 | back at the split | rencana lo |
-| end 45,0 | At 26, what do you do? At 170? | a check to fill in | (echo of the hook) | the first frame again | Turun ke $26 ribu, lo: ____ · Naik ke $170 ribu, lo: ____ |
+| end 45,0 | At 26, what do you do? At 170? | a check to fill in | (echo of the hook) | the rider looks back at us: worried, then thrilled | Turun ke $26 ribu [lo ngapain?] · Naik ke $170 ribu [lo ngapain?] |
 
 ## Argument integrity
 - Fact: every close, count and percentage of 2014–2026.
