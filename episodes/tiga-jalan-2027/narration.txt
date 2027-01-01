@@ -1,0 +1,13 @@
+# Approved exact wording, Bahasa Indonesia. Lines starting with # are ignored.
+# [[cue]] before a beat's first word, *keyword* for blue, [[pause:0.6]] for a silence.
+# DRAFT 1, Gate 1 (1 Jan 2027): waiting for the user's approval.
+[[hook]] Bitcoin bisa jatuh ke *dua puluh enam ribu* dolar, *pertengahan Januari*.
+[[flip]] Atau naik ke *seratus tujuh puluh ribu*. Dua-duanya *pernah kejadian*.
+[[why]] Tahun lalu Bitcoin ambruk *empat puluh empat persen*. *Tiga tahun* pernah lebih parah. Lanjutannya?
+[[one]] Jalan satu: *jurang*. Habis jatuh, *tiga ratus enam hari* di bawah harga awal.
+[[two]] Jalan dua: puncaknya *Juni*. Desember, *hampir separuhnya lenyap*.
+[[three]] Jalan tiga: naik dari *hari pertama*. Harga awalnya *nggak pernah balik*.
+[[turn]] Tiga-tiganya finis *lebih tinggi*. Cuma tiga contoh, *bukan jaminan*. Tapi tiap jalan ada *korbannya*.
+[[victims]] Yang *panik*. Yang *serakah*. Yang *kelamaan nunggu*.
+[[payoff]] Jalannya nggak bisa lo pilih. *Rencananya* bisa.
+[[end]] Turun ke dua puluh enam, lo *ngapain*? Naik ke seratus tujuh puluh, lo *ngapain*?
