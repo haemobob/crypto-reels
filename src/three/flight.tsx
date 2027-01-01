@@ -141,10 +141,12 @@ export type FlightPostProps = {
   dark?: number;
   /** Something that moves with the camera (a vehicle): world centre and radius that stay free of motion blur. */
   keep?: {at: V3; r: number};
+  /** 'agx' = film; 'neutral' = colours stay as bright and pure as they were picked (toy worlds). */
+  tone?: 'agx' | 'neutral';
 };
 
 /** Film finish for a flying camera: depth of field, bloom, AgX, grain, and motion blur measured from the flight itself. */
-export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0.7, bloomThreshold = 0.7, grain = 0.02, shutter = 0.6, chroma = 0, flash = [1, 1, 1, 0], dark = 0, keep}: FlightPostProps) => {
+export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0.7, bloomThreshold = 0.7, grain = 0.02, shutter = 0.6, chroma = 0, flash = [1, 1, 1, 0], dark = 0, keep, tone = 'agx'}: FlightPostProps) => {
   const f = useCurrentFrame();
   const {gl, scene, camera, size} = useThree();
   const pipe = useMemo(() => {
@@ -157,8 +159,8 @@ export const FlightPost = ({shots, kicks, focus, bokeh = 3, sharp = 2, bloom = 0
     composer.addPass(new ShaderPass(mat, 'inputBuffer'));
     const noise = new NoiseEffect({blendFunction: BlendFunction.OVERLAY, premultiply: true});
     noise.blendMode.opacity.value = grain * 6;
-    composer.addPass(new EffectPass(camera, new BloomEffect({intensity: bloom, luminanceThreshold: bloomThreshold, luminanceSmoothing: 0.25, mipmapBlur: true}), new ToneMappingEffect({mode: ToneMappingMode.AGX}), noise));
-    composer.addPass(new EffectPass(camera, new SMAAEffect(), new HueSaturationEffect({saturation: 0.34}), new BrightnessContrastEffect({brightness: -0.03, contrast: 0.24})));
+    composer.addPass(new EffectPass(camera, new BloomEffect({intensity: bloom, luminanceThreshold: bloomThreshold, luminanceSmoothing: 0.25, mipmapBlur: true}), new ToneMappingEffect({mode: tone === 'agx' ? ToneMappingMode.AGX : ToneMappingMode.NEUTRAL}), noise));
+    composer.addPass(new EffectPass(camera, new SMAAEffect(), new HueSaturationEffect({saturation: tone === 'agx' ? 0.34 : 0.08}), new BrightnessContrastEffect(tone === 'agx' ? {brightness: -0.03, contrast: 0.24} : {brightness: 0, contrast: 0.04})));
     composer.setSize(size.width, size.height);
     return {composer, dof, mat};
     // eslint-disable-next-line react-hooks/exhaustive-deps

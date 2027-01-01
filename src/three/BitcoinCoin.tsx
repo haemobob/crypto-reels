@@ -46,10 +46,12 @@ export type BitcoinCoinProps = {
   symbol: THREE.Shape[];
   /** 0 = gold, 1 = dimmed (lost connection). */
   dim?: number;
+  /** 'metal' = polished gold; 'toy' = bright painted gold that stays yellow in any light. */
+  finish?: 'metal' | 'toy';
 } & ThreeElements['group'];
 
 /** Hero coin, faces on ±z (the camera looks at the ₿ from +z). Radius 1. */
-export const BitcoinCoin = ({symbol, dim = 0, ...group}: BitcoinCoinProps) => {
+export const BitcoinCoin = ({symbol, dim = 0, finish = 'metal', ...group}: BitcoinCoinProps) => {
   const parts = useMemo(() => {
     const rim = new THREE.LatheGeometry(rimProfile, 160);
     const field = new THREE.CircleGeometry(FIELD + 0.002, 96);
@@ -66,10 +68,12 @@ export const BitcoinCoin = ({symbol, dim = 0, ...group}: BitcoinCoinProps) => {
       relief: new THREE.MeshPhysicalMaterial({color: new THREE.Color('#FFC266'), metalness: 1, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.12}),
     };
   }, [parts]);
+  const toy = finish === 'toy';
+  if (toy) for (const m of [mats.rim, mats.field, mats.relief]) { m.metalness = 0.1; m.roughness = 0.35; m.normalScale.set(0, 0); }
   const k = 1 - 0.55 * dim;
-  mats.rim.color.set('#F2A33A').multiplyScalar(k);
-  mats.field.color.set('#E8902A').multiplyScalar(k);
-  mats.relief.color.set('#FFC266').multiplyScalar(k);
+  mats.rim.color.set(toy ? '#FFB400' : '#F2A33A').multiplyScalar(k);
+  mats.field.color.set(toy ? '#FFC91F' : '#E8902A').multiplyScalar(k);
+  mats.relief.color.set(toy ? '#FFF3C4' : '#FFC266').multiplyScalar(k);
   return (
     <group {...group}>
       {/* Lathe/circle geometry is built around y; turn it so the faces look along ±z. */}

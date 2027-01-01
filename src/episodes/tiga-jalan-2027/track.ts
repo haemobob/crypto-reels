@@ -125,31 +125,26 @@ const between = (a: THREE.Vector3, b: THREE.Vector3, r: number) => {
 const steel = (road: Road, from: number, to: number) => {
   const ties: THREE.Matrix4[] = [];
   const legs: THREE.Matrix4[] = [];
-  for (let x = from; x <= to; x += 0.46) {
+  for (let x = from; x <= to; x += 0.62) {
     const fr = frameAt(road, x, 0.16);
     const mid = fr.at.clone().addScaledVector(fr.up, -0.2);
-    for (const s of [-1, 1]) ties.push(between(mid, fr.at.clone().addScaledVector(fr.right, s * GAUGE), 0.028));
+    for (const s of [-1, 1]) ties.push(between(mid, fr.at.clone().addScaledVector(fr.right, s * GAUGE), 0.05));
   }
-  for (let x = from + 1.1; x <= to; x += 2.5) {
+  for (let x = from + 1.1; x <= to; x += 4.2) {
     const fr = frameAt(road, x, 0.16);
     const top = fr.at.clone().addScaledVector(fr.up, -0.22);
     const h = top.y - SEA;
     if (h < 0.5) continue;
     const flat = new THREE.Vector3(fr.right.x, 0, fr.right.z).normalize();
     const foot = (s: number, y: number) => top.clone().addScaledVector(flat, s * (0.06 + 0.1 * (top.y - y))).setY(y);
-    for (const s of [-1, 1]) legs.push(between(foot(s, top.y), foot(s, SEA - 0.5), 0.062));
-    let dir = 1;
-    for (let y = top.y - 1.5; y > SEA + 1; y -= 2.1) {
-      legs.push(between(foot(-1, y), foot(1, y), 0.034));
-      legs.push(between(foot(-dir, y), foot(dir, Math.max(SEA, y - 2.1)), 0.026));
-      dir = -dir;
-    }
+    for (const s of [-1, 1]) legs.push(between(foot(s, top.y), foot(s, SEA - 0.5), 0.13));
+    for (let y = top.y - 1.6; y > SEA + 1; y -= 2.6) legs.push(between(foot(-1, y), foot(1, y), 0.085));
   }
   return {ties, legs};
 };
 export type RoadMesh = {rails: THREE.BufferGeometry[]; spine: THREE.BufferGeometry; ties: THREE.Matrix4[]; legs: THREE.Matrix4[]};
 export const makeRoad = (road: Road, from: number, to: number): RoadMesh => ({
-  rails: [-1, 1].map((s) => sweep(road, from, to, s * GAUGE, 0, 0.042)),
-  spine: sweep(road, from, to, 0, -0.2, 0.085, 9),
+  rails: [-1, 1].map((s) => sweep(road, from, to, s * GAUGE, 0, 0.068)),
+  spine: sweep(road, from, to, 0, -0.2, 0.12, 4),
   ...steel(road, from, to),
 });

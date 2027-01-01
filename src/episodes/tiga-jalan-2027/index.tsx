@@ -13,5 +13,5 @@ const Scene = () => (
   </AbsoluteFill>
 );
 
-const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene};
+const episode: EpisodeModule = {config: config as EpisodeConfig, captions: captions as Captions, Scene, logoPlate: true};
 export default episode;

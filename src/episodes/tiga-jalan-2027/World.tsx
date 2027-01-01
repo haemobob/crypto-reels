@@ -6,9 +6,9 @@ import type {V3} from '../../three/camera';
 import {FlightPost, FlyCamera, flyAt, type FlyKey, type Kick} from '../../three/flight';
 import {loadFont, svgShapes} from '../../three/kit';
 import {ease} from '../../theme/motion';
-import {AirEnv, below, Bolt, Clouds3D, GLOOM, Light, makeClouds, Rain, Sea, Sky} from './air';
+import {AirEnv, below, FOG_LOW, FOG_UP, Land, Lava, LavaPops, Light, makeWorld, Sky} from './air';
 import {Car, Person, SCREAM, type Pose} from './Cart';
-import {Gate, makeProps, Platform, PLATFORM_Z, Rails, Ride, setDay, Suitcase} from './Props';
+import {Flag, Gate, makeProps, Platform, PLATFORM_Z, Rails, Ride, ROAD, Suitcase} from './Props';
 import {LEN, railAt, type Road, SEA, xOf} from './track';
 import {T} from './timeline';
 
@@ -65,7 +65,7 @@ export const shots: FlyKey[][] = [
     const d = ramp(f, 4, T.six, ease.inOut);
     const s = ramp(f, T.six - 4, T.mid + 8, ease.inOut);
     const c = ramp(f, T.mid - 6, T.flip + 6); // circling in on the rider's face
-    return {back: mix(mix(4.1, 3.0, d), mix(1.1, -2.9, c), s), up: mix(mix(2.75, 2.5, d), mix(1.3, 0.75, c), s), side: mix(mix(0.75, -0.9, d), mix(-4.6, -2.7, c), s), ahead: mix(mix(4.6, 0.7, d), 0.1, s), aim: mix(mix(0.1, 1.5, d), 1.2, s), fov: mix(mix(60, 70, d), 56, s), roll: mix(0.05, -0.09, Math.sin(u * Math.PI)), soft: 0.5};
+    return {back: mix(mix(4.1, 3.0, d), mix(1.1, -2.9, c), s), up: mix(mix(2.75, 2.5, d), mix(1.3, 0.75, c), s), side: mix(mix(0.75, -0.9, d), mix(-4.6, -2.7, c), s), ahead: mix(mix(4.6, 0.7, d), 0.1, s), aim: mix(mix(0.55, 1.6, d), 1.2, s), fov: mix(mix(60, 70, d), 56, s), roll: mix(0.05, -0.09, Math.sin(u * Math.PI)), soft: 0.5};
   }),
   // 1. Up road two to the June summit, then round to the front.
   chase(T.flip, T.why, (f) => {
@@ -81,7 +81,7 @@ export const shots: FlyKey[][] = [
     return {back: mix(mix(-3.3, 4.2, a), 5.4, d), up: mix(mix(1.1, 2.0, a), 3.3, d), side: mix(mix(-3.0, 0.7, a), 0.1, d), ahead: mix(mix(-0.1, 3.0, a), 5.5, d), aim: mix(mix(1.15, 0.9, a), 1.25, d), fov: mix(58, 62, d), soft: 2};
   }),
   // 3. Under the clouds, looking back at the rider: 306 days.
-  chase(T.one, T.two, (f, u) => ({back: mix(-3.3, -1.5, u), up: mix(0.75, 1.15, u), side: mix(-3.0, -3.9, u), ahead: 0.1, aim: 1.05, fov: 60, roll: 0.05 * Math.sin(u * 7), soft: 2.4, top: -1.7})),
+  chase(T.one, T.two, (f, u) => ({back: mix(-3.3, -1.5, u), up: mix(0.75, 1.15, u), side: mix(-3.0, -3.9, u), ahead: 0.1, aim: 1.25, fov: 62, roll: 0.05 * Math.sin(u * 7), soft: 1.2, top: -1.7})),
   // 4. The summit from the front, then behind for the fall to December.
   chase(T.two, T.three, (f) => {
     const d = ramp(f, T.june + 8, T.half + 2, ease.inOut);
@@ -112,16 +112,16 @@ export const shots: FlyKey[][] = [
     {f: T.wait, pos: [TOP + 2.4, railAt(2, TOP)[1] + 0.75, railAt(2, TOP)[2] - 1.9], look: [TOP - 0.1, railAt(2, TOP)[1] + 1.15, railAt(2, TOP)[2]], fov: 54, roll: 0.01},
   ],
   [
-    {f: T.wait, pos: [WAITER[0] + 2.1, 0.95, PLATFORM_Z - 1.15], look: [WAITER[0], 1.35, WAITER[2]], fov: 58, roll: 0.05},
-    {f: T.payoff, pos: [WAITER[0] + 1.6, 0.72, PLATFORM_Z - 0.95], look: [WAITER[0], 1.28, WAITER[2]], fov: 54, roll: 0},
+    {f: T.wait, pos: [WAITER[0] + 2.1, 0.95, PLATFORM_Z - 1.15], look: [WAITER[0], 1.5, WAITER[2]], fov: 60, roll: 0.05},
+    {f: T.payoff, pos: [WAITER[0] + 1.6, 0.72, PLATFORM_Z - 0.95], look: [WAITER[0], 1.46, WAITER[2]], fov: 58, roll: 0},
   ],
   // 10. Back at the split, and on into the first frame.
   [
     {f: T.payoff, pos: [-7.5, 4.6, -1.5], look: [7, 2.2, 0], fov: 60, roll: -0.06},
     {f: T.plan, pos: [-6.0, 3.9, -0.2], look: [7, 1.9, -0.4], fov: 58, roll: 0},
     {f: T.last - 6, pos: [-5.3, 3.5, 0.1], look: [7, 1.85, -0.6], fov: 58, roll: 0.01},
-    {f: T.last + 14, pos: [-3.3, 2.5, 0.9], look: [5.0, -0.2, -0.9], fov: 60, roll: 0.03},
-    {f: T.end + 20, pos: glide(1, EDGE - 4.1, 0.5).map((v, i) => v + [0, 2.75, 0.75][i]) as V3, look: glide(1, EDGE + 4.6, 0.35).map((v, i) => v + [0, 0.1, 0][i]) as V3, fov: 60, roll: 0.05},
+    {f: T.last + 14, pos: [-3.3, 2.5, 0.9], look: [5.0, 1.5, -0.9], fov: 62, roll: 0.03},
+    {f: T.end + 20, pos: glide(1, EDGE - 4.1, 0.5).map((v, i) => v + [0, 2.75, 0.75][i]) as V3, look: glide(1, EDGE + 4.6, 0.35).map((v, i) => v + [0, 0.55, 0][i]) as V3, fov: 60, roll: 0.05},
   ],
 ];
 
@@ -133,33 +133,33 @@ export const kicks: Kick[] = [
 ];
 const WHITE: V3 = [0.9, 0.96, 1];
 const BLUE: V3 = [0.25, 0.5, 1];
-const DARK: V3 = [0.02, 0.04, 0.09];
+const LAVA: V3 = [1, 0.42, 0.08];
 const JOINS: Array<{f: number; c: V3; a: number; lead: number}> = [
   {f: T.flip, c: WHITE, a: 0.95, lead: 6},
   {f: T.why, c: WHITE, a: 0.75, lead: 4},
-  {f: T.one, c: DARK, a: 0.95, lead: 5},
+  {f: T.one, c: LAVA, a: 0.95, lead: 5},
   {f: T.two, c: WHITE, a: 0.95, lead: 5},
   {f: T.three, c: BLUE, a: 0.6, lead: 4},
   {f: T.turn, c: WHITE, a: 0.8, lead: 4},
-  {f: T.panic, c: DARK, a: 0.9, lead: 4},
+  {f: T.panic, c: LAVA, a: 0.9, lead: 4},
   {f: T.greed, c: WHITE, a: 0.9, lead: 3},
   {f: T.wait, c: BLUE, a: 0.5, lead: 3},
   {f: T.payoff, c: WHITE, a: 0.6, lead: 3},
 ];
-const STRIKES = [T.six + 2, T.six + 9, T.mid + 20, T.one + 14, T.days + 4, T.under + 10, T.panic + 3];
-const strike = (f: number) => STRIKES.reduce((a, s) => (f >= s ? a + Math.exp(-(f - s) / 3.2) * (0.72 + 0.28 * Math.cos((f - s) * 2.4)) : a), 0);
+/** Frames where the lava splashes up. */
+const SPLASH = [T.six + 3, T.mid + 20, T.days, T.panic + 2];
 
 /** Who rides, and how they feel about it. */
 const riderAt = (f: number): Pose => {
   const j = Math.sin(f * 1.3) * 0.12;
   if (f < T.six + 8) return {...SCREAM, swing: [2.75 + j, 2.95 - j]};
-  if (f < T.flip) return {swing: [1.4, 1.4], spread: [0.1, 0.1], lean: 0.25, head: [0.3, -0.4], mouth: 0.4, brow: -1};
-  if (f < T.why) return {swing: [2.8 + j, 2.8 - j], spread: [0.5, 0.5], lean: -0.1, head: [-0.15, 0], mouth: 0.8, brow: 1};
-  if (f < T.one) return {swing: [1.35, 1.35], spread: [0.05, 0.05], lean: 0.1, head: [0.1, 0.2 * Math.sin(f / 9)], mouth: 0.25, brow: -1};
-  if (f < T.two) return {swing: [1.1, 1.1], spread: [0.05, 0.05], lean: 0.42, head: [0.35, 0], mouth: 0, brow: -1};
-  if (f < T.dec) return {swing: [2.9 + j, 2.9 - j], spread: [0.45, 0.45], lean: -0.1, head: [-0.2, 0], mouth: 0.9, brow: 1};
+  if (f < T.flip) return {face: 'worried', swing: [1.4, 1.4], spread: [0.1, 0.1], lean: 0.1, head: [0.05, 0.75]};
+  if (f < T.why) return {face: 'thrilled', swing: [2.8 + j, 2.8 - j], spread: [0.5, 0.5], lean: -0.1, head: [-0.1, 0]};
+  if (f < T.one) return {face: 'worried', swing: [1.35, 1.35], spread: [0.05, 0.05], lean: 0.1, head: [0.1, 0.2 * Math.sin(f / 9)]};
+  if (f < T.two) return {face: 'worried', swing: [1.1, 1.1], spread: [0.05, 0.05], lean: 0.15, head: [0.1, 0.35 + 0.2 * Math.sin(f / 11)]};
+  if (f < T.dec) return {face: 'thrilled', swing: [2.9 + j, 2.9 - j], spread: [0.45, 0.45], lean: -0.1, head: [-0.15, 0]};
   if (f < T.three) return {...SCREAM, swing: [2.5 + j, 2.9 - j]};
-  return {swing: [2.9, 1.3], spread: [0.4, 0.1], head: [-0.1, 0], mouth: 0.5, brow: 1};
+  return {face: 'thrilled', swing: [2.9, 1.3], spread: [0.4, 0.1], head: [-0.1, 0]};
 };
 
 /** The camera at frame f, for 2D labels that stick to things in the world. */
@@ -174,14 +174,12 @@ const Picture = () => {
   const assets = useAssets3D(async () => {
     await fontsReady();
     const [font, symbol] = await Promise.all([loadFont(staticFile('fonts/typeface/InterTight-800.json')), svgShapes(staticFile('episodes/jpmorgan-bitcoin/bitcoin-symbol.svg'), '#FFF')]);
-    return {symbol, props: makeProps(font), clouds: makeClouds()};
+    return {symbol, props: makeProps(font), world: makeWorld()};
   }, 'tiga-jalan');
   if (!assets) return null;
-  const {symbol, props, clouds} = assets;
+  const {symbol, props, world} = assets;
   const cam = flyAt(f, shots, kicks);
   const under = below(cam.pos[1]);
-  setDay(1 - under);
-  const flash = strike(f) * (under > 0.02 ? 1 : 0.35);
   const car = carAt(f);
   const carP = railAt(car.road, car.x);
   const victims = f >= T.panic && f < T.payoff;
@@ -190,7 +188,7 @@ const Picture = () => {
   const gates = f >= T.payoff ? 1 - ramp(f, T.last - 7, T.last + 3, ease.in) : f < T.one ? ramp(f, T.next - 4, T.next + 8, ease.out) : 0;
   const join = JOINS.reduce((a, b) => (Math.abs(b.f - f) < Math.abs(a.f - f) ? b : a));
   const white = join.a * (f < join.f ? ramp(f, join.f - join.lead, join.f - 1, ease.in) : 1 - ramp(f, join.f, join.f + 7, ease.out));
-  const fogC = new THREE.Color(0.5, 0.72, 1.12).lerp(GLOOM.clone().multiplyScalar(0.7 + flash), under);
+  const fogC = FOG_UP.clone().lerp(FOG_LOW, under);
   const focus: V3 = f >= T.turn && f < T.panic ? [LEN, 6, 0] : f >= T.three && f < T.turn ? WAITER : f >= T.wait && f < T.payoff ? [WAITER[0], 0.6, WAITER[2]] : f >= T.payoff ? [3, 0.5, 0] : [carP[0], carP[1] + 0.5, carP[2]];
   const wide = (f >= T.turn && f < T.panic) || (f >= T.next - 20 && f < T.one) || f >= T.payoff;
   // the one who panics leaves the car at the very bottom
@@ -199,21 +197,22 @@ const Picture = () => {
   return (
     <ThreeCanvas shadows={{type: THREE.PCFSoftShadowMap}} width={width} height={height} style={{position: 'absolute', inset: 0}} gl={{antialias: false, toneMapping: THREE.NoToneMapping, preserveDrawingBuffer: true}} dpr={Math.min(1, window.devicePixelRatio)}>
       <FlyCamera shots={shots} kicks={kicks} />
-      <color attach="background" args={['#b9d8f6']} />
-      <fog attach="fog" args={[fogC, mix(40, 7, under), mix(210, 72, under)]} />
-      <Sky cam={cam.pos} under={under} flash={flash} />
+      <color attach="background" args={['#bdeaff']} />
+      <fog attach="fog" args={[fogC, mix(45, 16, under), mix(190, 95, under)]} />
+      <Sky cam={cam.pos} under={under} />
       <AirEnv />
-      <Light at={f >= T.turn && f < T.panic ? [LEN, 6, 0] : victims && f >= T.wait ? WAITER : carP} under={under} flash={flash} reach={wide ? 16 : 7} />
-      <Clouds3D clouds={clouds} flash={flash} under={under} />
-      <Sea flash={flash} />
-      {([1, 2, 3] as const).map((r) => <Rails key={r} road={props.roads[r]} />)}
-      {showPast || station || f < T.flip ? <Rails road={props.past} /> : null}
-      {station && <Platform day={props.day} board={f >= T.wait && f < T.payoff} />}
+      <Light at={f >= T.turn && f < T.panic ? [LEN, 6, 0] : victims && f >= T.wait ? WAITER : carP} under={under} reach={wide ? 16 : 7} />
+      <Land w={world} />
+      <Lava />
+      {([1, 2, 3] as const).map((r) => <Rails key={r} road={props.roads[r]} color={ROAD[r]} />)}
+      {showPast || station || f < T.flip ? <Rails road={props.past} color={ROAD[0]} /> : null}
+      {station && <Platform day={props.day} ground={props.station} board={f >= T.wait && f < T.payoff} />}
       {gates > 0 && ([1, 2, 3] as const).map((r) => <Gate key={r} road={r} x={[0, 8.6, 9.4, 8.6][r]} digit={props.digits[r - 1]} pop={gates} hot={f >= T.payoff && f < T.plan ? Math.max(0, Math.sin((f - T.payoff) / 4 - r * 2.1)) : 0} />)}
       {!(f >= T.turn && f < T.panic) && !(f >= T.wait && f < T.payoff) && (
-        <Ride road={car.road} x={car.x}><Car symbol={symbol} spin={car.x * 11} rider={f >= T.greed && f < T.wait ? {swing: [2.75, 2.75], spread: [0.55, 0.55], lean: -0.1, mouth: 0.9, brow: 1, shades: true} : riderAt(f)} empty={f >= T.panic && f < T.greed} jacket={f >= T.greed && f < T.wait ? '#f5b301' : undefined} /></Ride>
+        <Ride road={car.road} x={car.x}><Car symbol={symbol} spin={car.x * 11} rider={f >= T.greed && f < T.wait ? {face: 'thrilled', swing: [2.75, 2.75], spread: [0.55, 0.55], lean: -0.1, shades: true, hat: 'crown'} : riderAt(f)} empty={f >= T.panic && f < T.greed} jacket={f >= T.greed && f < T.wait ? '#8b3dff' : undefined} /></Ride>
       )}
-      {f >= T.turn && f < T.panic && ([1, 2, 3] as const).map((r) => <Ride key={r} road={r} x={LEN + 2}><group scale={2}><Car symbol={symbol} rider={{swing: [2.8, 2.8], spread: [0.5, 0.5], mouth: 0.5, brow: 1}} jacket={['#ff8a1f', '#f5b301', '#ff5a6a'][r - 1]} /></group></Ride>)}
+      {f >= T.turn && f < T.panic && ([1, 2, 3] as const).map((r) => <Ride key={r} road={r} x={LEN + 2}><group scale={2}><Car symbol={symbol} rider={{face: 'thrilled', swing: [2.8, 2.8], spread: [0.5, 0.5]}} jacket={ROAD[r]} body={ROAD[r]} /></group></Ride>)}
+      {f >= T.turn && f < T.panic && ([1, 2, 3] as const).map((r) => <Flag key={r} road={r} x={LEN + 5} f={f} />)}
       {f >= T.panic && f < T.greed && (
         <group position={[low[0] + 0.1 + 0.95 * jump, low[1] + 0.8 + 0.9 * jump - 2.1 * jump * jump, low[2] - 0.55 - 0.8 * jump]} rotation={[0.15 - 0.35 * jump, 1.15, -0.2]} scale={1.3}>
           <Person pose={{...SCREAM, swing: [2.5 + 0.4 * Math.sin(f), 2.8 - 0.4 * Math.sin(f)], spread: [0.75, 0.75], legs: [0.9, -0.5], knees: [0.9, 0.7]}} />
@@ -223,15 +222,12 @@ const Picture = () => {
         <>
           <Suitcase at={[WAITER[0] - 0.02, WAITER[1], WAITER[2]]} turn={f >= T.wait && f < T.payoff ? 0.9 : 0.15} />
           <group position={[WAITER[0], WAITER[1] + 0.44, WAITER[2]]} rotation={[0, f >= T.wait && f < T.payoff ? 0.45 : 0.1, 0]} scale={1.3}>
-            <Person jacket="#ff5a6a" hair={f >= T.wait && f < T.payoff ? '#98a1b3' : undefined} pose={{beard: f >= T.wait && f < T.payoff ? 0.55 + 0.45 * ramp(f, T.wait, T.payoff - 8, ease.out) : 0, swing: [0.9, 0.9], spread: [-0.12, -0.12], lean: 0.2, head: f < T.turn ? [-0.25, 0] : [0.2, 0], mouth: 0, brow: -1, legs: [1.5, 1.5], knees: [1.5, 1.5]}} />
+            <Person jacket="#ff4f9a" hair={f >= T.wait && f < T.payoff ? '#eef2fa' : '#5a3218'} pose={{beard: f >= T.wait && f < T.payoff ? 0.55 + 0.45 * ramp(f, T.wait, T.payoff - 8, ease.out) : 0, swing: [0.9, 0.9], spread: [-0.12, -0.12], lean: 0.12, head: f < T.turn ? [-0.25, 0] : [0.05, 0], face: 'bored', hat: 'hair', legs: [1.5, 1.5], knees: [1.5, 1.5]}} />
           </group>
         </>
       )}
-      <Rain cam={cam.pos} amount={under} />
-      <Bolt at={[LOW + 14, -7]} seed={3} power={f < T.flip ? strike(f) : 0} />
-      <Bolt at={[car.x + 16, carP[2] + 6]} seed={8 + Math.floor(f / 40)} power={f >= T.one && f < T.two ? strike(f) : 0} />
-      <Bolt at={[LOW + 9, -3.5]} seed={21} power={f >= T.panic && f < T.greed ? strike(f) : 0} />
-      <FlightPost shots={shots} kicks={kicks} focus={focus} sharp={wide ? 40 : under > 0.5 ? 9 : 14} bokeh={1.5} bloom={0.5} bloomThreshold={0.9} flash={[...join.c, white]} shutter={0.6} grain={0.016} keep={(f < T.three || f >= T.payoff) && !(f >= T.turn) ? {at: [carP[0], carP[1] + 0.6, carP[2]], r: 1.15} : undefined} />
+      <LavaPops cam={cam.pos} at={f >= T.panic && f < T.greed ? low : carP} amount={f < T.flip || (f >= T.one && f < T.two) || (f >= T.panic && f < T.greed) ? 1 : 0} burst={SPLASH} />
+      <FlightPost shots={shots} kicks={kicks} focus={focus} tone="neutral" sharp={wide ? 60 : 24} bokeh={1} bloom={0.25} bloomThreshold={0.96} flash={[...join.c, white]} shutter={0.42} grain={0} keep={(f < T.three || f >= T.payoff) && !(f >= T.turn) ? {at: [carP[0], carP[1] + 0.6, carP[2]], r: 1.15} : undefined} />
     </ThreeCanvas>
   );
 };

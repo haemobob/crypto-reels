@@ -10,9 +10,11 @@ import {dayOf, LEN, priceAt, railAt, START, xOf, type Road} from './track';
 import {T} from './timeline';
 import {camAt, carAt, ramp} from './World';
 
-/** Stacked shadows: the type reads as a solid block, on bright cloud and on the storm alike. */
-const block = (side: string, n: number) => `${Array.from({length: n}, (_, i) => `0 ${i + 1}px 0 ${side}`).join(', ')}, 0 ${n + 6}px 26px rgba(2,12,40,0.55)`;
-const BLUE = '#0b3f9e';
+/** Chunky toy lettering: an outline all round, then a thick edge below. */
+const ring = (c: string, r: number) => Array.from({length: 20}, (_, i) => `${(r * Math.cos((i / 20) * Math.PI * 2)).toFixed(1)}px ${(r * Math.sin((i / 20) * Math.PI * 2)).toFixed(1)}px 0 ${c}`).join(', ');
+const edge = (c: string, r: number, n: number) => Array.from({length: n}, (_, i) => `0 ${r + i + 1}px 0 ${c}, ${r * 0.7}px ${r * 0.7 + i + 1}px 0 ${c}, ${-r * 0.7}px ${r * 0.7 + i + 1}px 0 ${c}`).join(', ');
+const block = (side: string, n: number) => (side === RED ? `${ring('#ffffff', Math.max(5, n * 0.62))}, ${edge('#a3122c', Math.max(5, n * 0.62), Math.round(n * 0.7))}` : `${ring(side, Math.max(5, n * 0.75))}, ${edge('#061f5c', Math.max(5, n * 0.75), Math.round(n * 0.7))}`);
+const BLUE = '#0c3fb0';
 const RED = '#8f0f24';
 const Line = ({children, at, out, style}: {children: ReactNode; at: number; out: number; style?: CSSProperties}) => {
   const f = useCurrentFrame();
@@ -23,8 +25,8 @@ const Line = ({children, at, out, style}: {children: ReactNode; at: number; out:
 };
 const abs: CSSProperties = {position: 'absolute', left: 0, right: 0, top: 0};
 const big: CSSProperties = {fontFamily: fonts.heading, fontWeight: 800, fontSize: 210, lineHeight: 1, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums', color: '#FFFFFF', textShadow: block(BLUE, 13)};
-const red: CSSProperties = {color: '#FF5263', textShadow: block(RED, 13)};
-const sub: CSSProperties = {fontFamily: fonts.heading, fontWeight: 700, fontSize: 58, lineHeight: 1.12, color: '#FFFFFF', marginTop: 24, textShadow: '0 3px 0 rgba(4,22,70,0.75), 0 3px 20px rgba(4,22,70,0.85)'};
+const red: CSSProperties = {color: '#ff2f4b', textShadow: block(RED, 13)};
+const sub: CSSProperties = {fontFamily: fonts.heading, fontWeight: 700, fontSize: 58, lineHeight: 1.12, color: '#FFFFFF', marginTop: 24, textShadow: `${ring('#0c3fb0', 5)}, 0 9px 0 #061f5c`};
 const usd = (v: number) => `$${Math.round(v).toLocaleString('id-ID')}`;
 const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const dateOf = (day: number, year: number) => {
@@ -65,7 +67,7 @@ const Tag = ({at, price, note, dx = 0, dy = 0, show = 1, size = 1, top = 770}: {
   const y = Math.min(1480, Math.max(top, p.y + dy));
   const low = price < START * 0.999;
   return (
-    <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${(0.6 + 0.4 * show) * size})`, opacity: show, padding: '14px 26px 15px', borderRadius: 18, background: low ? '#d4213c' : '#1261ee', boxShadow: '0 12px 34px rgba(2,12,40,0.45)', fontFamily: fonts.heading, textAlign: 'center', whiteSpace: 'nowrap'}}>
+    <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${(0.6 + 0.4 * show) * size})`, opacity: show, padding: '14px 26px 15px', borderRadius: 22, border: '7px solid #ffffff', background: low ? '#ff2f4b' : '#1677ff', boxShadow: '0 10px 0 rgba(6,31,92,0.55)', fontFamily: fonts.heading, textAlign: 'center', whiteSpace: 'nowrap'}}>
       <div style={{fontWeight: 800, fontSize: 62, lineHeight: 1, letterSpacing: '-0.02em', color: '#FFFFFF', fontVariantNumeric: 'tabular-nums'}}>{usd(price)}</div>
       {note && <div style={{fontWeight: 600, fontSize: 34, lineHeight: 1, marginTop: 9, color: '#FFFFFF'}}>{note}</div>}
     </div>
@@ -101,7 +103,7 @@ export const Overlay = () => {
   return (
     <AbsoluteFill style={{textAlign: 'center', color: '#FFFFFF'}}>
       {/* every price in this film is a replay */}
-      <div style={{position: 'absolute', right: 90, top: 190, fontFamily: fonts.heading, fontWeight: 700, fontSize: 36, color: '#FFFFFF', textShadow: '0 2px 12px rgba(4,22,70,0.8)'}}>simulasi</div>
+      <div style={{position: 'absolute', right: 90, top: 190, fontFamily: fonts.heading, fontWeight: 700, fontSize: 36, color: '#FFFFFF', textShadow: ring('#0c3fb0', 4)}}>simulasi</div>
       {f < T.flip && <Tag at={spot(1, car.x, 0.8)} price={price} note={dateOf(day, 2027)} dx={250 - 420 * ramp(f, T.six - 12, T.six + 6, ease.inOut) + 170 * ramp(f, T.mid - 12, T.mid + 12, ease.inOut)} dy={170 + 110 * ramp(f, 8, 36) + 190 * ramp(f, T.six + 6, T.mid + 12, ease.inOut)} />}
       {f >= T.flip && f < T.both && <Tag at={spot(2, car.x, 0.4)} price={price} note={dateOf(day, 2027)} dx={-190 * (1 - ramp(f, T.top - 4, T.top + 16, ease.inOut))} dy={270 + 170 * ramp(f, T.top - 4, T.top + 16, ease.inOut)} show={ramp(f, T.flip, T.flip + 8)} />}
       {f >= T.one && f < T.two && <Tag at={spot(1, car.x, 0.4)} price={price} note={dateOf(day, 2027)} dy={470} show={ramp(f, T.one, T.one + 8)} />}
@@ -115,7 +117,7 @@ export const Overlay = () => {
         <Line at={-20} out={T.mid - 2} style={{...abs, fontFamily: fonts.heading, fontWeight: 800, fontSize: 112, lineHeight: 1.0, letterSpacing: '-0.035em', textShadow: block(BLUE, 9)}}>
           Bitcoin 2027:
           <br />
-          <span style={{color: '#ff6675', textShadow: block(RED, 9)}}>$26 ribu</span> atau
+          <span style={{color: '#ff2f4b', textShadow: block(RED, 9)}}>$26 ribu</span> atau
           <br />
           $170 ribu?
         </Line>
@@ -180,7 +182,7 @@ export const Overlay = () => {
         <Line at={T.last} out={T.end + 60} style={{...abs, left: 90, right: 90, textAlign: 'left'}}>
           {[['Turun ke', '$26 ribu', T.last + 2, true], ['Naik ke', '$170 ribu', T.up - 4, false]].map(([a, b, at, hot]) => (
             <div key={String(b)} style={{opacity: fill(at as number), transform: `translateX(${(1 - fill(at as number)) * 80}px)`, marginBottom: 20}}>
-              <div style={{...big, fontSize: 84, letterSpacing: '-0.03em', textShadow: block(BLUE, 7)}}>{a} <span style={hot ? {color: '#ff6675', textShadow: block(RED, 7)} : {}}>{b}</span></div>
+              <div style={{...big, fontSize: 84, letterSpacing: '-0.03em', textShadow: block(BLUE, 7)}}>{a} <span style={hot ? {color: '#ff2f4b', textShadow: block(RED, 7)} : {}}>{b}</span></div>
               <div style={{display: 'flex', alignItems: 'flex-end', marginTop: 8}}>
                 <span style={{...sub, marginTop: 0, fontSize: 54}}>lo:</span>
                 <span style={{flex: 1, height: 7, marginLeft: 22, marginBottom: 8, borderRadius: 4, background: colors.text, boxShadow: '0 3px 14px rgba(4,22,70,0.8)'}} />
