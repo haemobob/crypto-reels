@@ -3,7 +3,6 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import data from '../../../episodes/tiga-jalan-2027/evidence/scene-data.json';
 import type {V3} from '../../three/camera';
-import {colors} from '../../theme/colors';
 import {ease} from '../../theme/motion';
 import {fonts} from '../../theme/typography';
 import {dayOf, LEN, priceAt, railAt, START, xOf, type Road} from './track';
@@ -177,15 +176,16 @@ export const Overlay = () => {
         <Line at={T.panic + 2} out={T.greed} style={abs}><div style={{...big, fontSize: 220}}>panik</div></Line>
         <Line at={T.greed + 2} out={T.wait} style={abs}><div style={{...big, fontSize: 220}}>serakah</div></Line>
         <Line at={T.wait + 2} out={T.payoff - 2} style={abs}><div style={{...big, fontSize: 170, lineHeight: 0.98}}>kelamaan<br />nunggu</div></Line>
-        <Line at={T.plan - 3} out={T.last - 2} style={abs}><div style={{...big, fontSize: 200}}>rencana lo</div></Line>
+        <Line at={T.payoff + 4} out={T.plan - 4} style={abs}><div style={{...big, fontSize: 128, lineHeight: 1.02}}>jalannya nggak<br />bisa lo pilih</div></Line>
+        <Line at={T.plan - 4} out={T.last - 2} style={abs}><div style={{...big, fontSize: 176, lineHeight: 0.98}}>rencananya<br />bisa</div></Line>
         {/* the last frame: two prices, two blanks */}
         <Line at={T.last} out={T.end + 60} style={{...abs, left: 90, right: 90, textAlign: 'left'}}>
-          {[['Turun ke', '$26 ribu', T.last + 2, true], ['Naik ke', '$170 ribu', T.up - 4, false]].map(([a, b, at, hot]) => (
-            <div key={String(b)} style={{opacity: fill(at as number), transform: `translateX(${(1 - fill(at as number)) * 80}px)`, marginBottom: 20}}>
+          {[['Turun ke', '$26 ribu', T.last + 2, true, T.do1], ['Naik ke', '$170 ribu', T.up - 4, false, T.do2]].map(([a, b, at, hot, ask]) => (
+            <div key={String(b)} style={{opacity: fill(at as number), transform: `translateX(${(1 - fill(at as number)) * 80}px)`, marginBottom: 26}}>
               <div style={{...big, fontSize: 84, letterSpacing: '-0.03em', textShadow: block(BLUE, 7)}}>{a} <span style={hot ? {color: '#ff2f4b', textShadow: block(RED, 7)} : {}}>{b}</span></div>
-              <div style={{display: 'flex', alignItems: 'flex-end', marginTop: 8}}>
-                <span style={{...sub, marginTop: 0, fontSize: 54}}>lo:</span>
-                <span style={{flex: 1, height: 7, marginLeft: 22, marginBottom: 8, borderRadius: 4, background: colors.text, boxShadow: '0 3px 14px rgba(4,22,70,0.8)'}} />
+              <div style={{display: 'flex', alignItems: 'center', height: 92, marginTop: 14, padding: '0 28px', borderRadius: 24, border: '7px solid #0c3fb0', background: '#ffffff', boxShadow: '0 9px 0 #061f5c', fontFamily: fonts.heading, fontWeight: 700, fontSize: 50, letterSpacing: '-0.02em', color: '#5b7199'}}>
+                {f >= (ask as number) - 8 && <span style={{opacity: fill((ask as number) - 8)}}>lo ngapain?</span>}
+                <span style={{width: 6, height: 54, marginLeft: 10, borderRadius: 3, background: '#1677ff', opacity: Math.floor(f / 8) % 2 ? 0 : 1}} />
               </div>
             </div>
           ))}

@@ -19,13 +19,15 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const LOW = xOf(14);
 const TOP = xOf(177);
 const DEC = xOf(351);
+/** Road one comes back up through the clouds here, on "di bawah harga awal". */
+const OUT = T.under - 5;
 /** Where the car hangs in the first frame, and in the last. */
 const EDGE = 3.2;
 export const carAt = (f: number): {road: Road; x: number} => {
   if (f < T.flip) return {road: 1, x: f < T.six + 4 ? mix(EDGE, LOW - 0.9, ramp(f, 0, T.six + 4)) : mix(LOW - 0.9, LOW + 0.1, ramp(f, T.six + 4, T.flip, ease.out))};
   if (f < T.why) return {road: 2, x: f < T.top + 4 ? mix(46, TOP - 0.5, ramp(f, T.flip, T.top + 4, (t) => 1 - (1 - t) ** 1.25)) : TOP - 0.5 + 1.1 * ramp(f, T.top + 4, T.why) + 2.4 * ramp(f, T.why - 16, T.why) ** 2};
   if (f < T.one) return {road: 2, x: mix(-96, -1.6, ramp(f, T.why, T.next + 6, (t) => 1 - (1 - t) ** 1.5))};
-  if (f < T.two) return {road: 1, x: mix(19, xOf(328), ramp(f, T.one, T.two - 4))};
+  if (f < T.two) return {road: 1, x: f < OUT ? mix(19, xOf(303), ramp(f, T.one, OUT)) : mix(xOf(303), xOf(328), ramp(f, OUT, OUT + 14, ease.out)) + 0.6 * ramp(f, OUT + 14, T.two)};
   if (f < T.three) return {road: 2, x: f < T.june + 4 ? mix(TOP - 8, TOP - 0.4, ramp(f, T.two, T.june + 4, ease.out)) : f < T.dec ? mix(TOP - 0.4, TOP + 1, ramp(f, T.june + 4, T.dec)) : mix(TOP + 1, DEC, ramp(f, T.dec, T.half + 14, ease.inOut))};
   if (f < T.turn) return {road: 3, x: mix(-2.6, 30, ramp(f, T.three + 4, T.turn) ** 1.35)};
   if (f < T.panic) return {road: 2, x: LEN + 1};
@@ -59,6 +61,14 @@ const chase = (a: number, b: number, at: (f: number, u: number) => Cam): FlyKey[
 };
 const WAITER: V3 = [-1.3, 0.07, PLATFORM_Z + 0.25];
 
+/** Close behind the car at frame f, a little above the rider, who looks back at us. */
+const behind = (f: number, back: number, up: number, side: number, roll: number): FlyKey => {
+  const {x} = carAt(f);
+  const p = glide(1, x - back, 0.5);
+  const q = glide(1, x + 0.4, 0.35);
+  return {f, pos: [p[0], p[1] + up, p[2] + side], look: [q[0], q[1] + 1.72, q[2]], fov: 62, roll};
+};
+
 export const shots: FlyKey[][] = [
   // 0. Over the edge with the car, through the tear, down to the sea; then round to the rider's face.
   chase(0, T.flip, (f, u) => {
@@ -78,14 +88,15 @@ export const shots: FlyKey[][] = [
   chase(T.why, T.one, (f) => {
     const a = ramp(f, T.why, T.fell + 20, ease.inOut);
     const d = ramp(f, T.worse, T.next + 6, ease.inOut);
-    return {back: mix(mix(-3.3, 4.2, a), 5.4, d), up: mix(mix(1.1, 2.0, a), 3.3, d), side: mix(mix(-3.0, 0.7, a), 0.1, d), ahead: mix(mix(-0.1, 3.0, a), 5.5, d), aim: mix(mix(1.15, 0.9, a), 1.25, d), fov: mix(58, 62, d), soft: 2};
+    return {back: mix(mix(-3.3, 4.2, a), 5.4, d), up: mix(mix(1.1, 2.0, a), 3.3, d), side: mix(mix(-3.0, 0.7, a), 0.1, d) - 3.2 * Math.sin(a * Math.PI), ahead: mix(mix(-0.1, 2.0, a ** 4), 5.5, d), aim: mix(mix(1.3, 1.9, a), 1.7, d), fov: mix(58, 62, d), soft: 2};
   }),
   // 3. Under the clouds, looking back at the rider: 306 days.
-  chase(T.one, T.two, (f, u) => ({back: mix(-3.3, -1.5, u), up: mix(0.75, 1.15, u), side: mix(-3.0, -3.9, u), ahead: 0.1, aim: 1.25, fov: 62, roll: 0.05 * Math.sin(u * 7), soft: 1.2, top: -1.7})),
+  chase(T.one, T.two, (f, u) => ({back: mix(-3.3, -1.5, u), up: mix(0.75, 1.15, u), side: mix(-3.0, -3.9, u), ahead: 0.1, aim: 1.25, fov: 62, roll: 0.05 * Math.sin(u * 7), soft: 1.2, top: mix(-1.7, 4, ramp(f, OUT - 3, OUT + 9))})),
   // 4. The summit from the front, then behind for the fall to December.
   chase(T.two, T.three, (f) => {
     const d = ramp(f, T.june + 8, T.half + 2, ease.inOut);
-    return {back: mix(-3.2, 5.0, d), up: mix(0.75, 2.9, d), side: mix(2.9, 0.6, d) + 2.2 * Math.sin(d * Math.PI), ahead: 2.8 * d * d * d, aim: mix(1.45, 0.8, d), fov: mix(58, 68, d), roll: mix(0.04, -0.06, d), soft: 1.6};
+    const z = ramp(f, T.half - 4, T.three);
+    return {back: mix(-3.2, 5.0, d) - 1.3 * z, up: mix(0.75, 2.9, d) - 0.7 * z, side: mix(2.9, 0.6, d) + 2.2 * Math.sin(d * Math.PI) - 1.5 * z, ahead: 2.8 * d * d * d * (1 - 0.75 * z), aim: mix(1.45, 0.8, d) + 0.45 * z, fov: mix(58, 68, d), roll: mix(0.04, -0.06, d), soft: 1.6};
   }),
   // 5. The platform: the car leaves, somebody doesn't.
   [
@@ -98,7 +109,8 @@ export const shots: FlyKey[][] = [
   [
     {f: T.turn, pos: [LEN - 14, 9.0, 4.5], look: [LEN + 2, 8.6, 1.5], fov: 66, roll: 0.07},
     {f: T.higher + 6, pos: [LEN - 20, 9.6, 1.0], look: [LEN + 2, 9.4, 0], fov: 65, roll: 0},
-    {f: T.but, pos: [LEN - 21, 8.2, -2.5], look: [LEN + 2, 9.3, 0], fov: 64, roll: -0.03},
+    {f: T.only + 8, pos: [LEN - 17.5, 8.4, -3.4], look: [LEN + 2, 9.5, -0.4], fov: 66, roll: -0.05},
+    {f: T.but, pos: [LEN - 21.5, 10.4, 1.6], look: [LEN + 2, 9.3, 0.2], fov: 64, roll: 0.04},
     {f: T.panic - 13, pos: [LEN - 18.5, 7.4, -4.5], look: [LEN + 2, 9.4, -1.2], fov: 62, roll: -0.05},
     {f: T.panic, pos: [LEN - 15, 1.0, -6.4], look: [LEN - 6, -4, -7], fov: 64, roll: -0.14},
   ],
@@ -117,11 +129,12 @@ export const shots: FlyKey[][] = [
   ],
   // 10. Back at the split, and on into the first frame.
   [
-    {f: T.payoff, pos: [-7.5, 4.6, -1.5], look: [7, 2.2, 0], fov: 60, roll: -0.06},
-    {f: T.plan, pos: [-6.0, 3.9, -0.2], look: [7, 1.9, -0.4], fov: 58, roll: 0},
-    {f: T.last - 6, pos: [-5.3, 3.5, 0.1], look: [7, 1.85, -0.6], fov: 58, roll: 0.01},
-    {f: T.last + 14, pos: [-3.3, 2.5, 0.9], look: [5.0, 1.5, -0.9], fov: 62, roll: 0.03},
-    {f: T.end + 20, pos: glide(1, EDGE - 4.1, 0.5).map((v, i) => v + [0, 2.75, 0.75][i]) as V3, look: glide(1, EDGE + 4.6, 0.35).map((v, i) => v + [0, 0.55, 0][i]) as V3, fov: 60, roll: 0.05},
+    {f: T.payoff, pos: [-7.5, 4.6, -1.5], look: [7, 2.9, 0], fov: 60, roll: -0.06},
+    {f: T.plan, pos: [-6.0, 3.9, -0.2], look: [7, 2.75, -0.4], fov: 60, roll: 0},
+    {f: T.last - 6, pos: [-5.3, 3.5, 0.1], look: [7, 2.7, -0.6], fov: 60, roll: 0.01},
+    behind(T.last + 13, 3.1, 1.75, -1.5, -0.05),
+    behind(T.up, 3.3, 2.2, -0.2, 0.02),
+    behind(T.end + 20, 2.9, 2.0, 1.3, 0.06),
   ],
 ];
 
@@ -138,6 +151,7 @@ const JOINS: Array<{f: number; c: V3; a: number; lead: number}> = [
   {f: T.flip, c: WHITE, a: 0.95, lead: 6},
   {f: T.why, c: WHITE, a: 0.75, lead: 4},
   {f: T.one, c: LAVA, a: 0.95, lead: 5},
+  {f: OUT + 4, c: WHITE, a: 0.9, lead: 5},
   {f: T.two, c: WHITE, a: 0.95, lead: 5},
   {f: T.three, c: BLUE, a: 0.6, lead: 4},
   {f: T.turn, c: WHITE, a: 0.8, lead: 4},
@@ -159,7 +173,20 @@ const riderAt = (f: number): Pose => {
   if (f < T.two) return {face: 'worried', swing: [1.1, 1.1], spread: [0.05, 0.05], lean: 0.15, head: [0.1, 0.35 + 0.2 * Math.sin(f / 11)]};
   if (f < T.dec) return {face: 'thrilled', swing: [2.9 + j, 2.9 - j], spread: [0.45, 0.45], lean: -0.1, head: [-0.15, 0]};
   if (f < T.three) return {...SCREAM, swing: [2.5 + j, 2.9 - j]};
-  return {face: 'thrilled', swing: [2.9, 1.3], spread: [0.4, 0.1], head: [-0.1, 0]};
+  if (f < T.payoff) return {face: 'thrilled', swing: [2.9, 1.3], spread: [0.4, 0.1], head: [-0.1, 0]};
+  // the roads can't be chosen: the eyes go from gate to gate; then the head comes round to the viewer
+  if (f < T.plan - 2) return {face: 'worried', swing: [1.3, 1.3], spread: [0.05, 0.05], lean: 0.1, head: [-0.1, 0.55 * Math.sin((f - T.payoff) / 5)]};
+  const {x} = carAt(f);
+  const at = railAt(1, x);
+  const c = camAt(f).pos;
+  const d: V3 = [c[0] - (at[0] - 0.24), c[1] - (at[1] + 1.15), c[2] - at[2]];
+  const yaw = Math.atan2(-d[2], d[0]);
+  const t = ramp(f, T.plan - 2, T.plan + 8, ease.inOut);
+  const twist = -0.7 * t;
+  const head: [number, number] = [-Math.atan2(d[1], Math.hypot(d[0], d[2])) * 0.75 * t, (yaw > 0 ? yaw - 2 * Math.PI : yaw) * t - twist + 0.1 * Math.sin(f / 6) * t];
+  if (f < T.last) return {face: 'happy', swing: [1.3, mix(1.3, 2.9, t)], spread: [0.1, 0.35 * t], twist, head};
+  if (f < T.up - 3) return {face: 'worried', swing: [1.0 + j, 1.0 - j], spread: [0.95, 0.95], twist, head};
+  return {face: 'thrilled', swing: [2.75 + j, 2.75 - j], spread: [0.5, 0.5], twist, head};
 };
 
 /** The camera at frame f, for 2D labels that stick to things in the world. */
@@ -194,6 +221,7 @@ const Picture = () => {
   // the one who panics leaves the car at the very bottom
   const jump = ramp(f, T.panic, T.greed + 6);
   const low = railAt(1, LOW);
+  const round = f >= T.three && f < T.turn ? ramp(f, T.never - 2, T.never + 9, ease.inOut) : 0;
   return (
     <ThreeCanvas shadows={{type: THREE.PCFSoftShadowMap}} width={width} height={height} style={{position: 'absolute', inset: 0}} gl={{antialias: false, toneMapping: THREE.NoToneMapping, preserveDrawingBuffer: true}} dpr={Math.min(1, window.devicePixelRatio)}>
       <FlyCamera shots={shots} kicks={kicks} />
@@ -211,7 +239,7 @@ const Picture = () => {
       {!(f >= T.turn && f < T.panic) && !(f >= T.wait && f < T.payoff) && (
         <Ride road={car.road} x={car.x}><Car symbol={symbol} spin={car.x * 11} rider={f >= T.greed && f < T.wait ? {face: 'thrilled', swing: [2.75, 2.75], spread: [0.55, 0.55], lean: -0.1, shades: true, hat: 'crown'} : riderAt(f)} empty={f >= T.panic && f < T.greed} jacket={f >= T.greed && f < T.wait ? '#8b3dff' : undefined} /></Ride>
       )}
-      {f >= T.turn && f < T.panic && ([1, 2, 3] as const).map((r) => <Ride key={r} road={r} x={LEN + 2}><group scale={2}><Car symbol={symbol} rider={{face: 'thrilled', swing: [2.8, 2.8], spread: [0.5, 0.5]}} jacket={ROAD[r]} body={ROAD[r]} /></group></Ride>)}
+      {f >= T.turn && f < T.panic && ([1, 2, 3] as const).map((r) => <Ride key={r} road={r} x={LEN + 2}><group scale={2}><Car symbol={symbol} rider={{face: 'thrilled', swing: [2.6 + 0.35 * Math.sin(f / 3 + r * 2), 2.6 - 0.35 * Math.sin(f / 3 + r * 2)], spread: [0.5, 0.5], head: [-0.1, 0.35 * Math.sin(f / 9 + r)]}} jacket={ROAD[r]} body={ROAD[r]} /></group></Ride>)}
       {f >= T.turn && f < T.panic && ([1, 2, 3] as const).map((r) => <Flag key={r} road={r} x={LEN + 5} f={f} />)}
       {f >= T.panic && f < T.greed && (
         <group position={[low[0] + 0.1 + 0.95 * jump, low[1] + 0.8 + 0.9 * jump - 2.1 * jump * jump, low[2] - 0.55 - 0.8 * jump]} rotation={[0.15 - 0.35 * jump, 1.15, -0.2]} scale={1.3}>
@@ -221,8 +249,8 @@ const Picture = () => {
       {station && (
         <>
           <Suitcase at={[WAITER[0] - 0.02, WAITER[1], WAITER[2]]} turn={f >= T.wait && f < T.payoff ? 0.9 : 0.15} />
-          <group position={[WAITER[0], WAITER[1] + 0.44, WAITER[2]]} rotation={[0, f >= T.wait && f < T.payoff ? 0.45 : 0.1, 0]} scale={1.3}>
-            <Person jacket="#ff4f9a" hair={f >= T.wait && f < T.payoff ? '#eef2fa' : '#5a3218'} pose={{beard: f >= T.wait && f < T.payoff ? 0.55 + 0.45 * ramp(f, T.wait, T.payoff - 8, ease.out) : 0, swing: [0.9, 0.9], spread: [-0.12, -0.12], lean: 0.12, head: f < T.turn ? [-0.25, 0] : [0.05, 0], face: 'bored', hat: 'hair', legs: [1.5, 1.5], knees: [1.5, 1.5]}} />
+          <group position={[WAITER[0], WAITER[1] + 0.44 + 0.45 * Math.sin(Math.PI * round), WAITER[2]]} rotation={[0, f >= T.wait && f < T.payoff ? 0.45 : mix(0.1, 3.25, round), 0]} scale={1.3}>
+            <Person jacket="#ff4f9a" hair={f >= T.wait && f < T.payoff ? '#eef2fa' : '#5a3218'} pose={{beard: f >= T.wait && f < T.payoff ? 0.55 + 0.45 * ramp(f, T.wait, T.payoff - 8, ease.out) : 0, swing: round > 0.5 ? [0.9 + 0.1 * Math.sin(f / 4), 0.9 + 0.1 * Math.sin(f / 4)] : [0.9, 0.9], spread: round > 0.5 ? [0.9, 0.9] : [-0.12, -0.12], lean: 0.12, head: f >= T.turn ? [0.05, 0] : round > 0 ? [-0.2, 0.12 * Math.sin(f / 7)] : [-0.15, 0.9 * (1 - ramp(f, T.three + 6, T.never - 8, ease.inOut))], face: round > 0.5 ? 'worried' : 'bored', hat: 'hair', legs: [1.5, 1.5], knees: [1.5, 1.5]}} />
           </group>
         </>
       )}
