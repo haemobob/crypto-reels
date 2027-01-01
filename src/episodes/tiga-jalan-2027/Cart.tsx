@@ -130,7 +130,7 @@ export const Person = ({jacket = '#ff7a1a', hair = '#5a3218', pants = '#2452d6',
 export const SCREAM: Pose = {face: 'scream', swing: [2.75, 2.9], spread: [0.35, 0.35], lean: -0.12, head: [-0.1, 0]};
 
 /** The car: a blocky blue cart with a friendly front, a gold Bitcoin up front, one rider behind it. Local +x is forward, y = 0 the rails. */
-export const Car = ({symbol, rider, spin = 0, jacket, hair, empty = false, body = '#1677ff'}: {symbol: THREE.Shape[]; rider?: Pose; spin?: number; jacket?: string; hair?: string; empty?: boolean; body?: string}) => (
+export const Car = ({symbol, rider, spin = 0, jacket, hair, empty = false, body = '#1677ff', coin = 'toy'}: {symbol: THREE.Shape[]; rider?: Pose; spin?: number; jacket?: string; hair?: string; empty?: boolean; body?: string; coin?: 'toy' | 'logo'}) => (
   <group>
     <Box at={[0.1, 0.24, 0]} size={[1.72, 0.2, 0.66]} color={body} b={0.06} />
     <Box at={[0.66, 0.42, 0]} size={[0.62, 0.34, 0.66]} color={body} b={0.08} />
@@ -153,7 +153,7 @@ export const Car = ({symbol, rider, spin = 0, jacket, hair, empty = false, body 
       </group>
     )))}
     <Box at={[0.1, 0.62, 0]} size={[0.06, 0.06, 0.56]} color="#ffffff" b={0.02} />
-    <group position={[0.66, 0.92, 0]} rotation={[0, Math.PI / 2, 0]} scale={0.36}><BitcoinCoin symbol={symbol} finish="toy" /></group>
+    <group position={[0.66, 0.92, 0]} rotation={[0, Math.PI / 2, 0]} scale={0.36}><BitcoinCoin symbol={symbol} finish={coin} /></group>
     {!empty && <group position={[-0.24, 0.42, 0]} scale={1.36}><Person pose={rider} jacket={jacket} hair={hair} /></group>}
   </group>
 );

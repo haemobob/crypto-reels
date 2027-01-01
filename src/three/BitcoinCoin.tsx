@@ -46,8 +46,8 @@ export type BitcoinCoinProps = {
   symbol: THREE.Shape[];
   /** 0 = gold, 1 = dimmed (lost connection). */
   dim?: number;
-  /** 'metal' = polished gold; 'toy' = bright painted gold that stays yellow in any light. */
-  finish?: 'metal' | 'toy';
+  /** 'metal' = polished gold; 'toy' = bright painted gold that stays yellow in any light; 'logo' = the Bitcoin logo's orange and white. */
+  finish?: 'metal' | 'toy' | 'logo';
 } & ThreeElements['group'];
 
 /** Hero coin, faces on ±z (the camera looks at the ₿ from +z). Radius 1. */
@@ -68,12 +68,14 @@ export const BitcoinCoin = ({symbol, dim = 0, finish = 'metal', ...group}: Bitco
       relief: new THREE.MeshPhysicalMaterial({color: new THREE.Color('#FFC266'), metalness: 1, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.12}),
     };
   }, [parts]);
-  const toy = finish === 'toy';
+  const toy = finish !== 'metal';
+  const logo = finish === 'logo';
   if (toy) for (const m of [mats.rim, mats.field, mats.relief]) { m.metalness = 0.1; m.roughness = 0.35; m.normalScale.set(0, 0); }
   const k = 1 - 0.55 * dim;
-  mats.rim.color.set(toy ? '#FFB400' : '#F2A33A').multiplyScalar(k);
-  mats.field.color.set(toy ? '#FFC91F' : '#E8902A').multiplyScalar(k);
-  mats.relief.color.set(toy ? '#FFF3C4' : '#FFC266').multiplyScalar(k);
+  if (logo) { mats.field.emissive.set('#F7931A'); mats.field.emissiveIntensity = 0.28; mats.rim.emissive.set('#E27F0A'); mats.rim.emissiveIntensity = 0.2; }
+  mats.rim.color.set(logo ? '#E27F0A' : toy ? '#FFB400' : '#F2A33A').multiplyScalar(k);
+  mats.field.color.set(logo ? '#F7931A' : toy ? '#FFC91F' : '#E8902A').multiplyScalar(k);
+  mats.relief.color.set(logo ? '#FFFFFF' : toy ? '#FFF3C4' : '#FFC266').multiplyScalar(k);
   return (
     <group {...group}>
       {/* Lathe/circle geometry is built around y; turn it so the faces look along ±z. */}
