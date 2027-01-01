@@ -72,7 +72,7 @@ export const shots: FlyKey[][] = [
     const d = ramp(f, T.flip, T.top, ease.inOut);
     const s = ramp(f, T.top - 6, T.both + 22, ease.inOut);
     const c = ramp(f, T.both - 4, T.why + 8, ease.inOut); // on round the nose of the car
-    return {back: mix(mix(4.6, 3.8, d), mix(-3.4, -3.0, c), s), up: mix(mix(0.9, 1.6, d), mix(0.5, 1.9, c), s), side: mix(mix(-1.3, 1.0, d), mix(3.2, 1.9, c), s) + 2.4 * Math.sin(s * Math.PI), ahead: mix(2.6, 1.0, d) * (1 - s) ** 3, aim: mix(mix(1.9, 2.35, d), 1.55, s), fov: mix(mix(66, 60, d), 60, s), roll: mix(mix(0.1, -0.04, d), 0.05, s), soft: mix(2.2, 1.2, s)};
+    return {back: mix(mix(4.6, 3.8, d), mix(-3.4, -3.0, c), s), up: mix(mix(0.9, 1.6, d), mix(0.5, 1.9, c), s), side: mix(mix(-1.3, 1.0, d), mix(3.2, 1.9, c), s) + 2.4 * Math.sin(s * Math.PI), ahead: mix(1.4, 0.1, d) * (1 - s) ** 3, aim: mix(mix(1.5, 2.0, d), 1.55, s), fov: mix(mix(66, 60, d), 60, s), roll: mix(mix(0.1, -0.04, d), 0.05, s), soft: mix(1.3, 1.1, s)};
   }),
   // 2. Down the slope of 2026 to the platform, where the rail splits.
   chase(T.why, T.one, (f) => {
