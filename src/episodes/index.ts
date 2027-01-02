@@ -42,10 +42,12 @@ import rekap2026 from './rekap-2026';
 import duaSentuhan from './dua-sentuhan';
 import undurUndur from './undur-undur';
 import tigaJalan2027 from './tiga-jalan-2027';
+import satuAngka from './satu-angka';
 // @episodes-import (scripts/new-episode.ts adds imports above this line)
 
 export const episodes: Record<string, EpisodeModule> = {
   // @episodes-entry (scripts/new-episode.ts adds entries below this line)
+  'satu-angka': satuAngka,
   'tiga-jalan-2027': tigaJalan2027,
   'undur-undur': undurUndur,
   'dua-sentuhan': duaSentuhan,

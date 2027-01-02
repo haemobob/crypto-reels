@@ -1,0 +1,26 @@
+[confident] Jangan beli altcoin sebelum lo cek satu angka ini.
+
+[serious] Awal dua ribu dua puluh enam, tiga puluh koin besar gagal di angka ini. Setahun kemudian, yang naik: nol.
+
+[confident] Angkanya: berapa persen koin yang udah beredar.
+
+[matter-of-fact] Pi: delapan persen. Setahun kemudian, turun tujuh puluh satu persen.
+
+[serious] Koin Trump: dua puluh persen. Turun delapan puluh lima persen.
+
+[confident] Sisanya belum masuk pasar. Begitu dilepas, pasokan nambah. Kalau pembelinya nggak ikut nambah, harga turun.
+
+[firm] Di bawah sepertiga, hampir separuh jatuh lebih dari delapan puluh persen. Di atasnya? Satu dari sepuluh.
+
+[confident] Ceknya sepuluh detik. Buka CoinMarketCap. Circulating supply, bagi max supply.
+
+[firm] Di bawah sepertiga, jangan beli sebelum lo tahu siapa yang pegang sisanya, dan kapan dilepas.
+
+[confident] Satu angka. Sepuluh detik. Cek dulu, baru beli.
+
+----------------------------------------------------------------
+PRONUNCIATION AND INTONATION NOTES (not part of the text to paste)
+Model: Eleven v3 · voice "Ongky Himawan – Calm, Deep" · Stability: Natural · no CAPS · target 42–48 s
+- Delivery: certain, steady, full voice. Someone who checked the data and is telling you the result. Every sentence ends downward and stops. No teasing, no mystery voice, no whispering, no questions in the tone except "Di atasnya?".
+- Pronunciation: PI as "pi"; Trump as "tramp"; "circulating supply" as "sirkuleiting saplai"; "max supply" as "meks saplai"; "CoinMarketCap" as "koin market kep".
+- Land these: "nol", "tujuh puluh satu persen", "delapan puluh lima persen", "satu dari sepuluh", "jangan beli".

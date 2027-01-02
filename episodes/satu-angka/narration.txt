@@ -1,0 +1,10 @@
+[[hook]] Jangan beli *altcoin* sebelum lo cek *satu angka* ini.
+[[zero]] Awal 2026, *tiga puluh* koin besar gagal di angka ini. Setahun kemudian, yang naik: *nol*.
+[[number]] Angkanya: berapa persen koin yang *udah beredar*.
+[[pi]] PI: *delapan persen*. Setahun kemudian, turun *tujuh puluh satu persen*.
+[[trump]] Koin Trump: *dua puluh persen*. Turun *delapan puluh lima persen*.
+[[why]] Sisanya belum masuk pasar. Begitu dilepas, *pasokan nambah*. Kalau pembelinya nggak ikut nambah, *harga turun*.
+[[gap]] Di bawah sepertiga, *hampir separuh* jatuh lebih dari delapan puluh persen. Di atasnya? *Satu dari sepuluh*.
+[[check]] Ceknya *sepuluh detik*. Buka CoinMarketCap. Circulating supply, bagi *max supply*.
+[[rule]] Di bawah sepertiga, *jangan beli* sebelum lo tahu siapa yang pegang sisanya, dan *kapan dilepas*.
+[[end]] Satu angka. Sepuluh detik. *Cek dulu, baru beli*.

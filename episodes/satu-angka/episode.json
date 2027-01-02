@@ -1,0 +1,9 @@
+{
+  "id": "satu-angka",
+  "title": "Cek satu angka ini sebelum beli altcoin",
+  "minSeconds": 42,
+  "maxSeconds": 55,
+  "captions": "micro",
+  "tailSeconds": 0.6,
+  "outro": true
+}

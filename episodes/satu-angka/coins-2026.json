@@ -1,0 +1,1461 @@
+{
+ "from_": "2026-01-01",
+ "to": "2026-12-31",
+ "source": "CoinMarketCap historical snapshots",
+ "under": {
+  "coins": 30,
+  "up": 0,
+  "downOver80": 14
+ },
+ "over": {
+  "coins": 176,
+  "up": 12,
+  "downOver80": 17
+ },
+ "underCoins": [
+  {
+   "symbol": "WLFI",
+   "name": "World Liberty Financial",
+   "rank": 27,
+   "released": 0.267,
+   "change2026": -0.957
+  },
+  {
+   "symbol": "M",
+   "name": "MemeCore",
+   "rank": 40,
+   "released": 0.125,
+   "change2026": -0.772
+  },
+  {
+   "symbol": "ASTER",
+   "name": "Aster",
+   "rank": 43,
+   "released": 0.312,
+   "change2026": -0.448
+  },
+  {
+   "symbol": "PI",
+   "name": "Pi",
+   "rank": 44,
+   "released": 0.084,
+   "change2026": -0.712
+  },
+  {
+   "symbol": "WLD",
+   "name": "Worldcoin",
+   "rank": 53,
+   "released": 0.267,
+   "change2026": -0.566
+  },
+  {
+   "symbol": "ONDO",
+   "name": "Ondo",
+   "rank": 55,
+   "released": 0.316,
+   "change2026": -0.652
+  },
+  {
+   "symbol": "TRUMP",
+   "name": "OFFICIAL TRUMP",
+   "rank": 63,
+   "released": 0.2,
+   "change2026": -0.85
+  },
+  {
+   "symbol": "MYX",
+   "name": "MYX Finance",
+   "rank": 64,
+   "released": 0.251,
+   "change2026": -0.992
+  },
+  {
+   "symbol": "GT",
+   "name": "GateToken",
+   "rank": 69,
+   "released": 0.267,
+   "change2026": -0.394
+  },
+  {
+   "symbol": "LIT",
+   "name": "Lighter",
+   "rank": 76,
+   "released": 0.25,
+   "change2026": -0.087
+  },
+  {
+   "symbol": "H",
+   "name": "Humanity Protocol",
+   "rank": 103,
+   "released": 0.231,
+   "change2026": -0.977
+  },
+  {
+   "symbol": "ZRO",
+   "name": "LayerZero",
+   "rank": 123,
+   "released": 0.248,
+   "change2026": -0.558
+  },
+  {
+   "symbol": "XPL",
+   "name": "Plasma",
+   "rank": 126,
+   "released": 0.18,
+   "change2026": -0.859
+  },
+  {
+   "symbol": "STABLE",
+   "name": "Stable",
+   "rank": 138,
+   "released": 0.176,
+   "change2026": -0.189
+  },
+  {
+   "symbol": "MON",
+   "name": "Monad",
+   "rank": 139,
+   "released": 0.108,
+   "change2026": -0.635
+  },
+  {
+   "symbol": "0G",
+   "name": "0G",
+   "rank": 152,
+   "released": 0.213,
+   "change2026": -0.933
+  },
+  {
+   "symbol": "FF",
+   "name": "Falcon Finance",
+   "rank": 153,
+   "released": 0.234,
+   "change2026": -0.742
+  },
+  {
+   "symbol": "EIGEN",
+   "name": "EigenCloud",
+   "rank": 154,
+   "released": 0.302,
+   "change2026": -0.823
+  },
+  {
+   "symbol": "WAL",
+   "name": "Walrus",
+   "rank": 157,
+   "released": 0.315,
+   "change2026": -0.846
+  },
+  {
+   "symbol": "MX",
+   "name": "MX Token",
+   "rank": 158,
+   "released": 0.223,
+   "change2026": -0.311
+  },
+  {
+   "symbol": "BARD",
+   "name": "Lombard",
+   "rank": 161,
+   "released": 0.225,
+   "change2026": -0.875
+  },
+  {
+   "symbol": "BEAT",
+   "name": "Audiera",
+   "rank": 163,
+   "released": 0.161,
+   "change2026": -0.956
+  },
+  {
+   "symbol": "KITE",
+   "name": "Kite",
+   "rank": 167,
+   "released": 0.18,
+   "change2026": -0.294
+  },
+  {
+   "symbol": "KAITO",
+   "name": "KAITO",
+   "rank": 194,
+   "released": 0.241,
+   "change2026": -0.795
+  },
+  {
+   "symbol": "RAIN",
+   "name": "Rain",
+   "rank": 214,
+   "released": 0.295,
+   "change2026": -0.827
+  },
+  {
+   "symbol": "RIVER",
+   "name": "River",
+   "rank": 265,
+   "released": 0.196,
+   "change2026": -0.92
+  },
+  {
+   "symbol": "WFI",
+   "name": "WeFi",
+   "rank": 280,
+   "released": 0.077,
+   "change2026": -0.256
+  },
+  {
+   "symbol": "LION",
+   "name": "Loaded Lions",
+   "rank": 281,
+   "released": 0.308,
+   "change2026": -0.901
+  },
+  {
+   "symbol": "UDS",
+   "name": "Undeads Games",
+   "rank": 284,
+   "released": 0.306,
+   "change2026": -0.997
+  },
+  {
+   "symbol": "SOSO",
+   "name": "SoSoValue",
+   "rank": 297,
+   "released": 0.275,
+   "change2026": -0.549
+  }
+ ],
+ "overCoins": [
+  {
+   "symbol": "ETH",
+   "name": "Ethereum",
+   "rank": 2,
+   "released": 1,
+   "change2026": -0.468
+  },
+  {
+   "symbol": "BNB",
+   "name": "BNB",
+   "rank": 4,
+   "released": 1,
+   "change2026": -0.464
+  },
+  {
+   "symbol": "XRP",
+   "name": "XRP",
+   "rank": 5,
+   "released": 0.607,
+   "change2026": -0.606
+  },
+  {
+   "symbol": "SOL",
+   "name": "Solana",
+   "rank": 7,
+   "released": 0.912,
+   "change2026": -0.529
+  },
+  {
+   "symbol": "TRX",
+   "name": "TRON",
+   "rank": 8,
+   "released": 1,
+   "change2026": -0.002
+  },
+  {
+   "symbol": "DOGE",
+   "name": "Dogecoin",
+   "rank": 9,
+   "released": 1,
+   "change2026": -0.636
+  },
+  {
+   "symbol": "ADA",
+   "name": "Cardano",
+   "rank": 10,
+   "released": 0.799,
+   "change2026": -0.65
+  },
+  {
+   "symbol": "BCH",
+   "name": "Bitcoin Cash",
+   "rank": 11,
+   "released": 0.951,
+   "change2026": -0.69
+  },
+  {
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "rank": 12,
+   "released": 0.708,
+   "change2026": -0.412
+  },
+  {
+   "symbol": "LEO",
+   "name": "UNUS SED LEO",
+   "rank": 13,
+   "released": 0.936,
+   "change2026": -0.05
+  },
+  {
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "rank": 14,
+   "released": 0.784,
+   "change2026": 0.924
+  },
+  {
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "rank": 15,
+   "released": 0.353,
+   "change2026": 1.891
+  },
+  {
+   "symbol": "XMR",
+   "name": "Monero",
+   "rank": 16,
+   "released": 1,
+   "change2026": -0.055
+  },
+  {
+   "symbol": "XLM",
+   "name": "Stellar",
+   "rank": 17,
+   "released": 0.648,
+   "change2026": -0.49
+  },
+  {
+   "symbol": "LTC",
+   "name": "Litecoin",
+   "rank": 19,
+   "released": 0.913,
+   "change2026": -0.499
+  },
+  {
+   "symbol": "CC",
+   "name": "Canton",
+   "rank": 20,
+   "released": 1,
+   "change2026": -0.327
+  },
+  {
+   "symbol": "AVAX",
+   "name": "Avalanche",
+   "rank": 21,
+   "released": 0.601,
+   "change2026": -0.594
+  },
+  {
+   "symbol": "SUI",
+   "name": "Sui",
+   "rank": 22,
+   "released": 0.379,
+   "change2026": -0.627
+  },
+  {
+   "symbol": "HBAR",
+   "name": "Hedera",
+   "rank": 24,
+   "released": 0.856,
+   "change2026": -0.623
+  },
+  {
+   "symbol": "SHIB",
+   "name": "Shiba Inu",
+   "rank": 25,
+   "released": 0.999,
+   "change2026": -0.603
+  },
+  {
+   "symbol": "TON",
+   "name": "Toncoin",
+   "rank": 26,
+   "released": 0.469,
+   "change2026": -0.593
+  },
+  {
+   "symbol": "UNI",
+   "name": "Uniswap",
+   "rank": 28,
+   "released": 0.7,
+   "change2026": -0.174
+  },
+  {
+   "symbol": "CRO",
+   "name": "Cronos",
+   "rank": 29,
+   "released": 0.386,
+   "change2026": -0.668
+  },
+  {
+   "symbol": "DOT",
+   "name": "Polkadot",
+   "rank": 31,
+   "released": 1,
+   "change2026": -0.739
+  },
+  {
+   "symbol": "MNT",
+   "name": "Mantle",
+   "rank": 33,
+   "released": 0.523,
+   "change2026": -0.817
+  },
+  {
+   "symbol": "BGB",
+   "name": "Bitget Token",
+   "rank": 34,
+   "released": 0.76,
+   "change2026": -0.655
+  },
+  {
+   "symbol": "TAO",
+   "name": "Bittensor",
+   "rank": 35,
+   "released": 0.503,
+   "change2026": -0.321
+  },
+  {
+   "symbol": "OKB",
+   "name": "OKB",
+   "rank": 36,
+   "released": 1,
+   "change2026": -0.177
+  },
+  {
+   "symbol": "AAVE",
+   "name": "Aave",
+   "rank": 37,
+   "released": 0.957,
+   "change2026": -0.365
+  },
+  {
+   "symbol": "NEAR",
+   "name": "NEAR Protocol",
+   "rank": 38,
+   "released": 1,
+   "change2026": 0.537
+  },
+  {
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "rank": 39,
+   "released": 1,
+   "change2026": -0.244
+  },
+  {
+   "symbol": "ETC",
+   "name": "Ethereum Classic",
+   "rank": 41,
+   "released": 0.735,
+   "change2026": -0.615
+  },
+  {
+   "symbol": "ENA",
+   "name": "Ethena",
+   "rank": 45,
+   "released": 0.513,
+   "change2026": -0.438
+  },
+  {
+   "symbol": "ICP",
+   "name": "Internet Computer",
+   "rank": 46,
+   "released": 1,
+   "change2026": -0.537
+  },
+  {
+   "symbol": "NIGHT",
+   "name": "Midnight",
+   "rank": 49,
+   "released": 0.692,
+   "change2026": -0.533
+  },
+  {
+   "symbol": "KCS",
+   "name": "KuCoin Token",
+   "rank": 50,
+   "released": 0.661,
+   "change2026": -0.737
+  },
+  {
+   "symbol": "APT",
+   "name": "Aptos",
+   "rank": 51,
+   "released": 0.63,
+   "change2026": -0.828
+  },
+  {
+   "symbol": "SKY",
+   "name": "Sky",
+   "rank": 52,
+   "released": 0.978,
+   "change2026": -0.302
+  },
+  {
+   "symbol": "KAS",
+   "name": "Kaspa",
+   "rank": 56,
+   "released": 0.943,
+   "change2026": -0.515
+  },
+  {
+   "symbol": "ARB",
+   "name": "Arbitrum",
+   "rank": 57,
+   "released": 0.572,
+   "change2026": -0.528
+  },
+  {
+   "symbol": "POL",
+   "name": "Polygon (prev. MATIC)",
+   "rank": 58,
+   "released": 1.0,
+   "change2026": -0.481
+  },
+  {
+   "symbol": "FIL",
+   "name": "Filecoin",
+   "rank": 59,
+   "released": 0.374,
+   "change2026": -0.695
+  },
+  {
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "rank": 60,
+   "released": 0.884,
+   "change2026": -0.065
+  },
+  {
+   "symbol": "ATOM",
+   "name": "Cosmos",
+   "rank": 61,
+   "released": 1,
+   "change2026": -0.539
+  },
+  {
+   "symbol": "XDC",
+   "name": "XDC Network",
+   "rank": 62,
+   "released": 0.502,
+   "change2026": -0.559
+  },
+  {
+   "symbol": "VET",
+   "name": "VeChain",
+   "rank": 65,
+   "released": 0.992,
+   "change2026": -0.65
+  },
+  {
+   "symbol": "QNT",
+   "name": "Quant",
+   "rank": 66,
+   "released": 0.811,
+   "change2026": 0.513
+  },
+  {
+   "symbol": "FLR",
+   "name": "Flare",
+   "rank": 67,
+   "released": 0.788,
+   "change2026": -0.668
+  },
+  {
+   "symbol": "SEI",
+   "name": "Sei",
+   "rank": 70,
+   "released": 0.649,
+   "change2026": -0.745
+  },
+  {
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "rank": 71,
+   "released": 0.354,
+   "change2026": 0.746
+  },
+  {
+   "symbol": "BONK",
+   "name": "Bonk",
+   "rank": 72,
+   "released": 0.99,
+   "change2026": -0.769
+  },
+  {
+   "symbol": "RENDER",
+   "name": "Render",
+   "rank": 73,
+   "released": 0.805,
+   "change2026": -0.281
+  },
+  {
+   "symbol": "IP",
+   "name": "Story",
+   "rank": 74,
+   "released": 0.334,
+   "change2026": -0.971
+  },
+  {
+   "symbol": "CAKE",
+   "name": "PancakeSwap",
+   "rank": 75,
+   "released": 0.746,
+   "change2026": -0.249
+  },
+  {
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "rank": 77,
+   "released": 0.456,
+   "change2026": -0.05
+  },
+  {
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "rank": 78,
+   "released": 0.707,
+   "change2026": -0.627
+  },
+  {
+   "symbol": "NEXO",
+   "name": "Nexo",
+   "rank": 79,
+   "released": 0.646,
+   "change2026": -0.447
+  },
+  {
+   "symbol": "OP",
+   "name": "Optimism",
+   "rank": 80,
+   "released": 0.453,
+   "change2026": -0.791
+  },
+  {
+   "symbol": "CRV",
+   "name": "Curve DAO Token",
+   "rank": 81,
+   "released": 0.478,
+   "change2026": -0.677
+  },
+  {
+   "symbol": "DASH",
+   "name": "Dash",
+   "rank": 82,
+   "released": 0.663,
+   "change2026": -0.228
+  },
+  {
+   "symbol": "XTZ",
+   "name": "Tezos",
+   "rank": 83,
+   "released": 0.982,
+   "change2026": -0.623
+  },
+  {
+   "symbol": "LDO",
+   "name": "Lido DAO",
+   "rank": 85,
+   "released": 0.847,
+   "change2026": -0.648
+  },
+  {
+   "symbol": "IMX",
+   "name": "Immutable",
+   "rank": 86,
+   "released": 0.994,
+   "change2026": -0.725
+  },
+  {
+   "symbol": "FET",
+   "name": "Artificial Superintelligence Alliance",
+   "rank": 87,
+   "released": 0.85,
+   "change2026": -0.667
+  },
+  {
+   "symbol": "ETHFI",
+   "name": "ether.fi",
+   "rank": 89,
+   "released": 0.653,
+   "change2026": -0.564
+  },
+  {
+   "symbol": "STX",
+   "name": "Stacks",
+   "rank": 90,
+   "released": 1,
+   "change2026": -0.335
+  },
+  {
+   "symbol": "SPX",
+   "name": "SPX6900",
+   "rank": 91,
+   "released": 0.931,
+   "change2026": -0.466
+  },
+  {
+   "symbol": "VIRTUAL",
+   "name": "Virtuals Protocol",
+   "rank": 92,
+   "released": 0.656,
+   "change2026": -0.592
+  },
+  {
+   "symbol": "INJ",
+   "name": "Injective",
+   "rank": 93,
+   "released": 1.0,
+   "change2026": 0.101
+  },
+  {
+   "symbol": "2Z",
+   "name": "DoubleZero",
+   "rank": 94,
+   "released": 0.347,
+   "change2026": -0.894
+  },
+  {
+   "symbol": "TIA",
+   "name": "Celestia",
+   "rank": 95,
+   "released": 0.744,
+   "change2026": -0.513
+  },
+  {
+   "symbol": "AERO",
+   "name": "Aerodrome Finance",
+   "rank": 96,
+   "released": 0.503,
+   "change2026": -0.158
+  },
+  {
+   "symbol": "SYRUP",
+   "name": "Maple Finance",
+   "rank": 97,
+   "released": 0.945,
+   "change2026": -0.825
+  },
+  {
+   "symbol": "AB",
+   "name": "AB",
+   "rank": 98,
+   "released": 0.955,
+   "change2026": -0.886
+  },
+  {
+   "symbol": "FLOKI",
+   "name": "FLOKI",
+   "rank": 99,
+   "released": 0.988,
+   "change2026": -0.672
+  },
+  {
+   "symbol": "CHZ",
+   "name": "Chiliz",
+   "rank": 100,
+   "released": 1,
+   "change2026": -0.846
+  },
+  {
+   "symbol": "STRK",
+   "name": "Starknet",
+   "rank": 101,
+   "released": 0.504,
+   "change2026": -0.061
+  },
+  {
+   "symbol": "MORPHO",
+   "name": "Morpho",
+   "rank": 102,
+   "released": 0.376,
+   "change2026": 0.336
+  },
+  {
+   "symbol": "PIPPIN",
+   "name": "pippin",
+   "rank": 104,
+   "released": 1,
+   "change2026": -0.974
+  },
+  {
+   "symbol": "CFX",
+   "name": "Conflux",
+   "rank": 105,
+   "released": 1,
+   "change2026": -0.614
+  },
+  {
+   "symbol": "BTT",
+   "name": "BitTorrent [New]",
+   "rank": 106,
+   "released": 0.996,
+   "change2026": 0.0
+  },
+  {
+   "symbol": "GRT",
+   "name": "The Graph",
+   "rank": 107,
+   "released": 0.932,
+   "change2026": -0.636
+  },
+  {
+   "symbol": "TWT",
+   "name": "Trust Wallet Token",
+   "rank": 108,
+   "released": 0.43,
+   "change2026": -0.725
+  },
+  {
+   "symbol": "ENS",
+   "name": "Ethereum Name Service",
+   "rank": 109,
+   "released": 0.382,
+   "change2026": -0.711
+  },
+  {
+   "symbol": "TEL",
+   "name": "Telcoin",
+   "rank": 110,
+   "released": 0.952,
+   "change2026": -0.706
+  },
+  {
+   "symbol": "SUN",
+   "name": "Sun [New]",
+   "rank": 111,
+   "released": 0.965,
+   "change2026": -0.315
+  },
+  {
+   "symbol": "JST",
+   "name": "JUST",
+   "rank": 112,
+   "released": 1,
+   "change2026": 3.472
+  },
+  {
+   "symbol": "IOTA",
+   "name": "IOTA",
+   "rank": 114,
+   "released": 0.916,
+   "change2026": -0.736
+  },
+  {
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "rank": 115,
+   "released": 0.575,
+   "change2026": -0.37
+  },
+  {
+   "symbol": "BSV",
+   "name": "Bitcoin SV",
+   "rank": 116,
+   "released": 1,
+   "change2026": -0.213
+  },
+  {
+   "symbol": "KAIA",
+   "name": "Kaia",
+   "rank": 117,
+   "released": 1,
+   "change2026": -0.569
+  },
+  {
+   "symbol": "NFT",
+   "name": "AINFT",
+   "rank": 118,
+   "released": 1,
+   "change2026": -0.543
+  },
+  {
+   "symbol": "GNO",
+   "name": "Gnosis",
+   "rank": 119,
+   "released": 0.88,
+   "change2026": -0.485
+  },
+  {
+   "symbol": "PENDLE",
+   "name": "Pendle",
+   "rank": 120,
+   "released": 0.59,
+   "change2026": -0.517
+  },
+  {
+   "symbol": "BAT",
+   "name": "Basic Attention Token",
+   "rank": 121,
+   "released": 0.997,
+   "change2026": -0.708
+  },
+  {
+   "symbol": "ZK",
+   "name": "ZKsync",
+   "rank": 122,
+   "released": 0.505,
+   "change2026": -0.788
+  },
+  {
+   "symbol": "SAND",
+   "name": "The Sandbox",
+   "rank": 124,
+   "released": 0.889,
+   "change2026": -0.764
+  },
+  {
+   "symbol": "MERL",
+   "name": "Merlin Chain",
+   "rank": 125,
+   "released": 0.518,
+   "change2026": -0.909
+  },
+  {
+   "symbol": "VSN",
+   "name": "Vision",
+   "rank": 127,
+   "released": 0.819,
+   "change2026": -0.577
+  },
+  {
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "rank": 128,
+   "released": 1.0,
+   "change2026": -0.618
+  },
+  {
+   "symbol": "DCR",
+   "name": "Decred",
+   "rank": 129,
+   "released": 0.819,
+   "change2026": -0.568
+  },
+  {
+   "symbol": "GALA",
+   "name": "Gala",
+   "rank": 130,
+   "released": 0.939,
+   "change2026": -0.874
+  },
+  {
+   "symbol": "JASMY",
+   "name": "JasmyCoin",
+   "rank": 131,
+   "released": 0.989,
+   "change2026": -0.565
+  },
+  {
+   "symbol": "FARTCOIN",
+   "name": "Fartcoin",
+   "rank": 132,
+   "released": 1.0,
+   "change2026": -0.794
+  },
+  {
+   "symbol": "HNT",
+   "name": "Helium",
+   "rank": 133,
+   "released": 0.836,
+   "change2026": -0.898
+  },
+  {
+   "symbol": "THETA",
+   "name": "Theta Network",
+   "rank": 134,
+   "released": 1,
+   "change2026": -0.659
+  },
+  {
+   "symbol": "DEXE",
+   "name": "DeXe",
+   "rank": 135,
+   "released": 0.868,
+   "change2026": -0.748
+  },
+  {
+   "symbol": "A",
+   "name": "Vaulta",
+   "rank": 136,
+   "released": 0.768,
+   "change2026": -0.67
+  },
+  {
+   "symbol": "RAY",
+   "name": "Raydium",
+   "rank": 137,
+   "released": 0.484,
+   "change2026": 0.288
+  },
+  {
+   "symbol": "NEO",
+   "name": "Neo",
+   "rank": 140,
+   "released": 0.705,
+   "change2026": -0.641
+  },
+  {
+   "symbol": "MANA",
+   "name": "Decentraland",
+   "rank": 141,
+   "released": 0.898,
+   "change2026": -0.663
+  },
+  {
+   "symbol": "COMP",
+   "name": "Compound",
+   "rank": 142,
+   "released": 0.996,
+   "change2026": -0.597
+  },
+  {
+   "symbol": "AR",
+   "name": "Arweave",
+   "rank": 143,
+   "released": 0.995,
+   "change2026": -0.461
+  },
+  {
+   "symbol": "ZBCN",
+   "name": "Zebec Network",
+   "rank": 144,
+   "released": 0.969,
+   "change2026": -0.485
+  },
+  {
+   "symbol": "S",
+   "name": "Sonic",
+   "rank": 145,
+   "released": 0.894,
+   "change2026": -0.684
+  },
+  {
+   "symbol": "GLM",
+   "name": "Golem",
+   "rank": 146,
+   "released": 1,
+   "change2026": -0.667
+  },
+  {
+   "symbol": "TRAC",
+   "name": "OriginTrail",
+   "rank": 147,
+   "released": 1.0,
+   "change2026": -0.506
+  },
+  {
+   "symbol": "LUNC",
+   "name": "Terra Classic",
+   "rank": 148,
+   "released": 0.845,
+   "change2026": -0.17
+  },
+  {
+   "symbol": "XEC",
+   "name": "eCash",
+   "rank": 149,
+   "released": 0.951,
+   "change2026": -0.572
+  },
+  {
+   "symbol": "1INCH",
+   "name": "1inch",
+   "rank": 150,
+   "released": 0.933,
+   "change2026": -0.666
+  },
+  {
+   "symbol": "FLUID",
+   "name": "Fluid",
+   "rank": 151,
+   "released": 0.772,
+   "change2026": -0.482
+  },
+  {
+   "symbol": "KMNO",
+   "name": "Kamino Finance",
+   "rank": 155,
+   "released": 0.36,
+   "change2026": -0.65
+  },
+  {
+   "symbol": "RUNE",
+   "name": "THORChain",
+   "rank": 156,
+   "released": 0.702,
+   "change2026": -0.178
+  },
+  {
+   "symbol": "CHEEMS",
+   "name": "Cheems (cheems.pet)",
+   "rank": 159,
+   "released": 0.921,
+   "change2026": -0.755
+  },
+  {
+   "symbol": "AMP",
+   "name": "Amp",
+   "rank": 160,
+   "released": 0.843,
+   "change2026": -0.779
+  },
+  {
+   "symbol": "W",
+   "name": "Wormhole",
+   "rank": 162,
+   "released": 0.518,
+   "change2026": -0.819
+  },
+  {
+   "symbol": "JTO",
+   "name": "Jito",
+   "rank": 164,
+   "released": 0.421,
+   "change2026": -0.594
+  },
+  {
+   "symbol": "EGLD",
+   "name": "MultiversX",
+   "rank": 165,
+   "released": 0.924,
+   "change2026": -0.582
+  },
+  {
+   "symbol": "CVX",
+   "name": "Convex Finance",
+   "rank": 166,
+   "released": 0.989,
+   "change2026": -0.512
+  },
+  {
+   "symbol": "DEEP",
+   "name": "DeepBook Protocol",
+   "rank": 168,
+   "released": 0.464,
+   "change2026": -0.729
+  },
+  {
+   "symbol": "WEMIX",
+   "name": "WEMIX",
+   "rank": 169,
+   "released": 0.78,
+   "change2026": -0.628
+  },
+  {
+   "symbol": "XCN",
+   "name": "Onyxcoin",
+   "rank": 170,
+   "released": 0.532,
+   "change2026": -0.435
+  },
+  {
+   "symbol": "ZORA",
+   "name": "ZORA",
+   "rank": 171,
+   "released": 0.447,
+   "change2026": -0.902
+  },
+  {
+   "symbol": "ZEN",
+   "name": "Horizen",
+   "rank": 172,
+   "released": 0.84,
+   "change2026": -0.6
+  },
+  {
+   "symbol": "SFP",
+   "name": "SafePal",
+   "rank": 173,
+   "released": 1,
+   "change2026": -0.503
+  },
+  {
+   "symbol": "RSR",
+   "name": "Reserve Rights",
+   "rank": 174,
+   "released": 0.623,
+   "change2026": -0.642
+  },
+  {
+   "symbol": "APE",
+   "name": "ApeCoin",
+   "rank": 175,
+   "released": 0.753,
+   "change2026": -0.777
+  },
+  {
+   "symbol": "FTT",
+   "name": "FTX Token",
+   "rank": 176,
+   "released": 0.934,
+   "change2026": -0.724
+  },
+  {
+   "symbol": "FLOW",
+   "name": "Flow",
+   "rank": 177,
+   "released": 1,
+   "change2026": -0.869
+  },
+  {
+   "symbol": "SNX",
+   "name": "Synthetix",
+   "rank": 178,
+   "released": 1,
+   "change2026": -0.745
+  },
+  {
+   "symbol": "PROM",
+   "name": "Prom",
+   "rank": 179,
+   "released": 0.948,
+   "change2026": -0.512
+  },
+  {
+   "symbol": "DYDX",
+   "name": "dYdX",
+   "rank": 180,
+   "released": 0.818,
+   "change2026": -0.701
+  },
+  {
+   "symbol": "BRETT",
+   "name": "Brett (Based)",
+   "rank": 181,
+   "released": 0.991,
+   "change2026": -0.834
+  },
+  {
+   "symbol": "AXS",
+   "name": "Axie Infinity",
+   "rank": 182,
+   "released": 0.621,
+   "change2026": -0.379
+  },
+  {
+   "symbol": "LPT",
+   "name": "Livepeer",
+   "rank": 183,
+   "released": 1,
+   "change2026": -0.782
+  },
+  {
+   "symbol": "ATH",
+   "name": "Aethir",
+   "rank": 184,
+   "released": 0.374,
+   "change2026": -0.716
+  },
+  {
+   "symbol": "QTUM",
+   "name": "Qtum",
+   "rank": 185,
+   "released": 0.982,
+   "change2026": -0.58
+  },
+  {
+   "symbol": "BEAM",
+   "name": "Beam",
+   "rank": 186,
+   "released": 0.846,
+   "change2026": 0.156
+  },
+  {
+   "symbol": "B",
+   "name": "BUILDon",
+   "rank": 187,
+   "released": 1,
+   "change2026": -0.431
+  },
+  {
+   "symbol": "SUPER",
+   "name": "SuperVerse",
+   "rank": 188,
+   "released": 0.637,
+   "change2026": -0.524
+  },
+  {
+   "symbol": "FORM",
+   "name": "Four",
+   "rank": 189,
+   "released": 0.658,
+   "change2026": -0.672
+  },
+  {
+   "symbol": "GAS",
+   "name": "Gas",
+   "rank": 190,
+   "released": 1,
+   "change2026": -0.585
+  },
+  {
+   "symbol": "KSM",
+   "name": "Kusama",
+   "rank": 191,
+   "released": 1,
+   "change2026": -0.725
+  },
+  {
+   "symbol": "MET",
+   "name": "Meteora",
+   "rank": 192,
+   "released": 0.492,
+   "change2026": -0.36
+  },
+  {
+   "symbol": "TFUEL",
+   "name": "Theta Fuel",
+   "rank": 193,
+   "released": 1,
+   "change2026": -0.687
+  },
+  {
+   "symbol": "CTC",
+   "name": "Creditcoin",
+   "rank": 195,
+   "released": 0.851,
+   "change2026": -0.747
+  },
+  {
+   "symbol": "VELO",
+   "name": "Velo",
+   "rank": 196,
+   "released": 0.732,
+   "change2026": -0.824
+  },
+  {
+   "symbol": "COW",
+   "name": "CoW Protocol",
+   "rank": 197,
+   "released": 0.55,
+   "change2026": -0.391
+  },
+  {
+   "symbol": "TOSHI",
+   "name": "Toshi",
+   "rank": 198,
+   "released": 1.0,
+   "change2026": -0.762
+  },
+  {
+   "symbol": "TURBO",
+   "name": "Turbo",
+   "rank": 199,
+   "released": 1,
+   "change2026": -0.693
+  },
+  {
+   "symbol": "RVN",
+   "name": "Ravencoin",
+   "rank": 200,
+   "released": 0.761,
+   "change2026": -0.939
+  },
+  {
+   "symbol": "WSTETH",
+   "name": "Lido wstETH",
+   "rank": 203,
+   "released": 1,
+   "change2026": -0.453
+  },
+  {
+   "symbol": "JLP",
+   "name": "Jupiter Perps LP",
+   "rank": 220,
+   "released": 1,
+   "change2026": -0.268
+  },
+  {
+   "symbol": "RETH",
+   "name": "Rocket Pool ETH",
+   "rank": 224,
+   "released": 1,
+   "change2026": -0.471
+  },
+  {
+   "symbol": "vBTC",
+   "name": "Venus BTC",
+   "rank": 235,
+   "released": 1,
+   "change2026": -0.531
+  },
+  {
+   "symbol": "BDX",
+   "name": "Beldex",
+   "rank": 236,
+   "released": 0.765,
+   "change2026": -0.292
+  },
+  {
+   "symbol": "CTM",
+   "name": "c8ntinuum",
+   "rank": 246,
+   "released": 0.49,
+   "change2026": 0.591
+  },
+  {
+   "symbol": "vBNB",
+   "name": "Venus BNB",
+   "rank": 247,
+   "released": 1,
+   "change2026": -0.463
+  },
+  {
+   "symbol": "INF",
+   "name": "Sanctum Infinity",
+   "rank": 273,
+   "released": 1,
+   "change2026": -0.5
+  },
+  {
+   "symbol": "BORG",
+   "name": "SwissBorg",
+   "rank": 275,
+   "released": 1.0,
+   "change2026": -0.585
+  },
+  {
+   "symbol": "APEPE",
+   "name": "Ape and Pepe",
+   "rank": 279,
+   "released": 1,
+   "change2026": 0.346
+  },
+  {
+   "symbol": "GOMINING",
+   "name": "Go\u041cining",
+   "rank": 287,
+   "released": 1.0,
+   "change2026": -0.17
+  },
+  {
+   "symbol": "ALE",
+   "name": "Ailey",
+   "rank": 291,
+   "released": 0.428,
+   "change2026": -0.702
+  },
+  {
+   "symbol": "KOGE",
+   "name": "48 Club Token",
+   "rank": 293,
+   "released": 1.0,
+   "change2026": -0.028
+  },
+  {
+   "symbol": "TIBBIR",
+   "name": "Ribbita by Virtuals",
+   "rank": 295,
+   "released": 1,
+   "change2026": -0.38
+  },
+  {
+   "symbol": "ZANO",
+   "name": "Zano",
+   "rank": 300,
+   "released": 1,
+   "change2026": -0.73
+  }
+ ]
+}
